@@ -1,0 +1,473 @@
+-- State layer: computes everything, draws nothing.
+-- LS.GetState() returns a plain table. Another display (e.g. DS Forever's second screen)
+-- can render the same state. LS.RegisterCallback(fn) is called with the state after each
+-- refresh, and LevelSmithDB.export holds a small serializable copy.
+local _, LS = ...
+local TS = C_TradeSkillUI
+LS.TOTAL = 300
+LS.callbacks = {}
+
+local function Safe(fn, ...)
+  if type(fn) ~= "function" then return nil end
+  local ok, a = pcall(fn, ...)
+  if ok then return a end
+end
+LS.Safe = Safe
+
+function LS.DB() LevelSmithDB = LevelSmithDB or {}; return LevelSmithDB end
+function LS.RegisterCallback(fn) LS.callbacks[#LS.callbacks + 1] = fn end
+
+-- Prefer the game's own item name; fall back to the built-in list while it isn't cached yet.
+-- Items we have no name for are requested from the game; Main.lua refreshes when they arrive.
+LS.requested = {}
+local function ItemName(id)
+  local n = C_Item and Safe(C_Item.GetItemNameByID, id)
+  if n then return n end
+  if LS.ITEM[id] then return LS.ITEM[id] end
+  if C_Item and C_Item.RequestLoadItemDataByID and not LS.requested[id] then
+    LS.requested[id] = true
+    LS.waitingItems = true
+    pcall(C_Item.RequestLoadItemDataByID, id)
+  end
+  return "item:" .. id
+end
+local function Have(id)
+  if C_Item and C_Item.GetItemCount then return C_Item.GetItemCount(id, true) or 0 end
+  return (GetItemCount and GetItemCount(id, true)) or 0
+end
+-- Real auction data only (Auctionator). We never invent prices.
+local function Price(id)
+  if Auctionator and Auctionator.API and Auctionator.API.v1 then
+    local p = Safe(Auctionator.API.v1.GetAuctionPriceByItemID, "LevelSmith", id)
+    if type(p) == "number" and p > 0 then return p end
+  end
+end
+function LS.PriceSource()
+  if Auctionator and Auctionator.API and Auctionator.API.v1 then return "Auctionator" end
+end
+LS.ItemName, LS.Have, LS.Price = ItemName, Have, Price
+
+-- Rank you hold, from the current skill cap.
+local RANK = { [75] = "Apprentice", [150] = "Journeyman", [225] = "Expert", [300] = "Artisan" }
+
+function LS.ProfInfo() return TS and Safe(TS.GetBaseProfessionInfo) end
+
+-- Professions ----------------------------------------------------------------
+-- Each profession (one data file each: Route.lua is Enchanting, Alchemy.lua, Cooking.lua, ...) supplies a route,
+-- training gates and trainers, and registers itself in LS.PROFS.
+function LS.ProfKey(info)
+  if not info then return nil end
+  local name = tostring(info.professionName or "")
+  for key, P in pairs(LS.PROFS) do
+    if info.professionID == P.id or name:find(P.match) then return key end
+  end
+end
+
+function LS.SetProfession(key)
+  local P = LS.PROFS[key]
+  if not P then return false end
+  LS.prof, LS.P = key, P
+  LS.route, LS.TRAINING, LS.TRAINERS, LS.TOTAL, LS.PROFNAME = P.route, P.training, P.trainers, P.total, P.name
+  return true
+end
+LS.SetProfession("enchanting")
+
+function LS.PDB()
+  local db = LS.DB()
+  db.p = db.p or {}
+  db.p[LS.prof] = db.p[LS.prof] or {}
+  return db.p[LS.prof]
+end
+
+-- Follow the profession window you have open; otherwise use the one you used last.
+function LS.Detect()
+  local open = (LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen
+  local key = open and LS.ProfKey(LS.ProfInfo())
+  if key then
+    if key ~= LS.prof then LS.SetProfession(key) end
+    LS.DB().active = key
+  elseif not LS.activeLoaded then
+    LS.activeLoaded = true
+    local a = LS.DB().active
+    if a and a ~= LS.prof then LS.SetProfession(a) end
+  end
+end
+
+function LS.ReadSkill()
+  local info = LS.ProfInfo()
+  if info and LS.ProfKey(info) == LS.prof and info.skillLevel then
+    if info.maxSkillLevel and info.maxSkillLevel > 0 then LS.PDB().maxSkill = info.maxSkillLevel end
+    return info.skillLevel, true
+  end
+  local p = TS and Safe(TS.GetProfessionInfoBySkillLineID, LS.P.skillLine)
+  if p and p.skillLevel and p.skillLevel > 0 then
+    if p.maxSkillLevel and p.maxSkillLevel > 0 then LS.PDB().maxSkill = p.maxSkillLevel end
+    return p.skillLevel, true
+  end
+  return LS.PDB().skill, false
+end
+
+-- The open window's recipes by lower-case name, scanned at most every 5 seconds. Returns map, recipe count, display names.
+-- Nil while the window has not loaded its recipe list yet, so the next refresh simply tries again.
+local scan
+function LS.RecipeMap()
+  if not (TS and LS.ProfKey(LS.ProfInfo()) == LS.prof) then return nil end
+  local now = GetTime and GetTime() or 0
+  if scan and scan.prof == LS.prof and now - scan.at < 5 then return scan.map, scan.count, scan.display end
+  local ids = Safe(TS.GetAllRecipeIDs)
+  if type(ids) ~= "table" or #ids == 0 then return nil end
+  local map, display = {}, {}
+  for _, rid in ipairs(ids) do
+    local ri = Safe(TS.GetRecipeInfo, rid)
+    local nm = ri and type(ri.name) == "string" and ri.name:lower()
+    if nm and not map[nm] then map[nm] = rid; display[nm] = ri.name end
+  end
+  scan = { prof = LS.prof, at = now, map = map, count = #ids, display = display }
+  return map, #ids, display
+end
+
+-- Recipes with spell id 0 are found by name in the open profession window, then remembered (per profession).
+-- A step can list other names the same recipe goes by (tryNames): guides disagree on a few Forever recipe names.
+function LS.ResolveSpell(s)
+  local id = s[3] or s.spell
+  if id and id > 0 then return id end
+  if not s.name then return nil end
+  local db = LS.DB(); db.ids = db.ids or {}
+  local key = (LS.prof or "") .. ":" .. s.name
+  if db.ids[key] then return db.ids[key] end
+  local map = LS.RecipeMap()
+  if not map then return nil end
+  local rid = map[s.name:lower()]
+  for _, n in ipairs(s.tryNames or {}) do rid = rid or map[n:lower()] end
+  if rid then db.ids[key] = rid return rid end
+end
+
+local function Mats(s, crafts)
+  local out = {}
+  local sid = LS.ResolveSpell(s)
+  local sch = sid and TS and Safe(TS.GetRecipeSchematic, sid, false)
+  if sch and sch.reagentSlotSchematics then
+    for _, slot in ipairs(sch.reagentSlotSchematics) do
+      local r = slot.reagents and slot.reagents[1]
+      if r and r.itemID then out[#out + 1] = { id = r.itemID, per = slot.quantityRequired or 1 } end
+    end
+  end
+  if #out == 0 then
+    for _, m in ipairs(s.m or {}) do out[#out + 1] = { id = m[1], per = m[2] } end
+  end
+  for _, m in ipairs(out) do
+    m.need = m.per * crafts
+    m.have = Have(m.id)
+    m.missing = math.max(0, m.need - m.have)
+    m.name = ItemName(m.id)
+  end
+  return out
+end
+
+local function CraftsLeft(s, skill)
+  local frac = (s[2] - math.max(skill, s[1])) / (s[2] - s[1])
+  return math.max(1, math.ceil(s[4] * frac))
+end
+
+-- Items one craft produces. Most recipes make one; a few make two (Fire Oil, Stonescale Oil): makesN.
+local function Yield(s) return s.makesN or 1 end
+
+-- A step can carry side recipes (also = {...}) you craft during the same skill range, for example the powder
+-- that a later step turns into bombs. Their count shrinks with the parent step as you level.
+-- Side recipe: { name=, spell=, crafts=, makes=, makesN=, m={{itemID,perCraft}} }
+local function AlsoCrafts(parent, a, skill)
+  local frac = (parent[2] - math.max(skill, parent[1])) / (parent[2] - parent[1])
+  return math.max(1, math.ceil((a.crafts or 1) * frac))
+end
+
+local function DiffKey(rinfo, frac)
+  local D = Enum and Enum.TradeskillRelativeDifficulty
+  if D and rinfo and rinfo.relativeDifficulty ~= nil then
+    local v, k = rinfo.relativeDifficulty, "trivial"
+    if v == D.Optimal then k = "optimal" elseif v == D.Medium then k = "medium" elseif v == D.Easy then k = "easy" end
+    return k, false
+  end
+  return (frac < 0.6) and "optimal" or "medium", true
+end
+
+-- A recipe's name is its spell's name, which the game knows even when the profession window is closed.
+local spellNames = {}
+local function SpellName(id)
+  if spellNames[id] then return spellNames[id] end
+  local n
+  if C_Spell and C_Spell.GetSpellName then n = Safe(C_Spell.GetSpellName, id) end
+  if type(n) ~= "string" or n == "" then
+    local info = C_Spell and C_Spell.GetSpellInfo and Safe(C_Spell.GetSpellInfo, id)
+    n = type(info) == "table" and info.name or nil
+  end
+  if type(n) ~= "string" or n == "" then n = GetSpellInfo and Safe(GetSpellInfo, id) end
+  if type(n) == "string" and n ~= "" then spellNames[id] = n return n end
+end
+
+-- Returns the step's recipe name, and whether it came from a real source (so it is worth remembering).
+local function StepName(s, rinfo)
+  if s.name then
+    if s.tryNames and rinfo and rinfo.name then return rinfo.name, true end   -- the game's own spelling wins
+    return s.name, true
+  end
+  if rinfo and rinfo.name then return rinfo.name, true end
+  local id = s[3]
+  if id and id > 0 then
+    local n = SpellName(id)
+    if n then return n, true end
+    local ri = TS and Safe(TS.GetRecipeInfo, id)
+    if ri and ri.name then return ri.name, true end
+  end
+  local mem = LS.PDB().names
+  if mem and mem[s[1]] then return mem[s[1]], true end
+  return "Recipe " .. tostring(id or "?"), false
+end
+local function Range(s)
+  if s[2] - s[1] == 1 then return tostring(s[1]) end
+  return s[1] .. "-" .. s[2]
+end
+
+-- Training ----------------------------------------------------------------
+function LS.TrainersFor(rank)
+  local fac = UnitFactionGroup and UnitFactionGroup("player")
+  fac = fac and fac:lower()
+  local out = {}
+  for _, t in ipairs(LS.TRAINERS[rank] or {}) do
+    if t.side == "both" or not fac or t.side == fac then out[#out + 1] = t end
+  end
+  return out
+end
+
+function LS.PickTrainer(rank)
+  local list = LS.TrainersFor(rank)
+  if #list == 0 then return nil, 0, 0 end
+  local db = LS.PDB()
+  db.pick = db.pick or {}
+  local i = db.pick[rank]
+  if not i or i > #list then
+    i = 1
+    local map = C_Map and Safe(C_Map.GetBestMapForUnit, "player")
+    for k, t in ipairs(list) do if t.map == map then i = k break end end
+  end
+  return list[i], i, #list
+end
+
+function LS.NextTrainer(rank)
+  local _, i, n = LS.PickTrainer(rank)
+  if n > 0 then LS.PDB().pick[rank] = (i % n) + 1 end
+end
+
+-- First rank you have not trained yet and are eligible for, or about to be (within 15 skill points).
+function LS.TrainingStatus(skill)
+  local maxSkill = LS.PDB().maxSkill
+  local level = UnitLevel and UnitLevel("player") or 1
+  for _, t in ipairs(LS.TRAINING) do
+    local trained
+    if maxSkill then trained = maxSkill > t.capSkill else trained = skill > t.capSkill end
+    if not trained then
+      local out = { rank = t.rank, minSkill = t.minSkill, capSkill = t.capSkill, minLevel = t.minLevel, level = level, how = t.how }
+      if skill >= t.minSkill then
+        out.status = (level >= t.minLevel) and "ready" or "level"
+      elseif skill >= t.minSkill - 15 then
+        out.status = "soon"; out.away = t.minSkill - skill
+      else
+        return nil
+      end
+      out.trainer, out.pick, out.count = LS.PickTrainer(t.rank)
+      return out
+    end
+  end
+end
+
+function LS.GetState()
+  LS.Detect()
+  local skill, live = LS.ReadSkill()
+  skill = skill or 1
+  if live then LS.PDB().skill = skill end
+  local st = { skill = skill, live = live, total = LS.TOTAL, prof = LS.PROFNAME, key = LS.prof, ladder = {},
+               accent = LS.P.accent, icon = LS.P.icon, stepTotal = #LS.route }
+  st.maxSkill = LS.PDB().maxSkill
+  st.rank = st.maxSkill and RANK[st.maxSkill] or nil
+  st.training = LS.TrainingStatus(skill)
+
+  local idx
+  for i, s in ipairs(LS.route) do if skill < s[2] then idx = i break end end
+  if not idx then st.complete = true st.stepNo = st.stepTotal return st end
+  st.stepNo = idx
+
+  local s = LS.route[idx]
+  local sid = LS.ResolveSpell(s)
+  local rinfo = sid and TS and Safe(TS.GetRecipeInfo, sid)
+  local frac = math.max(0, math.min(1, (skill - s[1]) / (s[2] - s[1])))
+  local crafts = CraftsLeft(s, skill)
+  local diff, estimated = DiffKey(rinfo, frac)
+
+  local pd = LS.PDB()
+  pd.names = pd.names or {}
+  local sname, solid = StepName(s, rinfo)
+  if solid then pd.names[s[1]] = sname end   -- remembered so /ls status can name steps for professions that aren't open
+
+  st.step = {
+    index = idx, spell = sid, name = sname, from = s[1], to = s[2],
+    craftsLeft = crafts, difficulty = diff, estimated = estimated,
+    learned = not (rinfo and rinfo.learned == false),
+    icon = rinfo and rinfo.icon or nil, makes = s.makes,
+    train = s.train, note = s.note, alt = s.alt and s.alt[2],
+    formula = s.formulaName or (s.formula and (LS.ITEM[s.formula] or ItemName(s.formula))),
+  }
+  st.step.mats = Mats(s, crafts)
+  if s.also then
+    st.step.also = {}
+    for _, a in ipairs(s.also) do
+      local n = AlsoCrafts(s, a, skill)
+      st.step.also[#st.step.also + 1] = { name = a.name, crafts = n, makes = a.makes, mats = Mats(a, n) }
+    end
+  end
+  local gold, known = 0, true
+  for _, m in ipairs(st.step.mats) do
+    if m.missing > 0 then
+      local p = Price(m.id)
+      if p then gold = gold + p * m.missing else known = false end
+    end
+  end
+  if known and gold > 0 then st.step.gold = gold end
+
+  for i = math.max(1, idx - 1), math.min(#LS.route, idx + 3) do
+    local r = LS.route[i]
+    local ri = (i == idx) and rinfo or nil
+    st.ladder[#st.ladder + 1] = {
+      range = Range(r), from = r[1], to = r[2], name = (StepName(r, ri)),
+      status = (i < idx) and "done" or ((i == idx) and "now" or "next"),
+      train = r.train and true or nil,
+      spell = (i == idx) and sid or LS.ResolveSpell(r),   -- what a click on the row opens (nil until the recipe is matched)
+    }
+  end
+  return st
+end
+
+-- Totals for everything from the current skill to the end of the route, minus what you own.
+-- Items a step crafts itself (bolts, powders, oils) are subtracted so they are not counted twice. A recipe that makes
+-- two per craft says so with makesN; side recipes (also = {...}) are counted like steps.
+-- A step flagged craftExtra (cloth bolts) is the way you get that item: if later steps use more of it than the
+-- skill-up crafts produce, the shortfall is turned into the raw material to craft it, so the list says what to buy.
+function LS.ShopList()
+  LS.Detect()
+  local skill = LS.ReadSkill() or 1
+  local tot, gross, made, madeByName, maker = {}, {}, {}, {}, {}
+  for _, s in ipairs(LS.route) do
+    if s.makes and s.craftExtra then maker[s.makes] = s end   -- looked up over the whole route, even past steps
+  end
+  -- what a recipe needs, and what it makes (so a stack you craft yourself is not bought as well)
+  local function Tally(step, crafts)
+    for _, m in ipairs(Mats(step, crafts)) do
+      tot[m.id] = (tot[m.id] or 0) + m.need
+      gross[m.id] = (gross[m.id] or 0) + m.need
+    end
+    for _, o in ipairs(step.once or {}) do        -- one-time items for the step: a tool, quest hand-ins {itemID, count}
+      tot[o[1]] = (tot[o[1]] or 0) + o[2]
+      gross[o[1]] = (gross[o[1]] or 0) + o[2]
+    end
+    local out = crafts * Yield(step)
+    if step.makes then
+      tot[step.makes] = (tot[step.makes] or 0) - out
+      made[step.makes] = (made[step.makes] or 0) + out
+    end
+    if step.makesName then
+      local k = step.makesName:lower()
+      madeByName[k] = (madeByName[k] or 0) + out
+    end
+  end
+  for _, s in ipairs(LS.route) do
+    if skill < s[2] then
+      Tally(s, CraftsLeft(s, skill))
+      for _, a in ipairs(s.also or {}) do Tally(a, AlsoCrafts(s, a, skill)) end
+    end
+  end
+  for id in pairs(tot) do
+    local byName = madeByName[ItemName(id):lower()]
+    if byName then tot[id] = tot[id] - byName; made[id] = (made[id] or 0) + byName end
+  end
+  -- shortfall of a craftable intermediate -> raw materials (minus the ones already in your bags)
+  local extras = {}
+  for id, step in pairs(maker) do
+    local short = tot[id]
+    if short and short > 0 then
+      tot[id] = nil
+      local extra = short - Have(id)
+      if extra > 0 then
+        local n = math.ceil(extra / Yield(step))          -- crafts needed to make that many
+        for _, m in ipairs(Mats(step, 1)) do
+          tot[m.id] = (tot[m.id] or 0) + n * m.per
+          local list = extras[m.id] or {}
+          extras[m.id] = list
+          list[#list + 1] = { id = id, name = ItemName(id), count = extra, raw = n * m.per }
+        end
+      end
+    end
+  end
+  local out = {}
+  local totals = { cost = 0, priced = 0, unpriced = 0, source = LS.PriceSource() }
+  for id, need in pairs(tot) do
+    local have = Have(id)
+    local miss = need - have
+    if need > 0 and miss > 0 then
+      local e = { id = id, name = ItemName(id), need = need, have = have, missing = miss,
+                  gross = gross[id], made = made[id], extras = extras[id] }
+      if e.extras then table.sort(e.extras, function(a, b) return a.name < b.name end) end
+      local p = Price(id)
+      if p then
+        e.price, e.cost = p, p * miss
+        totals.cost = totals.cost + e.cost
+        totals.priced = totals.priced + 1
+      else
+        totals.unpriced = totals.unpriced + 1
+      end
+      out[#out + 1] = e
+    end
+  end
+  table.sort(out, function(a, b) if a.name ~= b.name then return a.name < b.name end return a.id < b.id end)
+  return out, skill, totals
+end
+
+-- Small serializable copy for companions, plus callbacks.
+function LS.Publish(st)
+  local ex = { profession = st.prof, skill = st.skill, complete = st.complete or false }
+  if st.step then
+    ex.recipe, ex.craftsLeft, ex.until_ = st.step.name, st.step.craftsLeft, st.step.to
+    ex.difficulty = st.step.difficulty
+    ex.need = {}
+    for _, m in ipairs(st.step.mats) do
+      if m.missing > 0 then ex.need[#ex.need + 1] = m.missing .. " " .. m.name end
+    end
+  end
+  LS.DB().export = ex
+  for _, fn in ipairs(LS.callbacks) do pcall(fn, st) end
+end
+
+-- One row per profession, from the skill last seen in each (open each window once).
+function LS.Overview()
+  local keep = LS.prof
+  local keys = {}
+  for k in pairs(LS.PROFS) do keys[#keys + 1] = k end
+  table.sort(keys)
+  local rows = {}
+  for _, k in ipairs(keys) do
+    LS.SetProfession(k)
+    local pd = LS.PDB()
+    local row = { name = LS.PROFNAME, skill = pd.skill, total = LS.TOTAL }
+    if pd.skill then
+      for _, r in ipairs(LS.route) do
+        if pd.skill < r[2] then
+          local nm, solid = StepName(r, nil)
+          row.step = solid and nm or "next step"
+          row.range = Range(r)
+          break
+        end
+      end
+      row.training = LS.TrainingStatus(pd.skill)
+    end
+    rows[#rows + 1] = row
+  end
+  LS.SetProfession(keep)
+  return rows
+end

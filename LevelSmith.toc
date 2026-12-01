@@ -1,0 +1,28 @@
+## Interface: 16001
+## Title: LevelSmith
+## Notes: Step-by-step 1-300 leveling guide for eight crafting professions: what to craft next, what to buy, and where to train. Uses real Auctionator prices when it is installed.
+## Author: Pythagorean
+## Version: @project-version@
+## Category: Professions
+## IconTexture: Interface\Icons\Trade_Blacksmithing
+## SavedVariables: LevelSmithDB
+## OptionalDeps: Auctionator, TomTom
+## X-License: All Rights Reserved
+
+Route.lua
+Tailoring.lua
+Leatherworking.lua
+Alchemy.lua
+Blacksmithing.lua
+Engineering.lua
+Cooking.lua
+FirstAid.lua
+State.lua
+Theme.lua
+Nav.lua
+Open.lua
+Update.lua
+UI.lua
+Settings.lua
+Shop.lua
+Main.lua

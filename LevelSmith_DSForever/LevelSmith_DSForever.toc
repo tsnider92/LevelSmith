@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: LevelSmith: DS Forever
+## Notes: Shows LevelSmith's guide in DS Forever's Professions room on the AYN Thor's bottom screen.
+## Author: Pythagorean
+## Version: @project-version@
+## Category: DS Forever
+## IconTexture: Interface\Icons\Trade_Blacksmithing
+## OptionalDeps: WowCompanion, LevelSmith
+## X-License: All Rights Reserved
+
+Bridge.lua

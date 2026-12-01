@@ -1,0 +1,27 @@
+# Changelog
+
+## 0.9.4
+
+- Tells you once per session when someone in your guild or group has a newer LevelSmith, and where to update it (the CurseForge app, or DS Forever's Settings > Add-ons on the AYN Thor). Add-ons cannot download updates themselves.
+- Releases are now built and published automatically from GitHub.
+
+## 0.9.3
+
+- `/ls craft` crafts the craft-now recipe without clicking: as many as the step needs (capped by your materials), `/ls craft 5` for five, `/ls craft all` for all you can make. An enchant is cast once, then you pick the item.
+- Key bindings under Options > Keybindings > AddOns > LevelSmith: craft, show the recipe, go to the trainer, show or hide the panel, shopping list.
+- Handy on a controller (the AYN Thor): put `/ls craft` and `/ls go` in macros.
+
+## 0.9.2
+
+- Adds a small read-only API (`LevelSmithAPI`) so companion add-ons, such as LevelSmith: DS Forever, can show the guide elsewhere.
+
+## 0.9.1
+
+First public release.
+
+- Leveling routes from 1 to 300 for Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking and Tailoring.
+- CRAFT NOW card with the recipe, how many to make, and the materials still needed after your bags and bank.
+- TRAINING card with the next rank, when you can train it, the trainer for your faction, and a Go there button that uses TomTom, a map waypoint or a built-in arrow.
+- Shopping list window with Auctionator prices. Items without a price are shown as such and left out of the total.
+- Click a recipe on the card or in the route list to show it in your profession window.
+- Docked or floating layout, compact view, size from 70% to 150% and background opacity from 40% to 100%.

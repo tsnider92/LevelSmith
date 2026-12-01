@@ -1,0 +1,423 @@
+-- Events, visibility and slash commands.
+-- Layouts: "dock" (default) = attached beside your profession window, only shown while it is open.
+--          "float" = always-on movable tracker. Close it with the X, or /ls to bring it back.
+local _, LS = ...
+local f = LS.frame
+local WINDOWS = { "ProfessionsFrame", "TradeSkillFrame", "CraftFrame" }
+
+function LS.Mode() return LS.DB().mode or "dock" end
+
+function LS.OpenWindowFrame()
+  for _, n in ipairs(WINDOWS) do
+    local fr = _G[n]
+    if fr and fr.IsShown and fr:IsShown() then return fr end
+  end
+end
+
+-- A profession window is open and it belongs to a profession LevelSmith has a route for.
+local function ProfessionWindowOpen()
+  if not (LS.OpenWindowFrame() or LS.windowOpen) then return false end
+  local info = LS.ProfInfo()
+  return (not info) or (LS.ProfKey(info) ~= nil)
+end
+
+function LS.Hide()
+  LS.DB().hidden = true
+  f:Hide()
+  if LS.shopFrame then LS.shopFrame:Hide() end
+end
+
+local function DoRefresh()
+  local st = LS.GetState()
+  LS.state = st
+  LS.Publish(st)
+  local db = LS.DB()
+  local open = ProfessionWindowOpen()
+  local show
+  if db.hidden then show = false
+  elseif LS.Mode() == "dock" then show = open
+  else show = true end
+  if st.complete and not open then show = false end
+  if not show then
+    f:Hide()
+    return
+  end
+  LS.ApplyPosition()
+  LS.Render(st)
+  f:Show()
+  if LS.ShopUpdate then LS.ShopUpdate() end
+end
+
+-- Never let a drawing problem spill errors all over the screen: remember it, tell the player once, keep going.
+function LS.Refresh()
+  local ok, err = xpcall(DoRefresh, function(e)
+    local trace = debugstack and debugstack(2, 8, 0) or ""
+    return tostring(e) .. (trace ~= "" and ("\n" .. trace) or "")
+  end)
+  if ok then return end
+  local first = tostring(err):match("^[^\n]*") or "?"
+  if LS.lastErrorLine ~= first then
+    LS.lastErrorLine = first
+    if geterrorhandler then pcall(geterrorhandler(), "LevelSmith: " .. first) end
+  end
+  LS.lastError = err
+  if not LS.errorTold then
+    LS.errorTold = true
+    LS.Say("something went wrong while drawing. The addon keeps running; type /ls debug and send me the last line.")
+  end
+end
+
+local pending
+local function Queue()
+  if pending then return end
+  pending = true
+  C_Timer.After(0.2, function() pending = false; LS.Refresh() end)
+end
+
+local ev = CreateFrame("Frame")
+for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE",
+                     "SKILL_LINES_CHANGED", "BAG_UPDATE_DELAYED", "PLAYER_LEVEL_UP", "GET_ITEM_INFO_RECEIVED" }) do
+  pcall(ev.RegisterEvent, ev, e)
+end
+
+local function Welcome()
+  local db = LS.DB()
+  if db.seenVersion == LS.version then return end
+  db.seenVersion = LS.version
+  LS.Say("v" .. LS.version .. " loaded. Open a profession window (K) and the guide appears beside it. Type /ls settings to adjust it, /ls help for everything.")
+end
+
+ev:SetScript("OnEvent", function(_, event)
+  if event == "TRADE_SKILL_SHOW" then
+    LS.windowOpen = true
+    if LS.Mode() == "dock" then LS.DB().hidden = false end  -- opening the window brings it back
+  elseif event == "TRADE_SKILL_CLOSE" then
+    LS.windowOpen = false
+  elseif event == "GET_ITEM_INFO_RECEIVED" then
+    if not LS.waitingItems then return end          -- only refresh if we were waiting for an item name
+    LS.waitingItems = false
+  elseif event == "PLAYER_ENTERING_WORLD" then
+    Welcome()
+  end
+  Queue()
+end)
+
+-- Slash commands ----------------------------------------------------------------------------------------------
+local say = function(t) LS.Say(t) end
+local Cmd = {}
+
+local HELP = {
+  "|cff9fb4ffLevelSmith|r commands:",
+  "  /ls                  show or hide the panel",
+  "  /ls settings         layout, navigation, size and opacity",
+  "  /ls shop             shopping list window (/ls shop chat prints it)",
+  "  /ls open             show the craft-now recipe in your profession window",
+  "  /ls craft [n|all]    craft the craft-now recipe (no clicking: good for a macro or a controller)",
+  "  /ls go [rank]        walk to a trainer: journeyman, expert or artisan",
+  "  /ls next, /ls stop   other trainer, cancel navigation",
+  "  /ls prof <name>      switch profession: alchemy, blacksmithing, cooking, enchanting,",
+  "                       engineering, first aid, leatherworking, tailoring",
+  "  /ls status           every profession at a glance",
+  "  /ls dock, /ls float  choose the layout",
+  "  /ls scale <70-150>   panel size in percent,  /ls alpha <40-100>  background opacity",
+  "  /ls nav <auto|tomtom|blizzard|arrow>   how trainer directions are shown",
+  "  /ls compact, /ls lock, /ls reset, /ls dockx <n>, /ls debug",
+}
+
+function Cmd.help() for _, l in ipairs(HELP) do print(l) end end
+
+function Cmd.toggle()
+  local db = LS.DB()
+  db.hidden = not db.hidden
+  if db.hidden then say("hidden. Type /ls to show it again.")
+  elseif LS.Mode() == "dock" and not ProfessionWindowOpen() then say("it will appear when you open one of your profession windows.")
+  else say("shown.") end
+  LS.Refresh()
+end
+
+function Cmd.dock()
+  local db = LS.DB(); db.mode = "dock"; db.hidden = false
+  say("docked beside your profession window."); LS.Refresh()
+end
+function Cmd.float()
+  local db = LS.DB(); db.mode = "float"; db.hidden = false
+  say("floating tracker. Drag it anywhere."); LS.Refresh()
+end
+function Cmd.settings() LS.ToggleSettings() end
+function Cmd.open() LS.OpenCurrent() end
+function Cmd.craft(arg) LS.CraftCurrent(arg ~= "" and arg or nil) end
+function Cmd.go(arg) LS.GoTrainer(arg:match("^(%a+)")) end
+function Cmd.stop() LS.NavStop() end
+function Cmd.compact() local db = LS.DB(); db.compact = not db.compact; LS.Refresh() end
+function Cmd.shop(arg)
+  if arg == "chat" then LS.PrintShop() else LS.ToggleShop() end
+end
+function Cmd.lock()
+  local db = LS.DB(); db.locked = not db.locked
+  say("panel " .. (db.locked and "locked" or "unlocked") .. ".")
+  if LS.RefreshSettings then LS.RefreshSettings() end
+end
+function Cmd.reset()
+  local db = LS.DB()
+  db.left, db.top, db.dockX, db.scale, db.alpha = nil, nil, nil, nil, nil
+  db.mode, db.hidden, db.compact, db.locked = "dock", false, false, false
+  say("layout reset."); LS.Refresh()
+end
+function Cmd.next()
+  local t = LS.state and LS.state.training
+  if t then LS.NextTrainer(t.rank); LS.Refresh() else say("no training needed right now.") end
+end
+
+-- Short names people actually type. Anything else is matched as the start of a profession name ("ench", "first").
+local PROF_ALIAS = { lw = "leatherworking", bs = "blacksmithing", fa = "firstaid", alch = "alchemy", eng = "engineering",
+                     ench = "enchanting", tail = "tailoring", cook = "cooking", smith = "blacksmithing", leather = "leatherworking" }
+
+-- Returns the profession key for what was typed, or nil plus the list of keys it could have meant.
+local function MatchProfession(arg)
+  local want = (arg or ""):lower():gsub("[^%a]", "")          -- "first aid" and "first-aid" both become "firstaid"
+  if want == "" then return nil, {} end
+  want = PROF_ALIAS[want] or want
+  local hits = {}
+  for k, P in pairs(LS.PROFS) do
+    local full = P.name:lower():gsub("[^%a]", "")
+    if full == want then return k, { k } end                    -- an exact name always wins
+    if full:sub(1, #want) == want then hits[#hits + 1] = k end
+  end
+  table.sort(hits)
+  if #hits == 1 then return hits[1], hits end
+  return nil, hits
+end
+
+local function SortedKeys()
+  local all = {}
+  for k in pairs(LS.PROFS) do all[#all + 1] = k end
+  table.sort(all)
+  return all
+end
+
+function Cmd.prof(arg)
+  local key, hits = MatchProfession(arg)
+  if key then
+    -- the guide always follows an open profession window, so there is nothing to switch while one is open
+    local openKey = (LS.OpenWindowFrame() or LS.windowOpen) and LS.ProfKey(LS.ProfInfo())
+    if openKey and openKey ~= key then
+      say("the guide follows the profession window you have open (" .. LS.PROFS[openKey].name .. "). Close it first, or open "
+        .. LS.PROFS[key].name .. " instead.")
+      return
+    end
+    LS.SetProfession(key); LS.DB().active = key; LS.DB().hidden = false
+    say("tracking " .. LS.PROFNAME .. "."); LS.Refresh()
+    return
+  end
+  local names = {}
+  for _, k in ipairs(#hits > 1 and hits or SortedKeys()) do names[#names + 1] = LS.PROFS[k].name:lower() end
+  if #hits > 1 then
+    say("that could be " .. table.concat(names, " or ") .. ". Type a few more letters.")
+  else
+    say("use /ls prof " .. table.concat(names, " | ") .. " (now: " .. LS.PROFNAME .. ").")
+  end
+end
+
+function Cmd.status()
+  say("all professions:")
+  for _, r in ipairs(LS.Overview()) do
+    if not r.skill then
+      print("  " .. r.name .. ": not seen yet (open its window once)")
+    elseif not r.step then
+      print("  " .. r.name .. " " .. r.skill .. "/" .. r.total .. ": route complete")
+    else
+      local line = "  " .. r.name .. " " .. r.skill .. "/" .. r.total .. ": craft " .. r.step .. " (" .. r.range .. ")"
+      local t = r.training
+      if t then
+        line = line .. " | train " .. t.rank .. ": " .. (t.status == "ready" and "ready now" or (t.status == "level" and ("needs level " .. t.minLevel) or ("at skill " .. t.minSkill)))
+        if t.trainer then line = line .. " (" .. t.trainer.name .. ", " .. t.trainer.zone .. ")" end
+      end
+      print(line)
+    end
+  end
+end
+
+function Cmd.dockx(arg)
+  local db = LS.DB()
+  local n = tonumber(arg:match("^(-?%d+)"))
+  if n then db.dockX = n; say("dock offset " .. n .. "."); LS.Refresh()
+  else say("use /ls dockx 50 (bigger moves the panel right, smaller moves it left). Now: " .. (db.dockX or 50)) end
+end
+
+function Cmd.nav(arg)
+  local db = LS.DB()
+  local m = arg:match("^(%a+)")
+  if m == "auto" or m == "tomtom" or m == "blizzard" or m == "arrow" then
+    db.nav = m; say("navigation: " .. m)
+    if LS.RefreshSettings then LS.RefreshSettings() end
+  else
+    say("use /ls nav auto, tomtom, blizzard or arrow (now: " .. (db.nav or "auto") .. ").")
+  end
+end
+
+function Cmd.scale(arg)
+  local db = LS.DB()
+  local n = tonumber(arg:match("^([%d%.]+)"))
+  if not n then say("use /ls scale 100 (percent, 70 to 150). Now: " .. math.floor((db.scale or 1) * 100 + 0.5)); return end
+  if n > 5 then n = n / 100 end
+  db.scale = math.max(0.7, math.min(1.5, n))
+  say("size " .. math.floor(db.scale * 100 + 0.5) .. "%."); LS.Refresh()
+  if LS.RefreshSettings then LS.RefreshSettings() end
+end
+
+function Cmd.alpha(arg)
+  local db = LS.DB()
+  local n = tonumber(arg:match("^([%d%.]+)"))
+  if not n then say("use /ls alpha 100 (percent, 40 to 100). Now: " .. math.floor((db.alpha or 1) * 100 + 0.5)); return end
+  if n > 1.5 then n = n / 100 end
+  db.alpha = math.max(0.4, math.min(1, n))
+  say("background " .. math.floor(db.alpha * 100 + 0.5) .. "%."); LS.Refresh()
+  if LS.RefreshSettings then LS.RefreshSettings() end
+end
+
+function Cmd.export()
+  local ex = LS.DB().export or {}
+  print("LS1|" .. tostring(ex.skill) .. "|" .. tostring(ex.recipe) .. "|" .. tostring(ex.craftsLeft)
+    .. "|" .. tostring(ex.until_) .. "|" .. table.concat(ex.need or {}, ";"))
+end
+
+function Cmd.debug()
+  local db = LS.DB()
+  local TS = C_TradeSkillUI
+  local info = LS.ProfInfo()
+  print("|cff9fb4ffLevelSmith debug|r  v" .. tostring(LS.version))
+  if LS.lastError then print("last error: " .. tostring(LS.lastError)) else print("last error: none") end
+  print("layout:", LS.Mode(), "hidden:", tostring(db.hidden), "scale:", tostring(db.scale), "alpha:", tostring(db.alpha),
+        "view:", tostring(LS.frame.layoutMode), "tracking:", tostring(LS.prof), "key from window:", tostring(LS.ProfKey(info)))
+  print("font:", tostring(LS.T and LS.T.FONT), "| nav options here:", LS.NavProviders and LS.NavProviders() or "?",
+        "| GetPlayerFacing:", GetPlayerFacing and "yes" or "NO", "| GetMapWorldSize:", (C_Map and C_Map.GetMapWorldSize) and "yes" or "NO")
+  print("TomTom:", TomTom and "yes" or "no", "Auctionator:", LS.PriceSource() or "no", "nav:", db.nav or "auto",
+        "player map:", tostring(C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")))
+  print("faction:", tostring(UnitFactionGroup and UnitFactionGroup("player")), "maxSkill saved:", tostring(LS.PDB().maxSkill))
+  print("C_TradeSkillUI:", TS and "yes" or "NO")
+  for _, fn in ipairs({ "GetBaseProfessionInfo", "GetProfessionInfoBySkillLineID", "GetRecipeInfo", "GetRecipeSchematic", "OpenRecipe" }) do
+    print("  " .. fn .. ":", (TS and TS[fn]) and "yes" or "NO")
+  end
+  print("Enum.TradeskillRelativeDifficulty:", (Enum and Enum.TradeskillRelativeDifficulty) and "yes" or "NO")
+  for _, n in ipairs(WINDOWS) do
+    local fr = _G[n]
+    print("  frame " .. n .. ":", fr and "exists" or "no", fr and fr.IsShown and (fr:IsShown() and "shown" or "hidden") or "")
+  end
+  local pf = _G.ProfessionsFrame
+  if pf then
+    pcall(function()
+      for k, v in pairs(pf) do
+        if type(k) == "string" and type(v) == "table" and v.IsShown and k:find("Page") then
+          print("  ProfessionsFrame." .. k .. ":", v:IsShown() and "SHOWN" or "hidden")
+        end
+      end
+    end)
+  end
+  pcall(function()
+    local seen = {}
+    for k, v in pairs(_G) do
+      if type(k) == "string" and type(v) == "table" and k:find("Frame$") and not k:find("^LevelSmith")
+         and (k:find("Profession") or k:find("TradeSkill") or k:find("Craft") or k:find("Cooking") or k:find("FirstAid")) then
+        local ok, shown = pcall(function() return v.IsShown and v:IsShown() and v.GetParent and v:GetParent() == UIParent end)
+        if ok and shown then seen[#seen + 1] = k end
+      end
+    end
+    table.sort(seen)
+    print("top-level frames shown that look like profession windows: " .. (#seen > 0 and table.concat(seen, ", ") or "none"))
+  end)
+  if info then
+    print("profession:", info.professionName, "id", info.professionID, "skill", info.skillLevel, "/", info.maxSkillLevel)
+  else
+    print("No profession info (open your profession window first).")
+  end
+  -- Can the route's recipes be matched to this window's recipes? (Recipe names are the risky part.)
+  if TS and info and LS.ProfKey(info) == LS.prof then
+    local map, n, display = LS.RecipeMap()
+    if not map then
+      print("recipe list: not loaded yet. Wait a second and type /ls debug again.")
+    else
+      local matched, missing = 0, {}
+      for _, s in ipairs(LS.route) do
+        local ok
+        if s[3] and s[3] > 0 then
+          ok = LS.Safe(TS.GetRecipeInfo, s[3]) ~= nil
+        elseif s.name then
+          ok = map[s.name:lower()] ~= nil
+          for _, nm in ipairs(s.tryNames or {}) do ok = ok or map[nm:lower()] ~= nil end
+        else
+          ok = true
+        end
+        if ok then matched = matched + 1 else missing[#missing + 1] = s.name or ("spell " .. tostring(s[3])) end
+      end
+      print("recipes in this window:", n, "| " .. LS.PROFNAME .. " route steps matched:", matched .. "/" .. #LS.route)
+      if #missing > 0 then
+        print("  not matched (recipe not learned yet, or the name differs): " .. table.concat(missing, "; "))
+        local names = {}
+        for _, shown in pairs(display or {}) do names[#names + 1] = shown end
+        table.sort(names)
+        print("  recipes the window lists: " .. table.concat(names, "; "):sub(1, 1200))
+      end
+    end
+  else
+    print("Open this profession's window and type /ls debug again to see how many route steps match its recipes.")
+  end
+  -- Showing a recipe in the profession window: what this window exposes, and what the last click did.
+  local okRep, rep = pcall(LS.OpenReport)
+  if okRep and type(rep) == "table" then
+    for _, line in ipairs(rep) do print(line) end
+  else
+    print("open recipe: report failed (" .. tostring(rep) .. ")")
+  end
+  local ri = TS and LS.Safe(TS.GetRecipeInfo, 7418)
+  print("recipe 7418:", ri and (tostring(ri.name) .. " diff=" .. tostring(ri.relativeDifficulty) .. " learned=" .. tostring(ri.learned)) or "nil")
+  local sc = TS and LS.Safe(TS.GetRecipeSchematic, 7418, false)
+  print("schematic 7418:", sc and (#(sc.reagentSlotSchematics or {}) .. " reagent slots") or "nil")
+  local skill, live = LS.ReadSkill()
+  print("skill:", tostring(skill), live and "(live)" or "(saved)")
+end
+
+SLASH_LEVELSMITH1, SLASH_LEVELSMITH2, SLASH_LEVELSMITH3 = "/ls", "/levelsmith", "/lsmith"
+SlashCmdList.LEVELSMITH = function(msg)
+  msg = (msg or ""):lower():match("^%s*(.-)%s*$")
+  local word, arg = msg:match("^(%S*)%s*(.-)$")
+  if word == "" then word = "toggle" end
+  if word == "show" or word == "hide" then
+    local db = LS.DB()
+    if (word == "show") == (not db.hidden) then LS.Refresh() return end
+    word = "toggle"
+  end
+  local fn = Cmd[word]
+  if type(fn) == "function" then
+    local ok, err = pcall(fn, arg)
+    if not ok then say("that command hit a snag (" .. tostring(err):match("^[^\n]*") .. "). Type /ls debug.") LS.lastError = tostring(err) end
+  else
+    Cmd.help()
+  end
+end
+
+-- Key bindings (Bindings.xml): Options > Keybindings > AddOns > LevelSmith. A binding is a key press, so crafting from it is allowed.
+BINDING_HEADER_LEVELSMITH = "LevelSmith"
+BINDING_NAME_LEVELSMITH_CRAFT = "Craft the craft-now recipe"
+BINDING_NAME_LEVELSMITH_OPEN = "Show the craft-now recipe in the window"
+BINDING_NAME_LEVELSMITH_GO = "Go to the next trainer / stop"
+BINDING_NAME_LEVELSMITH_TOGGLE = "Show or hide the panel"
+BINDING_NAME_LEVELSMITH_SHOP = "Shopping list"
+function LevelSmith_Binding(what)
+  if what == "craft" then LS.CraftCurrent()
+  elseif what == "open" then LS.OpenCurrent()
+  elseif what == "go" then if LS.navTarget then LS.NavStop() else LS.GoTrainer() end
+  elseif what == "toggle" then Cmd.toggle()
+  elseif what == "shop" then LS.ToggleShop() end
+end
+
+-- Public, read-only API for companion add-ons such as "LevelSmith: DS Forever" (API version 1).
+-- RegisterCallback(fn): fn(state) runs after every refresh, with the same table the panel draws from. Treat it as read-only.
+-- GetState(): the last state, or nil before the first refresh.
+_G.LevelSmithAPI = {
+  version = 2,
+  RegisterCallback = function(fn) if type(fn) == "function" then LS.RegisterCallback(fn) end end,
+  GetState = function() return LS.state end,
+  Refresh = function() LS.Refresh() end,
+  Craft = function(arg) return LS.CraftCurrent(arg) end,      -- version 2
+  OpenRecipe = function() return LS.OpenCurrent() end,        -- version 2
+}

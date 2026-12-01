@@ -1,0 +1,7 @@
+<Bindings>
+  <Binding name="LEVELSMITH_CRAFT" header="LEVELSMITH" category="ADDONS">LevelSmith_Binding("craft")</Binding>
+  <Binding name="LEVELSMITH_OPEN" category="ADDONS">LevelSmith_Binding("open")</Binding>
+  <Binding name="LEVELSMITH_GO" category="ADDONS">LevelSmith_Binding("go")</Binding>
+  <Binding name="LEVELSMITH_TOGGLE" category="ADDONS">LevelSmith_Binding("toggle")</Binding>
+  <Binding name="LEVELSMITH_SHOP" category="ADDONS">LevelSmith_Binding("shop")</Binding>
+</Bindings>

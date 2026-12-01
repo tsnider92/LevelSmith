@@ -1,0 +1,44 @@
+# Push a version tag (git tag 0.9.5 && git push origin 0.9.5) and this builds and publishes the release:
+#  - LevelSmith-<version>.zip  -> CurseForge (needs the CF_API_KEY secret and ## X-Curse-Project-ID in LevelSmith.toc) and GitHub
+#  - LevelSmith-DSForever-<version>.zip (LevelSmith + LevelSmith_DSForever) -> the same GitHub release, for DS Forever's installer
+# A tag with "beta" or "alpha" in it goes out as a beta / alpha; a plain number is a release.
+name: Release
+
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Package LevelSmith (CurseForge + GitHub release)
+        uses: BigWigsMods/packager@v2
+
+      - name: Package for DS Forever
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          V="${GITHUB_REF_NAME}"
+          Z=$(ls .release/LevelSmith-*.zip | head -n 1)
+          rm -rf ds && mkdir ds
+          unzip -q "$Z" -d ds
+          cp -r LevelSmith_DSForever ds/
+          sed -i "s/@project-version@/$V/" ds/LevelSmith_DSForever/LevelSmith_DSForever.toc
+          OUT="LevelSmith-DSForever-$V.zip"
+          (cd ds && zip -r -X "../$OUT" LevelSmith LevelSmith_DSForever)
+          echo "DS Forever package: $OUT  size $(stat -c %s "$OUT")  sha256 $(sha256sum "$OUT" | cut -d' ' -f1)"
+          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" "$Z" --title "LevelSmith $V" --notes-file CHANGELOG.md
+          gh release upload "$V" "$OUT" --clobber

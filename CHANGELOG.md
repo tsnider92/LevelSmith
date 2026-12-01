@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.8
+
+- The game has the last word on the route: if your game already shows the craft card's recipe grey (no more points), the card says so and names the best recipe you know that still gives points, preferring orange ones you can make now.
+- `/ls check` compares the open profession's route with your game's own recipe list: steps whose recipe isn't there, and steps your game says go grey before they end. LevelSmith also mentions it once when it finds early-grey steps. Send the lines and the route gets fixed.
+- DS Forever: the bottom-screen card shows the grey warning too, and picking the craft card's recipe starts the room's count at what the step still needs.
+
 ## 0.9.7
 
 - DS Forever: clicking a recipe in LevelSmith (the craft card, a route step, Open recipe or `/ls open`) now also picks it in DS Forever's Professions room on the bottom screen, where Create crafts it. Needs a DS Forever build that knows LevelSmith (the test build).

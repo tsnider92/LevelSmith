@@ -47,6 +47,19 @@ local function DoRefresh()
   LS.Publish(st)
   local db = LS.DB()
   local open = ProfessionWindowOpen()
+  -- once a session per profession, a short word when the route and the game disagree on something that matters (grey early)
+  if open and LS.ProfKey(LS.ProfInfo()) == LS.prof then
+    LS.checked = LS.checked or {}
+    if not LS.checked[LS.prof] then
+      local issues = LS.RouteCheck()
+      if issues then
+        LS.checked[LS.prof] = true
+        local grey = 0
+        for _, x in ipairs(issues) do if x.kind == "grey" then grey = grey + 1 end end
+        if grey > 0 then LS.Say(grey .. " " .. LS.PROFNAME .. " route steps go grey earlier in your game than the guide expects. Type /ls check for the list.") end
+      end
+    end
+  end
   local show
   if db.hidden then show = false
   elseif LS.Mode() == "dock" then show = open
@@ -196,6 +209,7 @@ local HELP = {
   "  /ls shop             shopping list window (/ls shop chat prints it)",
   "  /ls open             show the craft-now recipe in your profession window",
   "  /ls craft [n|all]    craft the craft-now recipe (no clicking: good for a macro or a controller)",
+  "  /ls check            check this profession's route against your game's own recipe list",
   "  /ls go [rank]        walk to a trainer: journeyman, expert or artisan",
   "  /ls next, /ls stop   other trainer, cancel navigation",
   "  /ls prof <name>      switch profession: alchemy, blacksmithing, cooking, enchanting,",
@@ -228,6 +242,14 @@ function Cmd.float()
 end
 function Cmd.settings() LS.ToggleSettings() end
 function Cmd.open() LS.OpenCurrent() end
+function Cmd.check()
+  local issues = LS.RouteCheck()
+  if not issues then say("open your " .. tostring(LS.PROFNAME) .. " window first, then type /ls check.") return end
+  if #issues == 0 then say("the " .. LS.PROFNAME .. " route matches your game: every step is in your recipe list and none goes grey early.") return end
+  say(#issues .. " " .. LS.PROFNAME .. " steps need a look (send me these lines and I'll fix the route):")
+  for _, x in ipairs(issues) do print("  " .. x.text) end
+  print("  'not in your recipe list' is normal for recipes you haven't learned yet; the card's Get note says where they come from.")
+end
 function Cmd.craft(arg) LS.CraftCurrent(arg ~= "" and arg or nil) end
 function Cmd.go(arg) LS.GoTrainer(arg:match("^(%a+)")) end
 function Cmd.stop() LS.NavStop() end

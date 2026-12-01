@@ -12,7 +12,7 @@
 -- WHAT IT SENDS, only when it changed (the encoded document is the dedupe key):
 --   {"type":"lsguide","v":"lsds1","who":"Name-Realm","p":{
 --      "prof","key","skill","total","done","n","of",
---      "step":{"name","rid","n","from","to","diff","learned","get","gold"},
+--      "step":{"name","rid","n","from","to","diff","learned","get","gold","grey","alt"},
 --      "mats":[{"id","name","need","have"}, ...]   (at most 6),
 --      "train":{"rank","st","at","cap","lvl","level","how","who","zone"}}}
 -- and the same document again every 30 s with no flush of its own (the app keeps it in memory only; the next flush carries it).
@@ -55,7 +55,8 @@ local function Doc(st)
   local s = st.step
   if type(s) == "table" and not st.complete then
     p.step = { name = PS(s.name), rid = PN(s.spell), n = PN(s.craftsLeft), from = PN(s.from), to = PN(s.to),
-               diff = PS(s.difficulty), learned = s.learned ~= false, get = PS(s.formula), gold = PN(s.gold) }
+               diff = PS(s.difficulty), learned = s.learned ~= false, get = PS(s.formula), gold = PN(s.gold),
+               grey = s.grey and true or nil, alt = s.grey and PS(s.alt) or nil }
     local mats = {}
     for _, m in ipairs(type(s.mats) == "table" and s.mats or {}) do
       if #mats >= MAX_MATS then break end
@@ -133,7 +134,10 @@ if type(API.RegisterPick) == "function" then
     local rid = PN(id)
     if not rid then return end
     picks = picks + 1
-    local ok, json = pcall(WC.encode, { type = "lspick", v = V, rid = rid, name = PS(name), n = picks, who = Who() })
+    -- the craft card's recipe carries how many the step still needs: the room's count box starts there
+    local st = type(API.GetState) == "function" and API.GetState() or nil
+    local need = (type(st) == "table" and type(st.step) == "table" and st.step.spell == rid) and PN(st.step.craftsLeft) or nil
+    local ok, json = pcall(WC.encode, { type = "lspick", v = V, rid = rid, name = PS(name), n = picks, need = need, who = Who() })
     if ok and type(json) == "string" then
       pcall(WC.send, json)
       if type(WC.push) == "function" then pcall(WC.push) end

@@ -316,6 +316,14 @@ function LS.GetState()
     formula = s.formulaName or (s.formula and (LS.ITEM[s.formula] or ItemName(s.formula))),
   }
   st.step.mats = Mats(s, crafts)
+  -- THE GAME HAS THE LAST WORD: the route says what usually works, the open window says what this recipe gives you now. A step
+  -- whose recipe the game already shows grey gives no more points, so the card says so and names the best recipe you have instead.
+  if diff == "trivial" and not estimated and st.step.learned then
+    st.step.grey = true
+    local best = LS.LiveAlternative(sid)
+    st.step.alt = best and ("Grey now (no more points). Try " .. best.name .. " (" .. best.word .. (best.can and best.can > 0
+      and (", you can make " .. best.can) or "") .. ")") or "Grey now (no more points). Move on to the next step."
+  end
   if s.also then
     st.step.also = {}
     for _, a in ipairs(s.also) do
@@ -427,6 +435,55 @@ function LS.ShopList()
   end
   table.sort(out, function(a, b) if a.name ~= b.name then return a.name < b.name end return a.id < b.id end)
   return out, skill, totals
+end
+
+-- The best recipe you know in the open window that still gives points: orange before yellow, ones you can make now first.
+local altCache = {}
+function LS.LiveAlternative(except)
+  if not (TS and Enum and Enum.TradeskillRelativeDifficulty) then return nil end
+  local D = Enum.TradeskillRelativeDifficulty
+  local skill = LS.ReadSkill() or 0
+  local key = tostring(LS.prof) .. ":" .. tostring(skill)
+  if altCache.key == key then return altCache.best end
+  local ids = Safe(TS.GetAllRecipeIDs)
+  local best, bestScore
+  for _, rid in ipairs(type(ids) == "table" and ids or {}) do
+    if rid ~= except then
+      local ri = Safe(TS.GetRecipeInfo, rid)
+      if type(ri) == "table" and ri.learned ~= false and type(ri.name) == "string"
+         and (ri.relativeDifficulty == D.Optimal or ri.relativeDifficulty == D.Medium) then
+        local can = Safe(TS.GetCraftableCount, rid)
+        if type(can) ~= "number" then can = ri.numAvailable end
+        local score = ((ri.relativeDifficulty == D.Optimal) and 2 or 1) + ((type(can) == "number" and can > 0) and 4 or 0)
+        if not bestScore or score > bestScore or (score == bestScore and ri.name < best.name) then
+          best = { id = rid, name = ri.name, can = can, word = (ri.relativeDifficulty == D.Optimal) and "orange" or "yellow" }
+          bestScore = score
+        end
+      end
+    end
+  end
+  altCache.key, altCache.best = key, best
+  return best
+end
+
+-- THE ROUTE AGAINST YOUR GAME (WoW Forever has its own recipes and changes, so a guide can be wrong for it): every step of the open
+-- profession checked against the window's own list. "missing" = no recipe of that name here (not taught yet, or named differently);
+-- "grey" = the game says the recipe goes grey before the step ends (its maxTrivialLevel). Returns the issues, or nil with no window.
+function LS.RouteCheck()
+  local map = LS.RecipeMap()
+  if not map then return nil end
+  local out = {}
+  for i, s in ipairs(LS.route) do
+    local rid = LS.ResolveSpell(s)
+    local ri = rid and Safe(TS.GetRecipeInfo, rid)
+    local label = s.name or (type(ri) == "table" and ri.name) or ("recipe " .. tostring(rid))
+    if not (type(ri) == "table") then
+      out[#out + 1] = { i = i, kind = "missing", text = ("step %d (%d-%d) %s: not in your recipe list"):format(i, s[1], s[2], label) }
+    elseif type(ri.maxTrivialLevel) == "number" and ri.maxTrivialLevel > 0 and s[2] > ri.maxTrivialLevel then
+      out[#out + 1] = { i = i, kind = "grey", text = ("step %d (%d-%d) %s: grey at %d in your game"):format(i, s[1], s[2], label, ri.maxTrivialLevel) }
+    end
+  end
+  return out
 end
 
 -- Small serializable copy for companions, plus callbacks.

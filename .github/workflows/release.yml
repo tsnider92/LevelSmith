@@ -38,11 +38,15 @@ jobs:
           else
             V=$(grep -m1 -E '^## [0-9]' CHANGELOG.md | sed -E 's/^## +//; s/[[:space:]]+$//')
             [ -n "$V" ] || { echo "No '## x.y.z' heading in CHANGELOG.md"; exit 1; }
-            if git rev-parse -q --verify "refs/tags/$V" >/dev/null; then
-              [ "$(git rev-list -n1 "$V")" = "$(git rev-parse HEAD)" ] || { echo "Tag $V already exists on another commit: add a new version to CHANGELOG.md"; exit 1; }
-            else
-              git config user.name "github-actions[bot]"
-              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            if git rev-parse -q --verify "refs/tags/$V" >/dev/null && [ "$(git rev-list -n1 "$V")" != "$(git rev-parse HEAD)" ]; then
+              # the tag is on an older commit: fine to move while that version has no published release yet
+              if gh release view "$V" >/dev/null 2>&1; then echo "$V is already released: add a new version to CHANGELOG.md"; exit 1; fi
+              git tag -d "$V"
+              git push origin ":refs/tags/$V"
+            fi
+            if ! git rev-parse -q --verify "refs/tags/$V" >/dev/null; then
               git tag -a "$V" -m "LevelSmith $V"
               git push origin "$V"
             fi
@@ -50,8 +54,17 @@ jobs:
           echo "VERSION=$V" >> "$GITHUB_ENV"
           echo "Releasing $V"
 
+      # The packager, run directly: as an action it refuses to package a branch push whose commit already has a tag ("Found
+      # future tag"), expecting the tag's own run, but a tag pushed by this workflow starts no run of its own.
+      - name: Get the packager
+        uses: actions/checkout@v4
+        with:
+          repository: BigWigsMods/packager
+          ref: v2
+          path: .packager
+
       - name: Package LevelSmith (CurseForge + GitHub release)
-        uses: BigWigsMods/packager@v2
+        run: GITHUB_EVENT_NAME=workflow_dispatch bash .packager/release.sh
 
       - name: Package for DS Forever
         run: |

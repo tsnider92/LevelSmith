@@ -4,6 +4,8 @@ ignore:
   - LevelSmith_DSForever
   - .github
   - .gitignore
+  - .packager
+  - ds
 
 manual-changelog:
   filename: CHANGELOG.md

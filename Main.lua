@@ -50,11 +50,43 @@ local function DoRefresh()
     return
   end
   LS.ApplyPosition()
-  LS.Render(st)
+  -- draw only when something the panel shows changed (most refreshes change nothing on screen)
+  local sig = LS.RenderSig(st)
+  if sig ~= LS.lastSig or not f:IsShown() then
+    LS.lastSig = nil
+    LS.Render(st)
+    LS.lastSig = sig
+  end
   if f.snag then f.snag:Hide() end
   f:Show()
   if LS.T and LS.T.IsTweening and not LS.T.IsTweening("fadein") and f:GetAlpha() < 1 then f:SetAlpha(1) end
   if LS.ShopUpdate then LS.ShopUpdate() end
+end
+
+-- Everything the panel's drawing depends on, as one string: the state, the settings it reads, the window and the screen.
+local function Sig(v, out)
+  local t = type(v)
+  if t == "table" then
+    local keys = {}
+    for k in pairs(v) do keys[#keys + 1] = tostring(k) end
+    table.sort(keys)
+    out[#out + 1] = "{"
+    for _, k in ipairs(keys) do
+      local x = v[k]; if x == nil then x = v[tonumber(k)] end
+      out[#out + 1] = k; out[#out + 1] = "="; Sig(x, out); out[#out + 1] = ";"
+    end
+    out[#out + 1] = "}"
+  elseif t ~= "function" and t ~= "userdata" then
+    out[#out + 1] = tostring(v)
+  end
+end
+function LS.RenderSig(st)
+  local db = LS.DB()
+  local out = {}
+  Sig(st, out)
+  Sig({ db.alpha, db.compact, db.scale, db.mode, db.dockX, db.locked, db.nav, LS.navTarget and LS.navTarget.name,
+        LS.OpenWindowFrame() ~= nil, LS.windowOpen, UIParent and UIParent:GetHeight(), f:GetScale(), LS.PriceSource and LS.PriceSource() }, out)
+  return table.concat(out)
 end
 
 -- Never let a drawing problem spill errors all over the screen: remember it, tell the player once, keep going.
@@ -90,12 +122,15 @@ function LS.Refresh()
   end
 end
 
+-- One refresh per burst of events. The noisy ones (every bag change while looting or crafting, the recipe list's updates) wait
+-- longer, so a stream of them costs at most a little over one refresh a second.
 local pending
-local function Queue()
+local function Queue(delay)
   if pending then return end
   pending = true
-  C_Timer.After(0.2, function() pending = false; LS.Refresh() end)
+  C_Timer.After(delay or 0.2, function() pending = false; LS.Refresh() end)
 end
+local NOISY = { BAG_UPDATE_DELAYED = true, TRADE_SKILL_LIST_UPDATE = true, GET_ITEM_INFO_RECEIVED = true }
 
 local ev = CreateFrame("Frame")
 for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE",
@@ -139,7 +174,7 @@ ev:SetScript("OnEvent", function(_, event)
   elseif event == "PLAYER_ENTERING_WORLD" then
     Welcome()
   end
-  Queue()
+  Queue(NOISY[event] and 0.75 or 0.2)
 end)
 
 -- Slash commands ----------------------------------------------------------------------------------------------

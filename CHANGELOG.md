@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.5
+
+- Runs cooler, especially on handhelds like the AYN Thor: the panel only redraws when something it shows has changed, bursts of bag and recipe-list updates are handled at most about once a second, the training glow pulses three times and then holds still instead of animating forever, and the trainer arrow updates ten times a second and only rewrites its text when it changes.
+
 ## 0.9.4
 
 - Tells you once per session when someone in your guild or group has a newer LevelSmith, and where to update it (the CurseForge app, or DS Forever's Settings > Add-ons on the AYN Thor). Add-ons cannot download updates themselves.

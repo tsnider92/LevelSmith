@@ -576,15 +576,16 @@ local function LayoutTraining(st, y)
   end
   tc:SetHeight(cy)
 
-  -- gentle pulse while it is time to train
+  -- when it becomes time to train: three gentle pulses, then a still glow. Never an endless animation: that redrew the panel
+  -- every frame for as long as training was due, which a handheld (the AYN Thor) feels as heat
   if t.status == "ready" then
     if not tc.pulsing then
       tc.pulsing = true
-      T.Tween("pulse", 1.8, function(p)
+      T.Tween("pulse", 5.4, function(p)
         if not tc:IsVisible() then return end
-        local a = 0.03 + 0.07 * (0.5 - 0.5 * math.cos(p * 2 * math.pi))
+        local a = 0.03 + 0.07 * (0.5 - 0.5 * math.cos(p * 3 * 2 * math.pi))
         tc.glow:SetColorTexture(C.good[1], C.good[2], C.good[3], a)
-      end, nil, true)
+      end, function() tc.glow:SetColorTexture(C.good[1], C.good[2], C.good[3], 0.06) end)
     end
   else
     T.Cancel("pulse"); tc.pulsing = false

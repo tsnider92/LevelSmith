@@ -114,37 +114,40 @@ local function PlaceArrow(a)
   end
 end
 
+-- a text rewritten only when it changes (the arrow ticks ten times a second)
+local function Put(fs, text) if fs.lsText ~= text then fs.lsText = text; fs:SetText(text) end end
+
 local function OnUpdate(self, elapsed)
   self.t = (self.t or 0) + elapsed
-  if self.t < 0.05 then return end
+  if self.t < 0.1 then return end
   self.t = 0
   local tg = nav.target
   if not tg then return end
   self.tex:SetRotation(0)
   local pmap = C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
-  self.sub:SetText(tg.name)
-  if not pmap then self.dist:SetText("?"); self.hint:SetText("No map position here"); return end
+  Put(self.sub, tg.name)
+  if not pmap then Put(self.dist, "?"); Put(self.hint, "No map position here"); return end
 
   local mapForCalc, px, py, tx, ty
   if pmap == tg.map then
     local pos = C_Map.GetPlayerMapPosition(pmap, "player")
-    if not pos then self.dist:SetText("?"); self.hint:SetText("You are inside an instance"); return end
+    if not pos then Put(self.dist, "?"); Put(self.hint, "You are inside an instance"); return end
     px, py = pos:GetXY(); tx, ty = tg.x / 100, tg.y / 100; mapForCalc = pmap
   else
     local cont = ContinentOf(pmap)
     local ttx, tty, tcont = TargetOnContinent(tg)
     if not cont or not tcont or cont ~= tcont then
-      self.dist:SetText("Travel"); self.hint:SetText("Go to " .. tg.zone); return
+      Put(self.dist, "Travel"); Put(self.hint, "Go to " .. tg.zone); return
     end
     local pos = C_Map.GetPlayerMapPosition(cont, "player")
-    if not pos then self.dist:SetText("?"); self.hint:SetText("No position on this continent map"); return end
+    if not pos then Put(self.dist, "?"); Put(self.hint, "No position on this continent map"); return end
     px, py = pos:GetXY(); tx, ty = ttx, tty; mapForCalc = cont
   end
 
   local w, h = WorldSize(mapForCalc)
   local dx, dy = (tx - px) * w, (ty - py) * h
   local dist = math.sqrt(dx * dx + dy * dy)
-  self.dist:SetText(string.format("%d yd", math.floor(dist)))
+  Put(self.dist, string.format("%d yd", math.floor(dist)))
 
   if dist < 20 then
     say("arrived at " .. tg.name .. ".")
@@ -152,14 +155,14 @@ local function OnUpdate(self, elapsed)
     return
   end
   local facing = GetPlayerFacing and GetPlayerFacing()
-  if not facing then self.hint:SetText("Direction unavailable while mounted") return end
+  if not facing then Put(self.hint, "Direction unavailable while mounted") return end
   -- bearing clockwise from north to the target; map y grows southward
   local bearing = atan2(dx, -dy)
   local rel = (bearing + facing) % TAU          -- clockwise turn needed from where you face
   self.tex:SetRotation(-rel)                    -- SetRotation is counter-clockwise
   local clock = math.floor(rel / (TAU / 12) + 0.5) % 12
   if clock == 0 then clock = 12 end
-  self.hint:SetText(clock .. " o'clock")
+  Put(self.hint, clock .. " o'clock")
 end
 
 -- Public API ----------------------------------------------------------------

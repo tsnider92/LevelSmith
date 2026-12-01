@@ -181,6 +181,7 @@ function T.Tween(key, dur, fn, done, loop)
   driver:SetScript("OnUpdate", Tick)
 end
 function T.Tweening() return #active end
+function T.IsTweening(key) for _, a in ipairs(active) do if a.key == key then return true end end return false end
 
 -- Formatting -------------------------------------------------------------------------------------------------------
 local function Commas(n)

@@ -4,6 +4,8 @@
 
 - Tells you once per session when someone in your guild or group has a newer LevelSmith, and where to update it (the CurseForge app, or DS Forever's Settings > Add-ons on the AYN Thor). Add-ons cannot download updates themselves.
 - Releases are now built and published automatically from GitHub.
+- Fixes the panel after dying: it now appears whenever a profession window opens, including windows that open without the usual game event or can't yet say which profession they are, and it never stays empty or see-through. A drawing problem shows a short message in the panel and retries by itself.
+- `/ls debug` also reports whether you are dead and why the panel was last shown or hidden.
 
 ## 0.9.3
 

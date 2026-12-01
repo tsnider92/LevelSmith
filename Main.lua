@@ -18,7 +18,13 @@ end
 local function ProfessionWindowOpen()
   if not (LS.OpenWindowFrame() or LS.windowOpen) then return false end
   local info = LS.ProfInfo()
-  return (not info) or (LS.ProfKey(info) ~= nil)
+  if not info then return true end
+  if LS.ProfKey(info) ~= nil then return true end
+  -- a window whose profession can't be read yet (seen while dead or a ghost, or while it is still loading): the guide's own,
+  -- rather than hiding the panel; a window that names another profession (Mining, Fishing) still hides it
+  local named = (type(info.professionName) == "string" and info.professionName ~= "")
+  local id = tonumber(info.professionID) or 0
+  return not named and id == 0
 end
 
 function LS.Hide()
@@ -38,13 +44,16 @@ local function DoRefresh()
   elseif LS.Mode() == "dock" then show = open
   else show = true end
   if st.complete and not open then show = false end
+  LS.lastShow = { show = show, open = open, hidden = db.hidden and true or false, mode = LS.Mode(), at = GetTime and GetTime() or 0 }
   if not show then
     f:Hide()
     return
   end
   LS.ApplyPosition()
   LS.Render(st)
+  if f.snag then f.snag:Hide() end
   f:Show()
+  if LS.T and LS.T.IsTweening and not LS.T.IsTweening("fadein") and f:GetAlpha() < 1 then f:SetAlpha(1) end
   if LS.ShopUpdate then LS.ShopUpdate() end
 end
 
@@ -61,6 +70,20 @@ function LS.Refresh()
     if geterrorhandler then pcall(geterrorhandler(), "LevelSmith: " .. first) end
   end
   LS.lastError = err
+  if f:IsShown() then
+    if not f.snag then
+      f.snag = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+      f.snag:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -40); f.snag:SetPoint("RIGHT", f, "RIGHT", -14, 0)
+      f.snag:SetJustifyH("LEFT")
+    end
+    f.snag:SetText("LevelSmith hit a snag drawing this. Trying again... (/ls debug shows why)")
+    f.snag:Show()
+    f:SetAlpha(1)
+  end
+  if not LS.retryQueued and C_Timer and C_Timer.After then
+    LS.retryQueued = true
+    C_Timer.After(1.5, function() LS.retryQueued = false; LS.Refresh() end)
+  end
   if not LS.errorTold then
     LS.errorTold = true
     LS.Say("something went wrong while drawing. The addon keeps running; type /ls debug and send me the last line.")
@@ -76,9 +99,25 @@ end
 
 local ev = CreateFrame("Frame")
 for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE",
-                     "SKILL_LINES_CHANGED", "BAG_UPDATE_DELAYED", "PLAYER_LEVEL_UP", "GET_ITEM_INFO_RECEIVED" }) do
+                     "SKILL_LINES_CHANGED", "BAG_UPDATE_DELAYED", "PLAYER_LEVEL_UP", "GET_ITEM_INFO_RECEIVED",
+                     "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST", "LOADING_SCREEN_DISABLED" }) do
   pcall(ev.RegisterEvent, ev, e)
 end
+
+-- The windows themselves: a window that opens or closes without the trade-skill events (seen around dying and releasing)
+-- still brings the panel up or puts it away. Hooked once, when each window first exists.
+local hooked = {}
+local function HookWindows()
+  for _, n in ipairs(WINDOWS) do
+    local fr = _G[n]
+    if fr and not hooked[n] and fr.HookScript then
+      hooked[n] = true
+      pcall(fr.HookScript, fr, "OnShow", function() Queue() end)
+      pcall(fr.HookScript, fr, "OnHide", function() if not LS.OpenWindowFrame() then LS.windowOpen = false end Queue() end)
+    end
+  end
+end
+LS.HookWindows = HookWindows
 
 local function Welcome()
   local db = LS.DB()
@@ -88,6 +127,7 @@ local function Welcome()
 end
 
 ev:SetScript("OnEvent", function(_, event)
+  HookWindows()
   if event == "TRADE_SKILL_SHOW" then
     LS.windowOpen = true
     if LS.Mode() == "dock" then LS.DB().hidden = false end  -- opening the window brings it back
@@ -287,6 +327,10 @@ function Cmd.debug()
   local info = LS.ProfInfo()
   print("|cff9fb4ffLevelSmith debug|r  v" .. tostring(LS.version))
   if LS.lastError then print("last error: " .. tostring(LS.lastError)) else print("last error: none") end
+  local ls = LS.lastShow
+  print("player dead:", tostring(UnitIsDeadOrGhost and UnitIsDeadOrGhost("player")), "| last refresh:", ls and ((ls.show and "shown" or "hidden")
+    .. " (window open " .. tostring(ls.open) .. ", hidden setting " .. tostring(ls.hidden) .. ", " .. tostring(ls.mode) .. ")") or "none",
+    "| panel shown:", tostring(LS.frame:IsShown()), "alpha:", string.format("%.2f", LS.frame:GetAlpha() or -1))
   print("layout:", LS.Mode(), "hidden:", tostring(db.hidden), "scale:", tostring(db.scale), "alpha:", tostring(db.alpha),
         "view:", tostring(LS.frame.layoutMode), "tracking:", tostring(LS.prof), "key from window:", tostring(LS.ProfKey(info)))
   print("font:", tostring(LS.T and LS.T.FONT), "| nav options here:", LS.NavProviders and LS.NavProviders() or "?",

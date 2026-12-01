@@ -69,8 +69,9 @@ LevelSmith is a fan-made addon. It is not affiliated with or endorsed by Blizzar
 
 Releases are built by GitHub Actions (`.github/workflows/release.yml`, the BigWigs packager):
 
-1. Add the new version's notes to the top of `CHANGELOG.md` and commit.
-2. Tag and push: `git tag 0.9.5 && git push origin main 0.9.5`.
+1. Add the new version's notes to the top of `CHANGELOG.md` (a `## 0.9.5` heading) and commit.
+2. Push to the `release` branch (`git push origin main:release`); the workflow tags the commit with that version. Or push a tag
+   yourself (`git tag 0.9.5 && git push origin 0.9.5`), or publish a release with a new tag on the website.
 3. The workflow uploads `LevelSmith-0.9.5.zip` to CurseForge and to a GitHub release, and adds `LevelSmith-DSForever-0.9.5.zip`
    (LevelSmith plus LevelSmith_DSForever) to the same release for DS Forever.
 

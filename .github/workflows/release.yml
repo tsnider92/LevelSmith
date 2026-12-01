@@ -1,13 +1,19 @@
-# Push a version tag (git tag 0.9.5 && git push origin 0.9.5) and this builds and publishes the release:
+# Two ways to publish a release:
+#  - push the branch "release" (e.g. git push origin main:release): the version is the first "## x.y.z" heading in CHANGELOG.md;
+#    the workflow tags that commit itself, then builds and publishes it
+#  - or push / create a version tag (git tag 0.9.5 && git push origin 0.9.5, or Releases > Draft a new release on the website)
+# Either way it builds:
 #  - LevelSmith-<version>.zip  -> CurseForge (needs the CF_API_KEY secret and ## X-Curse-Project-ID in LevelSmith.toc) and GitHub
 #  - LevelSmith-DSForever-<version>.zip (LevelSmith + LevelSmith_DSForever) -> the same GitHub release, for DS Forever's installer
-# A tag with "beta" or "alpha" in it goes out as a beta / alpha; a plain number is a release.
+# A version with "beta" or "alpha" in it goes out as a beta / alpha; a plain number is a release.
 name: Release
 
 on:
   push:
     tags:
       - '*'
+    branches:
+      - release
 
 permissions:
   contents: write
@@ -18,20 +24,39 @@ jobs:
     env:
       CF_API_KEY: ${{ secrets.CF_API_KEY }}
       GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
+      - name: Work out the version (and tag it when started from the release branch)
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            V="${GITHUB_REF_NAME}"
+          else
+            V=$(grep -m1 -E '^## [0-9]' CHANGELOG.md | sed -E 's/^## +//; s/[[:space:]]+$//')
+            [ -n "$V" ] || { echo "No '## x.y.z' heading in CHANGELOG.md"; exit 1; }
+            if git rev-parse -q --verify "refs/tags/$V" >/dev/null; then
+              [ "$(git rev-list -n1 "$V")" = "$(git rev-parse HEAD)" ] || { echo "Tag $V already exists on another commit: add a new version to CHANGELOG.md"; exit 1; }
+            else
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git tag -a "$V" -m "LevelSmith $V"
+              git push origin "$V"
+            fi
+          fi
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+          echo "Releasing $V"
+
       - name: Package LevelSmith (CurseForge + GitHub release)
         uses: BigWigsMods/packager@v2
 
       - name: Package for DS Forever
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          V="${GITHUB_REF_NAME}"
+          V="$VERSION"
           Z=$(ls .release/LevelSmith-*.zip | head -n 1)
           rm -rf ds && mkdir ds
           unzip -q "$Z" -d ds

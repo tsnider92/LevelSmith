@@ -34,6 +34,14 @@ function LS.Hide()
 end
 
 local function DoRefresh()
+  local db0 = LS.DB()
+  if LS.Mode() == "dock" and not ProfessionWindowOpen() and not f:IsShown() and LS.dockTarget == nil
+     and not (LS.shopFrame and LS.shopFrame:IsShown()) and LS.state then
+    -- docked, no profession window, nothing on screen: nothing to work out until a window opens (bags change all the time while
+    -- questing and looting; working the guide out for each of those cost a handheld heat for nothing)
+    LS.lastShow = { show = false, open = false, hidden = db0.hidden and true or false, mode = "dock", idle = true }
+    return
+  end
   local st = LS.GetState()
   LS.state = st
   LS.Publish(st)
@@ -493,10 +501,17 @@ end
 -- RegisterCallback(fn): fn(state) runs after every refresh, with the same table the panel draws from. Treat it as read-only.
 -- GetState(): the last state, or nil before the first refresh.
 _G.LevelSmithAPI = {
-  version = 2,
+  version = 3,
   RegisterCallback = function(fn) if type(fn) == "function" then LS.RegisterCallback(fn) end end,
   GetState = function() return LS.state end,
   Refresh = function() LS.Refresh() end,
   Craft = function(arg) return LS.CraftCurrent(arg) end,      -- version 2
   OpenRecipe = function() return LS.OpenCurrent() end,        -- version 2
+  -- version 3: is a profession window of a guided profession open; a frame whose top-left corner the docked panel takes while a
+  -- window is open (nil = beside the window, as always)
+  WindowOpen = function() return ProfessionWindowOpen() end,
+  SetDockTarget = function(frame)
+    if frame ~= nil and type(frame) ~= "table" then return end
+    if LS.dockTarget ~= frame then LS.dockTarget = frame; if f:IsShown() then LS.ApplyPosition() end end
+  end,
 }

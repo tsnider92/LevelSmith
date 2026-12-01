@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.6
+
+- Much lighter while you play: with no profession window open, the docked panel now does no work at all (it used to work the guide out again at every bag change while questing and looting).
+- DS Forever: while a profession window is open, Polestar's guide steps aside and LevelSmith's panel takes its place on the top screen; Polestar comes back as it was when the window closes. Only when the panel is docked.
+- DS Forever: the guide card no longer forces its own log writes; it rides along with DS Forever's own, and repeats every 30 seconds instead of 15.
+
 ## 0.9.5
 
 - Runs cooler, especially on handhelds like the AYN Thor: the panel only redraws when something it shows has changed, bursts of bag and recipe-list updates are handled at most about once a second, the training glow pulses three times and then holds still instead of animating forever, and the trainer arrow updates ten times a second and only rewrites its text when it changes.

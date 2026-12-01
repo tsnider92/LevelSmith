@@ -15,7 +15,7 @@
 --      "step":{"name","rid","n","from","to","diff","learned","get","gold"},
 --      "mats":[{"id","name","need","have"}, ...]   (at most 6),
 --      "train":{"rank","st","at","cap","lvl","level","how","who","zone"}}}
--- and the same document again every 15 s with no flush of its own (the app keeps it in memory only; the next flush carries it).
+-- and the same document again every 30 s with no flush of its own (the app keeps it in memory only; the next flush carries it).
 
 local WC = _G.WowCompanion
 local API = _G.LevelSmithAPI
@@ -27,7 +27,7 @@ end
 
 local V = "lsds1"
 local MAX_MATS = 6
-local RESEND = 15
+local RESEND = 30
 
 -- a plain number, string or boolean, else nil (an empty string is nil too)
 local function P(v)
@@ -83,11 +83,46 @@ local function Send(st, quiet)
   if json == lastJson and not quiet then return false end
   lastJson = json
   pcall(WC.send, json)
-  if not quiet and type(WC.push) == "function" then pcall(WC.push) end
+  -- no flush of our own: each one is ~60 KB of log written (DS Forever's sink), and DS Forever already flushes often (the Professions
+  -- room's own documents at every craft, the position stream while moving, the 15 s heartbeat); the card rides along with those
   return true
 end
 
-API.RegisterCallback(function(st) Send(st, false) end)
+-- POLESTAR STEPS ASIDE WHILE A PROFESSION IS OPEN (LevelSmith API 3). DS Forever's hub already hides Polestar on the top screen with
+-- its Polestar switch (WC.hub.psSet: alpha 0 and no touches, Polestar's own code and settings untouched). While a guided profession
+-- window is open, this asks the hub to hide it, and LevelSmith's panel takes the place where Polestar's guide window sits. When the
+-- window closes, the switch goes back to exactly what it was. Without Polestar (or an older LevelSmith) nothing here happens.
+local ps = { on = false, was = nil }
+local function PolestarGuide()
+  local g = _G.PolestarGuideFrame
+  if type(g) == "table" and type(g.GetLeft) == "function" then return g end
+end
+local function StepAside(open)
+  if type(API.SetDockTarget) ~= "function" then return end
+  local hub = type(WC.hub) == "table" and WC.hub or nil
+  local guide = PolestarGuide()
+  local db = _G.LevelSmithDB
+  -- LevelSmith's panel switched off, or floating where the player put it: Polestar stays
+  if open and type(db) == "table" and (db.hidden or db.mode == "float") then open = false end
+  if open and not ps.on and guide then
+    ps.on = true
+    if hub and type(hub.psSet) == "function" and type(hub.ps) == "table" then
+      ps.was = hub.ps.hidden and true or false
+      pcall(hub.psSet, true)
+    end
+    API.SetDockTarget(guide)
+  elseif (not open) and ps.on then
+    ps.on = false
+    API.SetDockTarget(nil)
+    if hub and type(hub.psSet) == "function" and ps.was ~= nil then pcall(hub.psSet, ps.was) end
+    ps.was = nil
+  end
+end
+
+API.RegisterCallback(function(st)
+  if type(API.WindowOpen) == "function" then pcall(StepAside, API.WindowOpen() and true or false) end
+  Send(st, false)
+end)
 
 if C_Timer and C_Timer.NewTicker then
   C_Timer.NewTicker(RESEND, function()
@@ -97,4 +132,4 @@ if C_Timer and C_Timer.NewTicker then
 end
 
 -- for the tests and /dump: the document as it would be sent now
-LevelSmithDS = { Doc = Doc, Send = Send, version = V }
+LevelSmithDS = { Doc = Doc, Send = Send, version = V, StepAside = StepAside, ps = ps }

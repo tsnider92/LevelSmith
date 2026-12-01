@@ -52,7 +52,13 @@ function LS.ApplyPosition()
   f:SetScale(s)
   f:ClearAllPoints()
   local anchor = LS.OpenWindowFrame and LS.OpenWindowFrame()
-  if LS.Mode() == "dock" and anchor then
+  local spot = LS.dockTarget
+  if LS.Mode() == "dock" and anchor and type(spot) == "table" and spot.GetLeft and spot:GetLeft() then
+    -- a companion add-on gave the panel a place of its own while a profession is open (LevelSmith: DS Forever: Polestar's spot)
+    f:SetFrameStrata(anchor:GetFrameStrata() or "HIGH")
+    f:SetFrameLevel((anchor:GetFrameLevel() or 1) + 30)
+    f:SetPoint("TOPLEFT", spot, "TOPLEFT", 0, 0)
+  elseif LS.Mode() == "dock" and anchor then
     -- the profession tabs hang off the right edge, so sit past them (adjust with /ls dockx N)
     f:SetFrameStrata(anchor:GetFrameStrata() or "HIGH")
     f:SetFrameLevel((anchor:GetFrameLevel() or 1) + 30)

@@ -501,7 +501,7 @@ end
 -- RegisterCallback(fn): fn(state) runs after every refresh, with the same table the panel draws from. Treat it as read-only.
 -- GetState(): the last state, or nil before the first refresh.
 _G.LevelSmithAPI = {
-  version = 3,
+  version = 4,
   RegisterCallback = function(fn) if type(fn) == "function" then LS.RegisterCallback(fn) end end,
   GetState = function() return LS.state end,
   Refresh = function() LS.Refresh() end,
@@ -510,6 +510,12 @@ _G.LevelSmithAPI = {
   -- version 3: is a profession window of a guided profession open; a frame whose top-left corner the docked panel takes while a
   -- window is open (nil = beside the window, as always)
   WindowOpen = function() return ProfessionWindowOpen() end,
+  -- version 4: fn(recipeID, name) whenever the player picks a recipe in LevelSmith (the card, a route row, Open recipe, /ls open)
+  RegisterPick = function(fn)
+    if type(fn) ~= "function" then return end
+    LS.pickListeners = LS.pickListeners or {}
+    LS.pickListeners[#LS.pickListeners + 1] = fn
+  end,
   SetDockTarget = function(frame)
     if frame ~= nil and type(frame) ~= "table" then return end
     if LS.dockTarget ~= frame then LS.dockTarget = frame; if f:IsShown() then LS.ApplyPosition() end end

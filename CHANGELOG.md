@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.7
+
+- DS Forever: clicking a recipe in LevelSmith (the craft card, a route step, Open recipe or `/ls open`) now also picks it in DS Forever's Professions room on the bottom screen, where Create crafts it. Needs a DS Forever build that knows LevelSmith (the test build).
+
 ## 0.9.6
 
 - Much lighter while you play: with no profession window open, the docked panel now does no work at all (it used to work the guide out again at every bag change while questing and looting).

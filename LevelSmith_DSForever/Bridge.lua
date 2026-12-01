@@ -124,6 +124,23 @@ API.RegisterCallback(function(st)
   Send(st, false)
 end)
 
+-- A RECIPE PICKED IN LEVELSMITH IS PICKED ON THE BOTTOM SCREEN TOO (LevelSmith API 4). On the Thor the recipe the player crafts is the
+-- one chosen in DS Forever's Professions room (its Create acts on that), so a click on LevelSmith's card or route sends
+-- {"type":"lspick","rid":<recipe>,"n":<count>}: the room shows that recipe, chosen. A press, sent at once (one flush), never kept.
+local picks = 0
+if type(API.RegisterPick) == "function" then
+  API.RegisterPick(function(id, name)
+    local rid = PN(id)
+    if not rid then return end
+    picks = picks + 1
+    local ok, json = pcall(WC.encode, { type = "lspick", v = V, rid = rid, name = PS(name), n = picks, who = Who() })
+    if ok and type(json) == "string" then
+      pcall(WC.send, json)
+      if type(WC.push) == "function" then pcall(WC.push) end
+    end
+  end)
+end
+
 if C_Timer and C_Timer.NewTicker then
   C_Timer.NewTicker(RESEND, function()
     local st = type(API.GetState) == "function" and API.GetState() or nil

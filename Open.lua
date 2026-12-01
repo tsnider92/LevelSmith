@@ -182,6 +182,9 @@ function LS.OpenRecipe(id, label, done)
       .. " (see the Get note on the card). If it is learned, type /ls debug and send me what it prints.")
   end
 
+  -- companions hear about every recipe the player picks (LevelSmith: DS Forever selects it in the bottom screen's Professions room)
+  for _, fn in ipairs(LS.pickListeners or {}) do pcall(fn, id, name) end
+
   EnsureRecipesTab()
   if Same(LS.ShownRecipe(), id, name) then return Finish("already shown", true) end
 

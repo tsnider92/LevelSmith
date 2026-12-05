@@ -22,9 +22,10 @@ jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      CF_API_KEY: ${{ secrets.CF_API_KEY }}
       GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # the WoW Forever game version the CurseForge file is tagged with (its name in CurseForge's list)
+      CF_GAME_VERSION: '1.60.1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,7 +64,7 @@ jobs:
           ref: v2
           path: .packager
 
-      - name: Package LevelSmith (CurseForge + GitHub release)
+      - name: Package LevelSmith (GitHub release)
         run: GITHUB_EVENT_NAME=workflow_dispatch bash .packager/release.sh
 
       - name: Package for DS Forever
@@ -80,3 +81,37 @@ jobs:
           echo "DS Forever package: $OUT  size $(stat -c %s "$OUT")  sha256 $(sha256sum "$OUT" | cut -d' ' -f1)"
           gh release view "$V" >/dev/null 2>&1 || gh release create "$V" "$Z" --title "LevelSmith $V" --notes-file CHANGELOG.md
           gh release upload "$V" "$OUT" --clobber
+
+      # CurseForge, uploaded directly with its own API (the packager's own upload can't be sure to pick WoW Forever's game version).
+      # Needs the repository secret CF_API_KEY and "## X-Curse-Project-ID: <number>" in LevelSmith.toc; without either it is skipped.
+      - name: Upload to CurseForge
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CF_API_KEY:-}" ]; then echo "No CF_API_KEY secret: skipping CurseForge."; exit 0; fi
+          PID=$(sed -n 's/^## X-Curse-Project-ID:[[:space:]]*\([0-9][0-9]*\).*/\1/p' LevelSmith.toc | head -n 1)
+          if [ -z "$PID" ]; then echo "No X-Curse-Project-ID in LevelSmith.toc: skipping CurseForge."; exit 0; fi
+          V="$VERSION"
+          Z=$(ls .release/LevelSmith-*.zip | head -n 1)
+          curl -sSf -H "X-Api-Token: $CF_API_KEY" https://wow.curseforge.com/api/game/versions -o versions.json
+          python3 - "$V" <<'PY' > metadata.json
+          import json, os, re, sys
+          v = sys.argv[1]
+          want = os.environ["CF_GAME_VERSION"]
+          versions = json.load(open("versions.json"))
+          ids = [x["id"] for x in versions if x.get("name") == want]
+          if not ids:
+              near = sorted({x.get("name") for x in versions if str(x.get("name", "")).startswith(want.split(".")[0] + ".")})
+              sys.exit("CurseForge has no game version named %s. Close ones: %s. Set CF_GAME_VERSION in release.yml." % (want, ", ".join(near[-15:])))
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(r"^## " + re.escape(v) + r"\s*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+          kind = "alpha" if "alpha" in v else ("beta" if "beta" in v else "release")
+          print(json.dumps({"changelog": (m.group(1).strip() if m else "LevelSmith " + v), "changelogType": "markdown",
+                            "displayName": "LevelSmith " + v, "gameVersions": ids[:1], "releaseType": kind}))
+          PY
+          echo "CurseForge: project $PID, $(cat metadata.json | head -c 300)"
+          curl -sSf -H "X-Api-Token: $CF_API_KEY" -F "metadata=<metadata.json" -F "file=@$Z" \
+            "https://wow.curseforge.com/api/projects/$PID/upload-file"
+          echo
+          echo "Uploaded $Z to CurseForge project $PID."

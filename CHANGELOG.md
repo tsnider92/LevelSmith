@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0
+
+The first full release, published to CurseForge and GitHub together from now on.
+
+- Crafting options: compare every recipe that still gives points at your skill, with cost, profit and the cost of a skill point, and pick one for this step (Options button or `/ls options`).
+- The game has the last word on the route: grey recipes are flagged with a live alternative, and `/ls check` compares the route with your game.
+- `/ls craft`, key bindings, a newer-version notice, a cooler-running panel, and a fix for the panel after dying.
+- DS Forever (AYN Thor): the guide card on the bottom screen, recipe picks that reach the Professions room, and Polestar stepping aside while a profession is open.
+
 ## 0.9.9
 
 - Crafting options: the new Options button (or `/ls options`) lists every recipe you know that still gives points at your skill, straight from your profession window, with its materials, what one craft costs, what it sells for, the profit or loss per craft, and what a skill point costs you that way. Sort by cheapest points or most profit. Click one to make it the craft card's recipe for this step; "Use the guide's recipe" goes back. Prices are real only: Auctionator for materials and for what you make, else the game's vendor price.

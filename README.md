@@ -36,6 +36,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | `/ls settings` | Layout, navigation, size and opacity |
 | `/ls shop` | Shopping list window (`/ls shop chat` prints it in chat) |
 | `/ls open` | Show the craft-now recipe in your profession window |
+| `/ls options [chat]` | Crafting options: every recipe that still gives points, with cost, profit and the cost of a skill point |
 | `/ls craft [n\|all]` | Craft the craft-now recipe without clicking (good for a macro or a controller) |
 | `/ls go [rank]` | Walk to a trainer: journeyman, expert or artisan |
 | `/ls next`, `/ls stop` | Other trainer, cancel navigation |

@@ -6,7 +6,7 @@ LS.T = T
 do
   local fn = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
   local ok, v = pcall(fn or function() end, "LevelSmith", "Version")
-  LS.version = (ok and v) or "0.9.8"
+  LS.version = (ok and v) or "0.9.9"
 end
 local floor, min, max = math.floor, math.min, math.max
 

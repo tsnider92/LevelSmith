@@ -47,6 +47,21 @@ function LS.PriceSource()
 end
 LS.ItemName, LS.Have, LS.Price = ItemName, Have, Price
 
+-- Points per craft by colour, the vendor price of an item, and a recipe's colour as a word (crafting options, picks).
+local GAIN = { optimal = 1, medium = 0.6, easy = 0.25 }
+LS.GAIN = GAIN
+local function SellPrice(id)
+  local v
+  if C_Item and C_Item.GetItemInfo then local t = { pcall(C_Item.GetItemInfo, id) }; if t[1] then v = t[12] end end
+  if v == nil and GetItemInfo then local t = { pcall(GetItemInfo, id) }; if t[1] then v = t[12] end end
+  if type(v) == "number" and v > 0 then return v end
+end
+local function DiffWord(ri, D)
+  local v = ri.relativeDifficulty
+  if v == D.Optimal then return "optimal" elseif v == D.Medium then return "medium" elseif v == D.Easy then return "easy" end
+  return "trivial"
+end
+
 -- Rank you hold, from the current skill cap.
 local RANK = { [75] = "Apprentice", [150] = "Journeyman", [225] = "Expert", [300] = "Artisan" }
 
@@ -315,6 +330,26 @@ function LS.GetState()
     train = s.train, note = s.note, alt = s.alt and s.alt[2],
     formula = s.formulaName or (s.formula and (LS.ITEM[s.formula] or ItemName(s.formula))),
   }
+  -- the player's own choice from Options for this step (see LS.PickOption)
+  local pick = pd.pick
+  if pick and pick.step ~= idx then pd.pick = nil; pick = nil end
+  if pick and TS and Enum and Enum.TradeskillRelativeDifficulty then
+    local ri = Safe(TS.GetRecipeInfo, pick.rid)
+    local k = type(ri) == "table" and DiffWord(ri, Enum.TradeskillRelativeDifficulty) or nil
+    if type(ri) == "table" and ri.learned ~= false and k and k ~= "trivial" then
+      local guideName = st.step.name
+      crafts = math.max(1, math.ceil((s[2] - math.max(skill, s[1])) / GAIN[k]))
+      s = { s[1], s[2], pick.rid, crafts, name = ri.name }
+      sid, rinfo, diff, estimated = pick.rid, ri, k, false
+      st.step.spell, st.step.name, st.step.craftsLeft, st.step.difficulty, st.step.estimated = pick.rid, ri.name, crafts, k, false
+      st.step.icon, st.step.makes, st.step.formula, st.step.learned = ri.icon, nil, nil, true
+      st.step.picked = true
+      st.step.note = "Your pick from Options (the guide says " .. tostring(guideName) .. "). Options > Use the guide's recipe to go back."
+      st.step.alt = nil
+    else
+      pd.pick = nil
+    end
+  end
   st.step.mats = Mats(s, crafts)
   -- THE GAME HAS THE LAST WORD: the route says what usually works, the open window says what this recipe gives you now. A step
   -- whose recipe the game already shows grey gives no more points, so the card says so and names the best recipe you have instead.
@@ -464,6 +499,83 @@ function LS.LiveAlternative(except)
   end
   altCache.key, altCache.best = key, best
   return best
+end
+
+-- CRAFTING OPTIONS. Every recipe you know that still gives points at your skill, straight from the open window (so it fits WoW
+-- Forever's own recipes), with what it costs, what it sells for and what a skill point costs you that way. Prices are real only:
+-- Auctionator's for materials and for the auction value of what you make, else the game's own vendor price for it. Points per
+-- craft are the usual odds by colour (orange always, yellow about 6 in 10, green about 1 in 4), so per-point figures are estimates.
+local function OptionMats(rid)
+  local out = {}
+  local sch = Safe(TS.GetRecipeSchematic, rid, false)
+  if type(sch) == "table" and sch.reagentSlotSchematics then
+    for _, slot in ipairs(sch.reagentSlotSchematics) do
+      local r = slot.reagents and slot.reagents[1]
+      if r and r.itemID and (slot.quantityRequired or 0) > 0 then
+        out[#out + 1] = { id = r.itemID, per = slot.quantityRequired, name = ItemName(r.itemID), have = Have(r.itemID), price = Price(r.itemID) }
+      end
+    end
+  end
+  return out, sch
+end
+function LS.CraftOptions()
+  if not (TS and Enum and Enum.TradeskillRelativeDifficulty) then return nil end
+  if not ((LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen) then return nil end
+  local info = LS.ProfInfo()
+  if type(info) == "table" and LS.ProfKey(info) ~= LS.prof then return nil end
+  local D = Enum.TradeskillRelativeDifficulty
+  local ids = Safe(TS.GetAllRecipeIDs)
+  local list = {}
+  for _, rid in ipairs(type(ids) == "table" and ids or {}) do
+    local ri = Safe(TS.GetRecipeInfo, rid)
+    if type(ri) == "table" and ri.learned ~= false and type(ri.name) == "string" then
+      local k = DiffWord(ri, D)
+      if k ~= "trivial" then
+        local mats, sch = OptionMats(rid)
+        local cost, priced = 0, true
+        for _, m in ipairs(mats) do if m.price then cost = cost + m.price * m.per else priced = false end end
+        local outID = type(sch) == "table" and sch.outputItemID or nil
+        local qn = 1
+        if type(sch) == "table" and type(sch.quantityMin) == "number" then qn = (sch.quantityMin + (sch.quantityMax or sch.quantityMin)) / 2 end
+        local value, src
+        local ah = outID and Price(outID)
+        if ah then value, src = ah * qn, "auction" else
+          local v = outID and SellPrice(outID)
+          if v then value, src = v * qn, "vendor" end
+        end
+        local can = Safe(TS.GetCraftableCount, rid)
+        if type(can) ~= "number" then can = ri.numAvailable end
+        local o = { id = rid, name = ri.name, icon = ri.icon, diff = k, gain = GAIN[k], mats = mats, out = outID,
+                    cost = (#mats > 0 and priced) and cost or nil, value = value, valueSrc = src, can = can }
+        if o.cost and o.value then o.net = o.cost - o.value end            -- per craft: positive costs you, negative earns
+        if o.net then o.perPoint = o.net / o.gain end
+        list[#list + 1] = o
+      end
+    end
+  end
+  local mode = LS.DB().optSort or "points"
+  table.sort(list, function(a, b)
+    local ka, kb
+    if mode == "profit" then ka, kb = a.net, b.net else ka, kb = a.perPoint, b.perPoint end
+    if (ka ~= nil) ~= (kb ~= nil) then return ka ~= nil end
+    if ka and kb and ka ~= kb then return ka < kb end
+    if a.gain ~= b.gain then return a.gain > b.gain end
+    return a.name < b.name
+  end)
+  return list
+end
+
+-- Make one of those the craft card's recipe for the current step (nil = back to the guide's own). The choice holds until the
+-- step changes, or until the game shows that recipe grey.
+function LS.PickOption(rid)
+  local pd = LS.PDB()
+  if rid then
+    local st = LS.state
+    pd.pick = { rid = rid, step = st and st.stepNo or nil }
+  else
+    pd.pick = nil
+  end
+  LS.Refresh()
 end
 
 -- THE ROUTE AGAINST YOUR GAME (WoW Forever has its own recipes and changes, so a guide can be wrong for it): every step of the open

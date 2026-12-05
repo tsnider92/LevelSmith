@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.9
+
+- Crafting options: the new Options button (or `/ls options`) lists every recipe you know that still gives points at your skill, straight from your profession window, with its materials, what one craft costs, what it sells for, the profit or loss per craft, and what a skill point costs you that way. Sort by cheapest points or most profit. Click one to make it the craft card's recipe for this step; "Use the guide's recipe" goes back. Prices are real only: Auctionator for materials and for what you make, else the game's vendor price.
+
 ## 0.9.8
 
 - The game has the last word on the route: if your game already shows the craft card's recipe grey (no more points), the card says so and names the best recipe you know that still gives points, preferring orange ones you can make now.

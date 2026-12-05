@@ -336,8 +336,12 @@ for i = 1, ROUTEROWS do
   rt.rows[i] = r
 end
 
-f.btnOpen = T.Button(f, floor((CW - 6) / 2), 26, "Open recipe")
-f.btnShop = T.Button(f, floor((CW - 6) / 2), 26, "Shopping list")
+f.btnOpen = T.Button(f, floor((CW - 12) / 3), 26, "Open recipe")
+f.btnOpts = T.Button(f, floor((CW - 12) / 3), 26, "Options")
+f.btnShop = T.Button(f, floor((CW - 12) / 3), 26, "Shopping list")
+f.btnOpts.tipTitle = "Crafting options"
+f.btnOpts.tipText = "Every recipe you know that still gives points here, with cost, profit and the cost of a skill point. Pick another one for this step."
+T.OnClick(f.btnOpts, function() if LS.ToggleOptions then LS.ToggleOptions() end end)
 -- The button is dimmed when the recipe cannot be shown right now, but a click is never silent: it says why.
 f.btnOpen.flash = f.btnOpen:CreateTexture(nil, "OVERLAY"); f.btnOpen.flash:SetAllPoints(); f.btnOpen.flash:SetColorTexture(1, 1, 1, 0)
 f.btnOpen:SetScript("OnClick", function(self)
@@ -707,7 +711,7 @@ local function LayoutCompact(st, y)
 end
 
 local function HideAllBody()
-  card:Hide(); tc:Hide(); rt:Hide(); cp:Hide(); f.btnOpen:Hide(); f.btnShop:Hide()
+  card:Hide(); tc:Hide(); rt:Hide(); cp:Hide(); f.btnOpen:Hide(); f.btnShop:Hide(); f.btnOpts:Hide()
 end
 
 -- mode: "full" | "slim" (no route list, used when the panel would be taller than the screen) | "compact"
@@ -731,13 +735,17 @@ local function Layout(st, mode)
   if mode == "full" then
     rt:Show()
     y = y + LayoutRoute(st, y) + 8
+    local w3 = floor((CW - 12) / 3)
+    f.btnOpen:SetWidth(w3); f.btnOpts:SetWidth(w3); f.btnShop:SetWidth(CW - 2 * w3 - 12)
     f.btnOpen:ClearAllPoints(); f.btnOpen:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y); f.btnOpen:Show()
-    f.btnShop:SetWidth(floor((CW - 6) / 2))
-    f.btnShop:ClearAllPoints(); f.btnShop:SetPoint("LEFT", f.btnOpen, "RIGHT", 6, 0); f.btnShop:Show()
+    f.btnOpts:ClearAllPoints(); f.btnOpts:SetPoint("LEFT", f.btnOpen, "RIGHT", 6, 0); f.btnOpts:Show()
+    f.btnShop:ClearAllPoints(); f.btnShop:SetPoint("LEFT", f.btnOpts, "RIGHT", 6, 0); f.btnShop:Show()
     y = y + 26 + 12
   else
-    f.btnShop:ClearAllPoints(); f.btnShop:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y); f.btnShop:Show()
-    f.btnShop:SetWidth(CW)
+    local w2 = floor((CW - 6) / 2)
+    f.btnOpts:SetWidth(w2); f.btnShop:SetWidth(CW - w2 - 6)
+    f.btnOpts:ClearAllPoints(); f.btnOpts:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y); f.btnOpts:Show()
+    f.btnShop:ClearAllPoints(); f.btnShop:SetPoint("LEFT", f.btnOpts, "RIGHT", 6, 0); f.btnShop:Show()
     y = y + 26 + 12
   end
   return y

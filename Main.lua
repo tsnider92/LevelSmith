@@ -36,7 +36,7 @@ end
 local function DoRefresh()
   local db0 = LS.DB()
   if LS.Mode() == "dock" and not ProfessionWindowOpen() and not f:IsShown() and LS.dockTarget == nil
-     and not (LS.shopFrame and LS.shopFrame:IsShown()) and LS.state then
+     and not (LS.shopFrame and LS.shopFrame:IsShown()) and not (LS.optionsFrame and LS.optionsFrame:IsShown()) and LS.state then
     -- docked, no profession window, nothing on screen: nothing to work out until a window opens (bags change all the time while
     -- questing and looting; working the guide out for each of those cost a handheld heat for nothing)
     LS.lastShow = { show = false, open = false, hidden = db0.hidden and true or false, mode = "dock", idle = true }
@@ -82,6 +82,7 @@ local function DoRefresh()
   f:Show()
   if LS.T and LS.T.IsTweening and not LS.T.IsTweening("fadein") and f:GetAlpha() < 1 then f:SetAlpha(1) end
   if LS.ShopUpdate then LS.ShopUpdate() end
+  if LS.OptionsUpdate then LS.OptionsUpdate() end
 end
 
 -- Everything the panel's drawing depends on, as one string: the state, the settings it reads, the window and the screen.
@@ -210,6 +211,7 @@ local HELP = {
   "  /ls open             show the craft-now recipe in your profession window",
   "  /ls craft [n|all]    craft the craft-now recipe (no clicking: good for a macro or a controller)",
   "  /ls check            check this profession's route against your game's own recipe list",
+  "  /ls options [chat]   crafting options: every recipe that still gives points, with cost, profit and cost a point",
   "  /ls go [rank]        walk to a trainer: journeyman, expert or artisan",
   "  /ls next, /ls stop   other trainer, cancel navigation",
   "  /ls prof <name>      switch profession: alchemy, blacksmithing, cooking, enchanting,",
@@ -242,6 +244,7 @@ function Cmd.float()
 end
 function Cmd.settings() LS.ToggleSettings() end
 function Cmd.open() LS.OpenCurrent() end
+function Cmd.options(arg) if arg == "chat" then LS.PrintOptions() else LS.ToggleOptions() end end
 function Cmd.check()
   local issues = LS.RouteCheck()
   if not issues then say("open your " .. tostring(LS.PROFNAME) .. " window first, then type /ls check.") return end

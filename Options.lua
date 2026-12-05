@@ -121,6 +121,11 @@ T.OnClick(F.sort, function()
 end)
 F.guide = T.Button(F, 160, 24, "Use the guide's recipe")
 T.OnClick(F.guide, function() LS.PickOption(nil); LS.OptionsUpdate() end)
+F.auto = T.Button(F, SW - 32, 24, "Always use the cheapest recipe at my skill: off")
+T.OnClick(F.auto, function() LS.SetCheapest(not LS.DB().cheapest); LS.OptionsUpdate() end)
+F.auto.tipTitle = "Cheapest at your skill"
+F.auto.tipText = "On: the craft card uses the recipe you know whose skill points cost least at live prices, whenever it beats "
+  .. "the guide's recipe by at least a tenth. Orange and yellow recipes only, so leveling stays quick."
 F.done = T.Button(F, 80, 24, "Close", "primary")
 T.OnClick(F.done, function() F:Hide() end)
 T.OnAccent(function() F.done:Restyle() end)
@@ -136,7 +141,8 @@ local function Layout()
   F.sort:ClearAllPoints(); F.sort:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -by)
   F.guide:ClearAllPoints(); F.guide:SetPoint("LEFT", F.sort, "RIGHT", 8, 0)
   F.done:ClearAllPoints(); F.done:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -by)
-  F:SetHeight(by + 24 + 16)
+  F.auto:ClearAllPoints(); F.auto:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(by + 32))
+  F:SetHeight(by + 32 + 24 + 16)
   F.empty:ClearAllPoints(); F.empty:SetPoint("TOP", F, "TOP", 0, -(HEAD + 28))
   return rowsShown
 end
@@ -205,6 +211,8 @@ function LS.OptionsUpdate()
   local st = LS.state
   F.sub:SetText((LS.PROFNAME or "") .. "   ·   skill " .. floor((st and st.skill) or 0) .. "   ·   recipes you know that still give points")
   F.guide:SetOff(LS.PDB().pick == nil)
+  F.auto:SetLabel("Always use the cheapest recipe at my skill: " .. (LS.DB().cheapest and "on" or "off"))
+  F.auto:SetSelected(LS.DB().cheapest)
   if not list then
     F.list = {}
     F.empty:SetText("Open your " .. tostring(LS.PROFNAME) .. " window: the options come from it.")
@@ -213,7 +221,7 @@ function LS.OptionsUpdate()
     F.list = list
     F.empty:SetText("Nothing you know gives points at this skill.\nThe craft card says where to learn the next recipe.")
     if LS.PriceSource() then
-      F.note:SetText("Prices from Auctionator (your latest scan); what you make is valued at auction, else at its vendor price. "
+      F.note:SetText("Prices from Auctionator (your latest scan) and vendors you visited; what you make is valued at auction, else at its vendor price. "
         .. "Points per craft are the usual odds by colour, so per-point figures are estimates. Red materials: you have too few.")
     else
       F.note:SetText("Install Auctionator and scan the auction house to compare costs and profit. LevelSmith never guesses prices.")

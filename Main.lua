@@ -33,6 +33,18 @@ function LS.Hide()
   if LS.shopFrame then LS.shopFrame:Hide() end
 end
 
+-- The route against this game, kept for the panel's ROUTE line: grey = steps the game says go grey before they end (the route is
+-- wrong for this game there); missing = steps whose recipe isn't in the window's list (often just not learned yet).
+LS.checkResult = {}
+function LS.NoteCheck(issues)
+  local r = { grey = 0, missing = 0, steps = #LS.route }
+  for _, x in ipairs(issues) do
+    if x.kind == "grey" then r.grey = r.grey + 1 elseif x.kind == "missing" then r.missing = r.missing + 1 end
+  end
+  LS.checkResult[LS.prof] = r
+  return r
+end
+
 local function DoRefresh()
   local db0 = LS.DB()
   if LS.Mode() == "dock" and not ProfessionWindowOpen() and not f:IsShown() and LS.dockTarget == nil
@@ -54,9 +66,9 @@ local function DoRefresh()
       local issues = LS.RouteCheck()
       if issues then
         LS.checked[LS.prof] = true
-        local grey = 0
-        for _, x in ipairs(issues) do if x.kind == "grey" then grey = grey + 1 end end
-        if grey > 0 then LS.Say(grey .. " " .. LS.PROFNAME .. " route steps go grey earlier in your game than the guide expects. Type /ls check for the list.") end
+        local r = LS.NoteCheck(issues)
+        if r.grey > 0 then LS.Say(r.grey .. " " .. LS.PROFNAME .. " route steps go grey earlier in your game than the guide expects. Type /ls check for the list.") end
+        st.check = r
       end
     end
   end
@@ -80,6 +92,7 @@ local function DoRefresh()
   end
   if f.snag then f.snag:Hide() end
   f:Show()
+  if LS.MaybeWelcome then pcall(LS.MaybeWelcome) end
   if LS.T and LS.T.IsTweening and not LS.T.IsTweening("fadein") and f:GetAlpha() < 1 then f:SetAlpha(1) end
   if LS.ShopUpdate then LS.ShopUpdate() end
   if LS.OptionsUpdate then LS.OptionsUpdate() end
@@ -157,7 +170,8 @@ local NOISY = { BAG_UPDATE_DELAYED = true, TRADE_SKILL_LIST_UPDATE = true, GET_I
 local ev = CreateFrame("Frame")
 for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_LIST_UPDATE",
                      "SKILL_LINES_CHANGED", "BAG_UPDATE_DELAYED", "PLAYER_LEVEL_UP", "GET_ITEM_INFO_RECEIVED",
-                     "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST", "LOADING_SCREEN_DISABLED" }) do
+                     "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST", "LOADING_SCREEN_DISABLED",
+                     "MERCHANT_SHOW", "MERCHANT_UPDATE" }) do
   pcall(ev.RegisterEvent, ev, e)
 end
 
@@ -195,6 +209,12 @@ ev:SetScript("OnEvent", function(_, event)
     LS.waitingItems = false
   elseif event == "PLAYER_ENTERING_WORLD" then
     Welcome()
+  elseif event == "MERCHANT_SHOW" or event == "MERCHANT_UPDATE" then
+    -- learn what this vendor charges for crafting materials; redraw only if a price changed and something shows prices
+    local ok, n = pcall(LS.LearnMerchant)
+    if not (ok and n and n > 0) then return end
+    if LS.ShopUpdate then pcall(LS.ShopUpdate) end
+    if LS.OptionsUpdate then pcall(LS.OptionsUpdate) end
   end
   Queue(NOISY[event] and 0.75 or 0.2)
 end)
@@ -212,6 +232,8 @@ local HELP = {
   "  /ls craft [n|all]    craft the craft-now recipe (no clicking: good for a macro or a controller)",
   "  /ls check            check this profession's route against your game's own recipe list",
   "  /ls options [chat]   crafting options: every recipe that still gives points, with cost, profit and cost a point",
+  "  /ls cheapest [on|off] let the craft card use the recipe whose skill points cost least at live prices",
+  "  /ls welcome          the 30-second tour of the panel again",
   "  /ls go [rank]        walk to a trainer: journeyman, expert or artisan",
   "  /ls next, /ls stop   other trainer, cancel navigation",
   "  /ls prof <name>      switch profession: alchemy, blacksmithing, cooking, enchanting,",
@@ -248,10 +270,20 @@ function Cmd.options(arg) if arg == "chat" then LS.PrintOptions() else LS.Toggle
 function Cmd.check()
   local issues = LS.RouteCheck()
   if not issues then say("open your " .. tostring(LS.PROFNAME) .. " window first, then type /ls check.") return end
+  LS.NoteCheck(issues); LS.Refresh()
   if #issues == 0 then say("the " .. LS.PROFNAME .. " route matches your game: every step is in your recipe list and none goes grey early.") return end
   say(#issues .. " " .. LS.PROFNAME .. " steps need a look (send me these lines and I'll fix the route):")
   for _, x in ipairs(issues) do print("  " .. x.text) end
   print("  'not in your recipe list' is normal for recipes you haven't learned yet; the card's Get note says where they come from.")
+end
+function Cmd.welcome() if LS.ShowWelcome then LS.ShowWelcome() end end
+function Cmd.cheapest(arg)
+  local on
+  if arg == "on" then on = true elseif arg == "off" then on = false else on = not LS.DB().cheapest end
+  LS.SetCheapest(on)
+  say(on and "cheapest at your skill: on. The craft card uses the recipe whose skill points cost least at live prices, when it clearly beats the guide's."
+         or "cheapest at your skill: off. The craft card follows the guide.")
+  if LS.OptionsUpdate then LS.OptionsUpdate() end
 end
 function Cmd.craft(arg) LS.CraftCurrent(arg ~= "" and arg or nil) end
 function Cmd.go(arg) LS.GoTrainer(arg:match("^(%a+)")) end

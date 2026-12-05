@@ -9,7 +9,9 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 ## What it does
 
 - **CRAFT NOW card.** The recipe to make at your current skill, how many to make, and its materials. The material counts already subtract what is in your bags and bank.
-- **Real prices only.** With Auctionator installed, costs come from its auction data. An item with no price shows "no price" and is left out of the total. LevelSmith never guesses a price.
+- **Real prices only.** Costs come from Auctionator's auction data and from what vendors you visit actually ask, whichever is cheaper. Materials vendors usually sell (thread, dye, vials, flux) are marked "vendor". An item with no price shows "no price" and is left out of the total. LevelSmith never guesses a price.
+- **Route check.** When you open a profession, LevelSmith checks every step of its route against your game's own recipe list. The ROUTE line says "matches your game", or how many steps differ (click it for the list, or type `/ls check`). Where they differ, the craft card follows your game.
+- **Crafting options.** Every recipe you know that still gives points at your skill, with what a craft costs, what it sells for, and what a skill point costs you. Sort by cheapest points or most profit, and pick one for the step. Turn on "cheapest at your skill" and the craft card uses the recipe whose points cost least at live prices whenever it clearly beats the guide's.
 - **TRAINING card.** The next rank to train, whether you can train it yet (skill and level needed), and the trainer's name and location for your faction. Ranks that come from a book or a quest say so.
 - **Go there.** Sends you to the trainer with TomTom, a map waypoint, or LevelSmith's own on-screen arrow. Auto picks the best one you have.
 - **Shopping list.** Everything the route still needs, minus what you already hold. Materials you will craft yourself along the way are counted as crafted, not as things to buy.
@@ -37,6 +39,9 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | `/ls shop` | Shopping list window (`/ls shop chat` prints it in chat) |
 | `/ls open` | Show the craft-now recipe in your profession window |
 | `/ls options [chat]` | Crafting options: every recipe that still gives points, with cost, profit and the cost of a skill point |
+| `/ls cheapest [on\|off]` | Let the craft card use the recipe whose skill points cost least at live prices |
+| `/ls check` | Check the open profession's route against your game's recipe list |
+| `/ls welcome` | The 30-second tour of the panel again |
 | `/ls craft [n\|all]` | Craft the craft-now recipe without clicking (good for a macro or a controller) |
 | `/ls go [rank]` | Walk to a trainer: journeyman, expert or artisan |
 | `/ls next`, `/ls stop` | Other trainer, cancel navigation |
@@ -56,25 +61,18 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 - Auctionator and TomTom are optional. Without them LevelSmith still works: prices are left out, and directions use the map waypoint or the built-in arrow.
 - Recipe names are matched in English, so other game languages may not work well.
 
-## Early release
+## Accuracy
 
-This is the first public version. Enchanting has had the most testing in the game. The other seven routes are newer, so a step may need fixing. If a step looks wrong, or clicking a recipe does not switch your window, type `/ls debug` and send the lines it prints.
+WoW Forever has its own recipes and changes, so LevelSmith never takes the guide's word over your game's:
+
+- Every route is checked against your game's recipe list when you open the profession (the ROUTE line, or `/ls check`).
+- If your game shows the craft card's recipe grey, the card says so and names the best recipe you know that still gives points.
+- Prices are only ever real ones: Auctionator, or what a vendor asked you.
+
+If a step looks wrong, type `/ls check` (and `/ls debug` if a recipe click doesn't work) and send the lines on the project page. Routes are fixed from those reports.
 
 ## License
 
 All rights reserved. See `LICENSE`.
 
 LevelSmith is a fan-made addon. It is not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc.
-
-## Releasing (maintainers)
-
-Releases are built by GitHub Actions (`.github/workflows/release.yml`, the BigWigs packager):
-
-1. Add the new version's notes to the top of `CHANGELOG.md` (a `## 0.9.5` heading) and commit.
-2. Push to the `release` branch (`git push origin main:release`); the workflow tags the commit with that version. Or push a tag
-   yourself (`git tag 0.9.5 && git push origin 0.9.5`), or publish a release with a new tag on the website.
-3. The workflow uploads `LevelSmith-0.9.5.zip` to CurseForge and to a GitHub release, and adds `LevelSmith-DSForever-0.9.5.zip`
-   (LevelSmith plus LevelSmith_DSForever) to the same release for DS Forever.
-
-One-time setup: the repository secret `CF_API_KEY` (a CurseForge API token), `## X-Curse-Project-ID: <id>` in `LevelSmith.toc`,
-and Settings > Actions > General > Workflow permissions set to read and write.

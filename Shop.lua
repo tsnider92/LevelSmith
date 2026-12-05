@@ -54,7 +54,13 @@ local function ShowTip(row)
     GameTooltip:AddLine("Includes " .. T.Commas(x.raw) .. " to craft " .. T.Commas(x.count) .. " more " .. x.name ..
       " for later steps. Buy those instead if they are cheaper.", 0.8, 0.82, 0.9, true)
   end
-  if row.price then GameTooltip:AddLine("Auction price each: " .. T.Money(row.price), 0.8, 0.82, 0.9, true) end
+  if row.price then
+    GameTooltip:AddLine((row.src == "vendor" and "Vendor price each: " or "Auction price each: ") .. T.Money(row.price), 0.8, 0.82, 0.9, true)
+  end
+  if row.vendor and row.src ~= "vendor" then
+    GameTooltip:AddLine("Usually sold by trade supply vendors, often cheaper than the auction house. Open a vendor that sells it "
+      .. "and LevelSmith uses the price that vendor asks.", 0.6, 0.62, 0.7, true)
+  end
   GameTooltip:Show()
 end
 
@@ -141,10 +147,10 @@ local function Paint()
     local e = (i <= rowsShown) and F.list[F.offset + i] or nil
     if e then
       r:ClearAllPoints(); r:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -(HEAD + (i - 1) * ROWH))
-      r.itemID, r.need, r.have, r.price = e.id, e.need, e.have, e.price
+      r.itemID, r.need, r.have, r.price, r.src, r.vendor = e.id, e.need, e.have, e.price, e.src, e.vendor
       r.gross, r.made, r.extras = e.gross, e.made, e.extras
       r.icon:SetIcon(T.ItemIcon(e.id))
-      r.name:SetText(e.name)
+      r.name:SetText(e.name .. (e.vendor and T.Paint(C.faint, "  vendor") or ""))
       r.qty:SetText("x" .. T.Commas(e.missing))
       r.cost:SetText(e.cost and T.Money(e.cost) or T.Paint(C.faint, "no price"))
       r:Show()
@@ -173,13 +179,16 @@ function LS.ShopUpdate()
   if #list == 0 then
     F.total:SetText(""); F.totalLabel:SetText("ALL SET")
     F.note:SetText("")
-  elseif totals.source then
+  elseif totals.source or totals.vendor then
     F.totalLabel:SetText(totals.unpriced > 0 and "ESTIMATED COST (PRICED ITEMS)" or "ESTIMATED COST")
     F.total:SetText(totals.priced > 0 and T.Money(totals.cost) or T.Paint(C.faint, "no prices yet"))
     if totals.unpriced > 0 then
-      F.note:SetText(totals.unpriced .. (totals.unpriced == 1 and " item has" or " items have") .. " no auction price and " .. (totals.unpriced == 1 and "is" or "are") .. " not in this total. Scan the auction house with Auctionator to fill them in.")
+      F.note:SetText(totals.unpriced .. (totals.unpriced == 1 and " item has" or " items have") .. " no price yet and " .. (totals.unpriced == 1 and "is" or "are") .. " not in this total. "
+        .. (totals.source and "Scan the auction house with Auctionator" or "Install Auctionator and scan the auction house") .. ", or visit a vendor that sells them.")
     else
-      F.note:SetText("Prices come from " .. totals.source .. " (your latest scan).")
+      F.note:SetText("Prices: " .. (totals.source and (totals.source .. " (your latest scan)") or "")
+        .. ((totals.source and totals.vendor) and ", and " or "")
+        .. (totals.vendor and "what vendors you visited asked" or "") .. ". Items marked vendor are usually sold by trade supply vendors.")
     end
   else
     F.totalLabel:SetText("ESTIMATED COST")
@@ -209,5 +218,5 @@ function LS.PrintShop()
     if e.cost then line = line .. "  (" .. T.Money(e.cost) .. ")" end
     print(line)
   end
-  if totals.source and totals.priced > 0 then print("  Total: " .. T.Money(totals.cost) .. (totals.unpriced > 0 and (" for the " .. totals.priced .. " priced items") or "")) end
+  if totals.priced > 0 then print("  Total: " .. T.Money(totals.cost) .. (totals.unpriced > 0 and (" for the " .. totals.priced .. " priced items") or "")) end
 end

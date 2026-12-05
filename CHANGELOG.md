@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Route check you can see: the ROUTE line says "matches your game" once every step has been checked against your game's own recipe list, or how many steps differ (click it for the list). Where they differ, the craft card already follows your game.
+- Vendor prices: open any vendor and LevelSmith remembers what it asks for crafting materials. Thread, dye, vials, flux and the like use the vendor's price when it's cheaper than the auction house, and the shopping list marks them "vendor". Still real prices only.
+- Cheapest at your skill: a switch in Crafting options (or `/ls cheapest`) lets the craft card use the recipe whose skill points cost least at live prices, whenever it beats the guide's recipe by at least a tenth. Orange and yellow recipes only, so leveling stays quick. Your own pick still comes first.
+- A short welcome card the first time the panel opens (`/ls welcome` shows it again).
+
 ## 1.0.0
 
 The first full release, published to CurseForge and GitHub together from now on.

@@ -27,4 +27,5 @@ UI.lua
 Settings.lua
 Shop.lua
 Options.lua
+Welcome.lua
 Main.lua

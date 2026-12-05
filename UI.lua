@@ -303,6 +303,14 @@ local rt = CreateFrame("Frame", nil, f)
 rt:SetWidth(CW)
 rt.label = T.Text(rt, 10, C.faint); rt.label:SetText("ROUTE")
 rt.count = T.Text(rt, 10, C.faint); rt.count:SetJustifyH("RIGHT")
+-- whether the route matches this game (LS.RouteCheck): hover for what it means, click for the list in chat
+rt.check = CreateFrame("Button", nil, rt)
+rt.check:SetHeight(14)
+rt.check.text = T.Text(rt.check, 10, C.faint); rt.check.text:SetWordWrap(false)
+rt.check.text:SetPoint("LEFT", rt.check, "LEFT", 0, 0)
+rt.check:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_RIGHT", "Route check", self.tip) end)
+rt.check:SetScript("OnLeave", function() T.HideTip() end)
+rt.check:SetScript("OnClick", function() if SlashCmdList and SlashCmdList.LEVELSMITH then SlashCmdList.LEVELSMITH("check") end end)
 rt.line = rt:CreateTexture(nil, "BACKGROUND"); rt.line:SetColorTexture(C.line[1], C.line[2], C.line[3], 1); rt.line:SetWidth(1)
 rt.rows = {}
 for i = 1, ROUTEROWS do
@@ -609,6 +617,26 @@ local function LayoutRoute(st, y)
   rt.label:ClearAllPoints(); rt.label:SetPoint("TOPLEFT", rt, "TOPLEFT", 2, 0)
   rt.count:SetText(st.stepNo and ("Step " .. st.stepNo .. " of " .. st.stepTotal) or "")
   rt.count:ClearAllPoints(); rt.count:SetPoint("TOPRIGHT", rt, "TOPRIGHT", -2, 0); rt.count:SetWidth(120)
+  local ck = st.check
+  if ck then
+    local txt, tip
+    if ck.grey > 0 then
+      txt = T.Paint(C.warn, ck.grey .. (ck.grey == 1 and " step differs" or " steps differ"))
+      tip = ck.grey .. " step" .. (ck.grey == 1 and "" or "s") .. " of this route go grey earlier in your game than the guide expects. "
+        .. "The craft card follows your game there. Click for the list (send it in and the route gets fixed)."
+    else
+      txt = T.Paint(C.good, "matches your game")
+      tip = "Every step of this route was checked against your game's own recipe list: none goes grey before it ends."
+        .. (ck.missing > 0 and (" " .. ck.missing .. " recipe" .. (ck.missing == 1 and " isn't" or "s aren't") .. " in your list yet, which is normal before you learn them.") or "")
+        .. " Click for details."
+    end
+    rt.check.text:SetText(txt); rt.check.tip = tip
+    rt.check:ClearAllPoints(); rt.check:SetPoint("TOPLEFT", rt, "TOPLEFT", 52, 1)
+    rt.check:SetWidth(CW - 52 - 124); rt.check.text:SetWidth(CW - 52 - 124); rt.check.text:SetJustifyH("LEFT")
+    rt.check:Show()
+  else
+    rt.check:Hide()
+  end
   local ry = 16
   local first, last
   local D = st.step and (T.DIFF[st.step.difficulty] or T.DIFF.medium) or { T.accent[1], T.accent[2], T.accent[3] }

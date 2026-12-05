@@ -1,0 +1,52 @@
+![LevelSmith](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/00-banner.png)
+
+## Level any crafting profession 1–300 without leaving the game
+
+LevelSmith sits beside your profession window and tells you exactly what to craft next, how many to make, what you still need to buy, and when to train. It checks its route against your own game and only ever uses real prices.
+
+**Professions:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, Tailoring.
+
+![Always know what to craft next](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/01-craft-next.png)
+
+### What you get
+
+- **CRAFT NOW card:** the recipe for your current skill, how many crafts are left, and the materials you still need after your bags and bank. Click the recipe to open it, or craft with `/ls craft`.
+- **Route checked against your game:** WoW Forever has its own recipes. When you open a profession, LevelSmith checks every step against your recipe list, and the ROUTE line says "matches your game" or which steps differ. If your game shows a recipe grey, the card says so and names the best one you know that still gives points.
+- **Training on time:** the TRAINING card lights up when your next rank is ready, names the trainer for your faction, and walks you there (TomTom, map waypoint or built-in arrow).
+- **Crafting options:** every recipe you know that still gives points, with what a craft costs, what it sells for and what each skill point costs you. Pick one for the step, or let LevelSmith use the cheapest at your skill.
+- **Shopping list:** everything left to buy for the route, minus what you own, never double-counting what you craft along the way.
+- **Real prices only:** Auctionator's auction data, plus what vendors you visit actually charge for thread, dye, vials and flux. Items without a price are shown as such, never guessed.
+- **Your layout:** docked or floating, compact view, 70–150% size, adjustable opacity, key bindings for controller play.
+- **AYN Thor / DS Forever:** the companion add-on puts the guide on the bottom screen.
+
+![Compare recipes](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/02-crafting-options.png)
+
+![Know what to buy](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/03-shopping-list.png)
+
+![Compact view](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/04-compact-controller.png)
+
+### Getting started
+
+1. Install LevelSmith (Auctionator and TomTom are optional but recommended).
+2. Open a profession window (K). The guide appears beside it with a 30-second tour.
+3. Follow the CRAFT NOW card. When TRAINING says READY NOW, press Go there.
+
+### FAQ
+
+**Does it work without Auctionator?** Yes. You still get the full route, materials and training. Costs appear for items a vendor has shown you a price for; install Auctionator and scan the auction house for the rest.
+
+**Why does a step say it differs from my game?** WoW Forever changes some recipes. LevelSmith always follows what your game says. Click the ROUTE line (or type `/ls check`) and post the lines in a comment so the route gets fixed for everyone.
+
+**Is it heavy on performance?** No. With no profession window open it does no work at all, and it only redraws when something on screen changes. It was tuned on the AYN Thor handheld.
+
+**Which game languages work?** English is fully supported. Other languages may not match every recipe yet.
+
+**Where do I report a problem?** In the comments here or on [GitHub Issues](https://github.com/tsnider92/LevelSmith/issues). Include the output of `/ls check` or `/ls debug`.
+
+### Commands
+
+`/ls` show or hide · `/ls settings` · `/ls shop` · `/ls options` · `/ls cheapest` · `/ls check` · `/ls craft` · `/ls go` · `/ls help` for everything.
+
+[Changelog](https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md) · [Source and issues](https://github.com/tsnider92/LevelSmith)
+
+*LevelSmith is a fan-made add-on, not affiliated with or endorsed by Blizzard Entertainment. Images show LevelSmith's own windows; prices in them are illustrative.*

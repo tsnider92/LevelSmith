@@ -35,17 +35,80 @@ local function Have(id)
   if C_Item and C_Item.GetItemCount then return C_Item.GetItemCount(id, true) or 0 end
   return (GetItemCount and GetItemCount(id, true)) or 0
 end
--- Real auction data only (Auctionator). We never invent prices.
-local function Price(id)
+-- Real prices only, never invented: Auctionator's auction data, and the price a vendor actually asked you (learned from merchant
+-- windows you open). A material takes the cheaper of the two.
+local function AuctionPrice(id)
   if Auctionator and Auctionator.API and Auctionator.API.v1 then
     local p = Safe(Auctionator.API.v1.GetAuctionPriceByItemID, "LevelSmith", id)
     if type(p) == "number" and p > 0 then return p end
   end
 end
+local function VendorPrice(id)
+  local v = LS.DB().vendor
+  v = v and v[id]
+  if type(v) == "number" and v > 0 then return v end
+end
+function LS.PriceInfo(id)
+  local ah, vp = AuctionPrice(id), VendorPrice(id)
+  if vp and (not ah or vp <= ah) then return vp, "vendor" end
+  if ah then return ah, "auction" end
+end
+local function Price(id) return (LS.PriceInfo(id)) end
 function LS.PriceSource()
   if Auctionator and Auctionator.API and Auctionator.API.v1 then return "Auctionator" end
 end
-LS.ItemName, LS.Have, LS.Price = ItemName, Have, Price
+LS.ItemName, LS.Have, LS.Price, LS.AuctionPrice, LS.VendorPrice = ItemName, Have, Price, AuctionPrice, VendorPrice
+
+-- Materials trade-supply vendors usually sell (thread, dye, vials, flux, spices, rods). This only marks them "vendor" so you know
+-- where to look; their price is the one a vendor really showed you (LS.LearnMerchant), never a number from this list.
+LS.VENDOR_ITEMS = {}
+for _, id in ipairs({ 2320, 2321, 4291, 8343, 14341,                                   -- threads
+  2324, 2325, 2604, 2605, 4340, 4341, 4342, 6260, 6261, 10290,                        -- bleach and dyes
+  4289, 3371, 3372, 8925, 18256, 2880, 3466, 3857, 4399, 4400, 10647, 10648,         -- salt, vials, flux, coal, stocks, ink
+  2678, 2692, 3713, 159, 1179, 30817, 2596,                                           -- cooking
+  6217, 4470, 11291, 17034, 17035, 247786 }) do                                        -- enchanting rods, wood, seeds, motes
+  LS.VENDOR_ITEMS[id] = true
+end
+function LS.IsVendorItem(id) return LS.VENDOR_ITEMS[id] or VendorPrice(id) ~= nil end
+
+-- Remember what the open merchant sells for gold (crafting materials only), per single item. Returns how many prices changed.
+function LS.LearnMerchant()
+  local n = GetMerchantNumItems and Safe(GetMerchantNumItems)
+  if type(n) ~= "number" or n <= 0 then return 0 end
+  local db = LS.DB()
+  db.vendor = db.vendor or {}
+  local changed = 0
+  for i = 1, math.min(n, 200) do
+    local id = GetMerchantItemID and Safe(GetMerchantItemID, i)
+    if type(id) ~= "number" and GetMerchantItemLink then
+      local link = Safe(GetMerchantItemLink, i)
+      id = type(link) == "string" and tonumber(link:match("item:(%d+)")) or nil
+    end
+    local price, qty, extended
+    if C_MerchantFrame and C_MerchantFrame.GetItemInfo then
+      local info = Safe(C_MerchantFrame.GetItemInfo, i)
+      if type(info) == "table" then price, qty, extended = info.price, info.stackCount, info.hasExtendedCost end
+    end
+    if price == nil and GetMerchantItemInfo then
+      local t = { pcall(GetMerchantItemInfo, i) }
+      if t[1] then price, qty, extended = t[4], t[5], t[9] end     -- name, texture, price, stackCount, numAvailable, ..., extendedCost
+    end
+    if type(id) == "number" and type(price) == "number" and price > 0 and not extended then
+      local mat = LS.VENDOR_ITEMS[id]
+      if not mat then
+        local cls
+        if C_Item and C_Item.GetItemInfoInstant then cls = select(7, pcall(C_Item.GetItemInfoInstant, id)) end
+        if cls == nil and GetItemInfoInstant then cls = select(7, pcall(GetItemInfoInstant, id)) end
+        mat = (cls == 7)                                            -- classID 7 = Tradeskill (pcall adds one value in front)
+      end
+      if mat then
+        local each = price / math.max(1, tonumber(qty) or 1)
+        if db.vendor[id] ~= each then db.vendor[id] = each; changed = changed + 1 end
+      end
+    end
+  end
+  return changed
+end
 
 -- Points per craft by colour, the vendor price of an item, and a recipe's colour as a word (crafting options, picks).
 local GAIN = { optimal = 1, medium = 0.6, easy = 0.25 }
@@ -63,6 +126,7 @@ local function DiffWord(ri, D)
 end
 
 -- Rank you hold, from the current skill cap.
+local function T_Money(c) return (LS.T and LS.T.Money) and LS.T.Money(c) or (tostring(math.floor(c)) .. "c") end
 local RANK = { [75] = "Apprentice", [150] = "Journeyman", [225] = "Expert", [300] = "Artisan" }
 
 function LS.ProfInfo() return TS and Safe(TS.GetBaseProfessionInfo) end
@@ -304,6 +368,7 @@ function LS.GetState()
   st.maxSkill = LS.PDB().maxSkill
   st.rank = st.maxSkill and RANK[st.maxSkill] or nil
   st.training = LS.TrainingStatus(skill)
+  st.check = LS.checkResult and LS.checkResult[LS.prof] or nil
 
   local idx
   for i, s in ipairs(LS.route) do if skill < s[2] then idx = i break end end
@@ -330,24 +395,35 @@ function LS.GetState()
     train = s.train, note = s.note, alt = s.alt and s.alt[2],
     formula = s.formulaName or (s.formula and (LS.ITEM[s.formula] or ItemName(s.formula))),
   }
-  -- the player's own choice from Options for this step (see LS.PickOption)
+  -- Another recipe for this step: the player's own pick from Options (LS.PickOption), or with "cheapest at your skill" on, the
+  -- recipe whose skill points cost least at live prices. Only recipes you know that the game shows still giving points.
+  local function UseRecipe(rid, note)
+    if not (TS and Enum and Enum.TradeskillRelativeDifficulty) then return false end
+    local ri = Safe(TS.GetRecipeInfo, rid)
+    local k = type(ri) == "table" and DiffWord(ri, Enum.TradeskillRelativeDifficulty) or nil
+    if not (type(ri) == "table" and ri.learned ~= false and k and k ~= "trivial") then return false end
+    crafts = math.max(1, math.ceil((s[2] - math.max(skill, s[1])) / GAIN[k]))
+    s = { s[1], s[2], rid, crafts, name = ri.name }
+    sid, rinfo, diff, estimated = rid, ri, k, false
+    st.step.spell, st.step.name, st.step.craftsLeft, st.step.difficulty, st.step.estimated = rid, ri.name, crafts, k, false
+    st.step.icon, st.step.makes, st.step.formula, st.step.learned = ri.icon, nil, nil, true
+    st.step.note, st.step.alt = note, nil
+    return true
+  end
+  local guideName = st.step.name
   local pick = pd.pick
   if pick and pick.step ~= idx then pd.pick = nil; pick = nil end
-  if pick and TS and Enum and Enum.TradeskillRelativeDifficulty then
-    local ri = Safe(TS.GetRecipeInfo, pick.rid)
-    local k = type(ri) == "table" and DiffWord(ri, Enum.TradeskillRelativeDifficulty) or nil
-    if type(ri) == "table" and ri.learned ~= false and k and k ~= "trivial" then
-      local guideName = st.step.name
-      crafts = math.max(1, math.ceil((s[2] - math.max(skill, s[1])) / GAIN[k]))
-      s = { s[1], s[2], pick.rid, crafts, name = ri.name }
-      sid, rinfo, diff, estimated = pick.rid, ri, k, false
-      st.step.spell, st.step.name, st.step.craftsLeft, st.step.difficulty, st.step.estimated = pick.rid, ri.name, crafts, k, false
-      st.step.icon, st.step.makes, st.step.formula, st.step.learned = ri.icon, nil, nil, true
+  if pick then
+    if UseRecipe(pick.rid, "Your pick from Options (the guide says " .. tostring(guideName) .. "). Options > Use the guide's recipe to go back.") then
       st.step.picked = true
-      st.step.note = "Your pick from Options (the guide says " .. tostring(guideName) .. "). Options > Use the guide's recipe to go back."
-      st.step.alt = nil
     else
       pd.pick = nil
+    end
+  elseif LS.DB().cheapest then
+    local best, save = LS.CheapestFor(idx, sid, skill)
+    if best and UseRecipe(best, "Cheapest at your skill at live prices: saves about " .. T_Money(save) .. " a skill point over the guide's "
+        .. tostring(guideName) .. ". Turn it off in Options.") then
+      st.step.cheapest = true
     end
   end
   st.step.mats = Mats(s, crafts)
@@ -457,9 +533,10 @@ function LS.ShopList()
       local e = { id = id, name = ItemName(id), need = need, have = have, missing = miss,
                   gross = gross[id], made = made[id], extras = extras[id] }
       if e.extras then table.sort(e.extras, function(a, b) return a.name < b.name end) end
-      local p = Price(id)
+      local p, src = LS.PriceInfo(id)
+      e.vendor = LS.IsVendorItem(id) or nil
       if p then
-        e.price, e.cost = p, p * miss
+        e.price, e.cost, e.src = p, p * miss, src
         totals.cost = totals.cost + e.cost
         totals.priced = totals.priced + 1
       else
@@ -469,6 +546,7 @@ function LS.ShopList()
     end
   end
   table.sort(out, function(a, b) if a.name ~= b.name then return a.name < b.name end return a.id < b.id end)
+  for _, e in ipairs(out) do if e.src == "vendor" then totals.vendor = (totals.vendor or 0) + 1 end end
   return out, skill, totals
 end
 
@@ -538,7 +616,7 @@ function LS.CraftOptions()
         local qn = 1
         if type(sch) == "table" and type(sch.quantityMin) == "number" then qn = (sch.quantityMin + (sch.quantityMax or sch.quantityMin)) / 2 end
         local value, src
-        local ah = outID and Price(outID)
+        local ah = outID and AuctionPrice(outID)
         if ah then value, src = ah * qn, "auction" else
           local v = outID and SellPrice(outID)
           if v then value, src = v * qn, "vendor" end
@@ -563,6 +641,42 @@ function LS.CraftOptions()
     return a.name < b.name
   end)
   return list
+end
+
+-- Cheapest at your skill: the recipe you know whose skill points cost least at live prices, when it beats the guide's own recipe
+-- by at least a tenth (and a copper). Orange and yellow only, so the route stays quick. Worked out at most every 30 seconds per
+-- skill level; with the window closed the last answer for this step stands. Returns the recipe and the saving per point.
+local cheap = {}
+function LS.CheapestFor(idx, guideRid, skill)
+  local pd = LS.PDB()
+  local now = GetTime and GetTime() or 0
+  local key = tostring(LS.prof) .. ":" .. tostring(idx) .. ":" .. tostring(skill)
+  if cheap.key ~= key or now - (cheap.at or 0) >= 30 then
+    local list = LS.CraftOptions()
+    if not list then
+      local a = pd.cheap
+      if a and a.step == idx then return a.rid, a.save end
+      return nil
+    end
+    cheap.key, cheap.at, cheap.rid, cheap.save = key, now, nil, nil
+    local guide, best
+    for _, o in ipairs(list) do
+      if o.id == guideRid then guide = o end
+      if o.perPoint and o.gain >= 0.6 and (not best or o.perPoint < best.perPoint) then best = o end
+    end
+    if guide and guide.perPoint and best and best.id ~= guideRid then
+      local save = guide.perPoint - best.perPoint
+      if save >= 1 and save >= math.abs(guide.perPoint) * 0.1 then cheap.rid, cheap.save = best.id, save end
+    end
+    pd.cheap = cheap.rid and { step = idx, rid = cheap.rid, save = cheap.save } or nil
+  end
+  return cheap.rid, cheap.save
+end
+function LS.SetCheapest(on)
+  LS.DB().cheapest = on and true or nil
+  cheap.key = nil
+  LS.PDB().cheap = nil
+  LS.Refresh()
 end
 
 -- Make one of those the craft card's recipe for the current step (nil = back to the guide's own). The choice holds until the

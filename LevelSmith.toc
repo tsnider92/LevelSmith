@@ -8,6 +8,7 @@
 ## SavedVariables: LevelSmithDB
 ## OptionalDeps: Auctionator, TomTom
 ## X-License: All Rights Reserved
+## X-Curse-Project-ID: 1840282
 
 Route.lua
 Tailoring.lua

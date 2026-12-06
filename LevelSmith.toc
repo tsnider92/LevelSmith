@@ -27,5 +27,6 @@ UI.lua
 Settings.lua
 Shop.lua
 Options.lua
+Farm.lua
 Welcome.lua
 Main.lua

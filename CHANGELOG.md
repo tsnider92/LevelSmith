@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- Where to farm: hover any material on the craft card or in the shopping list to see where to get it. LevelSmith learns where you actually loot each material (zone, area, what dropped it), shows your best spots first, and clicking the material walks you to the best one. Until you've looted it somewhere, you see the usual spots for your faction, labeled as classic-era spots that may differ on WoW Forever.
+- The route check is honest about what your game reports: if the game doesn't say where recipes go grey, the ROUTE line says "recipes found in your game" instead of claiming a full match.
+
 ## 1.1.0
 
 - Route check you can see: the ROUTE line says "matches your game" once every step has been checked against your game's own recipe list, or how many steps differ (click it for the list). Where they differ, the craft card already follows your game.

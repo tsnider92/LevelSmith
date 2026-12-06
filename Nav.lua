@@ -180,7 +180,7 @@ function LS.NavTo(t, rank)
   if not t then say("no trainer data for your faction.") return end
   if nav.target then LS.NavStop() end
   local provider = Choose()
-  local title = "Train " .. (rank or "") .. " " .. (LS.PROFNAME or "") .. ": " .. t.name
+  local title = t.title or ("Train " .. (rank or "") .. " " .. (LS.PROFNAME or "") .. ": " .. t.name)
   local ok = false
   if provider == "tomtom" then
     local good, uid = pcall(TomTom.AddWaypoint, TomTom, t.map, t.x / 100, t.y / 100,

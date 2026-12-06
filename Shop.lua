@@ -57,6 +57,7 @@ local function ShowTip(row)
   if row.price then
     GameTooltip:AddLine((row.src == "vendor" and "Vendor price each: " or "Auction price each: ") .. T.Money(row.price), 0.8, 0.82, 0.9, true)
   end
+  if LS.AddFarmTip and not row.vendor then LS.AddFarmTip(GameTooltip, row.itemID) end
   if row.vendor and row.src ~= "vendor" then
     GameTooltip:AddLine("Usually sold by trade supply vendors, often cheaper than the auction house. Open a vendor that sells it "
       .. "and LevelSmith uses the price that vendor asks.", 0.6, 0.62, 0.7, true)
@@ -80,6 +81,7 @@ for i = 1, VIS do
   r.cost = T.Text(r, 12, C.dim); r.cost:SetJustifyH("RIGHT"); r.cost:SetJustifyV("MIDDLE")
   r.cost:SetPoint("RIGHT", r, "RIGHT", -8, 0); r.cost:SetWidth(96)
   r:SetScript("OnEnter", function(self) self.hl:Show(); ShowTip(self) end)
+  r:SetScript("OnMouseUp", function(self, button) if button == "LeftButton" and self.itemID and LS.GoFarm then LS.GoFarm(self.itemID) end end)
   r:SetScript("OnLeave", function(self) self.hl:Hide(); T.HideTip() end)
   r:Hide()
   F.rows[i] = r

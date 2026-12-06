@@ -70,7 +70,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 
 WoW Forever has its own recipes and changes, so LevelSmith never takes the guide's word over your game's:
 
-- Every route is cross-checked against WoW Forever's own game data (client build 1.60.1): each recipe's skill colours, its exact materials, and vendor prices.
+- Every route is cross-checked against WoW Forever's own game data (client build 1.60.1): each recipe's skill colours, its exact materials, and vendor prices. Thanks to the [SkillUp Forever](https://github.com/cjber/skillup-forever) project, whose published extracts of that data made the check possible (nothing of it is bundled).
 
 - Every route is checked against your game's recipe list when you open the profession (the ROUTE line, or `/ls check`).
 - If your game shows the craft card's recipe grey, the card says so and names the best recipe you know that still gives points.

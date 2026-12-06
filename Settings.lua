@@ -47,6 +47,14 @@ S.lock = T.Check(S, SW - 28, "Lock position (floating layout)", function(v)
   LS.DB().locked = v
 end)
 S.lock:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
+y = y + 22 + 4
+
+-- WoW Forever's Working Overtime Legacy perk: skill-ups come more often, so fewer yellow and green crafts are needed
+S.overtime = T.Check(S, SW - 28, "I have Working Overtime (Legacy perk)", function(v)
+  LS.DB().overtime = v or nil
+  LS.Refresh()
+end)
+S.overtime:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
 y = y + 22 + 12
 
 local NAVS = { "auto", "tomtom", "blizzard", "arrow" }
@@ -106,7 +114,7 @@ y = y + 14 + 12
 S:SetHeight(y)
 
 T.OnAccent(function()
-  S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle(); S.plan:Restyle()
+  S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle(); S.overtime:Restyle(); S.plan:Restyle()
 end)
 
 local function Pct(v) return floor(v * 100 + 0.5) .. "%" end
@@ -115,6 +123,7 @@ function LS.RefreshSettings()
   local db = LS.DB()
   S.mode:Select(db.mode == "float" and 2 or 1)
   S.lock:SetChecked(db.locked and true or false)
+  S.overtime:SetChecked(db.overtime and true or false)
   local nav = db.nav or "auto"
   local idx = 1
   for i, n in ipairs(NAVS) do if n == nav then idx = i end end

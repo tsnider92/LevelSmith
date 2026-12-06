@@ -20,7 +20,7 @@ local route = {
   { 1, 50, 7751, 52, name = "Brilliant Smallfish", m = { {6291,1} },
     formulaName = "Recipe: Brilliant Smallfish (Catherine Leland in Stormwind, Sewa Mistrunner in Thunder Bluff, Lizbeth Cromwell in Undercity or another cooking recipe vendor)",
     alt = { 7752, "Or Slitherskin Mackerel (recipe from Zansoa in Durotar, Martine Tramblay in Tirisfal Glades, Tansy Puddlefizz in Ironforge, Nessa Shadowsong in Teldrassil, Kriggon Talsone in Westfall). Or Roasted Boar Meat, which you know from the start (1 Chunk of Boar Meat each)." },
-    note = "Use whichever fish is cheaper: the recipes level the same." },
+    note = "Use whichever fish is cheaper: the recipes level the same. In WoW Forever the campfire is an item: Cooking teaches Basic Campfire Kit, made from Simple Wood with Flint and Tinder in your bags (trade supplies vendors sell both). Place a kit to cook." },
   { 50, 100, 7753, 53, name = "Longjaw Mud Snapper", m = { {6289,1} },
     train = "Journeyman Cooking (skill 50) from any cooking trainer. Learn it BEFORE crafting past 75: you gain no skill points without it.",
     formulaName = "Recipe: Longjaw Mud Snapper (Tharynn Bouden in Goldshire, Tansy Puddlefizz in Ironforge, Naal Mistrunner in Thunder Bluff, Lizbeth Cromwell in Undercity and others)",

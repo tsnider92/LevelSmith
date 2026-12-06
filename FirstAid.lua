@@ -27,7 +27,7 @@ local route = {
     formulaName = "Manual: Heavy Silk Bandage (Deneb Walker for Alliance, Balai Lok'Wein for Horde). Read it first." },
   { 210, 225, 0, 19, name = "Mageweave Bandage", m = { {4338,1} },
     formulaName = "Manual: Mageweave Bandage (Deneb Walker for Alliance, Balai Lok'Wein for Horde). Read it first.",
-    train = "Artisan First Aid: the Triage quest from Doctor Gustaf VanHowzen in Theramore (Alliance) or Doctor Gregory Victor in Hammerfall (Horde), character level 35, skill 225. Learn it BEFORE crafting past 225. Bring enough cloth to reach 260." },
+    train = "Artisan First Aid: the Triage quest from Doctor Gustaf VanHowzen in Theramore (Alliance) or Doctor Gregory Victor in Hammerfall (Horde), character level 35, skill 225. Learn it BEFORE crafting past 225. Bring enough cloth to reach 260. Triage takes about 10 uninterrupted minutes: turn on health bars (Ctrl+V), use the Triage Bandages from your bar, and hand it in the moment 15 patients are saved." },
   { 225, 240, 0, 26, name = "Mageweave Bandage", m = { {4338,1} } },
   { 240, 260, 0, 30, name = "Heavy Mageweave Bandage", m = { {4338,2} },
     note = "The Triage doctor teaches this recipe: go back to him at 240." },

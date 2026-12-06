@@ -452,6 +452,10 @@ function LS.GetState()
     st.step.alt = best and ("Grey now (no more points). Try " .. best.name .. " (" .. best.word .. (best.can and best.can > 0
       and (", you can make " .. best.can) or "") .. ")") or "Grey now (no more points). Move on to the next step."
   end
+  -- Working Overtime (WoW Forever's Legacy perk): skill-ups come more often on yellow and green recipes, so fewer crafts
+  if LS.DB().overtime and (diff == "medium" or diff == "easy") and not st.step.grey then
+    st.step.note = (st.step.note and (st.step.note .. " ") or "") .. "Working Overtime: you'll likely need fewer crafts than shown here, so buy in smaller batches."
+  end
   if s.also then
     st.step.also = {}
     for _, a in ipairs(s.also) do
@@ -486,9 +490,24 @@ end
 -- two per craft says so with makesN; side recipes (also = {...}) are counted like steps.
 -- A step flagged craftExtra (cloth bolts) is the way you get that item: if later steps use more of it than the
 -- skill-up crafts produce, the shortfall is turned into the raw material to craft it, so the list says what to buy.
+-- The next training bracket's top (75, 150, 225, 300) above a skill: what the shopping list's "to next training" covers.
+function LS.NextBracket(skill)
+  for _, cap in ipairs({ 75, 150, 225 }) do if skill < cap then return cap end end
+  return LS.TOTAL
+end
+-- The shopping list's reach: "rank" = up to the next training bracket, otherwise the whole rest of the route. Players with
+-- the Working Overtime perk need fewer crafts, so the smaller batch is their default.
+function LS.ShopScope()
+  local db = LS.DB()
+  if db.shopScope then return db.shopScope end
+  return db.overtime and "rank" or "all"
+end
+
 function LS.ShopList(forKey, forSkill)
   if not forKey then LS.Detect() end
   local skill = forSkill or LS.ReadSkill() or 1
+  local untilS = (not forKey and LS.ShopScope() == "rank") and LS.NextBracket(skill) or nil
+  if untilS and untilS >= LS.TOTAL then untilS = nil end
   local tot, gross, made, madeByName, maker = {}, {}, {}, {}, {}
   for _, s in ipairs(LS.route) do
     if s.makes and s.craftExtra then maker[s.makes] = s end   -- looked up over the whole route, even past steps
@@ -514,9 +533,12 @@ function LS.ShopList(forKey, forSkill)
     end
   end
   for _, s in ipairs(LS.route) do
-    if skill < s[2] then
-      Tally(s, CraftsLeft(s, skill))
-      for _, a in ipairs(s.also or {}) do Tally(a, AlsoCrafts(s, a, skill)) end
+    if skill < s[2] and (not untilS or s[1] < untilS) then
+      -- a step that runs past the bracket only counts its share up to it
+      local lo = math.max(skill, s[1])
+      local part = (untilS and s[2] > untilS) and ((untilS - lo) / (s[2] - lo)) or 1
+      Tally(s, math.max(1, math.ceil(CraftsLeft(s, skill) * part)))
+      for _, a in ipairs(s.also or {}) do Tally(a, math.max(1, math.ceil(AlsoCrafts(s, a, skill) * part))) end
     end
   end
   for id in pairs(tot) do
@@ -564,6 +586,7 @@ function LS.ShopList(forKey, forSkill)
   end
   table.sort(out, function(a, b) if a.name ~= b.name then return a.name < b.name end return a.id < b.id end)
   for _, e in ipairs(out) do if e.src == "vendor" then totals.vendor = (totals.vendor or 0) + 1 end end
+  totals.untilSkill = untilS or LS.TOTAL
   return out, skill, totals
 end
 

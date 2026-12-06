@@ -14,7 +14,7 @@ LevelSmith sits beside your profession window and tells you exactly what to craf
 - **Route checked against your game:** WoW Forever has its own recipes. When you open a profession, LevelSmith checks every step against your recipe list, and the ROUTE line says "matches your game" or which steps differ. If your game shows a recipe grey, the card says so and names the best one you know that still gives points.
 - **Training on time:** the TRAINING card lights up when your next rank is ready, names the trainer for your faction, and walks you there (TomTom, map waypoint or built-in arrow).
 - **Crafting options:** every recipe you know that still gives points, with what a craft costs, what it sells for and what each skill point costs you. Pick one for the step, or let LevelSmith use the cheapest at your skill.
-- **Shopping list:** everything left to buy for the route, minus what you own, never double-counting what you craft along the way.
+- **Shopping list:** everything left to buy, to your next training or to 300, minus what you own, never double-counting what you craft along the way.
 - **Profession planner:** see what leveling each profession to 300 would cost you at today's prices, cheapest first, before you spend a copper.
 - **Craft in one press:** with the materials in your bags, the panel's first button crafts the whole step.
 - **Send to Auctionator:** one click turns the shopping list into an Auctionator shopping list with the amounts, ready to buy.
@@ -22,6 +22,14 @@ LevelSmith sits beside your profession window and tells you exactly what to craf
 - **Real prices only:** Auctionator's auction data, plus WoW Forever's own vendor prices for thread, dye, vials and flux. Items without a price are shown as such, never guessed.
 - **Your layout:** docked or floating, compact view, 70–150% size, adjustable opacity, key bindings for controller play.
 - **AYN Thor / DS Forever:** the companion add-on puts the guide on the bottom screen.
+
+### Why an in-game guide beats a website
+
+- **It knows where you are.** Your skill, your bags and your bank: the counts and the shopping list update as you craft, so you never scroll a page to find your step.
+- **It checks itself.** Every route is checked against WoW Forever's own game data, and against your recipe list in game. If a recipe turns grey early, the card tells you and names what to make instead.
+- **Real prices from your realm.** Auctionator's prices and Forever's vendor prices, so the cheapest route is the cheapest for you today.
+- **It does the chores.** Shopping lists to your next training or to 300, one click to Auctionator, one press to craft the step, waypoints to trainers and to where you farm.
+- **Forever's quirks built in:** Working Overtime, Mooncloth, the Loom, campfire kits, Triage and more, right on the step where they matter.
 
 ![Compare recipes](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/02-crafting-options.png)
 

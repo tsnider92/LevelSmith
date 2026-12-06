@@ -46,7 +46,7 @@ local route = {
     train = "Artisan Alchemy (level 35, skill 200, 5 gold). Learn it BEFORE crafting past 225. Shurome in Felwood trains from skill 200; the other Artisan trainers want 225.",
     formulaName = "Recipe: Philosopher's Stone, 80 gold (Alchemist Pestlezugg, Gadgetzan)",
     also = { { name = "Philosopher's Stone", crafts = 1, m = { {3575,4}, {9262,1}, {8831,4}, {4625,4} } } },
-    note = "Keep the Philosopher's Stone: every transmute needs it. Pestlezugg also sells Transmute: Arcanite (5 gold), worth buying now.",
+    note = "Keep the Philosopher's Stone: every transmute needs it. Pestlezugg also sells Transmute: Arcanite (5 gold), worth buying now: from 275 it turns Thorium and Arcane Crystal into Arcanite Bars, which usually sell for more than their materials (47-hour cooldown).",
     alt = { 0, "Instead of potions to 240: Transmute Iron to Gold or Mithril to Truesilver (recipes from Pestlezugg, 1 hour shared cooldown, about 14 hours of play). Make whichever sells for more." } },
   { 235, 250, 0, 15, name = "Elixir of Greater Intellect", m = { {8839,1}, {3358,1}, {8925,1} },
     note = "Artisan trainers only: Expert trainers do not teach it. Crystal Vials come from an alchemy supplies vendor." },

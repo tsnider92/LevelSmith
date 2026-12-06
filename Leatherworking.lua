@@ -17,7 +17,7 @@ for id, name in pairs({
 
 local route = {
   { 1, 30, 0, 35, name = "Light Leather", makes = 2318, m = { {2934,3} },
-    note = "Made from Ruined Leather Scraps. Buy Salt and Coarse Thread from the leatherworking supply vendor near your trainer. There is none near the Elwynn Forest or Tirisfal Glades trainers: use Tharynn Bouden in Goldshire or Abigail Shiel in Brill." },
+    note = "Made from Ruined Leather Scraps. Buy Salt and Coarse Thread from the leatherworking supply vendor near your trainer. There is none near the Elwynn Forest or Tirisfal Glades trainers: use Tharynn Bouden in Goldshire or Abigail Shiel in Brill. There's no Leatherworking trainer in Durotar or Dun Morogh: learn it in a capital city." },
   { 30, 40, 0, 10, name = "Cured Light Hide", makes = 4231, m = { {783,1}, {4289,1} },
     alt = { 0, "Or 14 Light Armor Kit from 14 Light Leather." },
     note = "Keep the hides for the 70-80 step." },

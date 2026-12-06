@@ -20,9 +20,9 @@ LS.ITEM = {
 
 LS.route = {
   { 1, 2, 7421, 1, name = "Runed Copper Rod", m = { {6217,1}, {247786,1} },
-    note = "Buy the Copper Rod and Mote of Magic from the Enchanting Supplies vendor in a capital city." },
+    note = "Buy the Copper Rod and Mote of Magic from the Enchanting Supplies vendor in a capital city. In the starting zones only the Zephras Isle and Tirisfal Glades trainers sell Mote of Magic." },
   { 2, 21, 7418, 19, m = { {247786,1} },
-    note = "Disenchant spare green gear first: it also gives skill points up to about 60." },
+    note = "Disenchant spare green gear first: it also gives skill points up to about 60. In WoW Forever, Disenchant is in the Enchanting box of your Professions window, not in the spellbook." },
   { 21, 70, 7420, 49, m = { {10940,1} },
     alt = { 7428, "Bracer - Minor Deflect uses Lesser Magic Essence. Buy whichever is cheaper." } },
   { 70, 85, 7420, 21, m = { {10940,1} },

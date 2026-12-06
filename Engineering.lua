@@ -19,7 +19,7 @@ for id, name in pairs({
 
 local route = {
   { 1, 35, 3918, 56, name = "Rough Blasting Powder", makes = 4357, m = { {2835,1} },
-    note = "Keep all of it: the Rough Copper Bombs at 56 use 56." },
+    note = "Keep all of it: the Rough Copper Bombs at 56 use 56. Gnomes don't get the old +15 Engineering bonus in WoW Forever." },
   { 35, 55, 3922, 28, name = "Handful of Copper Bolts", makes = 4359, m = { {2840,1} },
     note = "Keep all 28: the bombs use them." },
   { 55, 56, 7430, 1, name = "Arclight Spanner", m = { {2840,6} },

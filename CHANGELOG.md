@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- Shopping list by bracket: a new switch shows what you need up to your next training (75, 150, 225) or everything to 300. Smaller batches mean less waste when skill-ups come early; Send to Auctionator and Print to chat follow your choice.
+- Working Overtime: tick "I have Working Overtime (Legacy perk)" in Settings. Yellow and green steps then remind you that you'll likely need fewer crafts, and the shopping list starts at your next training so you buy in smaller batches.
+- More WoW Forever know-how on the card: Mooncloth as Tailoring's money-maker (Qia, Moonwell, 4-day cooldown), the Loom the Cenarion Circle patterns need, Cooking's Basic Campfire Kit, Disenchant living in the Professions window, Mote of Magic in the starting zones, no Leatherworking trainer in Durotar or Dun Morogh, no Gnome Engineering bonus, Triage tips, and Transmute: Arcanite's value and cooldown.
+
 ## 1.4.0
 
 Every route checked against WoW Forever's own game data (client build 1.60.1): each recipe's orange, yellow, green and grey skill, its exact materials, and what vendors charge.

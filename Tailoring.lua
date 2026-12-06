@@ -45,18 +45,19 @@ local route = {
   { 215, 225, 0, 17, name = "Red Mageweave Bag", m = { {4339,5}, {2604,2}, {8343,2} },
     alt = { 0, "Skip the bags: make 10 Runecloth Belts (30 Runecloth bolts + 10 Rune Thread) instead." },
     note = "Stays yellow the whole way." },
-  { 225, 240, 0, 24, name = "Runecloth Belt", m = { {14048,3}, {14341,1} } },
+  { 225, 240, 0, 24, name = "Runecloth Belt", m = { {14048,3}, {14341,1} },
+    note = "Money-maker: at 230 learn Mooncloth from Qia in Everlook, Winterspring (bind on pickup). It's made at a Moonwell and has a 4-day cooldown, so start it early and keep it running." },
   { 240, 250, 0, 11, name = "Runecloth Gloves", m = { {14048,4}, {8170,4}, {14341,1} },
     formulaName = "Pattern: Runecloth Gloves (Qia in Everlook, Winterspring, bind on pickup)",
     alt = { 0, "Or 11 Brightcloth Cloak (44 Runecloth bolts, 22 Gold Bar, 11 Rune Thread) if you have that pattern." } },
   { 250, 280, 0, 39, name = "Runecloth Cuffs", m = { {14048,5}, {14227,1}, {14341,1} },
     formulaName = "Pattern: Runecloth Cuffs (quest Threading a Solution from Kal'tinzan, or Pexmit, both Mount Hyjal, bind on pickup)",
     alt = { 0, "No Cuffs pattern? Buy Pattern: Runecloth Shoulders: 19 Runecloth Gloves to 260, then 21 Runecloth Shoulders to 280. It costs more." },
-    note = "Needs 1 Ironweb Spider Silk per craft. The pattern source is unconfirmed in the guide." },
+    note = "Needs 1 Ironweb Spider Silk per craft." },
   { 280, 300, 0, 49, name = "Runecloth Shoulders", m = { {14048,7}, {8170,4}, {14227,2}, {14341,1} },
     formulaName = "Pattern: Runecloth Shoulders (world drop or auction house)",
     alt = { 0, "Or 58 Wizardweave Turban: 348 Runecloth bolts, 232 Dream Dust, 58 Star Ruby, 58 Rune Thread (rare pattern)." },
-    note = "Needs 2 Ironweb Spider Silk per craft." },
+    note = "Needs 2 Ironweb Spider Silk per craft. The Cenarion Circle patterns from Mishta in Silithus (Friendly, then Honored) also reach 300, but they need a Loom, and only a 300 tailor can place one." },
 }
 
 local training = {

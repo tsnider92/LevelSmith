@@ -705,10 +705,17 @@ function LS.RouteCheck()
     local label = s.name or (type(ri) == "table" and ri.name) or ("recipe " .. tostring(rid))
     if not (type(ri) == "table") then
       out[#out + 1] = { i = i, kind = "missing", text = ("step %d (%d-%d) %s: not in your recipe list"):format(i, s[1], s[2], label) }
-    elseif type(ri.maxTrivialLevel) == "number" and ri.maxTrivialLevel > 0 and s[2] > ri.maxTrivialLevel then
-      out[#out + 1] = { i = i, kind = "grey", text = ("step %d (%d-%d) %s: grey at %d in your game"):format(i, s[1], s[2], label, ri.maxTrivialLevel) }
+    else
+      local g = ri.maxTrivialLevel
+      if type(g) == "number" and g > 0 then
+        out.greyKnown = (out.greyKnown or 0) + 1
+        if s[2] > g then
+          out[#out + 1] = { i = i, kind = "grey", text = ("step %d (%d-%d) %s: grey at %d in your game"):format(i, s[1], s[2], label, g) }
+        end
+      end
     end
   end
+  out.greyKnown = out.greyKnown or 0          -- steps whose grey level the game reported (0 = the game doesn't say, so grey can't be checked)
   return out
 end
 

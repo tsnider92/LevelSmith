@@ -624,6 +624,11 @@ local function LayoutRoute(st, y)
       txt = T.Paint(C.warn, ck.grey .. (ck.grey == 1 and " step differs" or " steps differ"))
       tip = ck.grey .. " step" .. (ck.grey == 1 and "" or "s") .. " of this route go grey earlier in your game than the guide expects. "
         .. "The craft card follows your game there. Click for the list (send it in and the route gets fixed)."
+    elseif (ck.greyKnown or 0) == 0 then
+      txt = T.Paint(C.dim, "recipes found in your game")
+      tip = "Every recipe this route uses is in your game's recipe list. Your game doesn't say where recipes go grey, so that part "
+        .. "can't be checked ahead: the craft card warns you the moment a recipe actually turns grey, and names what to make instead."
+        .. " Click for details."
     else
       txt = T.Paint(C.good, "matches your game")
       tip = "Every step of this route was checked against your game's own recipe list: none goes grey before it ends."

@@ -37,7 +37,7 @@ end
 -- wrong for this game there); missing = steps whose recipe isn't in the window's list (often just not learned yet).
 LS.checkResult = {}
 function LS.NoteCheck(issues)
-  local r = { grey = 0, missing = 0, steps = #LS.route }
+  local r = { grey = 0, missing = 0, steps = #LS.route, greyKnown = issues.greyKnown or 0 }
   for _, x in ipairs(issues) do
     if x.kind == "grey" then r.grey = r.grey + 1 elseif x.kind == "missing" then r.missing = r.missing + 1 end
   end
@@ -271,7 +271,15 @@ function Cmd.check()
   local issues = LS.RouteCheck()
   if not issues then say("open your " .. tostring(LS.PROFNAME) .. " window first, then type /ls check.") return end
   LS.NoteCheck(issues); LS.Refresh()
-  if #issues == 0 then say("the " .. LS.PROFNAME .. " route matches your game: every step is in your recipe list and none goes grey early.") return end
+  local gk = issues.greyKnown or 0
+  if #issues == 0 then
+    if gk == 0 then
+      say("every " .. LS.PROFNAME .. " route step is in your recipe list. Your game doesn't say where recipes go grey, so that part can't be checked here: the craft card still warns you the moment a recipe actually turns grey.")
+    else
+      say("the " .. LS.PROFNAME .. " route matches your game: every step is in your recipe list and none goes grey early (" .. gk .. " of " .. #LS.route .. " steps had a grey level to check).")
+    end
+    return
+  end
   say(#issues .. " " .. LS.PROFNAME .. " steps need a look (send me these lines and I'll fix the route):")
   for _, x in ipairs(issues) do print("  " .. x.text) end
   print("  'not in your recipe list' is normal for recipes you haven't learned yet; the card's Get note says where they come from.")

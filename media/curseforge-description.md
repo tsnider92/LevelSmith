@@ -15,6 +15,8 @@ LevelSmith sits beside your profession window and tells you exactly what to craf
 - **Training on time:** the TRAINING card lights up when your next rank is ready, names the trainer for your faction, and walks you there (TomTom, map waypoint or built-in arrow).
 - **Crafting options:** every recipe you know that still gives points, with what a craft costs, what it sells for and what each skill point costs you. Pick one for the step, or let LevelSmith use the cheapest at your skill.
 - **Shopping list:** everything left to buy for the route, minus what you own, never double-counting what you craft along the way.
+- **Send to Auctionator:** one click turns the shopping list into an Auctionator shopping list with the amounts, ready to buy.
+- **Where to farm:** hover any material to see where to get it. LevelSmith learns where you actually loot each one and walks you back there; before that, it shows the usual spots for your faction.
 - **Real prices only:** Auctionator's auction data, plus what vendors you visit actually charge for thread, dye, vials and flux. Items without a price are shown as such, never guessed.
 - **Your layout:** docked or floating, compact view, 70–150% size, adjustable opacity, key bindings for controller play.
 - **AYN Thor / DS Forever:** the companion add-on puts the guide on the bottom screen.

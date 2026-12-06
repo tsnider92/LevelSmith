@@ -101,11 +101,16 @@ F.rule2 = T.Hairline(F)
 F.totalLabel = T.Text(F, 10, C.faint); F.totalLabel:SetText("ESTIMATED COST")
 F.total = T.Text(F, 16, C.gold); F.total:SetJustifyH("RIGHT")
 F.note = T.Text(F, 10, C.faint); F.note:SetWidth(SW - 32)
-F.print = T.Button(F, 120, 24, "Print to chat")
+F.print = T.Button(F, 100, 24, "Print to chat")
 T.OnClick(F.print, function() LS.PrintShop() end)
-F.done = T.Button(F, 90, 24, "Close", "primary")
+F.auc = T.Button(F, 150, 24, "Send to Auctionator", "primary")
+F.auc.tipTitle = "Send to Auctionator"
+F.auc.tipText = "Makes an Auctionator shopping list of everything here you'd buy at auction, with the amounts. "
+  .. "Open the auction house and pick the list in Auctionator's Shopping tab. Items a vendor sells cheaper are left out."
+T.OnClick(F.auc, function() LS.SendToAuctionator() end)
+F.done = T.Button(F, 90, 24, "Close")
 T.OnClick(F.done, function() F:Hide() end)
-T.OnAccent(function() F.done:Restyle() end)
+T.OnAccent(function() F.auc:Restyle() end)
 
 local function Layout()
   local n = #F.list
@@ -121,6 +126,7 @@ local function Layout()
   local noteH = (F.note:GetText() ~= "") and F.note:GetStringHeight() or 0
   local by = fy + 36 + noteH + (noteH > 0 and 10 or 2)
   F.print:ClearAllPoints(); F.print:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -by)
+  F.auc:ClearAllPoints(); F.auc:SetPoint("LEFT", F.print, "RIGHT", 8, 0)
   F.done:ClearAllPoints(); F.done:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -by)
   F:SetHeight(by + 24 + 16)
   F.empty:ClearAllPoints(); F.empty:SetPoint("TOP", F, "TOP", 0, -(HEAD + 28))
@@ -178,6 +184,8 @@ function LS.ShopUpdate()
   local list, skill, totals = LS.ShopList()
   F.list = list
   F.sub:SetText((LS.PROFNAME or "") .. "   ·   skill " .. floor(skill) .. " to " .. LS.TOTAL .. "   ·   minus bags and bank")
+  local api = Auctionator and Auctionator.API and Auctionator.API.v1
+  F.auc:SetOff(not (api and api.CreateShoppingList) or #list == 0)
   if #list == 0 then
     F.total:SetText(""); F.totalLabel:SetText("ALL SET")
     F.note:SetText("")
@@ -198,6 +206,43 @@ function LS.ShopUpdate()
     F.note:SetText("Install Auctionator and scan the auction house to see real prices here. LevelSmith never guesses prices.")
   end
   Paint()
+end
+
+-- Send to Auctionator: one shopping list ("LevelSmith <profession>") with an exact search and the amount for every item you'd buy
+-- at auction. Uses Auctionator's own add-on API (Auctionator.API.v1); anything it doesn't accept is reported, never guessed around.
+local function AucAPI() return Auctionator and Auctionator.API and Auctionator.API.v1 end
+function LS.AuctionatorListName() return "LevelSmith " .. tostring(LS.PROFNAME or "") end
+function LS.SendToAuctionator()
+  local api = AucAPI()
+  if not (api and api.CreateShoppingList) then
+    LS.Say("install Auctionator to send this list to the auction house.") return false
+  end
+  local list = LS.ShopList()
+  local terms, vendor = {}, 0
+  for _, e in ipairs(list) do
+    if e.src == "vendor" then vendor = vendor + 1
+    elseif e.missing > 0 then
+      local str
+      if api.ConvertToSearchString then
+        local ok, r = pcall(api.ConvertToSearchString, "LevelSmith", { searchString = e.name, isExact = true, quantity = e.missing })
+        if ok and type(r) == "string" and r ~= "" then str = r end
+      end
+      terms[#terms + 1] = str or ('"' .. e.name .. '"')
+    end
+  end
+  if #terms == 0 then
+    LS.Say(vendor > 0 and "nothing to buy at auction: the rest is cheaper from vendors." or "nothing to buy: you own everything for this route.")
+    return false
+  end
+  local name = LS.AuctionatorListName()
+  local ok, err = pcall(api.CreateShoppingList, "LevelSmith", name, terms)
+  if not ok then
+    LS.Say("Auctionator didn't take the list (" .. tostring(err):match("^[^\n]*") .. "). Print to chat still works.")
+    return false
+  end
+  LS.Say("sent " .. #terms .. " items to Auctionator as the shopping list \"" .. name .. "\". At the auction house, open Auctionator's Shopping tab and pick it."
+    .. (vendor > 0 and (" " .. vendor .. " vendor items left out: buy those from a trade supply vendor.") or ""))
+  return true
 end
 
 function LS.ToggleShop()

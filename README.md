@@ -15,6 +15,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 - **TRAINING card.** The next rank to train, whether you can train it yet (skill and level needed), and the trainer's name and location for your faction. Ranks that come from a book or a quest say so.
 - **Go there.** Sends you to the trainer with TomTom, a map waypoint, or LevelSmith's own on-screen arrow. Auto picks the best one you have.
 - **Where to farm.** Hover a material on the card or in the shopping list to see where to get it: the places you've actually looted it first (click to walk there), then the usual spots for your faction, labeled as classic-era spots that may differ on WoW Forever.
+- **Send to Auctionator.** One button turns the shopping list into an Auctionator shopping list with the amounts, ready to buy at the auction house.
 - **Shopping list.** Everything the route still needs, minus what you already hold. Materials you will craft yourself along the way are counted as crafted, not as things to buy.
 - **Click a recipe to show it.** Click the recipe on the card, or any step in the route list, and your profession window switches to it.
 - **Your layout.** Dock it beside the profession window or let it float, resize it from 70% to 150%, set the background opacity, or switch to the compact view (right-click the panel).
@@ -37,7 +38,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | --- | --- |
 | `/ls` | Show or hide the panel |
 | `/ls settings` | Layout, navigation, size and opacity |
-| `/ls shop` | Shopping list window (`/ls shop chat` prints it in chat) |
+| `/ls shop` | Shopping list window (`/ls shop chat` prints it in chat, `/ls shop auc` sends it to Auctionator) |
 | `/ls open` | Show the craft-now recipe in your profession window |
 | `/ls options [chat]` | Crafting options: every recipe that still gives points, with cost, profit and the cost of a skill point |
 | `/ls cheapest [on\|off]` | Let the craft card use the recipe whose skill points cost least at live prices |

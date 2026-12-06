@@ -227,7 +227,7 @@ local HELP = {
   "|cff9fb4ffLevelSmith|r commands:",
   "  /ls                  show or hide the panel",
   "  /ls settings         layout, navigation, size and opacity",
-  "  /ls shop             shopping list window (/ls shop chat prints it)",
+  "  /ls shop             shopping list window (/ls shop chat prints it, /ls shop auc sends it to Auctionator)",
   "  /ls open             show the craft-now recipe in your profession window",
   "  /ls craft [n|all]    craft the craft-now recipe (no clicking: good for a macro or a controller)",
   "  /ls check            check this profession's route against your game's own recipe list",
@@ -298,7 +298,9 @@ function Cmd.go(arg) LS.GoTrainer(arg:match("^(%a+)")) end
 function Cmd.stop() LS.NavStop() end
 function Cmd.compact() local db = LS.DB(); db.compact = not db.compact; LS.Refresh() end
 function Cmd.shop(arg)
-  if arg == "chat" then LS.PrintShop() else LS.ToggleShop() end
+  if arg == "chat" then LS.PrintShop()
+  elseif arg == "auc" or arg == "auctionator" then LS.SendToAuctionator()
+  else LS.ToggleShop() end
 end
 function Cmd.lock()
   local db = LS.DB(); db.locked = not db.locked

@@ -1,6 +1,7 @@
 -- Where to get materials. Two sources, always labeled apart:
---   * Learned: where YOU actually looted each route material in your game (zone, area, what dropped it, and where you stood),
---     recorded from loot windows. Real for your realm; it takes over as soon as you have looted a material somewhere.
+--   * Learned: where YOU actually farmed each material in your game (zone, area, what dropped it, and where you stood), from loot
+--     windows. Only the real farming source counts (mobs for cloth and leather, nodes for herbs and ore, fishing for fish), and
+--     a spot is only recommended after several loots there: chests, strongboxes and one lucky drop never are.
 --   * Usual spots: a built-in list of the classic-era places to farm each material. WoW Forever changes some content, so these
 --     are labeled "usual spots" and may differ in places.
 -- Shown on the craft card's material tooltips and in the shopping list; click a material to go to your best learned spot.
@@ -41,7 +42,7 @@ LS.FARM = {
   [4304]  = { how = "Skinning beasts, levels 40-50.", S("The Hinterlands", "owlbeasts, wolves and silvermane stalkers"), S("Feralas", "yetis and hippogryphs"),
               S("Stranglethorn Vale (south)", "gorillas and basilisks"), S("Tanaris", "hyenas and basilisks") },
   [8170]  = { how = "Skinning beasts, levels 50-60.", S("Un'Goro Crater", "devilsaurs, raptors and gorillas"), S("Winterspring", "yetis and chimaeras"),
-              S("Burning Steppes", "dogs and black dragonkin"), S("Eastern Plaguelands", "bats and plague hounds") },
+              S("Felwood", "Angerclaw bears and Felpaw wolves"), S("Eastern Plaguelands", "bats and plague hounds") },
   -- herbs: herbalism
   [2447]  = { how = "Herbalism, skill 1. Starting zones.", S("Elwynn Forest / Dun Morogh / Teldrassil", "all over", A), S("Durotar / Mulgore / Tirisfal Glades", "all over", H) },
   [765]   = { how = "Herbalism, skill 1. Starting zones.", S("Elwynn Forest / Teldrassil", "near trees", A), S("Durotar / Mulgore / Tirisfal Glades", "near trees", H) },
@@ -57,21 +58,21 @@ LS.FARM = {
   [8838]  = { how = "Herbalism, skill 230.", S("Feralas"), S("The Hinterlands"), S("Un'Goro Crater"), S("Felwood") },
   [8839]  = { how = "Herbalism, skill 235. Swamps.", S("Swamp of Sorrows"), S("Un'Goro Crater") },
   -- ore and stone: mining, then smelt the ore into bars
-  [2835]  = { how = "Mining copper veins.", S("Elwynn / Westfall / Loch Modan", "copper veins", A), S("Durotar / The Barrens / Silverpine", "copper veins", H) },
-  [2840]  = { how = "Smelt Copper Ore (mining skill 1).", S("Elwynn / Westfall / Loch Modan", "copper veins", A), S("Durotar / The Barrens / Silverpine", "copper veins", H) },
-  [2836]  = { how = "Mining tin veins.", S("Redridge Mountains"), S("Wetlands"), S("Hillsbrad Foothills"), S("Stonetalon Mountains") },
-  [2841]  = { how = "Smelt 1 Copper Bar + 1 Tin Bar (mining skill 65): mine tin veins.", S("Redridge Mountains"), S("Wetlands"), S("Hillsbrad Foothills"), S("Ashenvale") },
-  [2842]  = { how = "Smelt Silver Ore: silver veins are rare spawns near tin.", S("Redridge Mountains"), S("Hillsbrad Foothills"), S("Stonetalon Mountains"), S("Ashenvale") },
-  [2838]  = { how = "Mining iron deposits.", S("Arathi Highlands"), S("Desolace"), S("Stranglethorn Vale"), S("Thousand Needles") },
-  [3575]  = { how = "Smelt Iron Ore (mining skill 125): iron deposits.", S("Arathi Highlands"), S("Desolace"), S("Stranglethorn Vale"), S("Alterac Mountains") },
-  [3859]  = { how = "Smelt 1 Iron Bar + 1 Coal (mining skill 165). Coal is sold by vendors.", S("Arathi Highlands", "iron"), S("Desolace", "iron") },
-  [7912]  = { how = "Mining mithril deposits.", S("Badlands"), S("Searing Gorge"), S("The Hinterlands"), S("Tanaris") },
-  [3860]  = { how = "Smelt Mithril Ore (mining skill 175): mithril deposits.", S("Badlands"), S("Searing Gorge"), S("The Hinterlands"), S("Felwood") },
-  [12365] = { how = "Mining thorium veins.", S("Un'Goro Crater"), S("Burning Steppes"), S("Winterspring"), S("Eastern Plaguelands") },
-  [12359] = { how = "Smelt Thorium Ore (mining skill 250): thorium veins.", S("Un'Goro Crater"), S("Burning Steppes"), S("Winterspring"), S("Silithus") },
+  [2835]  = { how = "Mining copper veins (mining skill 1).", S("Elwynn / Westfall / Loch Modan", "copper veins", A), S("Durotar / The Barrens / Silverpine", "copper veins", H) },
+  [2840]  = { how = "Smelt Copper Ore at a forge (mining skill 1): copper veins.", S("Elwynn / Westfall / Loch Modan", "copper veins", A), S("Durotar / The Barrens / Silverpine", "copper veins", H) },
+  [2836]  = { how = "Mining tin veins (mining skill 65).", S("Redridge Mountains"), S("Wetlands"), S("Hillsbrad Foothills"), S("Stonetalon Mountains") },
+  [2841]  = { how = "Smelt 1 Copper Bar + 1 Tin Bar at a forge (mining skill 65): mine copper and tin veins.", S("Redridge Mountains"), S("Wetlands"), S("Hillsbrad Foothills"), S("Ashenvale") },
+  [2842]  = { how = "Smelt Silver Ore at a forge (mining skill 75): silver veins are rare spawns among tin.", S("Redridge Mountains"), S("Hillsbrad Foothills"), S("Stonetalon Mountains"), S("Ashenvale") },
+  [2838]  = { how = "Mining iron deposits (mining skill 125).", S("Arathi Highlands"), S("Desolace"), S("Stranglethorn Vale"), S("Thousand Needles") },
+  [3575]  = { how = "Smelt Iron Ore at a forge (mining skill 125): iron deposits.", S("Arathi Highlands"), S("Desolace"), S("Stranglethorn Vale"), S("Alterac Mountains") },
+  [3859]  = { how = "Smelt 1 Iron Bar + 1 Coal at a forge (mining skill 165).", S("Arathi Highlands", "iron"), S("Desolace", "iron") },
+  [7912]  = { how = "Mining mithril deposits (mining skill 175).", S("Badlands"), S("Searing Gorge"), S("The Hinterlands"), S("Tanaris") },
+  [3860]  = { how = "Smelt Mithril Ore at a forge (mining skill 175): mithril deposits.", S("Badlands"), S("Searing Gorge"), S("The Hinterlands"), S("Felwood") },
+  [12365] = { how = "Mining small thorium veins (mining skill 245).", S("Un'Goro Crater"), S("Burning Steppes"), S("Winterspring"), S("Eastern Plaguelands") },
+  [12359] = { how = "Smelt Thorium Ore at a forge (mining skill 250): mine small thorium veins (skill 245).", S("Un'Goro Crater"), S("Burning Steppes"), S("Winterspring"), S("Silithus") },
   -- gems: a bonus from mining
   [1206]  = { how = "A bonus while mining tin veins.", S("Redridge Mountains"), S("Wetlands"), S("Hillsbrad Foothills") },
-  [1210]  = { how = "A bonus while mining tin veins; humanoids around level 20-30 drop them too.", S("Wetlands"), S("Hillsbrad Foothills"), S("Ashenvale") },
+  [1210]  = { how = "A bonus while mining copper and tin veins; humanoids around level 15-30 drop them too.", S("Wetlands"), S("Hillsbrad Foothills"), S("Ashenvale") },
   [3864]  = { how = "A bonus while mining iron and mithril.", S("Arathi Highlands"), S("Badlands"), S("Desolace") },
   [7909]  = { how = "A bonus while mining mithril and truesilver.", S("Badlands"), S("The Hinterlands"), S("Searing Gorge") },
   [7910]  = { how = "A bonus while mining mithril and truesilver.", S("Badlands"), S("Searing Gorge"), S("Felwood") },
@@ -93,7 +94,7 @@ LS.FARM = {
   [14343] = { how = "Disenchant blue items of item level 46-50, or buy them." },
   [14344] = { how = "Disenchant blue items of item level 51 and up, or buy them." },
   -- cooking and alchemy fish
-  [6289]  = { how = "Fishing in starting-area waters (fishing skill 1+).", S("Elwynn / Westfall / Loch Modan", "lakes and rivers", A), S("Durotar / The Barrens / Tirisfal", "lakes and rivers", H) },
+  [6289]  = { how = "Fishing in inland lakes and rivers of level 10-20 zones.", S("Loch Modan / Westfall", "lakes and rivers", A), S("The Barrens / Silverpine Forest", "lakes and rivers", H) },
   [6291]  = { how = "Fishing in starting-area waters (fishing skill 1+).", S("Elwynn / Westfall", "lakes and coast", A), S("Durotar coast / Tirisfal", "coast and lakes", H) },
   [6308]  = { how = "Fishing in inland waters of level 20-35 zones.", S("Wetlands"), S("Hillsbrad Foothills"), S("Ashenvale"), S("Stonetalon Mountains") },
   [4603]  = { how = "Fishing along coasts of level 35-50 zones.", S("Stranglethorn Vale coast"), S("Tanaris coast"), S("Desolace coast"), S("Feralas coast") },
@@ -116,6 +117,61 @@ LS.FARM = {
 }
 LS.VENDOR_ITEMS[8932], LS.VENDOR_ITEMS[5956] = true, true
 
+-- What kind of material each one is: decides the quick tips, and which loot counts as a real farming spot.
+local KIND = {
+  cloth = { 2589, 2592, 4306, 4338, 14047 },
+  skin  = { 2934, 2318, 783, 2319, 4232, 4234, 4235, 4304, 8170 },
+  herb  = { 2447, 765, 2449, 785, 2450, 3820, 3356, 3357, 3358, 4625, 8831, 8838, 8839 },
+  stone = { 2835, 2836, 2838, 7912, 12365 },
+  bar   = { 2840, 2841, 2842, 3575, 3859, 3860, 12359 },
+  gem   = { 1206, 1210, 3864, 7909, 7910 },
+  clam  = { 5500, 7971, 13926, 5504, 7974 },
+  de    = { 10940, 10938, 11082, 11083, 11135, 11137, 11174, 11176, 16203, 16204, 14343, 14344 },
+  fish  = { 6289, 6291, 6308, 4603, 13759, 6359, 13422 },
+  meat  = { 12184, 12207 },
+  craft = { 6338, 11128, 11144, 16206, 7071 },
+  buy   = { 9262, 8932, 5956 },
+}
+for kind, ids in pairs(KIND) do for _, id in ipairs(ids) do if LS.FARM[id] then LS.FARM[id].kind = kind end end end
+
+-- The fastest way to get each kind, in a line or two.
+LS.FARM_TIPS = {
+  cloth = "Fastest: a camp of humanoids at your level where they stand close together, or a dungeon of that level. Check the auction house first: cloth is often cheap. Chests and strongboxes sometimes hold cloth, but they're random: not worth farming.",
+  skin  = "Needs Skinning: skin every beast you kill (beasts above level 20 need about 5 skill per level). No Skinning? Buy it at the auction house or ask a skinner.",
+  herb  = "Needs Herbalism at that skill. Turn on Find Herbs to see them on the minimap and ride a loop around the zone. Or buy at the auction house.",
+  stone = "Needs Mining. Turn on Find Minerals and ride a loop around the zone; every vein of that ore also gives this stone. Or buy at the auction house.",
+  bar   = "Needs Mining: turn on Find Minerals, mine the ore and smelt it at any forge. Or buy the bars at the auction house.",
+  gem   = "A random bonus while mining, so it can't be farmed directly. Usually quicker to buy at the auction house.",
+  clam  = "Open (right-click) the clams those mobs drop. Or buy at the auction house.",
+  de    = "Disenchant green items of that item level; cheap greens from the auction house work too. Often quickest to buy the material itself.",
+  fish  = "Needs Fishing. Fish in schools (the swirling pools) for faster catches. Or buy at the auction house.",
+  meat  = "Not every one drops it, so kill a few in a row. Or buy at the auction house.",
+  craft = "Made by another profession: buy it at the auction house or ask in Trade chat.",
+}
+
+-- Extra pointers for single materials.
+local FAST = {
+  [2589]  = "Dungeons: The Deadmines, Ragefire Chasm, Wailing Caverns.",
+  [2592]  = "Dungeons: Shadowfang Keep, The Stockade, Blackfathom Deeps.",
+  [4306]  = "Dungeons: Scarlet Monastery, Razorfen Kraul, Gnomeregan.",
+  [4338]  = "Dungeons: Zul'Farrak, Uldaman, Maraudon.",
+  [14047] = "Dungeons: Blackrock Depths, Dire Maul, Stratholme, Scholomance.",
+  [3859]  = "Coal is sold by blacksmithing and mining supply vendors.",
+  [2841]  = "Tin and copper veins often share zones, so mine both on one loop.",
+}
+for id, t in pairs(FAST) do if LS.FARM[id] then LS.FARM[id].fast = t end end
+
+-- Which loot counts as a farming spot for each kind: mobs, gathering nodes or fishing. Chests, strongboxes, opened items
+-- (clams, disenchanting) and anything else random are never offered as a place to farm.
+local LEARN = {
+  cloth = { mob = true }, skin = { mob = true }, meat = { mob = true },
+  herb = { node = true }, stone = { node = true }, gem = { node = true, mob = true },
+  fish = { fish = true },
+}
+LS.FARM_LEARN = LEARN
+-- A spot is only recommended after this many separate loots there (one lucky drop is not a farming spot).
+LS.FARM_MIN_LOOTS = 3
+
 -- Every material any route uses: only these are worth remembering from loot.
 local wanted
 local function Wanted()
@@ -129,6 +185,10 @@ local function Wanted()
     end
   end
   for id in pairs(LS.FARM) do wanted[id] = true end
+  for id in pairs(wanted) do
+    local f = LS.FARM[id]
+    if not (f and f.kind and LEARN[f.kind]) then wanted[id] = nil end   -- only materials with a real farming source
+  end
   return wanted
 end
 
@@ -159,7 +219,8 @@ function LS.LearnLoot()
   local sub = GetSubZoneText and GetSubZoneText() or ""
   local fishing = IsFishingLoot and IsFishingLoot()
   local db = LS.DB()
-  db.farm = db.farm or {}
+  db.farm2 = db.farm2 or {}
+  db.farm = nil                                     -- 1.2-1.3 data counted chests and strongboxes too: start clean
   local learned = 0
   for slot = 1, math.min(n, 30) do
     local id = ItemIDFromLink(GetLootSlotLink and LS.Safe(GetLootSlotLink, slot))
@@ -168,18 +229,17 @@ function LS.LearnLoot()
       if GetLootSlotInfo then local t = { pcall(GetLootSlotInfo, slot) }; if t[1] and type(t[4]) == "number" then qty = t[4] end end
       local guid = GetLootSourceInfo and LS.Safe(GetLootSourceInfo, slot)
       local key = tostring(guid) .. ":" .. id
-      if not seenLoot[key] then
+      local gk = NpcFromGUID(guid)
+      local srcKind = fishing and "fish" or (gk == "GameObject" and "node") or ((gk == "Creature" or gk == "Vehicle") and "mob") or nil
+      local allow = LEARN[LS.FARM[id].kind]
+      if not seenLoot[key] and srcKind and allow and allow[srcKind] then
         seenLoot[key] = true
         local what
-        local kind = NpcFromGUID(guid)
-        if fishing then what = "fishing"
-        elseif kind == "GameObject" then what = "nodes"
-        elseif kind == "Item" then what = "containers"
-        elseif kind == "Creature" or kind == "Vehicle" then
-          what = (UnitGUID and UnitGUID("target") == guid and UnitName and UnitName("target")) or "mobs"
-        end
-        local per = db.farm[id] or {}
-        db.farm[id] = per
+        if srcKind == "fish" then what = "fishing"
+        elseif srcKind == "node" then what = "nodes"
+        else what = (UnitGUID and UnitGUID("target") == guid and UnitName and UnitName("target")) or "mobs" end
+        local per = db.farm2[id] or {}
+        db.farm2[id] = per
         local e = per[map] or { zone = zone, n = 0, src = {} }
         per[map] = e
         if sub ~= "" then e.sub = sub end
@@ -189,14 +249,16 @@ function LS.LearnLoot()
           e.x = ((e.x or x) * w + x) / (w + 1); e.y = ((e.y or y) * w + y) / (w + 1); e.pts = math.min(w + 1, 50)
         end
         e.n = e.n + qty
+        e.k = (e.k or 0) + 1                        -- separate loots (kills, nodes, casts)
         if what then e.src[what] = (e.src[what] or 0) + qty end
         learned = learned + 1
-        -- keep the five best zones per material
+        -- keep five zones per material: drop the weakest, but never the zone you're farming right now (a new spot has to be
+        -- able to build up)
         local list = {}
-        for m, v in pairs(per) do list[#list + 1] = { m = m, n = v.n } end
-        if #list > 5 then
+        for m, v in pairs(per) do if m ~= map then list[#list + 1] = { m = m, n = v.n } end end
+        if #list > 4 then
           table.sort(list, function(a, b) return a.n > b.n end)
-          for i = 6, #list do per[list[i].m] = nil end
+          for i = 5, #list do per[list[i].m] = nil end
         end
       end
     end
@@ -213,38 +275,49 @@ end)
 
 -- Reading it back ----------------------------------------------------------------------------------------------------
 -- Learned spots for an item, best first: { map, zone, sub, n, x, y, src = "Defias Pillager" }.
-function LS.LearnedSpots(id)
-  local per = LS.DB().farm
+function LS.LearnedSpots(id, all)
+  local per = LS.DB().farm2
   per = per and per[id]
   local out = {}
   for map, e in pairs(per or {}) do
+    if all or (e.k or 0) >= LS.FARM_MIN_LOOTS then
     local best, bn
     for w, c in pairs(e.src or {}) do if not bn or c > bn then best, bn = w, c end end
-    out[#out + 1] = { map = map, zone = e.zone, sub = e.sub, n = e.n, x = e.x, y = e.y, src = best }
+    out[#out + 1] = { map = map, zone = e.zone, sub = e.sub, n = e.n, k = e.k or 0, x = e.x, y = e.y, src = best }
+    end
   end
   table.sort(out, function(a, b) return a.n > b.n end)
   return out
 end
 
--- Tooltip lines: { text, r, g, b } (learned first, then the usual spots for your faction).
+-- Tooltip lines: { text, r, g, b }. How to get it and the fastest way first, then your own proven spots, then the usual spots
+-- for your faction (labeled as classic-era).
 function LS.FarmLines(id, max)
   max = max or 3
   local lines = {}
+  local f = LS.FARM[id]
+  if f then
+    lines[#lines + 1] = { f.how, 0.92, 0.94, 0.96 }
+    local tip = f.kind and LS.FARM_TIPS[f.kind]
+    if tip then lines[#lines + 1] = { tip, 0.8, 0.82, 0.9 } end
+    if f.fast then lines[#lines + 1] = { f.fast, 0.8, 0.82, 0.9 } end
+  end
+  if not f and LS.VENDOR_ITEMS and LS.VENDOR_ITEMS[id] then
+    lines[#lines + 1] = { "Sold by trade supply vendors, usually cheaper than the auction house.", 0.8, 0.82, 0.9 }
+  end
   local learned = LS.LearnedSpots(id)
   if #learned > 0 then
-    lines[#lines + 1] = { "Where you've looted it:", 0.38, 0.84, 0.52 }
+    lines[#lines + 1] = { "Your best spots (from your own loot):", 0.38, 0.84, 0.52 }
     for i = 1, math.min(max, #learned) do
       local s = learned[i]
-      local src = s.src and (s.src == "nodes" and "from nodes" or s.src == "fishing" and "fishing" or s.src == "containers" and "from containers"
-        or s.src == "mobs" and "from mobs" or ("from " .. s.src)) or nil
+      local src = s.src and (s.src == "nodes" and "from nodes" or s.src == "fishing" and "fishing" or s.src == "mobs" and "from mobs"
+        or ("from " .. s.src)) or nil
       lines[#lines + 1] = { "  " .. s.zone .. ((s.sub and s.sub ~= "" and s.sub ~= s.zone) and (" (" .. s.sub .. ")") or "") .. ": "
-        .. s.n .. (src and (" " .. src) or ""), 0.85, 0.87, 0.92 }
+        .. s.n .. " in " .. s.k .. " loots" .. (src and (", " .. src) or ""), 0.85, 0.87, 0.92 }
     end
     if learned[1].x then lines[#lines + 1] = { "  Click to go to your best spot.", 0.6, 0.62, 0.7 } end
   end
-  local f = LS.FARM[id]
   if f then
-    lines[#lines + 1] = { f.how, 0.85, 0.87, 0.92 }
     local side, shown = Side(), 0
     for _, s in ipairs(f) do
       if (not s.side or not side or s.side == side) and shown < max + 1 then
@@ -269,7 +342,7 @@ end
 function LS.GoFarm(id)
   local s = LS.LearnedSpots(id)[1]
   if not (s and s.x and s.y) then
-    if LS.FARM[id] then LS.Say("no learned spot for " .. LS.ItemName(id) .. " yet. Hover it for the usual spots.") end
+    if LS.FARM[id] then LS.Say("no proven spot for " .. LS.ItemName(id) .. " yet (it takes " .. LS.FARM_MIN_LOOTS .. " loots in one zone). Hover it for the fastest way and the usual spots.") end
     return false
   end
   LS.NavTo({ name = LS.ItemName(id), zone = s.zone .. ((s.sub and s.sub ~= "") and (", " .. s.sub) or ""), map = s.map,

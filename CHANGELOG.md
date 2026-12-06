@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1
+
+- Better farming advice for every material. Each one now says the fastest way to get it: humanoid camps and the right dungeons for each cloth, the Skinning skill beasts need, Find Herbs and Find Minerals with the skill each herb and vein needs, fishing schools, and when buying at the auction house is quicker.
+- Your own spots only count real farming: cloth and leather from mobs, herbs and ore from nodes, fish from fishing. Strongboxes, chests, opened clams and disenchanting no longer show up as a place to farm, and a spot is only recommended after 3 loots there. (Spots recorded by 1.2 and 1.3 are cleared once, because they could include chests.)
+- Fixed: a new farming zone could be dropped on its first loot once five zones were on record.
+- Corrections: Rugged Leather no longer points at dragonkin, mining and smelting list the skill each needs, Shadowgem also comes from copper veins, Longjaw Mud Snapper is fished in level 10-20 waters, and vendor materials say where to buy them on the craft card too.
+
 ## 1.3.0
 
 - Profession planner (Settings > Profession planner, or `/ls plan`): what the rest of every profession's route would cost you at today's prices, minus what you own, cheapest first. Click a profession to follow it and open its shopping list. Costs with unpriced materials say "at least".

@@ -2,7 +2,7 @@
 
 ## Level any crafting profession 1–300 without leaving the game
 
-LevelSmith sits beside your profession window and tells you exactly what to craft next, how many to make, what you still need to buy, and when to train. It checks its route against your own game and only ever uses real prices.
+LevelSmith sits beside your profession window and tells you exactly what to craft next, how many to make, what you still need to buy, and when to train. Every route is checked against WoW Forever's own game data and against your own game, and it only ever uses real prices.
 
 **Professions:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, Tailoring.
 
@@ -19,7 +19,7 @@ LevelSmith sits beside your profession window and tells you exactly what to craf
 - **Craft in one press:** with the materials in your bags, the panel's first button crafts the whole step.
 - **Send to Auctionator:** one click turns the shopping list into an Auctionator shopping list with the amounts, ready to buy.
 - **Where to farm:** hover any material to see where to get it. LevelSmith learns where you actually loot each one and walks you back there; before that, it shows the usual spots for your faction.
-- **Real prices only:** Auctionator's auction data, plus what vendors you visit actually charge for thread, dye, vials and flux. Items without a price are shown as such, never guessed.
+- **Real prices only:** Auctionator's auction data, plus WoW Forever's own vendor prices for thread, dye, vials and flux. Items without a price are shown as such, never guessed.
 - **Your layout:** docked or floating, compact view, 70–150% size, adjustable opacity, key bindings for controller play.
 - **AYN Thor / DS Forever:** the companion add-on puts the guide on the bottom screen.
 
@@ -37,7 +37,7 @@ LevelSmith sits beside your profession window and tells you exactly what to craf
 
 ### FAQ
 
-**Does it work without Auctionator?** Yes. You still get the full route, materials and training. Costs appear for items a vendor has shown you a price for; install Auctionator and scan the auction house for the rest.
+**Does it work without Auctionator?** Yes. You still get the full route, materials and training, and vendor-sold materials are priced. Install Auctionator and scan the auction house to price the rest.
 
 **Why does a step say it differs from my game?** WoW Forever changes some recipes. LevelSmith always follows what your game says. Click the ROUTE line (or type `/ls check`) and post the lines in a comment so the route gets fixed for everyone.
 
@@ -49,7 +49,7 @@ LevelSmith sits beside your profession window and tells you exactly what to craf
 
 ### Commands
 
-`/ls` show or hide · `/ls settings` · `/ls shop` · `/ls options` · `/ls cheapest` · `/ls check` · `/ls craft` · `/ls go` · `/ls help` for everything.
+`/ls` show or hide · `/ls settings` · `/ls shop` · `/ls plan` · `/ls options` · `/ls cheapest` · `/ls check` · `/ls craft` · `/ls go` · `/ls help` for everything.
 
 [Changelog](https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md) · [Source and issues](https://github.com/tsnider92/LevelSmith)
 

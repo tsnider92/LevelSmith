@@ -233,6 +233,7 @@ local HELP = {
   "  /ls check            check this profession's route against your game's own recipe list",
   "  /ls options [chat]   crafting options: every recipe that still gives points, with cost, profit and cost a point",
   "  /ls cheapest [on|off] let the craft card use the recipe whose skill points cost least at live prices",
+  "  /ls plan [chat]      profession planner: what each profession costs to 300 at today's prices",
   "  /ls welcome          the 30-second tour of the panel again",
   "  /ls go [rank]        walk to a trainer: journeyman, expert or artisan",
   "  /ls next, /ls stop   other trainer, cancel navigation",
@@ -284,6 +285,7 @@ function Cmd.check()
   for _, x in ipairs(issues) do print("  " .. x.text) end
   print("  'not in your recipe list' is normal for recipes you haven't learned yet; the card's Get note says where they come from.")
 end
+function Cmd.plan(arg) if arg == "chat" then LS.PrintPlan() else LS.TogglePlanner() end end
 function Cmd.welcome() if LS.ShowWelcome then LS.ShowWelcome() end end
 function Cmd.cheapest(arg)
   local on

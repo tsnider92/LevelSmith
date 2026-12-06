@@ -427,6 +427,13 @@ function LS.GetState()
     end
   end
   st.step.mats = Mats(s, crafts)
+  -- how many you can craft right now (only while the window is open: that's when the game knows)
+  if sid and TS and ((LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen) and LS.ProfKey(LS.ProfInfo()) == LS.prof then
+    local can = Safe(TS.GetCraftableCount, sid)
+    if type(can) ~= "number" and type(rinfo) == "table" then can = rinfo.numAvailable end
+    if type(can) == "number" then st.step.can = can end
+    st.step.enchant = type(rinfo) == "table" and rinfo.isEnchantingRecipe == true or nil
+  end
   -- THE GAME HAS THE LAST WORD: the route says what usually works, the open window says what this recipe gives you now. A step
   -- whose recipe the game already shows grey gives no more points, so the card says so and names the best recipe you have instead.
   if diff == "trivial" and not estimated and st.step.learned then
@@ -469,9 +476,9 @@ end
 -- two per craft says so with makesN; side recipes (also = {...}) are counted like steps.
 -- A step flagged craftExtra (cloth bolts) is the way you get that item: if later steps use more of it than the
 -- skill-up crafts produce, the shortfall is turned into the raw material to craft it, so the list says what to buy.
-function LS.ShopList()
-  LS.Detect()
-  local skill = LS.ReadSkill() or 1
+function LS.ShopList(forKey, forSkill)
+  if not forKey then LS.Detect() end
+  local skill = forSkill or LS.ReadSkill() or 1
   local tot, gross, made, madeByName, maker = {}, {}, {}, {}, {}
   for _, s in ipairs(LS.route) do
     if s.makes and s.craftExtra then maker[s.makes] = s end   -- looked up over the whole route, even past steps
@@ -732,6 +739,40 @@ function LS.Publish(st)
   end
   LS.DB().export = ex
   for _, fn in ipairs(LS.callbacks) do pcall(fn, st) end
+end
+
+-- Profession planner: for every profession, what the rest of its route needs at today's prices (minus what you own), so you can
+-- see which one is cheapest to level before you start. Skill comes from the game when it knows it, else the last one seen, else 1.
+function LS.Plan()
+  local keep = LS.prof
+  local rows = {}
+  for k in pairs(LS.PROFS) do
+    LS.SetProfession(k)
+    local skill, live = LS.ReadSkill()
+    local known = skill ~= nil
+    skill = skill or 1
+    local row = { key = k, name = LS.PROFNAME, icon = LS.P.icon, skill = skill, known = known, live = live, total = LS.TOTAL }
+    if skill >= LS.TOTAL then row.done = true
+    else
+      local list, _, totals = LS.ShopList(k, skill)
+      row.items, row.cost, row.priced, row.unpriced = #list, totals.cost, totals.priced, totals.unpriced
+      local left = 0
+      for _, r in ipairs(LS.route) do if skill < r[2] then left = left + 1 end end
+      row.steps = left
+    end
+    rows[#rows + 1] = row
+  end
+  LS.SetProfession(keep)
+  table.sort(rows, function(a, b)
+    if (a.done or false) ~= (b.done or false) then return not a.done end
+    local ca = (a.unpriced or 0) == 0 and a.cost or nil
+    local cb = (b.unpriced or 0) == 0 and b.cost or nil
+    if (ca ~= nil) ~= (cb ~= nil) then return ca ~= nil end
+    if ca and cb and ca ~= cb then return ca < cb end
+    if (a.cost or 0) ~= (b.cost or 0) then return (a.cost or 0) < (b.cost or 0) end
+    return a.name < b.name
+  end)
+  return rows
 end
 
 -- One row per profession, from the skill last seen in each (open each window once).

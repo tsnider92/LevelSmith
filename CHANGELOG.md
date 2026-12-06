@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Profession planner (Settings > Profession planner, or `/ls plan`): what the rest of every profession's route would cost you at today's prices, minus what you own, cheapest first. Click a profession to follow it and open its shopping list. Costs with unpriced materials say "at least".
+- Craft in one press: with the materials in your bags, the first panel button becomes "Craft N" and crafts what the step needs (capped by your materials). Enchants say "Enchant" and cast once. Click the recipe on the card to just show it.
+
 ## 1.2.0
 
 - Send to Auctionator: one button in the shopping list (or `/ls shop auc`) makes an Auctionator shopping list of everything you'd buy at auction for the rest of the route, with the amounts. Open the auction house, pick "LevelSmith <profession>" in Auctionator's Shopping tab, and buy. Items a vendor sells cheaper are left out and named.

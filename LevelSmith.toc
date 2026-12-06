@@ -28,5 +28,6 @@ Settings.lua
 Shop.lua
 Options.lua
 Farm.lua
+Planner.lua
 Welcome.lua
 Main.lua

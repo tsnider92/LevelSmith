@@ -81,6 +81,13 @@ end)
 S.alpha:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
 y = y + 24 + 14
 
+S.plan = T.Button(S, SW - 28, 24, "Profession planner", "primary")
+S.plan:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
+S.plan.tipTitle = "Profession planner"
+S.plan.tipText = "What leveling each profession to 300 would cost you at today's prices, cheapest first."
+T.OnClick(S.plan, function() if LS.TogglePlanner then LS.TogglePlanner() end end)
+y = y + 24 + 8
+
 S.reset = T.Button(S, SW - 28, 24, "Reset position and layout")
 S.reset:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
 T.OnClick(S.reset, function()
@@ -99,7 +106,7 @@ y = y + 14 + 12
 S:SetHeight(y)
 
 T.OnAccent(function()
-  S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle()
+  S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle(); S.plan:Restyle()
 end)
 
 local function Pct(v) return floor(v * 100 + 0.5) .. "%" end

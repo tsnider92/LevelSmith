@@ -356,6 +356,7 @@ T.OnClick(f.btnOpts, function() if LS.ToggleOptions then LS.ToggleOptions() end 
 f.btnOpen.flash = f.btnOpen:CreateTexture(nil, "OVERLAY"); f.btnOpen.flash:SetAllPoints(); f.btnOpen.flash:SetColorTexture(1, 1, 1, 0)
 f.btnOpen:SetScript("OnClick", function(self)
   T.Click()
+  if self.craft then LS.CraftCurrent() return end      -- "Craft N": the whole step in one press (handy on a controller)
   local st = LS.state
   if st and st.step and not st.complete then OpenFrom(self, st.step.spell, st.step.name) else LS.OpenCurrent() end
 end)
@@ -789,6 +790,21 @@ end
 local function UpdateButtons(st)
   local win = (LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen
   local can = st.step and st.step.spell and win
+  -- with the materials in your bags, the first button crafts the step; otherwise it shows the recipe
+  local n = can and not st.complete and st.step.can and st.step.can > 0 and math.min(st.step.can, st.step.craftsLeft or st.step.can) or nil
+  f.btnOpen.craft = n and true or nil
+  if n then
+    f.btnOpen:SetLabel(st.step.enchant and "Enchant" or ("Craft " .. n))
+    f.btnOpen:SetStyle("primary")
+    f.btnOpen:SetOff(false)
+    f.btnOpen.tipTitle = st.step.enchant and "Enchant" or ("Craft " .. n)
+    f.btnOpen.tipText = st.step.enchant and ("Casts " .. tostring(st.step.name) .. "; then pick the item to enchant.")
+      or ("Crafts " .. n .. " " .. tostring(st.step.name) .. (n < (st.step.craftsLeft or n) and " (all your materials allow)" or " (what this step needs)")
+        .. ". Click the recipe on the card to just show it.")
+    return
+  end
+  f.btnOpen:SetLabel("Open recipe")
+  f.btnOpen:SetStyle(nil)
   f.btnOpen:SetOff(not can)
   f.btnOpen.tipTitle = "Open recipe"
   if can then

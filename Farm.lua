@@ -104,6 +104,7 @@ LS.FARM = {
   [5504]  = { how = "Open Thick-shelled Clams from murlocs and crabs, levels 20-35.", S("Wetlands coast"), S("Hillsbrad Foothills coast"), S("Darkshore coast") },
   [7974]  = { how = "Open Big-mouth Clams from murlocs, turtles and makrura, levels 35-50.", S("Stranglethorn Vale coast"), S("Tanaris coast"), S("Desolace coast") },
   [12184] = { how = "Raptors, levels 35-55.", S("Dustwallow Marsh"), S("Stranglethorn Vale"), S("Un'Goro Crater") },
+  [14227] = { how = "Drops from spiders, levels 50-60." },
   [12207] = { how = "Rocs and large birds, levels 40-55.", S("Tanaris", "rocs"), S("Thousand Needles", "rocs"), S("Felwood / Winterspring", "owls") },
   -- made by other professions or found deep in dungeons
   [6338]  = { how = "Made by Blacksmiths. Buy it at the auction house or ask a Blacksmith." },
@@ -128,7 +129,7 @@ local KIND = {
   clam  = { 5500, 7971, 13926, 5504, 7974 },
   de    = { 10940, 10938, 11082, 11083, 11135, 11137, 11174, 11176, 16203, 16204, 14343, 14344 },
   fish  = { 6289, 6291, 6308, 4603, 13759, 6359, 13422 },
-  meat  = { 12184, 12207 },
+  drop  = { 12184, 12207, 14227 },
   craft = { 6338, 11128, 11144, 16206, 7071 },
   buy   = { 9262, 8932, 5956 },
 }
@@ -145,7 +146,7 @@ LS.FARM_TIPS = {
   clam  = "Open (right-click) the clams those mobs drop. Or buy at the auction house.",
   de    = "Disenchant green items of that item level; cheap greens from the auction house work too. Often quickest to buy the material itself.",
   fish  = "Needs Fishing. Fish in schools (the swirling pools) for faster catches. Or buy at the auction house.",
-  meat  = "Not every one drops it, so kill a few in a row. Or buy at the auction house.",
+  drop  = "Not every one drops it, so kill a few in a row. Or buy at the auction house: often quicker.",
   craft = "Made by another profession: buy it at the auction house or ask in Trade chat.",
 }
 
@@ -164,7 +165,7 @@ for id, t in pairs(FAST) do if LS.FARM[id] then LS.FARM[id].fast = t end end
 -- Which loot counts as a farming spot for each kind: mobs, gathering nodes or fishing. Chests, strongboxes, opened items
 -- (clams, disenchanting) and anything else random are never offered as a place to farm.
 local LEARN = {
-  cloth = { mob = true }, skin = { mob = true }, meat = { mob = true },
+  cloth = { mob = true }, skin = { mob = true }, drop = { mob = true },
   herb = { node = true }, stone = { node = true }, gem = { node = true, mob = true },
   fish = { fish = true },
 }

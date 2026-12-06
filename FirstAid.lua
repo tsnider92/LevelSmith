@@ -12,7 +12,7 @@ for id, name in pairs({
 }) do LS.ITEM[id] = name end
 
 local route = {
-  { 1, 40, 0, 50, name = "Linen Bandage", m = { {2589,1} },
+  { 1, 40, 0, 43, name = "Linen Bandage", m = { {2589,1} },
     alt = { 0, "Herbs instead of cloth: Minor Healing Potion (1 Peacebloom, 1 Mild Spices, 1 Empty Vial) levels First Aid to 55, then Lesser Healing Potion (1 Briarthorn, 2 Mild Spices, 1 Empty Vial) to 110, then Healing Potion (1 Bruiseweed, 1 Hot Spices, 1 Leaded Vial) to 150." },
     note = "Any First Aid trainer teaches the Apprentice recipes." },
   { 40, 80, 0, 65, name = "Heavy Linen Bandage", m = { {2589,2} },
@@ -28,7 +28,7 @@ local route = {
   { 210, 225, 0, 19, name = "Mageweave Bandage", m = { {4338,1} },
     formulaName = "Manual: Mageweave Bandage (Deneb Walker for Alliance, Balai Lok'Wein for Horde). Read it first.",
     train = "Artisan First Aid: the Triage quest from Doctor Gustaf VanHowzen in Theramore (Alliance) or Doctor Gregory Victor in Hammerfall (Horde), character level 35, skill 225. Learn it BEFORE crafting past 225. Bring enough cloth to reach 260." },
-  { 225, 240, 0, 29, name = "Mageweave Bandage", m = { {4338,1} } },
+  { 225, 240, 0, 26, name = "Mageweave Bandage", m = { {4338,1} } },
   { 240, 260, 0, 30, name = "Heavy Mageweave Bandage", m = { {4338,2} },
     note = "The Triage doctor teaches this recipe: go back to him at 240." },
   { 260, 290, 0, 47, name = "Runecloth Bandage", m = { {14047,1} },

@@ -123,7 +123,8 @@ function LS.PlannerUpdate()
   F.rule2:ClearAllPoints(); F.rule2:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y); F.rule2:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -y)
   local note = "Everything the rest of each route needs, minus what you own, at Auctionator prices and vendor prices you've seen. "
     .. "Professions you haven't learned start at skill 1; open a profession once so its skill is known."
-  if not anyPrice then note = "Install Auctionator and scan the auction house to compare costs. LevelSmith never guesses prices. " .. note
+  if not LS.PriceSource() then
+    note = "Install Auctionator and scan the auction house to compare costs: until then only vendor-sold materials have a price. LevelSmith never guesses prices. " .. note
   elseif anyUnpriced then note = note .. " \"At least\": some materials have no price yet." end
   F.note:SetText(note)
   F.note:ClearAllPoints(); F.note:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(y + 10))

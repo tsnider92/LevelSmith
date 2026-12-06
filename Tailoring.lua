@@ -14,7 +14,7 @@ for id, name in pairs({
   [4306] = "Silk Cloth", [4305] = "Bolt of Silk Cloth", [6260] = "Blue Dye", [4234] = "Heavy Leather",
   [4338] = "Mageweave Cloth", [4339] = "Bolt of Mageweave", [2604] = "Red Dye", [4291] = "Silken Thread",
   [8343] = "Heavy Silken Thread", [14047] = "Runecloth", [14048] = "Bolt of Runecloth",
-  [14341] = "Rune Thread", [8170] = "Rugged Leather",
+  [14341] = "Rune Thread", [8170] = "Rugged Leather", [14227] = "Ironweb Spider Silk",
 }) do LS.ITEM[id] = name end
 
 local route = {
@@ -49,11 +49,11 @@ local route = {
   { 240, 250, 0, 11, name = "Runecloth Gloves", m = { {14048,4}, {8170,4}, {14341,1} },
     formulaName = "Pattern: Runecloth Gloves (Qia in Everlook, Winterspring, bind on pickup)",
     alt = { 0, "Or 11 Brightcloth Cloak (44 Runecloth bolts, 22 Gold Bar, 11 Rune Thread) if you have that pattern." } },
-  { 250, 280, 0, 39, name = "Runecloth Cuffs", m = { {14048,5}, {14341,1} },
+  { 250, 280, 0, 39, name = "Runecloth Cuffs", m = { {14048,5}, {14227,1}, {14341,1} },
     formulaName = "Pattern: Runecloth Cuffs (quest Threading a Solution from Kal'tinzan, or Pexmit, both Mount Hyjal, bind on pickup)",
     alt = { 0, "No Cuffs pattern? Buy Pattern: Runecloth Shoulders: 19 Runecloth Gloves to 260, then 21 Runecloth Shoulders to 280. It costs more." },
     note = "Needs 1 Ironweb Spider Silk per craft. The pattern source is unconfirmed in the guide." },
-  { 280, 300, 0, 58, name = "Runecloth Shoulders", m = { {14048,7}, {8170,4}, {14341,1} },
+  { 280, 300, 0, 49, name = "Runecloth Shoulders", m = { {14048,7}, {8170,4}, {14227,2}, {14341,1} },
     formulaName = "Pattern: Runecloth Shoulders (world drop or auction house)",
     alt = { 0, "Or 58 Wizardweave Turban: 348 Runecloth bolts, 232 Dream Dust, 58 Star Ruby, 58 Rune Thread (rare pattern)." },
     note = "Needs 2 Ironweb Spider Silk per craft." },

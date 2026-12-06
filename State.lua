@@ -43,10 +43,20 @@ local function AuctionPrice(id)
     if type(p) == "number" and p > 0 then return p end
   end
 end
+-- What WoW Forever's vendors charge for the reagents they sell (the game's own buy price, copper each; from the WoW Forever
+-- 1.60.1 client data). Reputation discounts make it a little cheaper in game; a price a vendor actually showed you wins.
+LS.VENDOR_LIST = {
+  [2320] = 10, [2321] = 100, [4291] = 500, [8343] = 2000, [14341] = 5000,
+  [2324] = 25, [2325] = 1000, [2604] = 50, [2605] = 100, [4340] = 350, [4341] = 500, [4342] = 2500, [6260] = 50, [6261] = 1000, [10290] = 2500,
+  [4289] = 50, [3371] = 4, [3372] = 40, [8925] = 500, [18256] = 6000, [2880] = 100, [3466] = 2000, [3857] = 500, [4400] = 2000,
+  [10647] = 2000, [10648] = 500, [2678] = 2, [2692] = 40, [3713] = 160, [159] = 5, [1179] = 25, [2596] = 120,
+  [4470] = 38, [11291] = 4500, [17034] = 200, [17035] = 400,
+}
 local function VendorPrice(id)
   local v = LS.DB().vendor
   v = v and v[id]
   if type(v) == "number" and v > 0 then return v end
+  return LS.VENDOR_LIST[id]
 end
 function LS.PriceInfo(id)
   local ah, vp = AuctionPrice(id), VendorPrice(id)
@@ -65,7 +75,7 @@ LS.VENDOR_ITEMS = {}
 for _, id in ipairs({ 2320, 2321, 4291, 8343, 14341,                                   -- threads
   2324, 2325, 2604, 2605, 4340, 4341, 4342, 6260, 6261, 10290,                        -- bleach and dyes
   4289, 3371, 3372, 8925, 18256, 2880, 3466, 3857, 4399, 4400, 10647, 10648,         -- salt, vials, flux, coal, stocks, ink
-  2678, 2692, 3713, 159, 1179, 30817, 2596,                                           -- cooking
+  2678, 2692, 3713, 159, 1179, 2596,                                                  -- cooking
   6217, 4470, 11291, 17034, 17035, 247786 }) do                                        -- enchanting rods, wood, seeds, motes
   LS.VENDOR_ITEMS[id] = true
 end

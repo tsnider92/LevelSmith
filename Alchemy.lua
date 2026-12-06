@@ -42,7 +42,7 @@ local route = {
   { 195, 225, 0, 36, name = "Nature Protection Potion", m = { {3357,1}, {3820,1}, {3372,1} },
     formulaName = "Recipe: Nature Protection Potion, 20 gold (Alchemist Pestlezugg in Gadgetzan, Glyx Brewright in Booty Bay, Logannas in Feathermoon Stronghold or Bronk at Camp Mojache). Below character level 35 buy it from Glyx Brewright.",
     alt = { 0, "No recipe trip? Make Elixir of Agility from 185 to 205 (1 Goldthorn, 1 Stranglekelp, 1 Leaded Vial), then Greater Mana Potion to 225 (1 Goldthorn, 1 Khadgar's Whisker, 1 Leaded Vial). Both are trainer recipes." } },
-  { 225, 235, 0, 26, name = "Nature Protection Potion", m = { {3357,1}, {3820,1}, {3372,1} },
+  { 225, 235, 0, 21, name = "Nature Protection Potion", m = { {3357,1}, {3820,1}, {3372,1} },
     train = "Artisan Alchemy (level 35, skill 200, 5 gold). Learn it BEFORE crafting past 225. Shurome in Felwood trains from skill 200; the other Artisan trainers want 225.",
     formulaName = "Recipe: Philosopher's Stone, 80 gold (Alchemist Pestlezugg, Gadgetzan)",
     also = { { name = "Philosopher's Stone", crafts = 1, m = { {3575,4}, {9262,1}, {8831,4}, {4625,4} } } },

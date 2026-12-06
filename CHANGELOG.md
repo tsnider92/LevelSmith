@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0
+
+Every route checked against WoW Forever's own game data (client build 1.60.1): each recipe's orange, yellow, green and grey skill, its exact materials, and what vendors charge.
+
+- Engineering 125-150 fixed: in Forever, Heavy Blasting Powder goes green at 135 and grey at 145, so the old 135-150 step gave few points and none past 145. The powder is now made at 125-135 alongside the Standard Scopes, where it's yellow, and Whirring Bronze Gizmo (yellow the whole way) carries you from 135 to 150.
+- Missing materials added: Runecloth Cuffs and Runecloth Shoulders also need Ironweb Spider Silk in Forever (1 and 2 per craft), and Dark Leather Belt uses a Fine Leather Belt (made in the step before). Shopping lists and the planner now count them.
+- Craft counts match Forever's skill-up odds (plus a little for bad luck): fewer Linen and Mageweave Bandages, Nature Protection Potions, Solid Sharpening Stones, Heavy Mithril Boots, Coarse Dynamite, Hi-Explosive Bombs and Runecloth Shoulders, so cost estimates are no longer inflated. Steps that make materials for later steps keep what those steps need.
+- Vendor materials are priced from day one: thread, dye, vials, flux, salt, spices and more use WoW Forever's own vendor prices until a vendor shows you its price (which then wins). Without Auctionator, the shopping list and planner now price those, and still suggest Auctionator for the rest.
+- Herb and vein skill levels in the farming tips confirmed against Forever's data. Simple Flour (not in this game) removed from the vendor list.
+
 ## 1.3.1
 
 - Better farming advice for every material. Each one now says the fastest way to get it: humanoid camps and the right dungeons for each cloth, the Skinning skill beasts need, Find Herbs and Find Minerals with the skill each herb and vein needs, fishing schools, and when buying at the auction house is quicker.

@@ -198,7 +198,7 @@ function LS.ShopUpdate()
     else
       F.note:SetText("Prices: " .. (totals.source and (totals.source .. " (your latest scan)") or "")
         .. ((totals.source and totals.vendor) and ", and " or "")
-        .. (totals.vendor and "what vendors you visited asked" or "") .. ". Items marked vendor are usually sold by trade supply vendors.")
+        .. (totals.vendor and "vendor prices" or "") .. ". Items marked vendor are usually sold by trade supply vendors.")
     end
   else
     F.totalLabel:SetText("ESTIMATED COST")

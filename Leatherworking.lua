@@ -7,6 +7,7 @@
 local _, LS = ...
 
 for id, name in pairs({
+  [4246] = "Fine Leather Belt",
   [2934] = "Ruined Leather Scraps", [2318] = "Light Leather", [2319] = "Medium Leather", [4234] = "Heavy Leather",
   [4304] = "Thick Leather", [8170] = "Rugged Leather", [783] = "Light Hide", [4231] = "Cured Light Hide",
   [4232] = "Medium Hide", [4233] = "Cured Medium Hide", [4235] = "Heavy Hide", [4236] = "Cured Heavy Hide",
@@ -29,7 +30,7 @@ local route = {
     note = "Keep all 20 hides for the 105-125 step." },
   { 95, 105, 0, 22, name = "Fine Leather Belt", makesName = "Fine Leather Belt", m = { {2318,6}, {2320,2} },
     note = "Keep 20 of them for the 105-125 step." },
-  { 105, 125, 0, 20, name = "Dark Leather Belt", m = { {4233,1}, {2321,2}, {4340,1} },
+  { 105, 125, 0, 20, name = "Dark Leather Belt", m = { {4233,1}, {4246,1}, {2321,2}, {4340,1} },
     alt = { 0, "Or 16 Dark Leather Pants to 120 (192 Medium Leather, 16 Gray Dye, 16 Fine Thread), then 5 Hillman's Leather Gloves to 125." },
     note = "Each belt also uses a Fine Leather Belt." },
   { 125, 130, 0, 8, name = "Heavy Leather", makes = 4234, m = { {2319,5} },

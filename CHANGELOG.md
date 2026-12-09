@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.1
+
+- Upgrades are judged for your current spec: LevelSmith reads the talent tree you've put the most points in and weighs each item's stats (and armor, for tanks and Feral) the way that spec wants them, so a Feral Druid is shown agility gear and a Balance Druid intellect gear. Before talents, each class uses its usual leveling spec. The What next window names the spec ("For your Holy Paladin"); `/ls spec` shows it, `/ls spec retribution` sets it by hand, `/ls spec auto` goes back. A respec or new gear updates the advice.
+- An empty slot always counts as an upgrade.
+
 ## 1.6.0
 
 - What next (the panel's new What next button, or `/ls advice`) replaces the crafting options table with plain answers:

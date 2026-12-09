@@ -233,6 +233,7 @@ local HELP = {
   "  /ls check            check this profession's route against your game's own recipe list",
   "  /ls advice [chat]    what next: your best next point, what to sell, upgrades you can make",
   "  /ls auto [on|off]     let the craft card follow LevelSmith's advice (guaranteed points, your materials first)",
+  "  /ls spec [name|auto]  the spec upgrades are judged for (default: from your talents)",
   "  /ls plan [chat]      profession planner: what each profession costs to 300 at today's prices",
   "  /ls welcome          the 30-second tour of the panel again",
   "  /ls go [rank]        walk to a trainer: journeyman, expert or artisan",
@@ -287,6 +288,29 @@ function Cmd.check()
   print("  'not in your recipe list' is normal for recipes you haven't learned yet; the card's Get note says where they come from.")
 end
 function Cmd.plan(arg) if arg == "chat" then LS.PrintPlan() else LS.TogglePlanner() end end
+function Cmd.spec(arg)
+  arg = (arg or ""):gsub("^%s+", ""):gsub("%s+$", "")
+  local trees = LS.SpecTrees()
+  if arg == "" then
+    local _, name, how = LS.Spec()
+    local names = {}
+    for _, t in ipairs(trees) do names[#names + 1] = t[1]:lower() end
+    say("upgrades are judged for your " .. LS.SpecName() .. (how == "talents" and " (from your talents)" or how == "set" and " (you set it)" or " (your class's leveling default until you spend talent points)")
+      .. ". Change it: /ls spec " .. table.concat(names, " | ") .. " | auto")
+    return
+  end
+  if arg == "auto" then LS.DB().spec = nil
+  else
+    local found
+    for _, t in ipairs(trees) do if t[1]:lower() == arg:lower() then found = t[1] end end
+    if not found then say("no " .. arg .. " spec for your class. Try /ls spec on its own for the list.") return end
+    LS.DB().spec = found
+  end
+  if LS.AdviceReset then LS.AdviceReset() end
+  LS.Refresh()
+  if LS.OptionsUpdate then LS.OptionsUpdate() end
+  say("upgrades are now judged for your " .. LS.SpecName() .. ".")
+end
 function Cmd.welcome() if LS.ShowWelcome then LS.ShowWelcome() end end
 function Cmd.auto(arg)
   local on

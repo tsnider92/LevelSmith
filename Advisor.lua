@@ -185,14 +185,43 @@ local SLOTS = {
 local SLOTNAME = { [1] = "head", [2] = "neck", [3] = "shoulders", [5] = "chest", [6] = "waist", [7] = "legs", [8] = "feet",
   [9] = "wrists", [10] = "hands", [11] = "finger", [12] = "finger", [13] = "trinket", [14] = "trinket", [15] = "back", [16] = "weapon", [17] = "off hand" }
 
--- How much each stat matters to a class (main stats 1, useful ones less); armor counts a little for everyone.
-local W = {
-  WARRIOR = { STR = 1, AGI = 0.6, STA = 0.7 },  PALADIN = { STR = 1, INT = 0.6, STA = 0.7, SPI = 0.2 },
-  HUNTER  = { AGI = 1, INT = 0.3, STA = 0.6 },  ROGUE   = { AGI = 1, STR = 0.4, STA = 0.6 },
-  PRIEST  = { INT = 1, SPI = 0.9, STA = 0.6 },  MAGE    = { INT = 1, SPI = 0.5, STA = 0.6 },
-  WARLOCK = { INT = 1, STA = 0.8, SPI = 0.4 },  SHAMAN  = { INT = 0.9, STR = 0.7, AGI = 0.5, STA = 0.6 },
-  DRUID   = { INT = 0.8, AGI = 0.7, STR = 0.5, STA = 0.6, SPI = 0.5 },
+-- How much each stat matters to your spec (the talent tree with the most points; class defaults below level 10). Main stats
+-- count 1, useful ones less; armor counts a little for everyone and more for tanks. An item's overall value is the weighted sum.
+-- Talent trees in the game's order (1, 2, 3) for each class.
+local SPECS = {
+  WARRIOR = { { "Arms",         { STR = 1, AGI = 0.6, STA = 0.5 } },
+              { "Fury",         { STR = 1, AGI = 0.6, STA = 0.5 } },
+              { "Protection",   { STA = 1, STR = 0.6, AGI = 0.5, ARMOR = 0.04 } } },
+  PALADIN = { { "Holy",         { INT = 1, SPI = 0.5, STA = 0.4 } },
+              { "Protection",   { STA = 1, STR = 0.6, INT = 0.3, ARMOR = 0.03 } },
+              { "Retribution",  { STR = 1, AGI = 0.4, STA = 0.5, INT = 0.3 } } },
+  HUNTER  = { { "Beast Mastery", { AGI = 1, INT = 0.3, STA = 0.5 } },
+              { "Marksmanship", { AGI = 1, INT = 0.3, STA = 0.5 } },
+              { "Survival",     { AGI = 1, STA = 0.6, INT = 0.3 } } },
+  ROGUE   = { { "Assassination", { AGI = 1, STR = 0.5, STA = 0.4 } },
+              { "Combat",       { AGI = 1, STR = 0.5, STA = 0.4 } },
+              { "Subtlety",     { AGI = 1, STR = 0.5, STA = 0.4 } } },
+  PRIEST  = { { "Discipline",   { INT = 1, SPI = 1, STA = 0.4 } },
+              { "Holy",         { INT = 1, SPI = 1, STA = 0.4 } },
+              { "Shadow",       { INT = 1, SPI = 0.6, STA = 0.6 } } },
+  SHAMAN  = { { "Elemental",    { INT = 1, SPI = 0.3, STA = 0.5 } },
+              { "Enhancement",  { STR = 1, AGI = 0.7, STA = 0.5, INT = 0.3 } },
+              { "Restoration",  { INT = 1, SPI = 0.4, STA = 0.4 } } },
+  MAGE    = { { "Arcane",       { INT = 1, SPI = 0.5, STA = 0.5 } },
+              { "Fire",         { INT = 1, SPI = 0.5, STA = 0.5 } },
+              { "Frost",        { INT = 1, SPI = 0.5, STA = 0.5 } } },
+  WARLOCK = { { "Affliction",   { INT = 0.9, STA = 1, SPI = 0.3 } },
+              { "Demonology",   { STA = 1, INT = 0.9, SPI = 0.3 } },
+              { "Destruction",  { INT = 1, STA = 0.8, SPI = 0.3 } } },
+  DRUID   = { { "Balance",      { INT = 1, SPI = 0.6, STA = 0.4 } },
+              { "Feral",        { AGI = 1, STR = 0.9, STA = 0.8, ARMOR = 0.02 } },
+              { "Restoration",  { INT = 1, SPI = 1, STA = 0.4 } } },
 }
+local CLASSDEFAULT = {   -- before talents (and if the game won't say): what levels each class best
+  WARRIOR = 1, PALADIN = 3, HUNTER = 1, ROGUE = 2, PRIEST = 3, SHAMAN = 2, MAGE = 3, WARLOCK = 1, DRUID = 2,
+}
+local CLASSWORD = { WARRIOR = "Warrior", PALADIN = "Paladin", HUNTER = "Hunter", ROGUE = "Rogue", PRIEST = "Priest",
+  SHAMAN = "Shaman", MAGE = "Mage", WARLOCK = "Warlock", DRUID = "Druid" }
 local STATKEY = { ITEM_MOD_STRENGTH_SHORT = "STR", ITEM_MOD_AGILITY_SHORT = "AGI", ITEM_MOD_STAMINA_SHORT = "STA",
   ITEM_MOD_INTELLECT_SHORT = "INT", ITEM_MOD_SPIRIT_SHORT = "SPI", RESISTANCE0_NAME = "ARMOR" }
 local STATWORD = { STR = "Strength", AGI = "Agility", STA = "Stamina", INT = "Intellect", SPI = "Spirit", ARMOR = "Armor" }
@@ -202,11 +231,52 @@ local function ClassKey()
   local _, c = UnitClass("player")                  -- (not "UnitClass and UnitClass(...)": that keeps only the first value)
   return c or "WARRIOR"
 end
-local function Weights() return W[ClassKey()] or W.WARRIOR end
+
+-- Points spent in a talent tree, from either shape of GetTalentTabInfo: (name, icon, points, ...) on classic clients,
+-- (id, name, description, icon, points, ...) on newer ones.
+local function TreePoints(i)
+  if not GetTalentTabInfo then return 0 end
+  local t = { pcall(GetTalentTabInfo, i) }
+  if not t[1] then return 0 end
+  local pts = (type(t[2]) == "number" and type(t[3]) == "string") and t[6] or t[4]
+  return type(pts) == "number" and pts or 0
+end
+
+-- Your spec: a name you set (/ls spec), else the tree with the most points, else your class's leveling default.
+-- Returns the tree index, its name and whether it came from your talents.
+function LS.Spec()
+  local c = ClassKey()
+  local trees = SPECS[c] or SPECS.WARRIOR
+  local want = LS.DB().spec
+  if type(want) == "string" then
+    for i, t in ipairs(trees) do if t[1]:lower() == want:lower() then return i, t[1], "set" end end
+  end
+  local best, bp = nil, 0
+  local n = GetNumTalentTabs and select(2, pcall(GetNumTalentTabs)) or 0
+  for i = 1, math.min(type(n) == "number" and n or 0, 3) do
+    local p = TreePoints(i)
+    if p > bp then best, bp = i, p end
+  end
+  if best then return best, trees[best][1], "talents" end
+  local d = CLASSDEFAULT[c] or 1
+  return d, trees[d][1], "default"
+end
+function LS.SpecName()
+  local _, name = LS.Spec()
+  return name .. " " .. (CLASSWORD[ClassKey()] or "")
+end
+function LS.SpecTrees() return SPECS[ClassKey()] or SPECS.WARRIOR end
+
+local function Weights()
+  local i = LS.Spec()
+  local trees = SPECS[ClassKey()] or SPECS.WARRIOR
+  return (trees[i] or trees[1])[2]
+end
 function LS.MainStat()
   local best, bw
-  for k, w in pairs(Weights()) do if k ~= "STA" and (not bw or w > bw) then best, bw = k, w end end
-  return best and STATWORD[best] or "Stamina", best
+  for k, w in pairs(Weights()) do if k ~= "STA" and k ~= "ARMOR" and (not bw or w > bw) then best, bw = k, w end end
+  if not best then best = "STA" end
+  return STATWORD[best], best
 end
 
 local function Stats(item)
@@ -218,7 +288,7 @@ local function Stats(item)
 end
 local function Score(st)
   local w, s = Weights(), 0
-  for k, v in pairs(st) do s = s + (k == "ARMOR" and v * 0.01 or v * (w[k] or 0.1)) end
+  for k, v in pairs(st) do s = s + (k == "ARMOR" and v * (w.ARMOR or 0.01) or v * (w[k] or 0.1)) end
   return s
 end
 
@@ -270,7 +340,8 @@ function LS.GearUpgrades(max)
           local sc = cur and Score(cs) or 0
           if not worst or sc < worst then worst, wslot, wstats = sc, sl, cs end
         end
-        if ns > 0 and ns >= worst + math.max(2, worst * 0.2) then
+        local emptySlot = not (GetInventoryItemLink and GetInventoryItemLink("player", wslot))
+        if ns > 0 and (emptySlot or ns >= worst + math.max(2, worst * 0.2)) then
           local prev = found[wslot]
           if not prev or ns - worst > prev.gain then
             local big = worst == 0 or ns >= worst * 1.5 + 2
@@ -379,4 +450,11 @@ function LS.SmartPick(idx, guideRid, guideName, skill)
   end
   pd.smart = rid and { step = idx, rid = rid, why = why } or nil
   return rid, why
+end
+
+-- A respec or new talent point changes what counts as an upgrade.
+do
+  local f = CreateFrame("Frame")
+  for _, e in ipairs({ "CHARACTER_POINTS_CHANGED", "PLAYER_TALENT_UPDATE", "PLAYER_EQUIPMENT_CHANGED" }) do pcall(f.RegisterEvent, f, e) end
+  f:SetScript("OnEvent", function() LS.AdviceReset() end)
 end

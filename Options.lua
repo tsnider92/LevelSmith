@@ -188,7 +188,7 @@ function LS.OptionsUpdate()
     for _, e in ipairs(adv.enchants or {}) do ups[#ups + 1] = e end
     if #ups > 0 then
       y = y + 4
-      heading("UPGRADES YOU CAN MAKE")
+      heading("UPGRADES YOU CAN MAKE  ·  FOR YOUR " .. string.upper(LS.SpecName and LS.SpecName() or ""))
       for i = 1, math.min(4, #ups) do
         local u = ups[i]
         row(u.icon, u.name, u.text, (u.can or 0) > 0 and T.Paint(C.good, "can make now") or T.Paint(C.faint, "needs materials"), nil, u.name,
@@ -228,6 +228,7 @@ function LS.PrintOptions()
   if b then print("  Do this next: " .. b.o.name .. ". " .. b.why) else print("  No sure point right now: follow the guide's recipe.") end
   for _, c in ipairs(adv.next.others) do print("  Also: " .. c.o.name .. " (" .. c.tag .. ")") end
   for _, s in ipairs(adv.sell) do print("  Sell: " .. s.name .. " x" .. s.have .. (s.value and (" (" .. T.Money(s.value) .. ")") or "")) end
+  if LS.SpecName then print("  Upgrades are judged for your " .. LS.SpecName() .. " (/ls spec to change).") end
   for _, u in ipairs(adv.gear or {}) do print("  Upgrade: " .. u.name .. ": " .. u.text) end
   for _, e in ipairs(adv.enchants or {}) do print("  Enchant: " .. e.name .. ": " .. e.text) end
 end

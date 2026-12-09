@@ -11,7 +11,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 - **CRAFT NOW card.** The recipe to make at your current skill, how many to make, and its materials. The material counts already subtract what is in your bags and bank.
 - **Real prices only.** Costs come from Auctionator's auction data and from what vendors you visit actually ask, whichever is cheaper. Materials vendors usually sell (thread, dye, vials, flux) are marked "vendor". An item with no price shows "no price" and is left out of the total. LevelSmith never guesses a price.
 - **Route check.** When you open a profession, LevelSmith checks every step of its route against your game's own recipe list. The ROUTE line says "matches your game", or how many steps differ (click it for the list, or type `/ls check`). Where they differ, the craft card follows your game.
-- **What next.** Plain answers, from your recipes, bags, gear and prices: the recipe for your next guaranteed point (your own materials first; never green, and yellow only when your materials cover it), materials worth selling because only green and grey recipes still use them, gear you can craft that beats what you wear, and enchants for bare slots. Let the craft card follow it with one switch.
+- **What next.** Plain answers, from your recipes, bags, gear and prices: the recipe for your next guaranteed point (your own materials first; never green, and yellow only when your materials cover it), materials worth selling because only green and grey recipes still use them, gear you can craft that beats what you wear for your current spec, and enchants for bare slots. Let the craft card follow it with one switch.
 - **TRAINING card.** The next rank to train, whether you can train it yet (skill and level needed), and the trainer's name and location for your faction. Ranks that come from a book or a quest say so.
 - **Go there.** Sends you to the trainer with TomTom, a map waypoint, or LevelSmith's own on-screen arrow. Auto picks the best one you have.
 - **Where to farm.** Hover a material on the card or in the shopping list to see where to get it: the places you've actually looted it first (click to walk there), then the usual spots for your faction, labeled as classic-era spots that may differ on WoW Forever.
@@ -44,6 +44,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | `/ls open` | Show the craft-now recipe in your profession window |
 | `/ls advice [chat]` | What next: your best next point, what to sell, upgrades you can make (`/ls options` works too) |
 | `/ls auto [on\|off]` | Let the craft card follow What next's advice |
+| `/ls spec [name\|auto]` | The spec upgrades are judged for (default: the talent tree with the most points) |
 | `/ls plan [chat]` | Profession planner: each profession's cost to 300 at today's prices |
 | `/ls check` | Check the open profession's route against your game's recipe list |
 | `/ls welcome` | The 30-second tour of the panel again |

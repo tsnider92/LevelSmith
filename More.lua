@@ -14,7 +14,11 @@ local function Strip(frame)
   local s = { buttons = {} }
   local x = 12
   for _, t in ipairs(TABS) do
-    local b = CreateFrame("Button", nil, frame)
+    -- on the header itself, a layer up: the header takes clicks to drag the window and would swallow them otherwise
+    local hdr = (frame.title and frame.title:GetParent()) or frame
+    local b = CreateFrame("Button", nil, hdr)
+    b:SetFrameLevel((hdr:GetFrameLevel() or 1) + 5)
+    b:RegisterForClicks("LeftButtonUp")
     b:SetSize(84, 22)
     b:SetPoint("TOPLEFT", frame, "TOPLEFT", x, -6)
     b.text = T.Text(b, 14, C.dim); b.text:SetPoint("CENTER", b, "CENTER", 0, 0); b.text:SetText(t[2])

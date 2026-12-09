@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.1
+
+- Fixed: the More window's tabs (Next, Shopping, Gear) didn't respond to clicks, because the window's drag area sat over them.
+
 ## 1.14.0
 
 LevelSmith, simpler. Same advice, less to read and fewer places to look.

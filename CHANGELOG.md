@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.11.0
+
+- The craft card shows your other options. Under the materials, OTHER OPTIONS lists up to three more recipes that give you points right now, each with its color (sure, likely, rarely) and whether you can make it from your bags or what its materials cost. Hover one for the details; click it to craft that instead. Once you've picked one, the guide's own recipe appears in the list, so one click goes back. On a short screen the list folds to one line before anything else gives way.
+- What next shows every option in the window. Show all lists every recipe that still gives points (with what each earns or costs per craft), and Show fewer folds it back. No more trip to the chat window.
+- What's new: after an update, a short card beside the panel says what changed, once. `/ls new` shows it again.
+- Disenchant advice reaches more tooltips: bags, character, links, vendors, loot, the auction house, mail and trade, on clients that fill tooltips either the old or the new way, and never twice.
+
 ## 1.10.0
 
 - Disenchant advice in item tooltips. Hover any green, blue or purple weapon or armor to see:

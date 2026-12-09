@@ -426,7 +426,7 @@ function LS.GetState()
   local pick = pd.pick
   if pick and pick.step ~= idx then pd.pick = nil; pick = nil end
   if pick then
-    if UseRecipe(pick.rid, "Your pick from Options (the guide says " .. tostring(guideName) .. "). Options > Use the guide's recipe to go back.") then
+    if UseRecipe(pick.rid, "Your pick (the guide says " .. tostring(guideName) .. "). Click it under Other options to go back.") then
       st.step.picked = true
     else
       pd.pick = nil
@@ -451,10 +451,18 @@ function LS.GetState()
     st.step.alt = best and ("Grey now (no more points). Try " .. best.name .. " (" .. best.word .. (best.can and best.can > 0
       and (", you can make " .. best.can) or "") .. ")") or "Grey now (no more points). Move on to the next step."
   end
-  -- a big upgrade you can craft, or an enchant for a bare slot (only while the window is open: that's when the game knows)
-  if LS.DB().upgradeTips ~= false and LS.Advice and (LS.OpenWindowFrame and LS.OpenWindowFrame() or LS.windowOpen) then
+  -- other recipes that give points (What next has them all), a big upgrade you can craft, or an enchant for a bare slot (only
+  -- while the window is open: that's when the game knows)
+  if LS.Advice and (LS.OpenWindowFrame and LS.OpenWindowFrame() or LS.windowOpen) then
     local ok, adv = pcall(LS.Advice, false, skill, st.step.guideSpell)
-    if ok and adv then
+    local np = ok and adv and adv.next
+    if np then
+      local list, cur = {}, st.step.spell
+      if np.best and np.best.o.id ~= cur then list[#list + 1] = np.best end
+      for _, c in ipairs(np.others or {}) do if c.o.id ~= cur then list[#list + 1] = c end end
+      st.step.options, st.step.bestOption = list, np.best and np.best.o.id or nil
+    end
+    if ok and adv and LS.DB().upgradeTips ~= false then
       local u = adv.gear and adv.gear[1]
       local ci
       for _, c in ipairs(adv.classItems or {}) do if not c.ask then ci = c break end end

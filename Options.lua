@@ -1,17 +1,18 @@
 -- "What next": plain answers for the open profession, from your recipes, bags, gear and prices (Advisor.lua).
 --   Do this next  - one recipe and why (a guaranteed point with your own materials first; never green).
 --   Other recipes - every other recipe that still gives points: orange, yellow (with what buying would cost) and green you can
---                   make from your bags, each with what it earns or costs at today's prices. Click one to put it on the card.
+--                   make from your bags, each with what it earns or costs at today's prices (Show all for the full list).
+--                   Click one to put it on the card. The craft card shows the first three.
 --   Sell instead  - materials only your green and grey recipes still use, that none of your routes need later.
 --   Upgrades      - gear you can craft that beats what you wear; enchants for slots that have none (enchanters).
--- The panel's What next button or /ls advice opens it; /ls advice chat prints it. Esc closes it.
+-- The panel's What next button, the craft card's Other options link, or /ls advice opens it. Esc closes it.
 local _, LS = ...
 local T = LS.T
 local C = T.C
 local floor = math.floor
 
 local SW, HEAD, ROWH = 440, 62, 40
-local NROWS = 24
+local NROWS = 30
 
 local F = T.Box(UIParent, "LevelSmithOptionsFrame")
 LS.optionsFrame = F
@@ -89,6 +90,15 @@ for i = 1, NROWS do
   F.rows[i] = r
 end
 
+-- "Show all": every recipe that gives points, right here in the window
+F.more = CreateFrame("Button", nil, F)
+F.more:SetSize(SW - 32, 18)
+F.more.text = T.Text(F.more, 11, C.info); F.more.text:SetPoint("LEFT", F.more, "LEFT", 0, 0)
+F.more:SetScript("OnClick", function() if T.Click then T.Click() end; F.showAll = not F.showAll; LS.OptionsUpdate() end)
+F.more:SetScript("OnEnter", function(self) self.text:SetTextColor(1, 1, 1, 1) end)
+F.more:SetScript("OnLeave", function(self) local c = C.info; self.text:SetTextColor(c[1], c[2], c[3], 1) end)
+F.more:Hide()
+
 F.rule2 = T.Hairline(F)
 F.note = T.Text(F, 10, C.faint); F.note:SetWidth(SW - 32)
 F.auto = T.Button(F, SW - 32, 24, "Let the craft card follow this advice: off")
@@ -116,6 +126,7 @@ function LS.OptionsUpdate()
   F.sub:SetText((LS.PROFNAME or "") .. (st and st.skill and ("   ·   skill " .. floor(st.skill)) or "") .. "   ·   from your recipes, bags and prices")
   for _, r in ipairs(F.rows) do r:Hide(); r.rid = nil; r.tip = nil; r.open = nil; r.openName = nil; r.nav = nil end
   for _, h in ipairs(heads) do h:Hide() end
+  F.more:Hide()
   local y = HEAD + 10
   local ri, hi = 0, 0
   local function heading(text)
@@ -180,7 +191,8 @@ function LS.OptionsUpdate()
 
     if #np.others > 0 then
       heading("OTHER RECIPES THAT GIVE POINTS")
-      for i = 1, math.min(6, #np.others) do
+      local SHOWN = 5
+      for i = 1, (F.showAll and #np.others or math.min(SHOWN, #np.others)) do
         local c = np.others[i]
         local o = c.o
         local right, money = nil, ""
@@ -196,9 +208,10 @@ function LS.OptionsUpdate()
         if c.kind == "low" then name = T.Paint(C.dim, o.name) end
         row(o.icon, name, c.tag, right, o.id, o.name, (c.why or c.tag) .. money .. " Click to put it on the craft card.")
       end
-      if #np.others > 6 then
-        local extra = #np.others - 6
-        heading(T.Paint(C.faint, "+ " .. extra .. " more: /ls advice chat lists them all"))
+      if #np.others > SHOWN then
+        F.more.text:SetText(F.showAll and "Show fewer" or ("Show all " .. #np.others .. " recipes"))
+        F.more:ClearAllPoints(); F.more:SetPoint("TOPLEFT", F, "TOPLEFT", 52, -(y + 2)); F.more:Show()
+        y = y + 24
       end
     end
 
@@ -267,7 +280,8 @@ function LS.OptionsUpdate()
   F:SetHeight(by + 24 + 16)
 end
 
-function LS.ToggleOptions()
+function LS.ToggleOptions(open)
+  if open then F:Show(); LS.OptionsUpdate() return end
   if F:IsShown() then F:Hide() else F:Show(); LS.OptionsUpdate() end
 end
 F:SetScript("OnShow", function() F:SetAlpha(0); T.Tween("optfade", 0.15, function(p) F:SetAlpha(p) end, function() F:SetAlpha(1) end) end)
@@ -276,7 +290,7 @@ F:SetScript("OnShow", function() F:SetAlpha(0); T.Tween("optfade", 0.15, functio
 function LS.PrintOptions()
   local st = LS.state
   local adv = LS.Advice and LS.Advice(true, st and st.skill, st and st.step and st.step.guideSpell)
-  if not adv then LS.Say("open your " .. tostring(LS.PROFNAME) .. " window first, then type /ls advice chat.") return end
+  if not adv then LS.Say("open your " .. tostring(LS.PROFNAME) .. " window first.") return end
   local b = adv.next.best
   LS.Say("what next for " .. tostring(LS.PROFNAME) .. ":")
   if b then print("  Do this next: " .. b.o.name .. ". " .. b.why) else print("  No sure point right now: follow the guide's recipe.") end

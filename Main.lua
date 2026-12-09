@@ -231,11 +231,12 @@ local HELP = {
   "  /ls open             show the craft-now recipe in your profession window",
   "  /ls craft [n|all]    craft the craft-now recipe (no clicking: good for a macro or a controller)",
   "  /ls check            check this profession's route against your game's own recipe list",
-  "  /ls advice [chat]    what next: your best next point, what to sell, upgrades you can make",
+  "  /ls advice          what next: your best next point, every recipe that gives points, what to sell, upgrades",
   "  /ls auto [on|off]     let the craft card follow LevelSmith's advice (guaranteed points, your materials first)",
   "  /ls spec [name|auto]  the spec upgrades are judged for (default: from your talents)",
   "  /ls plan [chat]      profession planner: what each profession costs to 300 at today's prices",
   "  /ls de [on|off]       disenchant advice in item tooltips (likely results, worth, sell or disenchant)",
+  "  /ls new             what's new in this version",
   "  /ls welcome          the 30-second tour of the panel again",
   "  /ls go [rank]        walk to a trainer: journeyman, expert or artisan",
   "  /ls next, /ls stop   other trainer, cancel navigation",
@@ -313,6 +314,7 @@ function Cmd.spec(arg)
   say("upgrades are now judged for your " .. LS.SpecName() .. ".")
 end
 function Cmd.welcome() if LS.ShowWelcome then LS.ShowWelcome() end end
+function Cmd.new() if LS.ShowNews then LS.ShowNews() end end
 function Cmd.de(arg)
   local db = LS.DB()
   local on

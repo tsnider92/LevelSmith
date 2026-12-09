@@ -113,7 +113,7 @@ function LS.NextPoint(guideRid)
   end
   local others = {}
   for i = (best and 2 or 1), #choices do
-    if #others < 8 then others[#others + 1] = choices[i] end
+    if #others < 12 then others[#others + 1] = choices[i] end
   end
   return { best = best, others = others, guideRid = guideRid, all = choices }
 end

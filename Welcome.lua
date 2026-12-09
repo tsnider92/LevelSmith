@@ -1,5 +1,6 @@
 -- First-run welcome: a short card beside the panel the first time it appears, saying what each part does. Shown once per account;
 -- closing it in any way (Got it, the X, Esc) counts as seen. /ls welcome shows it again.
+-- What's new: the same card, once after an update, with that version's headline changes (/ls new shows it again).
 local _, LS = ...
 local T = LS.T
 local C = T.C
@@ -25,20 +26,36 @@ W.sub:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -36)
 W.sub:SetText("Your profession, 1 to 300, one step at a time. Here's the panel in 30 seconds:")
 
 local LINES = {
-  { "CRAFT NOW", "what to make next, how many, and the materials you still need after your bags and bank. Click the recipe to show it." },
+  { "CRAFT NOW", "what to make next, how many, the materials you still need after your bags and bank, and other recipes that give points. Click the recipe to show it." },
   { "TRAINING", "lights up when your next rank is ready. Go there walks you to the trainer." },
   { "ROUTE", "checked against your own game when you open a profession, so you know the steps fit your realm." },
-  { "What next", "your best next point (sure points from your own materials, never green), what to sell, and upgrades you can make." },
+  { "What next", "your best next point (sure points from your own materials, never green), every recipe that gives points, what to sell, and upgrades you can make." },
   { "Shopping list", "everything left to buy for the route, at real prices: Auctionator's, and what vendors you visit ask." },
   { "Planner", "what each profession costs to 300 at today's prices, cheapest first (Settings or /ls plan)." },
   { "Settings", "the sliders icon at the top. Right-click the panel for the compact view." },
 }
+-- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
+local NEWS = {
+  version = "1.11.0",
+  title = "New in LevelSmith",
+  sub = "A few things to try on your next craft:",
+  lines = {
+    { "Other options", "under the materials on the craft card: other recipes that give points, with whether you can make them now or what they cost. Click one to craft it instead." },
+    { "Sell or disenchant", "hover green, blue or purple gear: what it disenchants into, what that's worth at auction prices, and whether to sell, disenchant or vendor it." },
+    { "What next", "lists every recipe that still gives points, with what each earns or costs. Show all opens the full list right in the window." },
+  },
+}
+LS.NEWS = NEWS
 W.rows = {}
-for i, l in ipairs(LINES) do
-  local fs = T.Text(W, 11, C.text); fs:SetWidth(WW - 32)
-  fs:SetText(T.Paint(C.dim, l[1]) .. "   " .. l[2])
-  W.rows[i] = fs
+local function SetLines(lines)
+  for i, l in ipairs(lines) do
+    local fs = W.rows[i]
+    if not fs then fs = T.Text(W, 11, C.text); fs:SetWidth(WW - 32); W.rows[i] = fs end
+    fs:SetText(T.Paint(C.dim, l[1]) .. "   " .. l[2]); fs:Show()
+  end
+  for i = #lines + 1, #W.rows do W.rows[i]:SetText(""); W.rows[i]:Hide() end
 end
+SetLines(LINES)
 W.ok = T.Button(W, 96, 24, "Got it", "primary")
 T.OnClick(W.ok, function() W:Hide() end)
 T.OnAccent(function() W.ok:Restyle() end)
@@ -46,6 +63,7 @@ T.OnAccent(function() W.ok:Restyle() end)
 local function Layout()
   local y = 36 + (W.sub:GetStringHeight() or 14) + 12
   for _, fs in ipairs(W.rows) do
+    if not fs:IsShown() then break end
     fs:ClearAllPoints(); fs:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -y)
     y = y + (fs:GetStringHeight() or 14) + 8
   end
@@ -53,9 +71,37 @@ local function Layout()
   W:SetHeight(y + 4 + 24 + 14)
 end
 
-W:SetScript("OnHide", function() LS.DB().welcomed = LS.version or true end)
+-- closing either card counts as seen; a new player who saw the welcome doesn't need this version's news
+W:SetScript("OnHide", function()
+  local db = LS.DB()
+  if W.mode == "news" then db.newsSeen = NEWS.version
+  else db.welcomed = LS.version or true; db.newsSeen = NEWS.version end
+end)
+
+local function Fill(mode)
+  W.mode = mode
+  if mode == "news" then
+    W.title:SetText(NEWS.title .. " " .. NEWS.version); W.sub:SetText(NEWS.sub); SetLines(NEWS.lines)
+  else
+    W.title:SetText("Welcome to LevelSmith")
+    W.sub:SetText("Your profession, 1 to 300, one step at a time. Here's the panel in 30 seconds:")
+    SetLines(LINES)
+  end
+end
+
+function LS.ShowNews()
+  if W:IsShown() then W:Hide() end
+  Fill("news")
+  LS.PlaceCard()
+end
 
 function LS.ShowWelcome()
+  if W:IsShown() then W:Hide() end
+  Fill("welcome")
+  LS.PlaceCard()
+end
+
+function LS.PlaceCard()
   Layout()
   W:ClearAllPoints()
   local f = LS.frame
@@ -71,8 +117,10 @@ function LS.ShowWelcome()
   W:Show()
 end
 
--- Called after the panel is shown: once per account.
+-- Called after the panel is shown: the welcome once per account, then each version's news once.
 function LS.MaybeWelcome()
-  if LS.DB().welcomed or W:IsShown() then return end
-  LS.ShowWelcome()
+  if W:IsShown() then return end
+  local db = LS.DB()
+  if not db.welcomed then LS.ShowWelcome()
+  elseif db.newsSeen ~= NEWS.version then LS.ShowNews() end
 end

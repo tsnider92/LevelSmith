@@ -9,7 +9,7 @@ local W, PAD = 304, 10
 local CW = W - PAD * 2            -- card width
 local TX = 15                     -- text inset inside a card (after the accent bar)
 local TW = CW - TX - 10           -- text width inside a card
-local MAXMATS, MAXNOTES, ROUTEROWS = 5, 7, 5
+local MAXMATS, MAXNOTES, ROUTEROWS, MAXOPTS = 5, 7, 5, 3
 local BODY_Y = 66
 
 -- Main frame --------------------------------------------------------------------------------------------------
@@ -201,6 +201,27 @@ local function NewMatRow(card)
   return r
 end
 
+-- Other recipes that give points: a colored dot, the name, and a short status; the tooltip explains, a click puts it on the card.
+local OPTWORD = { sure = "sure", likely = "likely", low = "rarely" }
+local function NewOptRow(card)
+  local r = CreateFrame("Button", nil, card)
+  r:SetSize(TW, 19)
+  r.hl = r:CreateTexture(nil, "BACKGROUND"); r.hl:SetAllPoints(); r.hl:SetColorTexture(1, 1, 1, 0.05); r.hl:Hide()
+  r.dot = r:CreateTexture(nil, "ARTWORK"); r.dot:SetSize(7, 7); r.dot:SetPoint("LEFT", r, "LEFT", 2, 0)
+  r.name = T.Text(r, 11, C.text); r.name:SetWordWrap(false); r.name:SetJustifyV("MIDDLE")
+  r.name:SetPoint("LEFT", r, "LEFT", 16, 0); r.name:SetWidth(TW - 16 - 112)
+  r.info = T.Text(r, 10, C.dim); r.info:SetWordWrap(false); r.info:SetJustifyH("RIGHT"); r.info:SetJustifyV("MIDDLE")
+  r.info:SetPoint("RIGHT", r, "RIGHT", -2, 0); r.info:SetWidth(110)
+  r:SetScript("OnEnter", function(self) self.hl:Show(); if self.tip then T.ShowTip(self, "ANCHOR_RIGHT", self.tipTitle or "", self.tip) end end)
+  r:SetScript("OnLeave", function(self) self.hl:Hide(); T.HideTip() end)
+  r:SetScript("OnClick", function(self)
+    if T.Click then T.Click() end
+    if self.guide then LS.PickOption(nil) elseif self.rid then LS.PickOption(self.rid) end
+  end)
+  r:Hide()
+  return r
+end
+
 -- Craft card
 local card = NewCard()
 card.label = T.Text(card, 10, C.faint)
@@ -216,6 +237,19 @@ for i = 1, MAXMATS do card.rows[i] = NewMatRow(card) end
 card.more = T.Text(card, 10, C.faint)
 card.notes = {}
 for i = 1, MAXNOTES do card.notes[i] = T.Text(card, 11, C.dim) end
+card.rule3 = Rule(card)
+card.olabel = T.Text(card, 10, C.faint); card.olabel:SetText("OTHER OPTIONS")
+card.oall = CreateFrame("Button", nil, card)
+card.oall:SetSize(96, 14)
+card.oall.text = T.Text(card.oall, 10, C.info); card.oall.text:SetJustifyH("RIGHT"); card.oall.text:SetAllPoints()
+card.oall:SetScript("OnClick", function() if T.Click then T.Click() end; if LS.ToggleOptions then LS.ToggleOptions(true) end end)
+card.oall:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", "What next", "Every recipe that still gives you points, with what each earns or costs, plus what to sell and upgrades you can make.") end)
+card.oall:SetScript("OnLeave", T.HideTip)
+card.opts = {}
+for i = 1, MAXOPTS do card.opts[i] = NewOptRow(card) end
+local function HideOptions() card.rule3:Hide(); card.olabel:Hide(); card.oall:Hide(); for _, r in ipairs(card.opts) do r:Hide() end end
+-- how many option rows the card shows: all of them, 0 (one "other options" line) or -1 (none) when the screen is short
+local optRows = MAXOPTS
 
 card.chip:SetScript("OnEnter", function(self)
   local d = self.diff
@@ -429,6 +463,7 @@ local function LayoutCraft(st, y)
     card.rule1:Hide(); card.rule2:Hide(); card.mlabel:Hide(); card.price:Hide(); card.more:Hide(); card.hit:Hide()
     for _, r in ipairs(card.rows) do r:Hide() end
     for _, n in ipairs(card.notes) do n:SetText(""); n:Hide() end
+    HideOptions()
     card:SetBackdropBorderColor(C.good[1], C.good[2], C.good[3], 0.6)
     card:SetHeight(cy)
     return cy
@@ -502,6 +537,45 @@ local function LayoutCraft(st, y)
     card.more:SetText(""); card.more:Hide()
   end
   cy = cy + 3
+
+  -- other recipes that give points (only while the profession window is open: that's when the game says what gives points)
+  local opts = s.options
+  if opts and #opts > 0 and optRows >= 0 then
+    PlaceRule(card.rule3, card, cy); cy = cy + 9
+    card.olabel:Show(); T.Place(card.olabel, card, TX, cy, 140)
+    card.oall.text:SetText(optRows == 0 and (#opts .. (#opts == 1 and " recipe" or " recipes") .. " · What next")
+      or (#opts > optRows and ("all " .. #opts .. " in What next") or "What next"))
+    card.oall:ClearAllPoints(); card.oall:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -(cy - 2)); card.oall:Show()
+    cy = cy + 15
+    for i = 1, MAXOPTS do
+      local r, c = card.opts[i], (i <= optRows) and opts[i] or nil
+      if c then
+        local o = c.o
+        local DC = T.DIFF[(c.kind == "sure" and "optimal") or (c.kind == "likely" and "medium") or "easy"] or T.DIFF.medium
+        r.dot:SetColorTexture(DC[1], DC[2], DC[3], 1)
+        local best = o.id == s.bestOption
+        r.name:SetText(best and Paint(T.accent, o.name) or o.name)
+        local tail = c.free and ("make " .. o.can) or (c.buy and T.Money(c.buy)) or "no price yet"
+        r.info:SetText(Paint(DC, OPTWORD[c.kind] or "") .. Paint(C.dim, " · " .. tail))
+        r.rid, r.guide = o.id, (o.id == s.guideSpell) or nil
+        r.tipTitle = o.name
+        local money = ""
+        if o.net then
+          money = o.net <= 0 and (" At today's prices it sells for about " .. T.Money(-o.net) .. " more than its materials.")
+            or (" At today's prices its materials cost about " .. T.Money(o.net) .. " more than it sells for.")
+        end
+        r.tip = (best and "What next's pick for your next point. " or "") .. (c.why or c.tag or "") .. money
+          .. (r.guide and " It's the guide's recipe: click to go back to it." or " Click to craft this instead (the card shows its materials).")
+        r:ClearAllPoints(); r:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy); r:Show()
+        cy = cy + 19
+      else
+        r:Hide(); r.rid, r.guide = nil, nil
+      end
+    end
+    cy = cy + 3
+  else
+    HideOptions()
+  end
 
   -- notes
   local notes = BuildNotes(st, s)
@@ -835,10 +909,15 @@ function LS.Render(st)
 
   UpdateButtons(st)
   local mode = db.compact and "compact" or "full"
+  optRows = MAXOPTS
   local h = Layout(st, mode)
   local limit = (UIParent:GetHeight() or 1080) * 0.94
-  if mode == "full" and h * (f:GetScale() or 1) > limit then mode = "slim"; h = Layout(st, mode) end
-  if mode ~= "compact" and h * (f:GetScale() or 1) > limit then mode = "compact"; h = Layout(st, mode) end
+  local function over() return h * (f:GetScale() or 1) > limit end
+  -- a short screen: first fold the other options into one line, then drop them, then the route list, then go compact
+  if mode == "full" and over() then optRows = 0; h = Layout(st, mode) end
+  if mode == "full" and over() then optRows = -1; h = Layout(st, mode) end
+  if mode == "full" and over() then mode = "slim"; h = Layout(st, mode) end
+  if mode ~= "compact" and over() then mode = "compact"; h = Layout(st, mode) end
   f.layoutMode = mode
   f:SetHeight(h)
 

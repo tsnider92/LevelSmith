@@ -9,7 +9,12 @@ local _, LS = ...
 local T = LS.T
 local C = T.C
 local floor = math.floor
+local HEADER = "LevelSmith · disenchants into"   -- the first line we add (also how a second hook knows it's there)
 
+local function ItemInfo(...)                                   -- the classic call, or the newer one if a client has only that
+  local f = GetItemInfo or (C_Item and C_Item.GetItemInfo)
+  if f then return f(...) end
+end
 local function Safe(f, ...) if type(f) ~= "function" then return nil end local ok, a = pcall(f, ...) if ok then return a end end
 
 local NAME = {
@@ -52,8 +57,8 @@ end
 
 -- What an item disenchants into: { { id, min, max, chance (0-1) }, ... } most likely first, or nil if it can't be.
 function LS.DisenchantResults(item)
-  if not item or not GetItemInfo then return nil end
-  local name, _, quality, ilvl, _, _, _, _, loc, _, _, classID = GetItemInfo(item)
+  if not item then return nil end
+  local name, _, quality, ilvl, _, _, _, _, loc, _, _, classID = ItemInfo(item)
   if not name or type(quality) ~= "number" or quality < 2 or quality > 4 then return nil end
   if not (classID == 2 or classID == 4) or NOT[loc or ""] then return nil end
   ilvl = tonumber(ilvl) or 1
@@ -174,7 +179,7 @@ function LS.AddDisenchantLines(tt, link)
   if not res then return end
   local id = tonumber(tostring(link):match("item:(%d+)"))
   local de, unpriced = LS.DisenchantValue(res)
-  local vendor = select(11, GetItemInfo(link))
+  local vendor = select(11, ItemInfo(link))
   if type(vendor) ~= "number" or vendor <= 0 then vendor = nil end
   local bound = Bound(tt)
   local ah = not bound and ItemAuction(link, id) or nil
@@ -186,7 +191,7 @@ function LS.AddDisenchantLines(tt, link)
     if not needName and n[r.id] and r.chance >= 0.2 then needName, needCount = NAME[r.id], n[r.id] end
   end
   local W, D, F, G = C.text, C.dim, C.faint, C.gold
-  tt:AddLine("LevelSmith · disenchants into", G[1], G[2], G[3])
+  tt:AddLine(HEADER, G[1], G[2], G[3])
   for _, r in ipairs(res) do
     local qty = (r.min == r.max) and tostring(r.min) or (r.min .. "-" .. r.max)
     tt:AddDoubleLine("  " .. Pct(r.chance) .. "   " .. qty .. " " .. (NAME[r.id] or ("item " .. r.id)),
@@ -202,20 +207,45 @@ function LS.AddDisenchantLines(tt, link)
   tt:AddLine(text, col[1], col[2], col[3], true)
 end
 
--- Hook every item tooltip once (the game's newer tooltip system if it has one, else the classic script).
-local function OnItem(tt)
+-- Hook item tooltips every way a client may fill them: the newer tooltip system, the classic OnTooltipSetItem script, and right
+-- after the usual ways an item gets into GameTooltip (bags, character, links, vendors, loot, auction house, mail, trade). Some
+-- clients have the newer system's table without routing every tooltip through it, so all are hooked; the header line already
+-- in the tooltip stops a second copy.
+local function HasLines(tt)
+  local nm = tt.GetName and tt:GetName()
+  if not nm then return false end
+  for i = 1, (tt.NumLines and tt:NumLines()) or 0 do
+    local fs = _G[nm .. "TextLeft" .. i]
+    if fs and fs.GetText and fs:GetText() == HEADER then return true end
+  end
+  return false
+end
+local function OnItem(tt, data)
   if tt ~= GameTooltip and tt ~= ItemRefTooltip then return end
-  if not tt.GetItem then return end
-  local _, link = tt:GetItem()
-  if not link then return end
+  local link
+  if tt.GetItem then local _, l = tt:GetItem(); link = l end
+  if not link and type(data) == "table" then
+    link = data.hyperlink
+    if not link and data.id then link = select(2, ItemInfo(data.id)) end
+  end
+  if not link or HasLines(tt) then return end
+  local before = (tt.NumLines and tt:NumLines()) or 0
   local ok, err = pcall(LS.AddDisenchantLines, tt, link)
   if not ok then LS.lastError = err end
+  if ((tt.NumLines and tt:NumLines()) or 0) > before and tt.IsShown and tt:IsShown() then tt:Show() end   -- resize to the new lines
 end
+LS.DisenchantTooltipHook = OnItem
 if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType and Enum.TooltipDataType.Item then
-  TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, OnItem)
-else
-  for _, tt in ipairs({ GameTooltip, ItemRefTooltip }) do
-    if tt and tt.HookScript then pcall(tt.HookScript, tt, "OnTooltipSetItem", OnItem) end
+  pcall(TooltipDataProcessor.AddTooltipPostCall, Enum.TooltipDataType.Item, OnItem)
+end
+for _, tt in ipairs({ GameTooltip, ItemRefTooltip }) do
+  if tt and tt.HookScript then pcall(tt.HookScript, tt, "OnTooltipSetItem", OnItem) end
+end
+if hooksecurefunc and GameTooltip then
+  for _, m in ipairs({ "SetBagItem", "SetInventoryItem", "SetHyperlink", "SetItemByID", "SetMerchantItem", "SetBuybackItem",
+      "SetLootItem", "SetLootRollItem", "SetAuctionItem", "SetAuctionSellItem", "SetInboxItem", "SetSendMailItem",
+      "SetTradePlayerItem", "SetTradeTargetItem", "SetQuestItem", "SetQuestLogItem", "SetGuildBankItem" }) do
+    if type(GameTooltip[m]) == "function" then pcall(hooksecurefunc, GameTooltip, m, function(self) OnItem(self) end) end
   end
 end
 

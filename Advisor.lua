@@ -309,6 +309,9 @@ local function Stats(item)
   for k, v in pairs(type(t) == "table" and t or {}) do local s = STATKEY[k]; if s then out[s] = (out[s] or 0) + v end end
   return out
 end
+-- What armor is worth by role when a spec doesn't say (per point of armor, in stat points): more for those who get hit. Most
+-- crafted gear at low skill has armor and no stats, so without this it would never count as an upgrade.
+local ROLEARMOR = { tank = 0.04, melee = 0.03, ranged = 0.025, caster = 0.015, healer = 0.015 }
 -- An item's overall value to your spec in a slot (weapon damage counts by slot: ranged, main hand, half in the off hand).
 local function Score(st, slot)
   local w, s = Weights(), 0
@@ -317,7 +320,7 @@ local function Score(st, slot)
       local dw = (slot == 18) and (w.RDPS or 0) or (w.MDPS or 0)
       if slot == 17 then dw = dw * 0.5 end
       s = s + v * dw
-    elseif k == "ARMOR" then s = s + v * (w.ARMOR or 0.01)
+    elseif k == "ARMOR" then s = s + v * (w.ARMOR or ROLEARMOR[LS.Role()] or 0.02)
     else s = s + v * (w[k] or 0.1) end
   end
   return s
@@ -371,7 +374,7 @@ local function StatDiff(new, old)
   end)
   for _, k in ipairs(keys) do
     local d = (new[k] or 0) - (old[k] or 0)
-    if d > 0 and k ~= "ARMOR" and #parts < 3 then
+    if d > 0 and #parts < 3 then                                     -- armor sorts last: listed when there's room
       if k == "DPS" then
         if (k == "DPS" and ((w.MDPS or 0) + (w.RDPS or 0)) >= 1) then parts[#parts + 1] = string.format("+%.1f damage per second", d) end
       else parts[#parts + 1] = "+" .. d .. " " .. STATWORD[k] end
@@ -386,7 +389,15 @@ local function EquipLocOf(link) return link and select(9, (GetItemInfo or functi
 -- Would this item be an upgrade, and where? Returns { slot, gain, big, text } or nil. Works for any item the game can describe.
 local function Evaluate(itemID, level)
   local name, link, _, _, minLevel, _, _, _, equipLoc, icon, _, classID, sub = (GetItemInfo or function() end)(itemID)
-  local slots = name and SLOTS[equipLoc or ""]
+  if not name then                                         -- not loaded yet: ask the game; the advice refreshes when it arrives
+    if C_Item and C_Item.RequestLoadItemDataByID and LS.requested and not LS.requested[itemID] then
+      LS.requested[itemID] = true
+      LS.waitingItems, LS.waitingGear = true, true
+      pcall(C_Item.RequestLoadItemDataByID, itemID)
+    end
+    return nil
+  end
+  local slots = SLOTS[equipLoc or ""]
   if not slots or (minLevel or 0) > level or not CanUse(classID, sub, equipLoc, level) then return nil end
   local new = Stats(link or ("item:" .. itemID))
   local mainLoc = EquipLocOf(Linked(16))
@@ -409,8 +420,9 @@ local function Evaluate(itemID, level)
       end
       local ns = Score(new, sl)
       local empty = not cur
-      if ns > 0 and (empty or ns >= worst + math.max(2, worst * 0.2)) and (not best or ns - worst > best.gain) then
-        local big = empty or ns >= worst * 1.5 + 2
+      local need = math.max(0.5, level * 0.05)                     -- worth mentioning: about +1 stat at level 20, +3 at 60
+      if ns > 0 and (empty or ns >= worst + math.max(need, worst * 0.1)) and (not best or ns - worst > best.gain) then
+        local big = empty or ns >= worst * 1.5 + need
         local diff = StatDiff(new, cs)
         best = { id = itemID, name = name, icon = icon, slot = SLOTNAME[sl] or "gear", gain = ns - worst, big = big,
           text = (big and "Big upgrade" or "Upgrade") .. " for your " .. (SLOTNAME[sl] or "gear") .. (empty and " (nothing there now)" or "")
@@ -425,21 +437,23 @@ end
 function LS.GearUpgrades(max)
   if not (TS and ((LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen)) then return {} end
   local level = (UnitLevel and UnitLevel("player")) or 1
-  local found = {}
+  local found, byRid = {}, {}
   for _, rid in ipairs(Safe(TS.GetAllRecipeIDs) or {}) do
     local ri = Safe(TS.GetRecipeInfo, rid)
     local sch = type(ri) == "table" and ri.learned ~= false and Safe(TS.GetRecipeSchematic, rid, false)
     local out = type(sch) == "table" and sch.outputItemID
     local u = out and Evaluate(out, level)
-    if u and (not found[u.slot] or u.gain > found[u.slot].gain) then
+    if u then
       u.rid, u.can = rid, Safe(TS.GetCraftableCount, rid) or ri.numAvailable or 0
-      found[u.slot] = u
+      byRid[rid] = u
+      if not found[u.slot] or u.gain > found[u.slot].gain then found[u.slot] = u end
     end
   end
   local list = {}
   for _, u in pairs(found) do list[#list + 1] = u end
   table.sort(list, function(a, b) if a.big ~= b.big then return a.big end return a.gain > b.gain end)
   for i = #list, (max or 3) + 1, -1 do list[i] = nil end
+  list.byRid = byRid                                       -- every recipe whose item is an upgrade, for the craft card
   return list
 end
 
@@ -833,7 +847,7 @@ function LS.Advice(force, skill, guideRid)
   local key = tostring(LS.prof) .. ":" .. tostring(skill) .. ":" .. tostring(guideRid)
   if not force and cache.key == key and now - (cache.at or 0) < 10 then return cache.val end
   local np = LS.NextPoint(guideRid)
-  local val = np and { next = np, sell = LS.SellAdvice(4), gear = LS.GearUpgrades(3), enchants = LS.EnchantUpgrades(3),
+  local val = np and { next = np, sell = LS.SellAdvice(4), gear = LS.GearUpgrades(4), enchants = LS.EnchantUpgrades(3),
                        classItems = LS.ClassItemUpgrades(3),
                        writs = LS.Writs(), favor = LS.FavorBalance() } or nil
   cache.key, cache.at, cache.val = key, now, val

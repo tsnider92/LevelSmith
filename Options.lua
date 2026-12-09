@@ -226,15 +226,18 @@ function LS.OptionsUpdate()
       end
     end
 
-    local ups = {}
-    for _, u in ipairs(adv.gear or {}) do if u.big then ups[#ups + 1] = u end end
-    for _, u in ipairs(adv.classItems or {}) do ups[#ups + 1] = u end
-    for _, e in ipairs(adv.enchants or {}) do ups[#ups + 1] = e end
-    for _, u in ipairs(adv.gear or {}) do if not u.big then ups[#ups + 1] = u end end
-    if #ups > 0 then
+    -- gear you can make (crafted gear, then class items), then enchants: each its own list, so neither crowds out the other
+    local gear, ench = {}, {}
+    for _, u in ipairs(adv.gear or {}) do gear[#gear + 1] = u end
+    for _, u in ipairs(adv.classItems or {}) do gear[#gear + 1] = u end
+    for _, e in ipairs(adv.enchants or {}) do ench[#ench + 1] = e end
+    for _, part in ipairs({ { "GEAR YOU CAN MAKE  ·  FOR YOUR " .. string.upper(LS.SpecName and LS.SpecName() or ""), gear, 5 },
+                            { "ENCHANTS FOR YOUR GEAR", ench, 3 } }) do
+      local ups = part[2]
+      if #ups > 0 then
       y = y + 4
-      heading("UPGRADES  ·  FOR YOUR " .. string.upper(LS.SpecName and LS.SpecName() or ""))
-      for i = 1, math.min(5, #ups) do
+      heading(part[1])
+      for i = 1, math.min(part[3], #ups) do
         local u = ups[i]
         if u.ask then
           row(u.icon, u.name, u.text, T.Paint(C.faint, "ask " .. (u.maker or "a crafter")), nil, u.name,
@@ -244,6 +247,7 @@ function LS.OptionsUpdate()
             u.text .. ((u.can or 0) > 0 and " You have the materials." or " Check its materials in your profession window.") .. " Click to show it in your profession window.")
           local r = F.rows[ri]; if r then r.open, r.openName = u.rid, u.name end
         end
+      end
       end
     end
     -- Merchant's Favor: balance, where it buys recipes, and the Certification near 300

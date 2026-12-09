@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.12.0
+
+Crafted gear recommendations now show up at every level.
+
+- Armor counts. Most gear you craft at low skill has armor and no stats, so it never counted as an upgrade before. Armor now counts for everyone: most for tanks and melee, least for casters. The upgrade text says how much more ("+33 Armor").
+- The bar for an upgrade scales with your level (about one stat point at level 20, three at 60) instead of a flat two points that hid most low-level upgrades.
+- What next lists them in their own section, GEAR YOU CAN MAKE, so enchant suggestions can't push them off the list. Enchants get their own section, ENCHANTS FOR YOUR GEAR.
+- The craft card's Upgrade line names the best piece you can make, not only big upgrades. It says "Keep one" when the card's own recipe makes an upgrade, and Other options marks upgrades with a green +.
+- Crafted items the game hasn't loaded yet are fetched and judged as soon as they arrive, instead of being skipped.
+- The What's new card covers it, once.
+
 ## 1.11.0
 
 - The craft card shows your other options. Under the materials, OTHER OPTIONS lists up to three more recipes that give you points right now, each with its color (sure, likely, rarely) and whether you can make it from your bags or what its materials cost. Hover one for the details; click it to craft that instead. Once you've picked one, the guide's own recipe appears in the list, so one click goes back. On a short screen the list folds to one line before anything else gives way.

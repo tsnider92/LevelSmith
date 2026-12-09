@@ -207,6 +207,7 @@ ev:SetScript("OnEvent", function(_, event)
   elseif event == "GET_ITEM_INFO_RECEIVED" then
     if not LS.waitingItems then return end          -- only refresh if we were waiting for an item name
     LS.waitingItems = false
+    if LS.waitingGear then LS.waitingGear = false; if LS.AdviceReset then LS.AdviceReset() end end   -- crafted gear to judge
   elseif event == "PLAYER_ENTERING_WORLD" then
     Welcome()
   elseif event == "MERCHANT_SHOW" or event == "MERCHANT_UPDATE" then

@@ -554,7 +554,7 @@ local function LayoutCraft(st, y)
         local DC = T.DIFF[(c.kind == "sure" and "optimal") or (c.kind == "likely" and "medium") or "easy"] or T.DIFF.medium
         r.dot:SetColorTexture(DC[1], DC[2], DC[3], 1)
         local best = o.id == s.bestOption
-        r.name:SetText(best and Paint(T.accent, o.name) or o.name)
+        r.name:SetText((c.upgrade and Paint(C.good, "+ ") or "") .. (best and Paint(T.accent, o.name) or o.name))
         local tail = c.free and ("make " .. o.can) or (c.buy and T.Money(c.buy)) or "no price yet"
         r.info:SetText(Paint(DC, OPTWORD[c.kind] or "") .. Paint(C.dim, " · " .. tail))
         r.rid, r.guide = o.id, (o.id == s.guideSpell) or nil
@@ -565,6 +565,7 @@ local function LayoutCraft(st, y)
             or (" At today's prices its materials cost about " .. T.Money(o.net) .. " more than it sells for.")
         end
         r.tip = (best and "What next's pick for your next point. " or "") .. (c.why or c.tag or "") .. money
+          .. (c.upgrade and (" It's also gear for you (+): " .. c.upgrade) or "")
           .. (r.guide and " It's the guide's recipe: click to go back to it." or " Click to craft this instead (the card shows its materials).")
         r:ClearAllPoints(); r:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy); r:Show()
         cy = cy + 19

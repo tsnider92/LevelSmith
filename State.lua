@@ -464,9 +464,15 @@ function LS.GetState()
     end
     if ok and adv and LS.DB().upgradeTips ~= false then
       local u = adv.gear and adv.gear[1]
+      local mine = adv.gear and adv.gear.byRid and adv.gear.byRid[st.step.spell]
       local ci
       for _, c in ipairs(adv.classItems or {}) do if not c.ask then ci = c break end end
-      if u and u.big then st.step.upgrade = u.name .. ": " .. u.text
+      for _, c in ipairs(st.step.options or {}) do
+        local g = adv.gear and adv.gear.byRid and adv.gear.byRid[c.o.id]
+        c.upgrade = g and g.text or nil
+      end
+      if mine then st.step.upgrade = "Keep one " .. mine.name .. ". " .. mine.text
+      elseif u then st.step.upgrade = u.name .. ": " .. u.text
       elseif ci then st.step.upgrade = ci.name .. ": " .. ci.text
       elseif adv.enchants and adv.enchants[1] and not adv.enchants[1].ask then local e = adv.enchants[1]; st.step.upgrade = e.name .. ": " .. e.text end
       for _, w in ipairs(adv.writs or {}) do

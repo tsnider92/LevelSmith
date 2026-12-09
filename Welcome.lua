@@ -36,10 +36,11 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.11.0",
+  version = "1.12.0",
   title = "New in LevelSmith",
   sub = "A few things to try on your next craft:",
   lines = {
+    { "Gear you can make", "with your profession window open, What next lists crafted gear that beats what you wear (armor counts now). The card's Upgrade line names the best one, and + marks recipes that are upgrades." },
     { "Other options", "under the materials on the craft card: other recipes that give points, with whether you can make them now or what they cost. Click one to craft it instead." },
     { "Sell or disenchant", "hover green, blue or purple gear: what it disenchants into, what that's worth at auction prices, and whether to sell, disenchant or vendor it." },
     { "What next", "lists every recipe that still gives points, with what each earns or costs. Show all opens the full list right in the window." },

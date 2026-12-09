@@ -235,6 +235,7 @@ local HELP = {
   "  /ls auto [on|off]     let the craft card follow LevelSmith's advice (guaranteed points, your materials first)",
   "  /ls spec [name|auto]  the spec upgrades are judged for (default: from your talents)",
   "  /ls plan [chat]      profession planner: what each profession costs to 300 at today's prices",
+  "  /ls de [on|off]       disenchant advice in item tooltips (likely results, worth, sell or disenchant)",
   "  /ls welcome          the 30-second tour of the panel again",
   "  /ls go [rank]        walk to a trainer: journeyman, expert or artisan",
   "  /ls next, /ls stop   other trainer, cancel navigation",
@@ -312,6 +313,15 @@ function Cmd.spec(arg)
   say("upgrades are now judged for your " .. LS.SpecName() .. ".")
 end
 function Cmd.welcome() if LS.ShowWelcome then LS.ShowWelcome() end end
+function Cmd.de(arg)
+  local db = LS.DB()
+  local on
+  if arg == "on" then on = true elseif arg == "off" then on = false else on = db.deTips == false end
+  db.deTips = on
+  if LS.RefreshSettings then LS.RefreshSettings() end
+  say(on and "item tooltips show what an item likely disenchants into, what that's worth, and whether to sell or disenchant it."
+         or "disenchant advice in item tooltips is off.")
+end
 function Cmd.auto(arg)
   local on
   if arg == "on" then on = true elseif arg == "off" then on = false else on = not LS.SmartOn() end

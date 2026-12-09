@@ -50,48 +50,57 @@ function LS.NextPoint(guideRid)
   end
   local choices = {}
   for _, o in ipairs(list) do
-    if o.diff == "optimal" or o.diff == "medium" then
+    local green = o.diff == "easy" and (o.can or 0) >= 1                     -- green only when your bags already cover it
+    if o.diff == "optimal" or o.diff == "medium" or green then
       local worth, buy = Costs(o)
       local free = (o.can or 0) >= 1
-      local c = { o = o, kind = (o.diff == "optimal") and "sure" or "likely", free = free, worth = worth, buy = buy,
+      local c = { o = o, kind = (o.diff == "optimal") and "sure" or (green and "low") or "likely", free = free, worth = worth, buy = buy,
                   guide = (o.id == guideRid) }
       if c.kind == "sure" then
         if free then
-          c.tag = "Guaranteed · you have materials for " .. o.can
+          c.tag = "Guaranteed · you can make " .. o.can .. " now"
           c.why = "A guaranteed point every craft, and you already have the materials for " .. Plural(o.can, "craft", "crafts") .. "."
         elseif buy then
-          c.tag = "Guaranteed · " .. LS.T.Money(buy) .. " a craft to buy"
+          c.tag = "Guaranteed · about " .. LS.T.Money(buy) .. " a craft to buy"
           c.why = "A guaranteed point every craft. The materials you lack cost about " .. LS.T.Money(buy) .. " a craft."
         else
           c.tag = "Guaranteed · materials have no price yet"
           c.why = "A guaranteed point every craft. Some of its materials have no price yet."
         end
-      else
+      elseif c.kind == "likely" then
         if free then
-          c.tag = "Likely · free with your materials (" .. o.can .. ")"
+          c.tag = "Yellow · usually a point · you can make " .. o.can .. " now"
           c.why = "Yellow: a point most crafts, and it only uses materials you already have, so it costs you no gold."
+        elseif buy then
+          c.tag = "Yellow · usually a point · about " .. LS.T.Money(buy) .. " a craft to buy"
+          c.why = "Yellow: a point most crafts, but you'd buy materials for it (about " .. LS.T.Money(buy) .. " a craft). An orange recipe gives a point every time for your gold."
         else
-          c.tag = "Likely · needs materials you don't have"
-          c.why = nil                                     -- yellow is only worth it with your own materials
+          c.tag = "Yellow · usually a point · materials have no price yet"
+          c.why = "Yellow: a point most crafts, but you'd need to buy materials for it, and some have no price yet."
         end
+      else
+        c.tag = "Green · a point now and then · you can make " .. o.can .. " now"
+        c.why = "Green: only a small chance of a point each craft. Worth it only if you have nothing better to do with these materials; otherwise they usually sell for more."
       end
       choices[#choices + 1] = c
     end
   end
   -- rank: guaranteed with your own materials (cheapest materials to give up first, the guide's own recipe on a tie), then
-  -- guaranteed to buy (cheapest first), then yellow from your own materials. Yellow you'd have to buy for is never "best".
+  -- guaranteed to buy (cheapest first), then yellow from your own materials. Yellow you'd have to buy for and green you
+  -- can make are shown as other options, never as "best".
   local function rank(c)
     if c.kind == "sure" and c.free then return 1 end
     if c.kind == "sure" then return 2 end                    -- to buy for (priced ones first, see below)
     if c.kind == "likely" and c.free then return 3 end
-    return 5
+    if c.kind == "likely" then return 4 end
+    return 5                                                 -- green from your bags
   end
   table.sort(choices, function(a, b)
     local ra, rb = rank(a), rank(b)
     if ra ~= rb then return ra < rb end
     if a.guide ~= b.guide then return a.guide end
-    local ka = (ra == 2) and a.buy or a.worth
-    local kb = (rb == 2) and b.buy or b.worth
+    local ka = (ra == 2 or ra == 4) and a.buy or a.worth
+    local kb = (rb == 2 or rb == 4) and b.buy or b.worth
     if (ka ~= nil) ~= (kb ~= nil) then return ka ~= nil end
     if ka and kb and ka ~= kb then return ka < kb end
     if (a.o.can or 0) ~= (b.o.can or 0) then return (a.o.can or 0) > (b.o.can or 0) end
@@ -104,8 +113,7 @@ function LS.NextPoint(guideRid)
   end
   local others = {}
   for i = (best and 2 or 1), #choices do
-    local c = choices[i]
-    if rank(c) <= 4 and #others < 5 then others[#others + 1] = c end
+    if #others < 8 then others[#others + 1] = choices[i] end
   end
   return { best = best, others = others, guideRid = guideRid, all = choices }
 end

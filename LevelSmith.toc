@@ -30,5 +30,6 @@ Advisor.lua
 Options.lua
 Farm.lua
 Planner.lua
+Disenchant.lua
 Welcome.lua
 Main.lua

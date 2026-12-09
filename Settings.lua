@@ -55,6 +55,15 @@ S.overtime = T.Check(S, SW - 28, "I have Working Overtime (Legacy perk)", functi
   LS.Refresh()
 end)
 S.overtime:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
+y = y + 22 + 4
+
+-- Disenchant advice in item tooltips (Disenchant.lua): likely results, their worth, sell or disenchant
+S.detips = T.Check(S, SW - 28, "Disenchant advice in item tooltips", function(v)
+  LS.DB().deTips = v and true or false
+end)
+S.detips:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
+S.detips.tipTitle = "Disenchant advice"
+S.detips.tipText = "Item tooltips show what the item likely disenchants into, what that's worth at Auctionator's prices, and whether selling or disenchanting pays more."
 y = y + 22 + 12
 
 local NAVS = { "auto", "tomtom", "blizzard", "arrow" }
@@ -114,7 +123,7 @@ y = y + 14 + 12
 S:SetHeight(y)
 
 T.OnAccent(function()
-  S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle(); S.overtime:Restyle(); S.plan:Restyle()
+  S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle(); S.overtime:Restyle(); S.detips:Restyle(); S.plan:Restyle()
 end)
 
 local function Pct(v) return floor(v * 100 + 0.5) .. "%" end
@@ -124,6 +133,7 @@ function LS.RefreshSettings()
   S.mode:Select(db.mode == "float" and 2 or 1)
   S.lock:SetChecked(db.locked and true or false)
   S.overtime:SetChecked(db.overtime and true or false)
+  S.detips:SetChecked(db.deTips ~= false)
   local nav = db.nav or "auto"
   local idx = 1
   for i, n in ipairs(NAVS) do if n == nav then idx = i end end

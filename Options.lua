@@ -1,6 +1,7 @@
 -- "What next": plain answers for the open profession, from your recipes, bags, gear and prices (Advisor.lua).
 --   Do this next  - one recipe and why (a guaranteed point with your own materials first; never green).
---   Also good     - a few other guaranteed or free-yellow choices. Click one to put it on the craft card for this step.
+--   Other recipes - every other recipe that still gives points: orange, yellow (with what buying would cost) and green you can
+--                   make from your bags, each with what it earns or costs at today's prices. Click one to put it on the card.
 --   Sell instead  - materials only your green and grey recipes still use, that none of your routes need later.
 --   Upgrades      - gear you can craft that beats what you wear; enchants for slots that have none (enchanters).
 -- The panel's What next button or /ls advice opens it; /ls advice chat prints it. Esc closes it.
@@ -10,7 +11,7 @@ local C = T.C
 local floor = math.floor
 
 local SW, HEAD, ROWH = 440, 62, 40
-local NROWS = 20
+local NROWS = 24
 
 local F = T.Box(UIParent, "LevelSmithOptionsFrame")
 LS.optionsFrame = F
@@ -178,11 +179,26 @@ function LS.OptionsUpdate()
     end
 
     if #np.others > 0 then
-      heading("ALSO GOOD FOR THE NEXT POINT")
-      for i = 1, math.min(4, #np.others) do
+      heading("OTHER RECIPES THAT GIVE POINTS")
+      for i = 1, math.min(6, #np.others) do
         local c = np.others[i]
-        row(c.o.icon, c.o.name .. (c.guide and T.Paint(C.faint, "   the guide's recipe") or ""), c.tag, nil, c.o.id, c.o.name,
-          (c.why or c.tag) .. " Click to put it on the craft card.")
+        local o = c.o
+        local right, money = nil, ""
+        if o.net then                                                      -- per craft, at today's prices
+          right = o.net <= 0 and T.Paint(C.good, "earns " .. T.Money(-o.net)) or T.Paint(C.warn, "costs " .. T.Money(o.net))
+          money = o.net <= 0 and (" At today's prices the item sells for more than its materials (about " .. T.Money(-o.net) .. " a craft).")
+            or (" At today's prices the materials cost about " .. T.Money(o.net) .. " more than the item sells for.")
+        elseif o.value then
+          right = T.Paint(C.faint, "sells " .. T.Money(o.value))
+          money = " The item sells for about " .. T.Money(o.value) .. "."
+        end
+        local name = o.name .. (c.guide and T.Paint(C.faint, "   the guide's recipe") or "")
+        if c.kind == "low" then name = T.Paint(C.dim, o.name) end
+        row(o.icon, name, c.tag, right, o.id, o.name, (c.why or c.tag) .. money .. " Click to put it on the craft card.")
+      end
+      if #np.others > 6 then
+        local extra = #np.others - 6
+        heading(T.Paint(C.faint, "+ " .. extra .. " more: /ls advice chat lists them all"))
       end
     end
 
@@ -234,7 +250,7 @@ function LS.OptionsUpdate()
           "Sold by the same vendor for 1,000 Merchant's Favor, no reputation needed. Use it once your skill is 300.")
       end
     end
-    F.note:SetText("Green recipes aren't suggested: they rarely give a point, so keep those materials or sell them. Yellow is only suggested when your own materials cover it.")
+    F.note:SetText("Do this next never picks green (a point now and then) or yellow you'd have to buy for. They're listed so you can choose them yourself.")
   end
 
   y = y + 6
@@ -264,7 +280,11 @@ function LS.PrintOptions()
   local b = adv.next.best
   LS.Say("what next for " .. tostring(LS.PROFNAME) .. ":")
   if b then print("  Do this next: " .. b.o.name .. ". " .. b.why) else print("  No sure point right now: follow the guide's recipe.") end
-  for _, c in ipairs(adv.next.others) do print("  Also: " .. c.o.name .. " (" .. c.tag .. ")") end
+  for _, c in ipairs(adv.next.others) do
+    local o = c.o
+    local m = o.net and (o.net <= 0 and (", earns " .. T.Money(-o.net)) or (", costs " .. T.Money(o.net))) or (o.value and (", sells " .. T.Money(o.value)) or "")
+    print("  Also: " .. o.name .. " (" .. c.tag .. m .. ")")
+  end
   for _, s in ipairs(adv.sell) do print("  Sell: " .. s.name .. " x" .. s.have .. (s.value and (" (" .. T.Money(s.value) .. ")") or "")) end
   if LS.SpecName then print("  Upgrades are judged for your " .. LS.SpecName() .. " (/ls spec to change).") end
   for _, u in ipairs(adv.gear or {}) do print("  Upgrade: " .. u.name .. ": " .. u.text) end

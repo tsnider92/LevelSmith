@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.10.0
+
+- Disenchant advice in item tooltips. Hover any green, blue or purple weapon or armor to see:
+  - what it likely disenchants into, with each result's chance and amount (WoW Forever uses the Classic disenchant results: by item level, quality, and armor or weapon);
+  - what that's worth on average at Auctionator's prices, next to the item's own auction and vendor price;
+  - what to do: sell it at the auction house (after the 5% cut), disenchant it, or vendor it, whichever pays more. Soulbound items skip the auction house.
+  - Enchanters also see when their Enchanting route still needs those materials: then it says to disenchant, unless selling the item pays far more than its materials.
+  - Turn it off in Settings or with `/ls de off`.
+- What next now lists every recipe that still gives you points, under "Other recipes that give points": orange ones, yellow ones (with what buying their materials would cost), and green ones you can make from your bags, each with what it earns or costs per craft at today's prices. Click one to put it on the craft card. "Do this next" still only picks guaranteed points, or yellow from your own materials. `/ls advice chat` lists them all.
+
 ## 1.9.0
 
 Upgrade and enchant advice now follows the WoW Forever class guides. At level 60, every enchant LevelSmith suggests for weapon, gloves, chest, wrists, neck, cloak and off-hand matches a pick from Method, Timesaver or Rankedboost, for all 27 specs (172 of 172 picks checked).

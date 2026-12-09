@@ -47,7 +47,7 @@ LevelSmith sits beside your profession window and tells you exactly what to craf
 
 **Does it work without Auctionator?** Yes. You still get the full route, materials and training, and vendor-sold materials are priced. Install Auctionator and scan the auction house to price the rest.
 
-**Does the upgrade advice fit my class?** Yes, all nine classes and their 27 specs. LevelSmith reads your talents (or set it with `/ls spec`) and only suggests gear, weapons and enchants that spec wants: no healing enchants for a Mage, no weapon-damage enchants for a Feral Druid, Shadow Power for a Warlock.
+**Does the upgrade advice fit my class?** Yes, all nine classes and their 27 specs. LevelSmith reads your talents (or set it with `/ls spec`) and only suggests gear, weapons and enchants that spec wants: no healing enchants for a Mage, no weapon-damage enchants for a Feral Druid, Shadow Power for a Warlock. Its level-60 enchant picks match the WoW Forever class guides (Method, Timesaver, Rankedboost) for every spec, and use Forever's own enchant amounts.
 
 **Why does a step say it differs from my game?** WoW Forever changes some recipes. LevelSmith always follows what your game says. Click the ROUTE line (or type `/ls check`) and post the lines in a comment so the route gets fixed for everyone.
 

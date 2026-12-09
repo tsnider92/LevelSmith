@@ -194,34 +194,35 @@ local SLOTNAME = { [1] = "head", [2] = "neck", [3] = "shoulders", [5] = "chest",
 -- useful ones less). An item's overall value for you is the weighted sum of its stats. MDPS/RDPS: how much weapon damage per
 -- second counts in the melee and ranged slots (melee specs live by their weapon; casters only care about a wand's).
 -- Roles: tank, melee, ranged, caster, healer.
-local SPECS = {
-  WARRIOR = { { "Arms",          "melee",  { STR = 1, AGI = 0.6, STA = 0.5, AP = 0.5, MDPS = 5, RDPS = 0.3 } },
-              { "Fury",          "melee",  { STR = 1, AGI = 0.6, STA = 0.5, AP = 0.5, MDPS = 5, RDPS = 0.3 } },
-              { "Protection",    "tank",   { STA = 1, STR = 0.6, AGI = 0.5, ARMOR = 0.04, MDPS = 2.5, RDPS = 0.3 } } },
-  PALADIN = { { "Holy",          "healer", { INT = 1, SPI = 0.5, STA = 0.4, HEAL = 0.5, SP = 0.1, MDPS = 0.3 } },
-              { "Protection",    "tank",   { STA = 1, STR = 0.6, INT = 0.3, ARMOR = 0.03, SP = 0.1, MDPS = 2 } },
-              { "Retribution",   "melee",  { STR = 1, AGI = 0.4, STA = 0.5, INT = 0.3, AP = 0.5, MDPS = 5 } } },
+local SPECS = {   -- role and stat weights per spec (weapon DPS: MDPS melee, RDPS ranged; DEF defense skill)
+  -- Sources: WoW Forever guides by Method, Icy Veins, Timesaver, Rankedboost and Skycoach (see README).
+  WARRIOR = { { "Arms",          "melee",  { STR = 1, AGI = 0.6, STA = 0.5, AP = 0.5, MDPS = 7, RDPS = 0.3 } },
+              { "Fury",          "melee",  { STR = 1, AGI = 0.6, STA = 0.5, AP = 0.5, MDPS = 7, RDPS = 0.3 } },
+              { "Protection",    "tank",   { STA = 1, AGI = 1, STR = 0.6, DEF = 0.8, ARMOR = 0.04, AP = 0.3, MDPS = 3.5, RDPS = 0.3 } } },
+  PALADIN = { { "Holy",          "healer", { INT = 1, SPI = 0.5, STA = 0.3, HEAL = 0.5, SP = 0.1, MDPS = 0.3 } },
+              { "Protection",    "tank",   { STA = 1, DEF = 1.1, SP = 0.85, STR = 0.6, AGI = 0.6, INT = 0.3, ARMOR = 0.03, MDPS = 3.5 } },   -- holy damage is its threat
+              { "Retribution",   "melee",  { STR = 1, AGI = 0.55, STA = 0.5, INT = 0.3, SP = 0.45, AP = 0.5, MDPS = 7 } } },
   HUNTER  = { { "Beast Mastery", "ranged", { AGI = 1, INT = 0.3, STA = 0.5, AP = 0.4, MDPS = 0.8, RDPS = 6 } },
               { "Marksmanship",  "ranged", { AGI = 1, INT = 0.3, STA = 0.5, AP = 0.4, MDPS = 0.8, RDPS = 6 } },
-              { "Survival",      "ranged", { AGI = 1, STA = 0.6, INT = 0.3, AP = 0.4, MDPS = 1, RDPS = 6 } } },
-  ROGUE   = { { "Assassination", "melee",  { AGI = 1, STR = 0.5, STA = 0.4, AP = 0.5, MDPS = 5, RDPS = 0.3 } },
-              { "Combat",        "melee",  { AGI = 1, STR = 0.5, STA = 0.4, AP = 0.5, MDPS = 5, RDPS = 0.3 } },
-              { "Subtlety",      "melee",  { AGI = 1, STR = 0.5, STA = 0.4, AP = 0.5, MDPS = 5, RDPS = 0.3 } } },
-  PRIEST  = { { "Discipline",    "healer", { INT = 1, SPI = 1, STA = 0.4, HEAL = 0.5, SP = 0.1, RDPS = 1.5 } },
-              { "Holy",          "healer", { INT = 1, SPI = 1, STA = 0.4, HEAL = 0.5, SP = 0.1, RDPS = 1.5 } },
-              { "Shadow",        "caster", { INT = 1, SPI = 0.6, STA = 0.6, SP = 0.8, RDPS = 1.5 } } },
-  SHAMAN  = { { "Elemental",     "caster", { INT = 1, SPI = 0.3, STA = 0.5, SP = 0.8, MDPS = 0.5 } },
-              { "Enhancement",   "melee",  { STR = 1, AGI = 0.7, STA = 0.5, INT = 0.3, AP = 0.5, MDPS = 5 } },
-              { "Restoration",   "healer", { INT = 1, SPI = 0.4, STA = 0.4, HEAL = 0.5, SP = 0.1, MDPS = 0.3 } } },
-  MAGE    = { { "Arcane",        "caster", { INT = 1, SPI = 0.5, STA = 0.5, SP = 0.8, RDPS = 1.5 } },
-              { "Fire",          "caster", { INT = 1, SPI = 0.5, STA = 0.5, SP = 0.8, RDPS = 1.5 } },
-              { "Frost",         "caster", { INT = 1, SPI = 0.5, STA = 0.5, SP = 0.8, RDPS = 1.5 } } },
-  WARLOCK = { { "Affliction",    "caster", { INT = 0.9, STA = 1, SPI = 0.3, SP = 0.8, RDPS = 1.5 } },
-              { "Demonology",    "caster", { STA = 1, INT = 0.9, SPI = 0.3, SP = 0.75, RDPS = 1.5 } },
-              { "Destruction",   "caster", { INT = 1, STA = 0.8, SPI = 0.3, SP = 0.8, RDPS = 1.5 } } },
-  DRUID   = { { "Balance",       "caster", { INT = 1, SPI = 0.6, STA = 0.4, SP = 0.8 } },
+              { "Survival",      "melee",  { AGI = 1, STR = 0.5, STA = 0.4, INT = 0.3, SPI = 0.2, AP = 0.5, MDPS = 7, RDPS = 2 } } },   -- Forever: dual-wield melee
+  ROGUE   = { { "Assassination", "melee",  { AGI = 1, STR = 0.5, STA = 0.4, AP = 0.5, MDPS = 7, RDPS = 0.3 } },
+              { "Combat",        "melee",  { AGI = 1, STR = 0.5, STA = 0.4, AP = 0.5, MDPS = 7, RDPS = 0.3 } },
+              { "Subtlety",      "melee",  { AGI = 1, STR = 0.5, STA = 0.4, AP = 0.5, MDPS = 7, RDPS = 0.3 } } },
+  PRIEST  = { { "Discipline",    "healer", { INT = 1, SPI = 1, STA = 0.3, HEAL = 0.5, SP = 0.1, RDPS = 1.5 } },
+              { "Holy",          "healer", { INT = 1, SPI = 1, STA = 0.3, HEAL = 0.5, SP = 0.1, RDPS = 1.5 } },
+              { "Shadow",        "caster", { INT = 1, SPI = 0.8, STA = 0.6, SP = 1, RDPS = 1.5 } } },
+  SHAMAN  = { { "Elemental",     "caster", { INT = 1, SPI = 0.3, STA = 0.5, SP = 1, MDPS = 0.5 } },
+              { "Enhancement",   "melee",  { STR = 1, AGI = 0.7, STA = 0.5, INT = 0.3, AP = 0.5, MDPS = 7 } },
+              { "Restoration",   "healer", { INT = 1, SPI = 0.5, STA = 0.3, HEAL = 0.5, SP = 0.1, MDPS = 0.3 } } },
+  MAGE    = { { "Arcane",        "caster", { INT = 1, SPI = 0.65, STA = 0.5, SP = 1, RDPS = 1.5 } },
+              { "Fire",          "caster", { INT = 1, SPI = 0.65, STA = 0.5, SP = 1, RDPS = 1.5 } },
+              { "Frost",         "caster", { INT = 1, SPI = 0.65, STA = 0.5, SP = 1, RDPS = 1.5 } } },
+  WARLOCK = { { "Affliction",    "caster", { SP = 1, INT = 0.8, STA = 0.7, SPI = 0.3, RDPS = 1.5 } },     -- "prioritize +spell damage" (Method)
+              { "Demonology",    "caster", { SP = 0.9, INT = 0.8, STA = 0.75, SPI = 0.3, RDPS = 1.5 } },
+              { "Destruction",   "caster", { SP = 1, INT = 0.85, STA = 0.65, SPI = 0.3, RDPS = 1.5 } } },
+  DRUID   = { { "Balance",       "caster", { INT = 1, SPI = 0.6, STA = 0.4, SP = 1 } },
               { "Feral",         "melee",  { AGI = 1, STR = 0.9, STA = 0.8, ARMOR = 0.02, AP = 0.4 } },     -- forms ignore weapon damage
-              { "Restoration",   "healer", { INT = 1, SPI = 1, STA = 0.4, HEAL = 0.5, SP = 0.1 } } },
+              { "Restoration",   "healer", { INT = 1, SPI = 1, STA = 0.3, HEAL = 0.5, SP = 0.1 } } },
 }
 local CLASSDEFAULT = {   -- before talents (and if the game won't say): what levels each class best
   WARRIOR = 1, PALADIN = 3, HUNTER = 1, ROGUE = 2, PRIEST = 3, SHAMAN = 2, MAGE = 3, WARLOCK = 1, DRUID = 2,
@@ -232,9 +233,9 @@ LS.SPECS, LS.CLASSWORD = SPECS, CLASSWORD
 local STATKEY = { ITEM_MOD_STRENGTH_SHORT = "STR", ITEM_MOD_AGILITY_SHORT = "AGI", ITEM_MOD_STAMINA_SHORT = "STA",
   ITEM_MOD_INTELLECT_SHORT = "INT", ITEM_MOD_SPIRIT_SHORT = "SPI", RESISTANCE0_NAME = "ARMOR",
   ITEM_MOD_SPELL_POWER_SHORT = "SP", ITEM_MOD_SPELL_DAMAGE_DONE_SHORT = "SP", ITEM_MOD_SPELL_HEALING_DONE_SHORT = "HEAL",
-  ITEM_MOD_ATTACK_POWER_SHORT = "AP", ITEM_MOD_DAMAGE_PER_SECOND_SHORT = "DPS" }
+  ITEM_MOD_ATTACK_POWER_SHORT = "AP", ITEM_MOD_DAMAGE_PER_SECOND_SHORT = "DPS", ITEM_MOD_DEFENSE_SKILL_RATING_SHORT = "DEF" }
 local STATWORD = { STR = "Strength", AGI = "Agility", STA = "Stamina", INT = "Intellect", SPI = "Spirit", ARMOR = "Armor",
-  SP = "Spell Power", HEAL = "Healing", AP = "Attack Power", DPS = "damage per second" }
+  SP = "Spell Power", HEAL = "Healing", AP = "Attack Power", DPS = "damage per second", DEF = "Defense" }
 
 local function ClassKey()
   if not UnitClass then return "WARRIOR" end
@@ -562,83 +563,126 @@ LS.ENCHANTS = {
 local ENCHSLOT = { Bracer = 9, Chest = 5, Cloak = 15, Boots = 8, Gloves = 10, Shield = 17, ["2H Weapon"] = 16, Weapon = 16,
   Necklace = 2, ["Off-Hand"] = 17 }
 local NEEDLOC = { Shield = "INVTYPE_SHIELD", ["2H Weapon"] = "INVTYPE_2HWEAPON", ["Off-Hand"] = "INVTYPE_HOLDABLE" }
--- About how much of a stat each tier gives on armor (Minor +1 ... Superior +9, Major +10, Excellent +12).
-local TIER = { Inferior = 1, Minor = 1, Lesser = 3, Greater = 7, Superior = 9, Major = 10, Excellent = 12, Mighty = 20 }
--- Weapon stat enchants are much bigger and don't follow the armor tiers: their real amounts.
-local WEAPONSTAT = {
-  ["Weapon"] = { Agility = 15, Strength = 15, ["Mighty Intellect"] = 22, ["Mighty Spirit"] = 20 },
-  ["2H Weapon"] = { ["Lesser Intellect"] = 3, ["Lesser Spirit"] = 5, ["Major Intellect"] = 9, ["Major Spirit"] = 9,
-                    ["Lesser Agility"] = 15, ["Lesser Strength"] = 15, Agility = 25, Strength = 25 },
+-- WoW Forever's own enchant amounts (game version 1.60.1, as listed by Rankedboost and Blizzard Watch). Stat enchants only;
+-- spell power, healing, weapon damage and effects are handled in EnchantValue.
+local AMOUNT = {
+  Bracer = { ["Inferior Stamina"] = 2, ["Minor Stamina"] = 3, ["Minor Spirit"] = 3, ["Minor Strength"] = 3, ["Minor Agility"] = 3,
+    ["Minor Intellect"] = 3, ["Lesser Spirit"] = 4, ["Lesser Stamina"] = 4, ["Lesser Strength"] = 4, ["Lesser Agility"] = 4,
+    ["Lesser Intellect"] = 3, Spirit = 5, Stamina = 5, Strength = 5, Agility = 5, Intellect = 5, ["Greater Spirit"] = 7,
+    ["Greater Agility"] = 7, ["Greater Strength"] = 7, ["Greater Stamina"] = 7, ["Greater Intellect"] = 7, ["Superior Spirit"] = 9,
+    ["Superior Agility"] = 9, ["Superior Strength"] = 9, ["Superior Intellect"] = 9, ["Superior Stamina"] = 9,
+    ["Minor Deflect"] = 3, ["Lesser Deflection"] = 5, Deflection = 7, ["Superior Deflection"] = 9 },
+  Boots = { ["Minor Agility"] = 3, ["Minor Stamina"] = 3, ["Lesser Agility"] = 4, ["Lesser Stamina"] = 4, ["Lesser Spirit"] = 4,
+    Stamina = 5, Agility = 5, Spirit = 5, ["Greater Stamina"] = 7, ["Greater Agility"] = 7 },
+  Chest = { ["Minor Intellect"] = 2, ["Inferior Stamina"] = 2, ["Lesser Intellect"] = 3, ["Lesser Stamina"] = 3, Stamina = 4,
+    Intellect = 4, ["Greater Stamina"] = 6, ["Greater Intellect"] = 6, ["Superior Stamina"] = 8, ["Superior Intellect"] = 8,
+    ["Major Stamina"] = 10, ["Major Intellect"] = 10, ["Minor Stats"] = 1, ["Lesser Stats"] = 2, Stats = 3, ["Greater Stats"] = 4 },
+  Cloak = { ["Minor Agility"] = 1, ["Lesser Agility"] = 3, Agility = 5,
+    ["Minor Protection"] = 10, ["Lesser Protection"] = 20, Defense = 30, ["Greater Defense"] = 60, ["Superior Defense"] = 70 },   -- armor
+  Gloves = { Agility = 7, Strength = 7, ["Greater Agility"] = 10, ["Greater Strength"] = 10, ["Superior Agility"] = 15, ["Superior Strength"] = 15 },
+  Shield = { ["Minor Stamina"] = 3, ["Lesser Stamina"] = 5, Stamina = 7, ["Greater Stamina"] = 9, ["Excellent Stamina"] = 12,
+    ["Lesser Spirit"] = 3, Spirit = 5, ["Greater Spirit"] = 7, ["Superior Spirit"] = 9, ["Lesser Protection"] = 30 },             -- armor
+  Necklace = { Agility = 5, Strength = 5, Deflection = 5 },
+  ["Off-Hand"] = { ["Excellent Spirit"] = 12, ["Superior Intellect"] = 9 },
+  Weapon = { Agility = 15, Strength = 15, ["Mighty Intellect"] = 22, ["Mighty Spirit"] = 22,
+    ["Minor Striking"] = 1, ["Lesser Striking"] = 2, Striking = 3, ["Greater Striking"] = 4, ["Superior Striking"] = 5 },
+  ["2H Weapon"] = { ["Lesser Intellect"] = 5, ["Lesser Spirit"] = 5, ["Major Intellect"] = 9, ["Major Spirit"] = 9,
+    ["Lesser Agility"] = 15, ["Lesser Strength"] = 15, Agility = 25, Strength = 25,
+    ["Minor Impact"] = 4, ["Lesser Impact"] = 5, Impact = 6, ["Greater Impact"] = 7, ["Superior Impact"] = 9 },
 }
-local STATNAME = { Strength = "STR", Agility = "AGI", Stamina = "STA", Intellect = "INT", Spirit = "SPI", Health = "STA", Mana = "INT" }
--- School damage enchants: only for the specs whose spells are that school (the number: how much of their damage it covers).
-local SCHOOLAMT = { ["Winter's Might"] = 7 }                                      -- the weapon one is small; gloves give +20
+local TIER = { Inferior = 2, Minor = 3, Lesser = 4, Greater = 7, Superior = 9, Major = 10, Excellent = 12, Mighty = 22 }  -- if not listed
+local STATNAME = { Strength = "STR", Agility = "AGI", Stamina = "STA", Intellect = "INT", Spirit = "SPI" }
+-- Spell power and healing enchants: { spell power } or { healing, spell damage } (Forever's healing ones add a third as damage).
+local SPELLAMT = { Necklace = 6, Weapon = 30, ["2H Weapon|Mighty Spell Power"] = 55, ["2H Weapon|Spellblasting"] = 65, ["Bracer|Greater Spellpower"] = 16 }
+local HEALAMT = { Necklace = { 11, 4 }, ["Bracer|Minor Healing Power"] = { 8, 3 }, ["Bracer|Lesser Healing Power"] = { 16, 6 },
+  ["Bracer|Healing Power"] = { 24, 8 }, Gloves = { 35, 12 }, Weapon = { 55, 19 }, ["2H Weapon|Mighty Healing Power"] = { 100, 34 } }
+-- School damage enchants (+20 on gloves, +15 Frost on Winter's Might): only for specs that cast that school; the number is
+-- about how much of their damage it covers (most Destruction warlocks cast Shadow Bolt; Balance splits Arcane and Nature).
 local SCHOOL = {
-  ["Arcane Power"]   = { MAGE = { Arcane = 1 }, DRUID = { Balance = 1 } },
-  ["Fire Power"]     = { MAGE = { Fire = 1 }, WARLOCK = { Destruction = 0.5 } },    -- most Destruction warlocks cast Shadow Bolt
-  ["Frost Power"]    = { MAGE = { Frost = 1 } },
-  ["Winter's Might"] = { MAGE = { Frost = 1 } },
-  ["Shadow Power"]   = { WARLOCK = { Affliction = 1, Demonology = 1, Destruction = 1 }, PRIEST = { Shadow = 1 } },
-  ["Natural Power"]  = { DRUID = { Balance = 1 }, SHAMAN = { Elemental = 1 } },
-  ["Holy Power"]     = {},
+  ["Arcane Power"]   = { MAGE = { Arcane = 0.6 }, DRUID = { Balance = 0.6 } },
+  ["Fire Power"]     = { MAGE = { Fire = 0.9 }, WARLOCK = { Destruction = 0.3 } },
+  ["Frost Power"]    = { MAGE = { Frost = 0.95 } },
+  ["Winter's Might"] = { MAGE = { Frost = 0.95 } },
+  ["Shadow Power"]   = { WARLOCK = { Affliction = 0.85, Demonology = 0.85, Destruction = 0.85 }, PRIEST = { Shadow = 1 } },
+  ["Natural Power"]  = { DRUID = { Balance = 0.5 }, SHAMAN = { Elemental = 0.85 } },
+  ["Holy Power"]     = { PALADIN = { Protection = 1 } },
 }
+local SCHOOLAMT = { ["Winter's Might"] = 15 }
+-- Not obtainable in WoW Forever (Season of Discovery recipes left in the game files), or only useful against one kind of foe.
+local SKIP = { ["Grand Crusader"] = true, ["Grand Arcanist"] = true, ["Grand Inquisitor"] = true, ["Grand Sorcerer"] = true,
+  Demonslaying = true, ["Minor Beastslayer"] = true, ["Lesser Beastslayer"] = true, ["Lesser Elemental Slayer"] = true, Dismantle = true,
+  ["Living Stats"] = true, ["Bracer|Spell Power"] = true }
+-- About how fast each weapon type swings (for +weapon damage enchants): 1H axe/mace/sword 2.6, 2H 3.4, staff 3.0, polearm 3.3,
+-- fist 2.0, dagger 1.8.
+local SPEED = { [0] = 2.6, [1] = 3.4, [4] = 2.6, [5] = 3.4, [6] = 3.3, [7] = 2.6, [8] = 3.4, [10] = 3.0, [13] = 2.0, [15] = 1.8 }
+local function WeaponSpeed(link, where)
+  local sub = link and select(13, (GetItemInfo or function() end)(link))
+  return SPEED[sub or -1] or ((where == "2H Weapon") and 3.4 or 2.6)
+end
 
--- What an enchant is worth to your spec, in "stat points": plain stats by tier and your weights; spell power and healing by
--- your caster weights; WoW Forever's effect enchants by who they help (Insight: Spirit users; Revelation: damage casters;
--- Recovery: tanks). Resistances, gathering and the like aren't upgrades here: nil.
-local function EnchantValue(where, effect)
+-- What an enchant is worth to your spec, in "stat points" (your weights times Forever's amounts). Effects are valued as the
+-- WoW Forever guides rate them: Crusader (+100 Strength procs) about 32 Strength; weapon damage by how fast you swing and how
+-- much weapon damage your spec gets from it; Revelation about two percent spell crit; Insight a Spirit proc; Recovery a tank
+-- heal. ctx: { slot = 16 or 17, speed = weapon speed }. Returns value and the stat it's mostly about.
+local function EnchantValue(where, effect, ctx)
+  ctx = ctx or {}
+  if SKIP[effect] or SKIP[where .. "|" .. effect] then return nil end
   local w = Weights()
-  local tierWord, rest = effect:match("^(%a+) (.+)$")
-  local t = TIER[tierWord or ""]
-  if not t then rest, t = effect, 5 end
-  local ws = WEAPONSTAT[where] and WEAPONSTAT[where][effect]
-  if ws then t = ws end
-  local big = 1
   local role = LS.Role()
   local _, spec = LS.Spec()
+  local level = (UnitLevel and UnitLevel("player")) or 1
   local tank = role == "tank"
   local melee = role == "melee" or role == "tank"                         -- lives by melee hits (not hunters, not casters)
   local caster = role == "caster"
   local healer = role == "healer"
-  if STATNAME[rest] then return (w[STATNAME[rest]] or 0.1) * t * big, STATNAME[rest] end
-  if rest == "Stats" or effect == "Living Stats" then
-    local per = ({ Minor = 1, Lesser = 2, Greater = 4 })[tierWord or ""] or 3              -- +1 to +4 to every stat
+  local offhand = ctx.slot == 17
+  local tierWord, rest = effect:match("^(%a+) (.+)$")
+  if not TIER[tierWord or ""] then tierWord, rest = nil, effect end          -- "Spell Power" is a name, not a tier
+  local amt = AMOUNT[where] and AMOUNT[where][effect]
+  -- plain stats
+  local key = STATNAME[rest]
+  if key then return (w[key] or 0) * (amt or TIER[tierWord or ""] or 5), key end
+  if rest == "Stats" then
+    local per = amt or ({ Minor = 1, Lesser = 2, Greater = 4 })[tierWord or ""] or 3
     return ((w.STR or 0) + (w.AGI or 0) + (w.STA or 0) + (w.INT or 0) + (w.SPI or 0)) * per
   end
+  if effect == "Wisdom" then return (w.INT or 0) * 6 + (w.SPI or 0) * 5, "INT" end            -- +6 Intellect, +5 Spirit
+  -- defense skill and armor
+  if rest == "Deflect" or rest == "Deflection" then return amt and (w.DEF or 0) * amt or nil end
+  if (where == "Cloak" or where == "Shield") and (rest == "Protection" or rest == "Defense") and amt then
+    return amt * (w.ARMOR or 0.015)
+  end
+  -- spell power and healing
   if rest == "Spell Power" or rest == "Spellpower" or effect == "Spellblasting" then
-    local amt = (effect == "Spellblasting" and 65) or (tierWord == "Mighty" and 55) or (where == "Weapon" and 30) or (where == "Necklace" and 6)
-      or ((tierWord == "Greater") and 16) or 8
-    return amt * ((w.SP or 0) + (w.HEAL or 0)), "SP"                             -- spell power raises healing too
+    local sp = SPELLAMT[where .. "|" .. effect] or SPELLAMT[where]
+    return sp and sp * ((w.SP or 0) + (w.HEAL or 0)) or nil, "SP"                  -- spell power raises healing too
   end
   if rest == "Healing Power" then
-    if (w.HEAL or 0) == 0 then return nil end                                    -- healing only: nothing for damage casters
-    local amt = (tierWord == "Mighty" and 100) or (where == "Weapon" and 55) or ((tierWord == "Minor") and 8) or ((tierWord == "Lesser") and 16) or (where == "Necklace" and 11) or 24
-    return amt * ((w.HEAL or 0) + (w.SP or 0) * 0.35), "HEAL"
+    if (w.HEAL or 0) == 0 then return nil end                                    -- healing first: nothing for damage casters
+    local h = HEALAMT[where .. "|" .. effect] or HEALAMT[where]
+    return h and (h[1] * (w.HEAL or 0) + h[2] * (w.SP or 0)) or nil, "HEAL"
   end
   if SCHOOL[effect] then
     local mine = SCHOOL[effect][ClassKey()]
-    return (mine and mine[spec] and caster) and (SCHOOLAMT[effect] or 20) * (w.SP or 0) * 0.6 * mine[spec] or nil
+    local share = mine and mine[spec]
+    return (share and (caster or tank)) and (SCHOOLAMT[effect] or 20) * (w.SP or 0) * share or nil
   end
-  if effect == "Insight" then return (w.SPI or 0) * 10, "SPI" end
-  if effect == "Revelation" then return caster and (w.INT or 0) * 8 or nil, "INT" end
+  if effect == "Mana Regeneration" then return (caster or healer) and (w.SPI or 0) * 10 or nil end   -- 4 mana every 5 sec
+  -- WoW Forever's new weapon effects
+  if effect == "Insight" then return (caster or healer) and (w.SPI or 0) * 10 or nil, "SPI" end
+  if effect == "Revelation" then return caster and 24 * (w.SP or 0) * 0.9 or nil end
   if effect == "Recovery" then return tank and (w.STA or 0) * 8 or nil end
-  if effect == "Wisdom" then return (w.INT or 0) * 6 + (w.SPI or 0) * 5 end
-  if effect == "Mana Regeneration" then return (caster or healer) and (w.SPI or 0) * 6 or nil end
-  if rest == "Deflection" or rest == "Deflect" or rest == "Defense" or rest == "Dodge" or rest == "Absorption" or rest == "Protection" or rest == "Block" then
-    return tank and (w.STA or 0) * t * 0.8 or nil
-  end
-  if effect == "Crusader" or effect == "Grand Crusader" then return melee and (w.STR or 0) * 22 or nil end   -- +100 Strength about a fifth of the time
+  -- melee
+  if effect == "Crusader" then return melee and (w.STR or 0) * 32 * (offhand and 0.7 or 1) or nil end
   if rest == "Striking" or rest == "Impact" or effect == "Striking" or effect == "Impact" then
-    local dmg = ({ Minor = 1, Lesser = 2, Greater = 4, Superior = 5 })[tierWord or ""] or 3            -- +1 to +5 weapon damage (2H: about double)
-    if where == "2H Weapon" then dmg = dmg * 2 end
-    if (w.MDPS or 0) == 0 then return nil end                                   -- forms (Feral) ignore weapon damage
-    return melee and math.max(w.STR or 0, w.AGI or 0) * dmg * 2.5 or nil
+    local dmg = amt or 3
+    if not melee or (w.MDPS or 0) == 0 then return nil end                      -- forms (Feral) ignore weapon damage
+    return dmg / (ctx.speed or 2.6) * (w.MDPS or 0) * (offhand and 0.5 or 1)
   end
-  if effect == "Fiery Weapon" or effect == "Icy Chill" or effect == "Lifestealing" or effect == "Unholy Weapon" then
-    return melee and math.max(w.STR or 0, w.AGI or 0) * 8 or nil
+  if effect == "Fiery Weapon" or effect == "Lifestealing" or effect == "Icy Chill" or effect == "Unholy Weapon" then
+    return melee and math.max(w.STR or 0, w.AGI or 0) * 10 * (offhand and 0.7 or 1) or nil
   end
-  if effect == "Demonslaying" or rest == "Beastslayer" or rest == "Elemental Slayer" then return nil end   -- only against one kind of foe
-  if effect == "Minor Speed" or effect == "Speed" then return 4 end                  -- run speed: worth it for everyone leveling
+  if effect == "Minor Speed" or effect == "Speed" then return level < 60 and 6 or 3 end   -- run speed: worth most while leveling
   return nil
 end
 
@@ -662,14 +706,12 @@ function LS.EnchantUpgrades(max)
   local open = (LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen
   local best = {}
   local function consider(where, effect, rid, can, icon, ask, slotOverride)
-    local v = EnchantValue(where, effect)
-    if not v or v < 1 then return end
-    local ok = BareFit(where, slotOverride)
+    local ok, link = BareFit(where, slotOverride)
     if not ok then return end
     local slot = slotOverride or ENCHSLOT[where]
-    if slotOverride == 17 then v = v * 0.8 end                             -- an off-hand weapon matters a bit less
+    local v, k = EnchantValue(where, effect, { slot = slot, speed = WeaponSpeed(link, where) })
+    if not v or v < 1 then return end
     if not best[slot] or v > best[slot].v then
-      local _, k = EnchantValue(where, effect)
       local mine = k and k == select(2, LS.MainStat())
       best[slot] = { v = v, rid = rid, can = can, icon = icon, ask = ask, maker = "an enchanter", name = "Enchant " .. where .. " - " .. effect, slot = SLOTNAME[slot],
         text = "Your " .. SLOTNAME[slot] .. " " .. ((slot == 2 or slot == 15 or slot == 5 or slot == 16 or slot == 17) and "has" or "have") .. " no enchant"

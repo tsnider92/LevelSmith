@@ -73,6 +73,8 @@ WoW Forever has its own recipes and changes, so LevelSmith never takes the guide
 
 - Every route is cross-checked against WoW Forever's own game data (client build 1.60.1): each recipe's skill colours, its exact materials, and vendor prices. Thanks to the [SkillUp Forever](https://github.com/cjber/skillup-forever) project, whose published extracts of that data made the check possible (nothing of it is bundled).
 
+- Upgrade and enchant advice follows the WoW Forever class guides by [Method](https://www.method.gg/wow-forever), [Icy Veins](https://www.icy-veins.com/wow-forever/), [Timesaver](https://timesaver.gg/tools/wow-forever/bis/enchants), [Rankedboost](https://rankedboost.com/world-of-warcraft/forever/enchants/) and [Skycoach](https://skycoach.gg/blog/wow-forever/articles/best-enchants-in-forever), with enchant amounts from Rankedboost and [Blizzard Watch](https://blizzardwatch.com/2026/09/21/every-new-enchant-world-warcraft-forever/). At level 60, every slot pick for all 27 specs matches at least one guide's recommendation.
+
 - Every route is checked against your game's recipe list when you open the profession (the ROUTE line, or `/ls check`).
 - If your game shows the craft card's recipe grey, the card says so and names the best recipe you know that still gives points.
 - Prices are only ever real ones: Auctionator, or what a vendor asked you.

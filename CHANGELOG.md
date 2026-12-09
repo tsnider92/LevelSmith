@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.9.0
+
+Upgrade and enchant advice now follows the WoW Forever class guides. At level 60, every enchant LevelSmith suggests for weapon, gloves, chest, wrists, neck, cloak and off-hand matches a pick from Method, Timesaver or Rankedboost, for all 27 specs (172 of 172 picks checked).
+
+- Enchants are scored with WoW Forever's own amounts (for example Bracer - Minor Intellect is +3, Gloves - Superior Strength +15, Chest - Major Intellect +10, Winter's Might +15 Frost, and healing enchants add a third as much spell damage), not the old Classic numbers.
+- Crusader is valued the way the guides value it: it's now the weapon pick for Arms, Fury (both hands), Retribution, Enhancement, Feral, Protection Warriors, Combat Rogues and Survival Hunters, two-handers included. Rogues and Survival Hunters put Agility on the off-hand, and dagger Rogues get Superior Striking.
+- Survival Hunters are treated as the dual-wielding melee spec they are in WoW Forever.
+- Protection Paladins get spell power (holy damage is their threat): Spell Power on the weapon, Holy Power gloves. Protection Warriors get Agility over Strength.
+- Damage casters weigh spell power as the guides do: Spell Power or Spellblasting on the weapon, Greater Spellpower bracers, and Warlocks take Intellect over Stamina, as Method's leveling guide puts spell damage first.
+- Cloth wearers are offered Superior Defense for a bare cloak at 60, as the guides suggest.
+- While leveling: Minor Speed boots, Lesser Strength on two-handers, Revelation for casters, Insight for healers and Recovery for tanks, as the leveling guides suggest. At 60, stat boots usually win.
+- Grand Crusader, Grand Arcanist, Grand Inquisitor and Grand Sorcerer are no longer suggested: they're Season of Discovery recipes that aren't available in WoW Forever.
+
 ## 1.8.0
 
 Upgrade and enchant advice for every class and spec: all nine classes and their 27 specs, each checked at levels 20, 35 and 60.

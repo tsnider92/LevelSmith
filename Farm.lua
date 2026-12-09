@@ -350,3 +350,107 @@ function LS.GoFarm(id)
              x = s.x * 100, y = s.y * 100, title = "Farm " .. LS.ItemName(id) .. " (LevelSmith)" })
   return true
 end
+
+-- Farming recommendations ---------------------------------------------------------------------------------------------
+-- Which materials on your shopping list you can farm yourself (your level; your Skinning, Herbalism, Mining or Fishing), how,
+-- where, and what that saves at auction prices. What next lists them (FARM INSTEAD OF BUYING), the craft card names the best
+-- one for its step, and the shopping list marks them "farm".
+for _, f in pairs(LS.FARM) do                                     -- levels and skill, from each material's own line
+  local a, b = f.how:match("levels (%d+)%-(%d+)")
+  f.lo, f.hi = tonumber(a), tonumber(b)
+  f.skill = tonumber(f.how:match("[Ss]kill (%d+)"))
+end
+local FARMABLE = { cloth = true, skin = true, herb = true, stone = true, bar = true, fish = true, drop = true, clam = true }
+local GATHER = { skin = { 393, "Skinning" }, herb = { 182, "Herbalism" }, stone = { 186, "Mining" }, bar = { 186, "Mining" },
+                 fish = { 356, "Fishing" } }
+-- Skinning needed for beasts of a level: 1 up to level 10, then 10 per level to 20, then 5 per level.
+local function SkinSkill(lvl) lvl = lvl or 1; if lvl <= 10 then return 1 elseif lvl <= 20 then return (lvl - 10) * 10 end return lvl * 5 end
+
+-- Your skill in a gathering profession, or nil if you don't have it (checked at most every 5 seconds).
+local gather, gatherAt = {}, {}
+function LS.GatherSkill(name, line)
+  local now = (GetTime and GetTime()) or 0
+  if gatherAt[name] and now - gatherAt[name] < 5 then return gather[name] end
+  local v
+  local TS = C_TradeSkillUI
+  if TS and TS.GetProfessionInfoBySkillLineID then
+    local ok, p = pcall(TS.GetProfessionInfoBySkillLineID, line)
+    if ok and type(p) == "table" and (p.skillLevel or 0) > 0 then v = p.skillLevel end
+  end
+  if not v and GetNumSkillLines and GetSkillLineInfo then                    -- the classic skills list
+    for i = 1, GetNumSkillLines() or 0 do
+      local n, header, _, rank = GetSkillLineInfo(i)
+      if n == name and not header then v = rank break end
+    end
+  end
+  gather[name], gatherAt[name] = v, now
+  return v
+end
+
+-- Can you farm it? true, or false and why not.
+local function CanFarm(f)
+  local lvl = (UnitLevel and UnitLevel("player")) or 1
+  local g = GATHER[f.kind]
+  if g then
+    local want = (f.kind == "skin") and SkinSkill(f.lo) or (f.skill or 1)
+    local have = LS.GatherSkill(g[2], g[1])
+    if not have then return false, "needs " .. g[2] .. (want > 1 and (" " .. want) or "") end
+    if have < want then return false, "needs " .. g[2] .. " " .. want .. " (you have " .. have .. ")" end
+  end
+  if f.lo and (f.kind == "cloth" or f.kind == "skin" or f.kind == "drop" or f.kind == "clam") and lvl < f.lo then
+    return false, "those mobs are level " .. f.lo .. " and up (you're " .. lvl .. ")"
+  end
+  return true
+end
+
+local function Label(f)
+  local lv = f.lo and (", levels " .. f.lo .. "-" .. f.hi) or ""
+  if f.kind == "cloth" then return "humanoids" .. lv end
+  if f.kind == "skin" then return "skin beasts" .. lv end
+  if f.kind == "herb" then return "Herbalism " .. (f.skill or 1) end
+  if f.kind == "stone" then return "Mining " .. (f.skill or 1) end
+  if f.kind == "bar" then return "mine and smelt, Mining " .. (f.skill or 1) end
+  if f.kind == "fish" then return "fishing" end
+  if f.kind == "clam" then return "clams from coastal mobs" .. lv end
+  return ((f.how:match("^([^,%.]+)") or "mobs"):lower()) .. lv
+end
+
+local function Where(f, learned)
+  if learned then
+    return learned.zone .. ((learned.sub and learned.sub ~= "" and learned.sub ~= learned.zone) and (" (" .. learned.sub .. ")") or "")
+  end
+  local side, out = Side(), {}
+  for _, s in ipairs(f) do
+    if (not s.side or not side or s.side == side) and #out < 2 then out[#out + 1] = s.z end
+  end
+  return table.concat(out, " or ")
+end
+
+-- The farmable materials of a shopping list (default: the current one), ones you can farm first, then by what they'd cost.
+-- Each: { id, name, missing, value, ok, why, label, where, learned (your best spot, if any) }.
+function LS.FarmPlan(max, list)
+  if not list and LS.ShopList then                                  -- what you need up to your next training
+    local skill = (LS.ReadSkill and LS.ReadSkill()) or 1
+    list = LS.ShopList(nil, nil, LS.NextBracket and LS.NextBracket(skill) or nil)
+  end
+  list = list or {}
+  local out = {}
+  for _, e in ipairs(list) do
+    local f = LS.FARM[e.id]
+    if f and FARMABLE[f.kind or ""] and not e.vendor and (e.missing or 0) > 0 then
+      local ok, why = CanFarm(f)
+      local spot = LS.LearnedSpots(e.id)[1]
+      out[#out + 1] = { id = e.id, name = e.name, missing = e.missing, value = e.cost, ok = ok, why = why, kind = f.kind,
+                        label = Label(f), where = Where(f, spot), learned = (spot and spot.x) and spot or nil }
+    end
+  end
+  table.sort(out, function(a, b)
+    if a.ok ~= b.ok then return a.ok end
+    if (a.value ~= nil) ~= (b.value ~= nil) then return a.value ~= nil end
+    if a.value and b.value and a.value ~= b.value then return a.value > b.value end
+    if a.missing ~= b.missing then return a.missing > b.missing end
+    return a.id < b.id
+  end)
+  if max then for i = #out, max + 1, -1 do out[i] = nil end end
+  return out
+end

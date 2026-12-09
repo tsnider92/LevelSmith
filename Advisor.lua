@@ -848,7 +848,7 @@ function LS.Advice(force, skill, guideRid)
   if not force and cache.key == key and now - (cache.at or 0) < 10 then return cache.val end
   local np = LS.NextPoint(guideRid)
   local val = np and { next = np, sell = LS.SellAdvice(4), gear = LS.GearUpgrades(4), enchants = LS.EnchantUpgrades(3),
-                       classItems = LS.ClassItemUpgrades(3),
+                       classItems = LS.ClassItemUpgrades(3), farm = LS.FarmPlan and LS.FarmPlan(6) or {},
                        writs = LS.Writs(), favor = LS.FavorBalance() } or nil
   cache.key, cache.at, cache.val = key, now, val
   return val

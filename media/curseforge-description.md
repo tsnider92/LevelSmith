@@ -19,6 +19,7 @@ LevelSmith sits beside your profession window and tells you exactly what to craf
 - **Craft in one press:** with the materials in your bags, the panel's first button crafts the whole step.
 - **Send to Auctionator:** one click turns the shopping list into an Auctionator shopping list with the amounts, ready to buy.
 - **Sell or disenchant?** Hover any green, blue or purple gear to see what it likely disenchants into, what that's worth at Auctionator's prices, and whether selling, disenchanting or the vendor pays more. Enchanters see when their route still needs those materials.
+- **Farm instead of buying:** LevelSmith checks your level and gathering skills and tells you which materials you can farm yourself, how, where, and what that saves at auction prices.
 - **Where to farm:** hover any material to see where to get it. LevelSmith learns where you actually loot each one and walks you back there; before that, it shows the usual spots for your faction.
 - **Real prices only:** Auctionator's auction data, plus WoW Forever's own vendor prices for thread, dye, vials and flux. Items without a price are shown as such, never guessed.
 - **Your layout:** docked or floating, compact view, 70–150% size, adjustable opacity, key bindings for controller play.

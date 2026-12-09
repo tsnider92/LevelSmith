@@ -82,7 +82,8 @@ for i = 1, NROWS do
   r:SetScript("OnLeave", function(self) self.hl:Hide(); T.HideTip() end)
   r:SetScript("OnClick", function(self)
     if T.Click then T.Click() end
-    if self.nav then LS.NavTo({ name = self.nav.name, zone = self.nav.zone, map = self.nav.map, x = self.nav.x, y = self.nav.y, title = self.nav.name .. " (LevelSmith)" })
+    if self.farm then LS.GoFarm(self.farm)
+    elseif self.nav then LS.NavTo({ name = self.nav.name, zone = self.nav.zone, map = self.nav.map, x = self.nav.x, y = self.nav.y, title = self.nav.name .. " (LevelSmith)" })
     elseif self.open then LS.OpenRecipe(self.open, self.openName)
     elseif self.rid then LS.PickOption(self.rid) end
   end)
@@ -124,7 +125,7 @@ function LS.OptionsUpdate()
   local st = LS.state
   local adv = LS.Advice and LS.Advice(true, st and st.skill, st and st.step and st.step.guideSpell)
   F.sub:SetText((LS.PROFNAME or "") .. (st and st.skill and ("   ·   skill " .. floor(st.skill)) or "") .. "   ·   from your recipes, bags and prices")
-  for _, r in ipairs(F.rows) do r:Hide(); r.rid = nil; r.tip = nil; r.open = nil; r.openName = nil; r.nav = nil end
+  for _, r in ipairs(F.rows) do r:Hide(); r.rid = nil; r.tip = nil; r.open = nil; r.openName = nil; r.nav = nil; r.farm = nil end
   for _, h in ipairs(heads) do h:Hide() end
   F.more:Hide()
   local y = HEAD + 10
@@ -212,6 +213,41 @@ function LS.OptionsUpdate()
         F.more.text:SetText(F.showAll and "Show fewer" or ("Show all " .. #np.others .. " recipes"))
         F.more:ClearAllPoints(); F.more:SetPoint("TOPLEFT", F, "TOPLEFT", 52, -(y + 2)); F.more:Show()
         y = y + 24
+      end
+    end
+
+    -- materials on your shopping list you can farm yourself: how, where, and what it saves; ones you can't yet say why
+    local farm = adv.farm or {}
+    if #farm > 0 then
+      y = y + 4
+      heading("FARM INSTEAD OF BUYING  ·  TO SKILL " .. (LS.NextBracket and LS.NextBracket(st and st.skill or 1) or LS.TOTAL))
+      local shown, cant, order = 0, {}, {}
+      for _, m in ipairs(farm) do
+        if m.ok and shown < 4 then
+          shown = shown + 1
+          local right = m.learned and T.Paint(C.info, "go there") or (m.value and T.Paint(C.good, "saves " .. T.Money(m.value))) or T.Paint(C.faint, "no price")
+          local lines = {}
+          for _, l in ipairs(LS.FarmLines and LS.FarmLines(m.id) or {}) do lines[#lines + 1] = l[1] end
+          local tip = table.concat(lines, "\n")
+            .. (m.value and ("\nAt auction prices, " .. T.Commas(m.missing) .. " cost about " .. T.Money(m.value) .. ".") or "")
+            .. (m.learned and "\nClick to go to your best spot." or "")
+          row(T.ItemIcon(m.id), T.Commas(m.missing) .. " " .. m.name, m.label .. " · " .. (m.learned and "your spot: " or "") .. m.where,
+            right, nil, m.name, tip)
+          local r = F.rows[ri]; if r and m.learned then r.farm = m.id end
+        elseif not m.ok then
+          if not cant[m.why] then cant[m.why] = {}; order[#order + 1] = m.why end
+          table.insert(cant[m.why], m)
+        end
+      end
+      for i = 1, math.min(#order, shown > 0 and 1 or 2) do                -- what you can't farm yet: one row per reason
+        local why, ms = order[i], cant[order[i]]
+        local names, cost = {}, 0
+        for k, m in ipairs(ms) do if k <= 2 then names[#names + 1] = m.name end; cost = m.value and (cost + m.value) or cost end
+        local name = table.concat(names, ", ") .. (#ms > 2 and (" +" .. (#ms - 2)) or "")
+        row(T.ItemIcon(ms[1].id), T.Paint(C.dim, name), why .. " · buy " .. (#ms == 1 and "it" or "them") .. " instead",
+          cost > 0 and T.Paint(C.faint, "buy " .. T.Money(cost)) or T.Paint(C.faint, "buy"), nil, name,
+          "You can't farm " .. (#ms == 1 and "it" or "these") .. " yet: " .. why .. ". Buy " .. (#ms == 1 and "it" or "them")
+            .. " at the auction house" .. (cost > 0 and (" (about " .. T.Money(cost) .. ")") or "") .. ", or ask a friend who has the skill.")
       end
     end
 

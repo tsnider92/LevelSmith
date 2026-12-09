@@ -169,7 +169,7 @@ local function Paint()
       r.itemID, r.need, r.have, r.price, r.src, r.vendor = e.id, e.need, e.have, e.price, e.src, e.vendor
       r.gross, r.made, r.extras = e.gross, e.made, e.extras
       r.icon:SetIcon(T.ItemIcon(e.id))
-      r.name:SetText(e.name .. (e.vendor and T.Paint(C.faint, "  vendor") or ""))
+      r.name:SetText(e.name .. (e.vendor and T.Paint(C.faint, "  vendor") or ((F.farmOK or {})[e.id] and T.Paint(C.good, "  farm") or "")))
       r.qty:SetText("x" .. T.Commas(e.missing))
       r.cost:SetText(e.cost and T.Money(e.cost) or T.Paint(C.faint, "no price"))
       r:Show()
@@ -194,6 +194,8 @@ function LS.ShopUpdate()
   if not F:IsShown() then return end
   local list, skill, totals = LS.ShopList()
   F.list = list
+  F.farmOK = {}                                                    -- materials you can farm yourself get a "farm" tag
+  for _, m in ipairs(LS.FarmPlan and LS.FarmPlan(nil, list) or {}) do if m.ok then F.farmOK[m.id] = true end end
   F.sub:SetText((LS.PROFNAME or "") .. "   ·   skill " .. floor(skill) .. " to " .. (totals.untilSkill or LS.TOTAL) .. "   ·   minus bags and bank")
   F.scope:SetLabel(LS.ShopScope() == "rank" and ("Show: to " .. LS.TOTAL) or ("Show: to " .. LS.NextBracket(skill)))
   F.scope:SetShown(LS.NextBracket(skill) < LS.TOTAL)

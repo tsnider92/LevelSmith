@@ -484,6 +484,22 @@ function LS.GetState()
       end
     end
   end
+  -- the step's best material to farm yourself (only ones you can: your level and gathering skills)
+  if LS.FarmPlan and st.step.mats then
+    local list = {}
+    for _, m in ipairs(st.step.mats) do
+      if (m.missing or 0) > 0 then
+        local p = LS.PriceInfo and LS.PriceInfo(m.id)
+        list[#list + 1] = { id = m.id, name = m.name, missing = m.missing, cost = p and p * m.missing or nil, vendor = LS.IsVendorItem(m.id) }
+      end
+    end
+    local best = LS.FarmPlan(1, list)[1]
+    if best and best.ok then
+      local how = best.label:gsub(", levels (%d+%-%d+)", " (levels %1)")
+      st.step.farm = LS.T.Commas(best.missing) .. " " .. best.name .. ": " .. how .. (best.learned and " at your spot in " or " in ") .. best.where
+        .. (best.value and (". Saves about " .. LS.T.Money(best.value)) or "") .. "." .. (best.learned and " Click it under Materials to go there." or "")
+    end
+  end
   -- Working Overtime (WoW Forever's Legacy perk): skill-ups come more often on yellow and green recipes, so fewer crafts
   if LS.DB().overtime and (diff == "medium" or diff == "easy") and not st.step.grey then
     st.step.note = (st.step.note and (st.step.note .. " ") or "") .. "Working Overtime: you'll likely need fewer crafts than shown here, so buy in smaller batches."
@@ -535,10 +551,10 @@ function LS.ShopScope()
   return db.overtime and "rank" or "all"
 end
 
-function LS.ShopList(forKey, forSkill)
+function LS.ShopList(forKey, forSkill, upTo)
   if not forKey then LS.Detect() end
   local skill = forSkill or LS.ReadSkill() or 1
-  local untilS = (not forKey and LS.ShopScope() == "rank") and LS.NextBracket(skill) or nil
+  local untilS = upTo or ((not forKey and LS.ShopScope() == "rank") and LS.NextBracket(skill) or nil)
   if untilS and untilS >= LS.TOTAL then untilS = nil end
   local tot, gross, made, madeByName, maker = {}, {}, {}, {}, {}
   for _, s in ipairs(LS.route) do

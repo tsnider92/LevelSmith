@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.13.0
+
+Farming recommendations: what you can farm yourself instead of buying, where, and what it saves.
+
+- What next has a new section, FARM INSTEAD OF BUYING. It looks at what your route needs up to your next training and lists the materials you can farm yourself, judged by your level and your Skinning, Herbalism, Mining or Fishing skill: how to get them ("skin beasts, levels 10-20"), where (your own proven spot first, else the usual zones for your faction), and what farming them saves at auction prices. Click one with a proven spot to walk there.
+- What you can't farm yet is grouped into one line per reason ("needs Skinning 100", "those mobs are level 25 and up"), with what buying would cost instead.
+- The craft card has a Farm line naming the best material to farm for its step, for example "10 Light Hide: skin beasts (levels 10-20) at your spot in Westfall (Moonbrook). Saves about 3s 50c."
+- The shopping list tags the materials you can farm with "farm".
+- Vendor-sold materials (thread, dye, salt and the like) are never suggested for farming.
+
 ## 1.12.0
 
 Crafted gear recommendations now show up at every level.

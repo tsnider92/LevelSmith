@@ -13,7 +13,7 @@ LevelSmith sits beside your profession window and tells you exactly what to craf
 - **CRAFT NOW card:** the recipe for your current skill, how many crafts are left, and the materials you still need after your bags and bank. Click the recipe to open it, or craft with `/ls craft`.
 - **Route checked against your game:** WoW Forever has its own recipes. When you open a profession, LevelSmith checks every step against your recipe list, and the ROUTE line says "matches your game" or which steps differ. If your game shows a recipe grey, the card says so and names the best one you know that still gives points.
 - **Training on time:** the TRAINING card lights up when your next rank is ready, names the trainer for your faction, and walks you there (TomTom, map waypoint or built-in arrow).
-- **What next:** plain answers. The recipe for your next guaranteed point using materials you already have (never green, never gold on yellow), materials worth selling instead, gear you can craft that beats what you wear for your current spec, WoW Forever's best enchants for your bare slots, Craftsman's Writs you can fill, and your Merchant's Favor.
+- **What next:** plain answers. The recipe for your next guaranteed point using materials you already have (never green, never gold on yellow), materials worth selling instead, gear, weapons and class items you can craft that beat what you wear, WoW Forever's best enchants for your bare slots (for every class and spec), Craftsman's Writs you can fill, and your Merchant's Favor.
 - **Shopping list:** everything left to buy, to your next training or to 300, minus what you own, never double-counting what you craft along the way.
 - **Profession planner:** see what leveling each profession to 300 would cost you at today's prices, cheapest first, before you spend a copper.
 - **Craft in one press:** with the materials in your bags, the panel's first button crafts the whole step.
@@ -46,6 +46,8 @@ LevelSmith sits beside your profession window and tells you exactly what to craf
 ### FAQ
 
 **Does it work without Auctionator?** Yes. You still get the full route, materials and training, and vendor-sold materials are priced. Install Auctionator and scan the auction house to price the rest.
+
+**Does the upgrade advice fit my class?** Yes, all nine classes and their 27 specs. LevelSmith reads your talents (or set it with `/ls spec`) and only suggests gear, weapons and enchants that spec wants: no healing enchants for a Mage, no weapon-damage enchants for a Feral Druid, Shadow Power for a Warlock.
 
 **Why does a step say it differs from my game?** WoW Forever changes some recipes. LevelSmith always follows what your game says. Click the ROUTE line (or type `/ls check`) and post the lines in a comment so the route gets fixed for everyone.
 

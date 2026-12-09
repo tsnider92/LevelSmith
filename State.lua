@@ -456,7 +456,10 @@ function LS.GetState()
     local ok, adv = pcall(LS.Advice, false, skill, st.step.guideSpell)
     if ok and adv then
       local u = adv.gear and adv.gear[1]
+      local ci
+      for _, c in ipairs(adv.classItems or {}) do if not c.ask then ci = c break end end
       if u and u.big then st.step.upgrade = u.name .. ": " .. u.text
+      elseif ci then st.step.upgrade = ci.name .. ": " .. ci.text
       elseif adv.enchants and adv.enchants[1] and not adv.enchants[1].ask then local e = adv.enchants[1]; st.step.upgrade = e.name .. ": " .. e.text end
       for _, w in ipairs(adv.writs or {}) do
         if w.rid then

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.8.0
+
+Upgrade and enchant advice for every class and spec: all nine classes and their 27 specs, each checked at levels 20, 35 and 60.
+
+- Each spec has its own role (tank, melee, ranged, caster or healer) and its own stat weights, so a Protection Warrior is steered to Stamina and Defense, a Shadow Priest to spell power and a Holy Paladin to healing.
+- Weapons count now. Crafted weapons are judged by damage per second for specs that hit with them (Hunters by their bow or gun; Feral Druids not at all, since forms ignore weapon damage). Only weapon types your class can use are suggested, a two-hander is weighed against your main hand and off-hand together, and off-hand weapons go only to classes that can dual-wield.
+- Class items: librams, totems and idols that suit your spec, wands, staves and orbs for casters, a scope for Hunters with a bare bow or gun, and the right Heart of the Mountain trinket (Molten for melee, ranged and tanks; Frozen for Frost Mages, Warlocks and Shadow Priests; Dormant for healers). Items you can't make say who to ask.
+- Enchants that fit the spec:
+  - school powers only for the specs that cast that school: Fire Power for Fire Mages, Frost Power for Frost Mages, Shadow Power for Warlocks and Shadow Priests, Natural Power for Elemental Shamans;
+  - Crusader for Fury, Retribution and Enhancement one-handers;
+  - Spell Power for damage casters and Healing Power for healers at 60;
+  - healing-only enchants only for healers, and tank enchants only for tanks;
+  - no weapon-damage enchants for Feral Druids;
+  - enchants that only work against one kind of enemy (Demonslaying, Beastslayer, Elemental Slayer) are no longer suggested.
+
 ## 1.7.0
 
 - Enchant advice knows WoW Forever's enchants: Insight, Revelation, Recovery, spell and healing power, the school powers, Wisdom, the new Necklace and Off-Hand enchants, and Forever's Stamina and Intellect versions of the old health and mana ones, each weighed for your spec (a Holy Priest is pointed to Insight, a Shadow Priest to Revelation, a Warrior to melee enchants).

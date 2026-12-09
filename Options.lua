@@ -198,16 +198,18 @@ function LS.OptionsUpdate()
     end
 
     local ups = {}
-    for _, u in ipairs(adv.gear or {}) do ups[#ups + 1] = u end
+    for _, u in ipairs(adv.gear or {}) do if u.big then ups[#ups + 1] = u end end
+    for _, u in ipairs(adv.classItems or {}) do ups[#ups + 1] = u end
     for _, e in ipairs(adv.enchants or {}) do ups[#ups + 1] = e end
+    for _, u in ipairs(adv.gear or {}) do if not u.big then ups[#ups + 1] = u end end
     if #ups > 0 then
       y = y + 4
       heading("UPGRADES  ·  FOR YOUR " .. string.upper(LS.SpecName and LS.SpecName() or ""))
-      for i = 1, math.min(4, #ups) do
+      for i = 1, math.min(5, #ups) do
         local u = ups[i]
         if u.ask then
-          row(u.icon, u.name, u.text, T.Paint(C.faint, "ask an enchanter"), nil, u.name,
-            u.text .. " Ask an enchanter in Trade chat, or bring the materials to one.")
+          row(u.icon, u.name, u.text, T.Paint(C.faint, "ask " .. (u.maker or "a crafter")), nil, u.name,
+            u.text .. " Ask " .. (u.maker or "a crafter") .. " in Trade chat, or look on the auction house.")
         else
           row(u.icon, u.name, u.text, (u.can or 0) > 0 and T.Paint(C.good, "can make now") or T.Paint(C.faint, "needs materials"), nil, u.name,
             u.text .. ((u.can or 0) > 0 and " You have the materials." or " Check its materials in your profession window.") .. " Click to show it in your profession window.")
@@ -266,6 +268,7 @@ function LS.PrintOptions()
   for _, s in ipairs(adv.sell) do print("  Sell: " .. s.name .. " x" .. s.have .. (s.value and (" (" .. T.Money(s.value) .. ")") or "")) end
   if LS.SpecName then print("  Upgrades are judged for your " .. LS.SpecName() .. " (/ls spec to change).") end
   for _, u in ipairs(adv.gear or {}) do print("  Upgrade: " .. u.name .. ": " .. u.text) end
+  for _, u in ipairs(adv.classItems or {}) do print("  For your spec: " .. u.name .. ": " .. u.text .. (u.ask and (" (ask " .. (u.maker or "a crafter") .. ")") or "")) end
   for _, e in ipairs(adv.enchants or {}) do print("  Enchant: " .. e.name .. ": " .. e.text .. (e.ask and " (ask an enchanter)" or "")) end
   for _, w in ipairs(adv.writs or {}) do print("  Writ: " .. w.item .. (w.rid and ((w.can or 0) > 0 and " (you can make it now)" or " (you know it)") or "")) end
   if adv.favor then print("  Merchant's Favor: " .. adv.favor .. ". Recipes at " .. LS.FavorCamp().name .. ".") end

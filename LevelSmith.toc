@@ -31,5 +31,6 @@ Options.lua
 Farm.lua
 Planner.lua
 Disenchant.lua
+More.lua
 Welcome.lua
 Main.lua

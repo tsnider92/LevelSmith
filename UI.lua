@@ -9,7 +9,7 @@ local W, PAD = 304, 10
 local CW = W - PAD * 2            -- card width
 local TX = 15                     -- text inset inside a card (after the accent bar)
 local TW = CW - TX - 10           -- text width inside a card
-local MAXMATS, MAXNOTES, ROUTEROWS, MAXOPTS = 5, 7, 5, 3
+local MAXMATS, MAXNOTES, ROUTEROWS, MAXOPTS = 5, 7, 3, 3
 local BODY_Y = 66
 
 -- Main frame --------------------------------------------------------------------------------------------------
@@ -242,8 +242,8 @@ card.olabel = T.Text(card, 10, C.faint); card.olabel:SetText("OTHER OPTIONS")
 card.oall = CreateFrame("Button", nil, card)
 card.oall:SetSize(96, 14)
 card.oall.text = T.Text(card.oall, 10, C.info); card.oall.text:SetJustifyH("RIGHT"); card.oall.text:SetAllPoints()
-card.oall:SetScript("OnClick", function() if T.Click then T.Click() end; if LS.ToggleOptions then LS.ToggleOptions(true) end end)
-card.oall:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", "What next", "Every recipe that still gives you points, with what each earns or costs, plus what to sell and upgrades you can make.") end)
+card.oall:SetScript("OnClick", function() if T.Click then T.Click() end; if LS.ShowMore then LS.ShowMore("next") end end)
+card.oall:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", "More recipes", "Every other recipe that still gives you points, with what each earns or costs. Opens More.") end)
 card.oall:SetScript("OnLeave", T.HideTip)
 card.opts = {}
 for i = 1, MAXOPTS do card.opts[i] = NewOptRow(card) end
@@ -381,11 +381,11 @@ for i = 1, ROUTEROWS do
 end
 
 f.btnOpen = T.Button(f, floor((CW - 12) / 3), 26, "Open recipe")
-f.btnOpts = T.Button(f, floor((CW - 12) / 3), 26, "What next")
+f.btnOpts = T.Button(f, floor((CW - 12) / 3), 26, "More")
 f.btnShop = T.Button(f, floor((CW - 12) / 3), 26, "Shopping list")
-f.btnOpts.tipTitle = "What next"
-f.btnOpts.tipText = "Your best next point (sure points from your own materials first, never green), materials worth selling, and upgrades you can make."
-T.OnClick(f.btnOpts, function() if LS.ToggleOptions then LS.ToggleOptions() end end)
+f.btnOpts.tipTitle = "More"
+f.btnOpts.tipText = "Next: other recipes, farming and what to sell. Shopping: everything to buy. Gear: upgrades you can make."
+T.OnClick(f.btnOpts, function() if LS.ToggleMore then LS.ToggleMore() end end)
 -- The button is dimmed when the recipe cannot be shown right now, but a click is never silent: it says why.
 f.btnOpen.flash = f.btnOpen:CreateTexture(nil, "OVERLAY"); f.btnOpen.flash:SetAllPoints(); f.btnOpen.flash:SetColorTexture(1, 1, 1, 0)
 f.btnOpen:SetScript("OnClick", function(self)
@@ -429,11 +429,12 @@ local function BuildNotes(st, s)
     out[#out + 1] = Paint(C.info, "Also") .. "   " .. Paint(C.text, "Make " .. T.Commas(a.crafts) .. " " .. a.name)
       .. " in the same stretch" .. (#needs > 0 and (": " .. table.concat(needs, ", ")) or "") .. "."
   end
-  if s.alt then out[#out + 1] = Paint(C.faint, "Alt") .. "   " .. s.alt end
-  if s.note then out[#out + 1] = Paint(C.faint, "Tip") .. "   " .. s.note end
-  if s.writ then out[#out + 1] = Paint(C.gold, "Writ") .. "   " .. s.writ end
-  if s.farm then out[#out + 1] = Paint(C.info, "Farm") .. "   " .. s.farm end
-  if s.upgrade then out[#out + 1] = Paint(C.good, "Upgrade") .. "   " .. s.upgrade .. " See What next." end
+  -- one extra hint at most, the most useful one (the rest are in More)
+  if s.writ then out[#out + 1] = Paint(C.gold, "Writ") .. "   " .. s.writ
+  elseif s.farm then out[#out + 1] = Paint(C.info, "Farm") .. "   " .. s.farm
+  elseif s.upgrade then out[#out + 1] = Paint(C.good, "Upgrade") .. "   " .. s.upgrade
+  elseif s.note then out[#out + 1] = Paint(C.faint, "Tip") .. "   " .. s.note
+  elseif s.alt then out[#out + 1] = Paint(C.faint, "Alt") .. "   " .. s.alt end
   return out
 end
 
@@ -544,8 +545,7 @@ local function LayoutCraft(st, y)
   if opts and #opts > 0 and optRows >= 0 then
     PlaceRule(card.rule3, card, cy); cy = cy + 9
     card.olabel:Show(); T.Place(card.olabel, card, TX, cy, 140)
-    card.oall.text:SetText(optRows == 0 and (#opts .. (#opts == 1 and " recipe" or " recipes") .. " · What next")
-      or (#opts > optRows and ("all " .. #opts .. " in What next") or "What next"))
+    card.oall.text:SetText(#opts .. (#opts == 1 and " more recipe" or " more recipes") .. "  ›")
     card.oall:ClearAllPoints(); card.oall:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -(cy - 2)); card.oall:Show()
     cy = cy + 15
     for i = 1, MAXOPTS do
@@ -849,19 +849,12 @@ local function Layout(st, mode)
   if mode == "full" then
     rt:Show()
     y = y + LayoutRoute(st, y) + 8
-    local w3 = floor((CW - 12) / 3)
-    f.btnOpen:SetWidth(w3); f.btnOpts:SetWidth(w3); f.btnShop:SetWidth(CW - 2 * w3 - 12)
-    f.btnOpen:ClearAllPoints(); f.btnOpen:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y); f.btnOpen:Show()
-    f.btnOpts:ClearAllPoints(); f.btnOpts:SetPoint("LEFT", f.btnOpen, "RIGHT", 6, 0); f.btnOpts:Show()
-    f.btnShop:ClearAllPoints(); f.btnShop:SetPoint("LEFT", f.btnOpts, "RIGHT", 6, 0); f.btnShop:Show()
-    y = y + 26 + 12
-  else
-    local w2 = floor((CW - 6) / 2)
-    f.btnOpts:SetWidth(w2); f.btnShop:SetWidth(CW - w2 - 6)
-    f.btnOpts:ClearAllPoints(); f.btnOpts:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y); f.btnOpts:Show()
-    f.btnShop:ClearAllPoints(); f.btnShop:SetPoint("LEFT", f.btnOpts, "RIGHT", 6, 0); f.btnShop:Show()
-    y = y + 26 + 12
   end
+  local w2 = floor((CW - 6) / 2)
+  f.btnOpen:SetWidth(w2); f.btnOpts:SetWidth(CW - w2 - 6)
+  f.btnOpen:ClearAllPoints(); f.btnOpen:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y); f.btnOpen:Show()
+  f.btnOpts:ClearAllPoints(); f.btnOpts:SetPoint("LEFT", f.btnOpen, "RIGHT", 6, 0); f.btnOpts:Show()
+  y = y + 26 + 12
   return y
 end
 
@@ -911,12 +904,11 @@ function LS.Render(st)
 
   UpdateButtons(st)
   local mode = db.compact and "compact" or "full"
-  optRows = MAXOPTS
+  optRows = 0                                          -- other options: one line; the list is in More
   local h = Layout(st, mode)
   local limit = (UIParent:GetHeight() or 1080) * 0.94
   local function over() return h * (f:GetScale() or 1) > limit end
   -- a short screen: first fold the other options into one line, then drop them, then the route list, then go compact
-  if mode == "full" and over() then optRows = 0; h = Layout(st, mode) end
   if mode == "full" and over() then optRows = -1; h = Layout(st, mode) end
   if mode == "full" and over() then mode = "slim"; h = Layout(st, mode) end
   if mode ~= "compact" and over() then mode = "compact"; h = Layout(st, mode) end

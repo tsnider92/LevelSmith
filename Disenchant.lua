@@ -9,7 +9,7 @@ local _, LS = ...
 local T = LS.T
 local C = T.C
 local floor = math.floor
-local HEADER = "LevelSmith · disenchants into"   -- the first line we add (also how a second hook knows it's there)
+local HEADER = "LevelSmith · disenchant"         -- the first line we add (also how a second hook knows it's there)
 
 local function ItemInfo(...)                                   -- the classic call, or the newer one if a client has only that
   local f = GetItemInfo or (C_Item and C_Item.GetItemInfo)
@@ -191,7 +191,14 @@ function LS.AddDisenchantLines(tt, link)
     if not needName and n[r.id] and r.chance >= 0.2 then needName, needCount = NAME[r.id], n[r.id] end
   end
   local W, D, F, G = C.text, C.dim, C.faint, C.gold
-  tt:AddLine(HEADER, G[1], G[2], G[3])
+  local text, col = LS.DisenchantVerdict({ de = de, ah = ah, vendor = vendor, bound = bound, enchanter = enchanter,
+    need = needName and (T.Commas(needCount) .. " " .. needName) or nil })
+  -- one line by default: what it's worth disenchanted, and what to do; hold Shift for the results and the reasons
+  local short = (text:find("^Sell it at the auction") and "sell at auction") or (text:find("^Sell it:") and "sell it, buy the dust")
+    or (text:find("route still needs") and "disenchant: your route needs it") or (text:find("^Disenchant it") and "disenchant it")
+    or (text:find("^Worth more disenchanted") and "disenchant (ask an enchanter)") or (text:find("vendor") and "vendor it") or "no prices yet"
+  tt:AddDoubleLine(HEADER, (de and ("about " .. T.Money(de) .. "  ·  ") or "") .. T.Paint(col, short), G[1], G[2], G[3], W[1], W[2], W[3])
+  if not (IsShiftKeyDown and IsShiftKeyDown()) then return end
   for _, r in ipairs(res) do
     local qty = (r.min == r.max) and tostring(r.min) or (r.min .. "-" .. r.max)
     tt:AddDoubleLine("  " .. Pct(r.chance) .. "   " .. qty .. " " .. (NAME[r.id] or ("item " .. r.id)),
@@ -202,10 +209,17 @@ function LS.AddDisenchantLines(tt, link)
   if bound then parts[#parts + 1] = "soulbound" elseif ah then parts[#parts + 1] = "auction " .. T.Money(ah / 0.95) end
   if vendor then parts[#parts + 1] = "vendor " .. T.Money(vendor) end
   tt:AddLine(table.concat(parts, "  ·  "), D[1], D[2], D[3])
-  local text, col = LS.DisenchantVerdict({ de = de, ah = ah, vendor = vendor, bound = bound, enchanter = enchanter,
-    need = needName and (T.Commas(needCount) .. " " .. needName) or nil })
   tt:AddLine(text, col[1], col[2], col[3], true)
 end
+
+-- Shift pressed or released while an item tooltip is up: redraw it with or without the details.
+local mod = CreateFrame("Frame")
+pcall(mod.RegisterEvent, mod, "MODIFIER_STATE_CHANGED")
+mod:SetScript("OnEvent", function(_, _, key)
+  if key and not key:find("SHIFT") then return end
+  local tt = GameTooltip
+  if tt and tt.IsShown and tt:IsShown() and tt.GetItem and select(2, tt:GetItem()) and tt.RefreshData then pcall(tt.RefreshData, tt) end
+end)
 
 -- Hook item tooltips every way a client may fill them: the newer tooltip system, the classic OnTooltipSetItem script, and right
 -- after the usual ways an item gets into GameTooltip (bags, character, links, vendors, loot, auction house, mail, trade). Some
@@ -216,7 +230,8 @@ local function HasLines(tt)
   if not nm then return false end
   for i = 1, (tt.NumLines and tt:NumLines()) or 0 do
     local fs = _G[nm .. "TextLeft" .. i]
-    if fs and fs.GetText and fs:GetText() == HEADER then return true end
+    local t = fs and fs.GetText and fs:GetText()
+    if t and t:sub(1, #HEADER) == HEADER then return true end
   end
   return false
 end

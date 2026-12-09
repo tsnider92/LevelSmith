@@ -26,25 +26,22 @@ W.sub:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -36)
 W.sub:SetText("Your profession, 1 to 300, one step at a time. Here's the panel in 30 seconds:")
 
 local LINES = {
-  { "CRAFT NOW", "what to make next, how many, the materials you still need after your bags and bank, and other recipes that give points. Click the recipe to show it." },
+  { "CRAFT NOW", "what to make, how many, the materials you still need, and one tip. Click the recipe to show it." },
   { "TRAINING", "lights up when your next rank is ready. Go there walks you to the trainer." },
-  { "ROUTE", "checked against your own game when you open a profession, so you know the steps fit your realm." },
-  { "What next", "your best next point (sure points from your own materials, never green), every recipe that gives points, what to sell, and upgrades you can make." },
-  { "Shopping list", "everything left to buy for the route, at real prices: Auctionator's, and what vendors you visit ask." },
-  { "Planner", "what each profession costs to 300 at today's prices, cheapest first (Settings or /ls plan)." },
-  { "Settings", "the sliders icon at the top. Right-click the panel for the compact view." },
+  { "ROUTE", "the next steps, checked against your own game." },
+  { "More", "Next (other recipes, farming, what to sell), Shopping (everything to buy) and Gear (upgrades you can make)." },
+  { "Settings", "the sliders icon at the top, with the profession planner." },
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.13.0",
-  title = "New in LevelSmith",
-  sub = "A few things to try on your next craft:",
+  version = "1.14.0",
+  title = "LevelSmith, simpler",
+  sub = "Same advice, less to read:",
   lines = {
-    { "Farm instead of buying", "What next lists the materials you can farm yourself (your level and gathering skills), how, where, and what it saves. The card names the best one for its step, and the shopping list marks them farm." },
-    { "Gear you can make", "with your profession window open, What next lists crafted gear that beats what you wear (armor counts now). The card's Upgrade line names the best one, and + marks recipes that are upgrades." },
-    { "Other options", "under the materials on the craft card: other recipes that give points, with whether you can make them now or what they cost. Click one to craft it instead." },
-    { "Sell or disenchant", "hover green, blue or purple gear: what it disenchants into, what that's worth at auction prices, and whether to sell, disenchant or vendor it." },
-    { "What next", "lists every recipe that still gives points, with what each earns or costs. Show all opens the full list right in the window." },
+    { "One tip", "the craft card shows the single most useful tip for the step: a writ, what to farm, an upgrade, or the route's tip." },
+    { "More", "one button, three tabs: Next (other recipes, farming, what to sell), Shopping and Gear." },
+    { "Tooltips", "gear shows one disenchant line: its worth and what to do. Hold Shift for the details." },
+    { "Commands", "/ls and /ls settings are all you need; /ls help all lists the rest." },
   },
 }
 LS.NEWS = NEWS

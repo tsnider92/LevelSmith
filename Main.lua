@@ -224,33 +224,32 @@ end)
 local say = function(t) LS.Say(t) end
 local Cmd = {}
 
+-- Everything is on the panel (More, Settings); help shows the three commands you need, /ls help all the rest.
 local HELP = {
-  "|cff9fb4ffLevelSmith|r commands:",
+  "|cff9fb4ffLevelSmith|r: everything is on the panel. Its More button has Next, Shopping and Gear.",
   "  /ls                  show or hide the panel",
-  "  /ls settings         layout, navigation, size and opacity",
-  "  /ls shop             shopping list window (/ls shop chat prints it, /ls shop auc sends it to Auctionator)",
+  "  /ls settings         layout, size, navigation, and the profession planner",
+  "  /ls help all         every command (for macros and controllers)",
+}
+local HELP_ALL = {
+  "|cff9fb4ffLevelSmith|r commands:",
+  "  /ls more             the More window (Next, Shopping, Gear)",
+  "  /ls craft [n|all]    craft the craft-now recipe (good for a macro or a controller)",
   "  /ls open             show the craft-now recipe in your profession window",
-  "  /ls craft [n|all]    craft the craft-now recipe (no clicking: good for a macro or a controller)",
-  "  /ls check            check this profession's route against your game's own recipe list",
-  "  /ls advice          what next: your best next point, every recipe that gives points, what to sell, upgrades",
-  "  /ls auto [on|off]     let the craft card follow LevelSmith's advice (guaranteed points, your materials first)",
-  "  /ls spec [name|auto]  the spec upgrades are judged for (default: from your talents)",
-  "  /ls plan [chat]      profession planner: what each profession costs to 300 at today's prices",
-  "  /ls de [on|off]       disenchant advice in item tooltips (likely results, worth, sell or disenchant)",
-  "  /ls new             what's new in this version",
-  "  /ls welcome          the 30-second tour of the panel again",
-  "  /ls go [rank]        walk to a trainer: journeyman, expert or artisan",
-  "  /ls next, /ls stop   other trainer, cancel navigation",
+  "  /ls go [rank]        walk to a trainer;  /ls next other trainer;  /ls stop cancel",
+  "  /ls check            check this profession's route against your game's recipe list",
+  "  /ls auto [on|off]    let the craft card follow LevelSmith's advice",
+  "  /ls spec [name|auto] the spec gear is judged for (default: from your talents)",
+  "  /ls de [on|off]      disenchant line in item tooltips",
+  "  /ls plan, /ls shop, /ls advice, /ls new, /ls welcome, /ls status",
   "  /ls prof <name>      switch profession: alchemy, blacksmithing, cooking, enchanting,",
   "                       engineering, first aid, leatherworking, tailoring",
-  "  /ls status           every profession at a glance",
-  "  /ls dock, /ls float  choose the layout",
-  "  /ls scale <70-150>   panel size in percent,  /ls alpha <40-100>  background opacity",
-  "  /ls nav <auto|tomtom|blizzard|arrow>   how trainer directions are shown",
-  "  /ls compact, /ls lock, /ls reset, /ls dockx <n>, /ls debug",
+  "  /ls dock, /ls float, /ls compact, /ls lock, /ls reset",
+  "  /ls scale <70-150>, /ls alpha <40-100>, /ls nav <auto|tomtom|blizzard|arrow>, /ls dockx <n>, /ls debug",
 }
 
-function Cmd.help() for _, l in ipairs(HELP) do print(l) end end
+function Cmd.help(arg) for _, l in ipairs(arg == "all" and HELP_ALL or HELP) do print(l) end end
+function Cmd.more() if LS.ShowMore then LS.ShowMore() end end
 
 function Cmd.toggle()
   local db = LS.DB()

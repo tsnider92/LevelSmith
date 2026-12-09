@@ -6,7 +6,7 @@ local C = T.C
 local floor, max, min = math.floor, math.max, math.min
 
 local ROWH, VIS, MINROWS = 26, 12, 4
-local SW = 392
+local SW = 440
 local HEAD = 62
 
 local F = T.Box(UIParent, "LevelSmithShopFrame")
@@ -39,7 +39,7 @@ F.scope = T.Button(hdr, 112, 20, "To 300")
 F.scope:SetPoint("TOPRIGHT", hdr, "TOPRIGHT", -40, -12)
 F.scope.tipTitle = "How far ahead"
 F.scope.tipText = "Switch between what you need up to your next training (75, 150, 225) and everything to 300. Smaller batches waste "
-  .. "less if you get lucky with skill-ups. Send to Auctionator and Print to chat follow this choice."
+  .. "less if you get lucky with skill-ups. Send to Auctionator follows this choice."
 T.OnClick(F.scope, function()
   local db = LS.DB()
   db.shopScope = (LS.ShopScope() == "rank") and "all" or "rank"
@@ -136,8 +136,8 @@ local function Layout()
   F.note:ClearAllPoints(); F.note:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(fy + 36))
   local noteH = (F.note:GetText() ~= "") and F.note:GetStringHeight() or 0
   local by = fy + 36 + noteH + (noteH > 0 and 10 or 2)
-  F.print:ClearAllPoints(); F.print:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -by)
-  F.auc:ClearAllPoints(); F.auc:SetPoint("LEFT", F.print, "RIGHT", 8, 0)
+  F.print:Hide()                                                   -- the list lives here; chat printing stays a command
+  F.auc:ClearAllPoints(); F.auc:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -by)
   F.done:ClearAllPoints(); F.done:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -by)
   F:SetHeight(by + 24 + 16)
   F.empty:ClearAllPoints(); F.empty:SetPoint("TOP", F, "TOP", 0, -(HEAD + 28))
@@ -252,7 +252,7 @@ function LS.SendToAuctionator()
   local name = LS.AuctionatorListName()
   local ok, err = pcall(api.CreateShoppingList, "LevelSmith", name, terms)
   if not ok then
-    LS.Say("Auctionator didn't take the list (" .. tostring(err):match("^[^\n]*") .. "). Print to chat still works.")
+    LS.Say("Auctionator didn't take the list (" .. tostring(err):match("^[^\n]*") .. "). Try again after the auction house has loaded.")
     return false
   end
   LS.Say("sent " .. #terms .. " items to Auctionator as the shopping list \"" .. name .. "\". At the auction house, open Auctionator's Shopping tab and pick it."

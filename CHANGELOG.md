@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.14.0
+
+LevelSmith, simpler. Same advice, less to read and fewer places to look.
+
+- The craft card shows one tip: the most useful one for the step (a writ, what to farm, an upgrade, or the route's tip). Must-knows still always show: a recipe you haven't learned, a grey step, training, where to get a recipe, and a second recipe the step needs.
+- Other options on the card is one line ("12 more recipes ›") that opens More.
+- Two buttons on the panel: Open recipe (or Craft 10) and More. The route shows the next three steps.
+- One More window with three tabs instead of separate windows: Next (do this next, other recipes, farming, what to sell, writs, Merchant's Favor), Shopping (the shopping list) and Gear (gear you can make and enchants). Switching tabs keeps the window where it is.
+- Item tooltips show one disenchant line: what it's worth and what to do. Hold Shift for the likely results and the reasons.
+- /ls help lists the three commands you need; /ls help all lists the rest. Print to chat left the shopping list.
+- A short What's new card says all this once.
+
 ## 1.13.0
 
 Farming recommendations: what you can farm yourself instead of buying, where, and what it saves.

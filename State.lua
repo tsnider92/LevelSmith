@@ -426,7 +426,7 @@ function LS.GetState()
   local pick = pd.pick
   if pick and pick.step ~= idx then pd.pick = nil; pick = nil end
   if pick then
-    if UseRecipe(pick.rid, "Your pick (the guide says " .. tostring(guideName) .. "). Click it under Other options to go back.") then
+    if UseRecipe(pick.rid, "Your pick (the guide says " .. tostring(guideName) .. "). More > Use the guide's recipe goes back.") then
       st.step.picked = true
     else
       pd.pick = nil

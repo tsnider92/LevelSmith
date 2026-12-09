@@ -10,7 +10,7 @@ local C = T.C
 local floor = math.floor
 
 local SW, HEAD, ROWH = 440, 62, 40
-local NROWS = 16
+local NROWS = 20
 
 local F = T.Box(UIParent, "LevelSmithOptionsFrame")
 LS.optionsFrame = F
@@ -80,7 +80,8 @@ for i = 1, NROWS do
   r:SetScript("OnLeave", function(self) self.hl:Hide(); T.HideTip() end)
   r:SetScript("OnClick", function(self)
     if T.Click then T.Click() end
-    if self.open then LS.OpenRecipe(self.open, self.openName)
+    if self.nav then LS.NavTo({ name = self.nav.name, zone = self.nav.zone, map = self.nav.map, x = self.nav.x, y = self.nav.y, title = self.nav.name .. " (LevelSmith)" })
+    elseif self.open then LS.OpenRecipe(self.open, self.openName)
     elseif self.rid then LS.PickOption(self.rid) end
   end)
   r:Hide()
@@ -112,7 +113,7 @@ function LS.OptionsUpdate()
   local st = LS.state
   local adv = LS.Advice and LS.Advice(true, st and st.skill, st and st.step and st.step.guideSpell)
   F.sub:SetText((LS.PROFNAME or "") .. (st and st.skill and ("   ·   skill " .. floor(st.skill)) or "") .. "   ·   from your recipes, bags and prices")
-  for _, r in ipairs(F.rows) do r:Hide(); r.rid = nil; r.tip = nil; r.open = nil; r.openName = nil end
+  for _, r in ipairs(F.rows) do r:Hide(); r.rid = nil; r.tip = nil; r.open = nil; r.openName = nil; r.nav = nil end
   for _, h in ipairs(heads) do h:Hide() end
   local y = HEAD + 10
   local ri, hi = 0, 0
@@ -163,6 +164,19 @@ function LS.OptionsUpdate()
     B:Show()
     y = y + B:GetHeight() + 10
 
+    if #(adv.writs or {}) > 0 then
+      heading("WRITS AND ORDERS")
+      for i = 1, math.min(3, #adv.writs) do
+        local w = adv.writs[i]
+        local info = w.rid and ((w.can or 0) > 0 and ("You know it and can make " .. w.can .. " now.") or "You know it; you're short of materials.")
+          or "Not one of your " .. (LS.PROFNAME or "") .. " recipes."
+        row(w.rid and LS.state and LS.state.step and LS.state.step.icon or 134943, w.item .. T.Paint(C.faint, w.from == "writ" and "   Craftsman's Writ" or "   quest"),
+          info, nil, nil, w.item, (w.from == "writ" and "A Craftsman's Writ in your bags asks for " or ("The quest " .. tostring(w.quest) .. " asks for ")) .. w.item
+          .. ". Deliver it for reputation with the merchant factions." .. (w.rid and " Click to show the recipe." or ""))
+        local r = F.rows[ri]; if r and w.rid then r.open, r.openName = w.rid, w.item end
+      end
+    end
+
     if #np.others > 0 then
       heading("ALSO GOOD FOR THE NEXT POINT")
       for i = 1, math.min(4, #np.others) do
@@ -188,12 +202,34 @@ function LS.OptionsUpdate()
     for _, e in ipairs(adv.enchants or {}) do ups[#ups + 1] = e end
     if #ups > 0 then
       y = y + 4
-      heading("UPGRADES YOU CAN MAKE  ·  FOR YOUR " .. string.upper(LS.SpecName and LS.SpecName() or ""))
+      heading("UPGRADES  ·  FOR YOUR " .. string.upper(LS.SpecName and LS.SpecName() or ""))
       for i = 1, math.min(4, #ups) do
         local u = ups[i]
-        row(u.icon, u.name, u.text, (u.can or 0) > 0 and T.Paint(C.good, "can make now") or T.Paint(C.faint, "needs materials"), nil, u.name,
-          u.text .. ((u.can or 0) > 0 and " You have the materials." or " Check its materials in your profession window.") .. " Click to show it in your profession window.")
-        local r = F.rows[ri]; if r then r.open, r.openName = u.rid, u.name end
+        if u.ask then
+          row(u.icon, u.name, u.text, T.Paint(C.faint, "ask an enchanter"), nil, u.name,
+            u.text .. " Ask an enchanter in Trade chat, or bring the materials to one.")
+        else
+          row(u.icon, u.name, u.text, (u.can or 0) > 0 and T.Paint(C.good, "can make now") or T.Paint(C.faint, "needs materials"), nil, u.name,
+            u.text .. ((u.can or 0) > 0 and " You have the materials." or " Check its materials in your profession window.") .. " Click to show it in your profession window.")
+          local r = F.rows[ri]; if r then r.open, r.openName = u.rid, u.name end
+        end
+      end
+    end
+    -- Merchant's Favor: balance, where it buys recipes, and the Certification near 300
+    local camp = LS.FavorCamp and LS.FavorCamp()
+    if camp then
+      y = y + 4
+      heading("MERCHANT'S FAVOR")
+      local bal = adv.favor
+      row(134943, (bal and (T.Commas(bal) .. " Merchant's Favor") or "Merchant's Favor"),
+        "Recipe vendor for every profession at " .. camp.name .. ".", T.Paint(C.info, "go there"), nil, camp.name,
+        "Fill Waylaid Crates and hand them in at " .. camp.name .. " (" .. camp.zone .. ") for Merchant's Favor. Its " .. (LS.PROFNAME or "")
+          .. " vendor sells extra recipes: many for 30 to 45 Favor, others need Friendly or Honored. Click to go there.")
+      local r = F.rows[ri]; if r then r.nav = camp end
+      if st and st.skill and st.skill >= 275 then
+        row(134943, (LS.PROFNAME or "") .. " Certification", "At 300: a title for every character of yours with " .. (LS.PROFNAME or "") .. " at 300.",
+          T.Paint(C.faint, "1,000 Favor"), nil, "Profession Certification",
+          "Sold by the same vendor for 1,000 Merchant's Favor, no reputation needed. Use it once your skill is 300.")
       end
     end
     F.note:SetText("Green recipes aren't suggested: they rarely give a point, so keep those materials or sell them. Yellow is only suggested when your own materials cover it.")
@@ -230,5 +266,7 @@ function LS.PrintOptions()
   for _, s in ipairs(adv.sell) do print("  Sell: " .. s.name .. " x" .. s.have .. (s.value and (" (" .. T.Money(s.value) .. ")") or "")) end
   if LS.SpecName then print("  Upgrades are judged for your " .. LS.SpecName() .. " (/ls spec to change).") end
   for _, u in ipairs(adv.gear or {}) do print("  Upgrade: " .. u.name .. ": " .. u.text) end
-  for _, e in ipairs(adv.enchants or {}) do print("  Enchant: " .. e.name .. ": " .. e.text) end
+  for _, e in ipairs(adv.enchants or {}) do print("  Enchant: " .. e.name .. ": " .. e.text .. (e.ask and " (ask an enchanter)" or "")) end
+  for _, w in ipairs(adv.writs or {}) do print("  Writ: " .. w.item .. (w.rid and ((w.can or 0) > 0 and " (you can make it now)" or " (you know it)") or "")) end
+  if adv.favor then print("  Merchant's Favor: " .. adv.favor .. ". Recipes at " .. LS.FavorCamp().name .. ".") end
 end

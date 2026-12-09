@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.0
+
+- Enchant advice knows WoW Forever's enchants: Insight, Revelation, Recovery, spell and healing power, the school powers, Wisdom, the new Necklace and Off-Hand enchants, and Forever's Stamina and Intellect versions of the old health and mana ones, each weighed for your spec (a Holy Priest is pointed to Insight, a Shadow Priest to Revelation, a Warrior to melee enchants).
+- Not an enchanter? What next now suggests the best enchant for each bare slot that suits your spec and level, to ask an enchanter for. Enchanters still see the ones they know and whether they can make them now.
+- Craftsman's Writs: writs in your bags ("Craftsman's Writ: Azure Silk Hood") and quests asking for an item you can make are listed in What next, with whether you know the recipe and can make it now; the craft card mentions one you can fill.
+- Merchant's Favor: your balance, your faction's merchant camp (Azeroth Commerce Authority in Redridge, Durotar Supply and Logistics in the Barrens) with a Go there, and from skill 275 the Profession Certification (1,000 Favor) title.
+
 ## 1.6.1
 
 - Upgrades are judged for your current spec: LevelSmith reads the talent tree you've put the most points in and weighs each item's stats (and armor, for tanks and Feral) the way that spec wants them, so a Feral Druid is shown agility gear and a Balance Druid intellect gear. Before talents, each class uses its usual leveling spec. The What next window names the spec ("For your Holy Paladin"); `/ls spec` shows it, `/ls spec retribution` sets it by hand, `/ls spec auto` goes back. A respec or new gear updates the advice.

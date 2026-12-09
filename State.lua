@@ -457,7 +457,14 @@ function LS.GetState()
     if ok and adv then
       local u = adv.gear and adv.gear[1]
       if u and u.big then st.step.upgrade = u.name .. ": " .. u.text
-      elseif adv.enchants and adv.enchants[1] then local e = adv.enchants[1]; st.step.upgrade = e.name .. ": " .. e.text end
+      elseif adv.enchants and adv.enchants[1] and not adv.enchants[1].ask then local e = adv.enchants[1]; st.step.upgrade = e.name .. ": " .. e.text end
+      for _, w in ipairs(adv.writs or {}) do
+        if w.rid then
+          st.step.writ = (w.from == "writ" and "A Craftsman's Writ wants " or "A quest wants ") .. w.item .. ": you know the recipe"
+            .. ((w.can or 0) > 0 and (" and can make " .. w.can .. " now") or ", but you're short of materials") .. "."
+          break
+        end
+      end
     end
   end
   -- Working Overtime (WoW Forever's Legacy perk): skill-ups come more often on yellow and green recipes, so fewer crafts

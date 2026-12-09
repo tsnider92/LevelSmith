@@ -189,33 +189,33 @@ local SLOTNAME = { [1] = "head", [2] = "neck", [3] = "shoulders", [5] = "chest",
 -- count 1, useful ones less; armor counts a little for everyone and more for tanks. An item's overall value is the weighted sum.
 -- Talent trees in the game's order (1, 2, 3) for each class.
 local SPECS = {
-  WARRIOR = { { "Arms",         { STR = 1, AGI = 0.6, STA = 0.5 } },
-              { "Fury",         { STR = 1, AGI = 0.6, STA = 0.5 } },
+  WARRIOR = { { "Arms",         { STR = 1, AGI = 0.6, STA = 0.5, AP = 0.5 } },
+              { "Fury",         { STR = 1, AGI = 0.6, STA = 0.5, AP = 0.5 } },
               { "Protection",   { STA = 1, STR = 0.6, AGI = 0.5, ARMOR = 0.04 } } },
-  PALADIN = { { "Holy",         { INT = 1, SPI = 0.5, STA = 0.4 } },
-              { "Protection",   { STA = 1, STR = 0.6, INT = 0.3, ARMOR = 0.03 } },
-              { "Retribution",  { STR = 1, AGI = 0.4, STA = 0.5, INT = 0.3 } } },
-  HUNTER  = { { "Beast Mastery", { AGI = 1, INT = 0.3, STA = 0.5 } },
-              { "Marksmanship", { AGI = 1, INT = 0.3, STA = 0.5 } },
-              { "Survival",     { AGI = 1, STA = 0.6, INT = 0.3 } } },
-  ROGUE   = { { "Assassination", { AGI = 1, STR = 0.5, STA = 0.4 } },
-              { "Combat",       { AGI = 1, STR = 0.5, STA = 0.4 } },
-              { "Subtlety",     { AGI = 1, STR = 0.5, STA = 0.4 } } },
-  PRIEST  = { { "Discipline",   { INT = 1, SPI = 1, STA = 0.4 } },
-              { "Holy",         { INT = 1, SPI = 1, STA = 0.4 } },
-              { "Shadow",       { INT = 1, SPI = 0.6, STA = 0.6 } } },
-  SHAMAN  = { { "Elemental",    { INT = 1, SPI = 0.3, STA = 0.5 } },
-              { "Enhancement",  { STR = 1, AGI = 0.7, STA = 0.5, INT = 0.3 } },
-              { "Restoration",  { INT = 1, SPI = 0.4, STA = 0.4 } } },
-  MAGE    = { { "Arcane",       { INT = 1, SPI = 0.5, STA = 0.5 } },
-              { "Fire",         { INT = 1, SPI = 0.5, STA = 0.5 } },
-              { "Frost",        { INT = 1, SPI = 0.5, STA = 0.5 } } },
-  WARLOCK = { { "Affliction",   { INT = 0.9, STA = 1, SPI = 0.3 } },
-              { "Demonology",   { STA = 1, INT = 0.9, SPI = 0.3 } },
-              { "Destruction",  { INT = 1, STA = 0.8, SPI = 0.3 } } },
-  DRUID   = { { "Balance",      { INT = 1, SPI = 0.6, STA = 0.4 } },
-              { "Feral",        { AGI = 1, STR = 0.9, STA = 0.8, ARMOR = 0.02 } },
-              { "Restoration",  { INT = 1, SPI = 1, STA = 0.4 } } },
+  PALADIN = { { "Holy",         { INT = 1, SPI = 0.5, STA = 0.4, HEAL = 0.35, SP = 0.1 } },
+              { "Protection",   { STA = 1, STR = 0.6, INT = 0.3, ARMOR = 0.03, SP = 0.1 } },
+              { "Retribution",  { STR = 1, AGI = 0.4, STA = 0.5, INT = 0.3, AP = 0.5 } } },
+  HUNTER  = { { "Beast Mastery", { AGI = 1, INT = 0.3, STA = 0.5, AP = 0.4 } },
+              { "Marksmanship", { AGI = 1, INT = 0.3, STA = 0.5, AP = 0.4 } },
+              { "Survival",     { AGI = 1, STA = 0.6, INT = 0.3, AP = 0.4 } } },
+  ROGUE   = { { "Assassination", { AGI = 1, STR = 0.5, STA = 0.4, AP = 0.5 } },
+              { "Combat",       { AGI = 1, STR = 0.5, STA = 0.4, AP = 0.5 } },
+              { "Subtlety",     { AGI = 1, STR = 0.5, STA = 0.4, AP = 0.5 } } },
+  PRIEST  = { { "Discipline",   { INT = 1, SPI = 1, STA = 0.4, HEAL = 0.35, SP = 0.1 } },
+              { "Holy",         { INT = 1, SPI = 1, STA = 0.4, HEAL = 0.35, SP = 0.1 } },
+              { "Shadow",       { INT = 1, SPI = 0.6, STA = 0.6, SP = 0.45 } } },
+  SHAMAN  = { { "Elemental",    { INT = 1, SPI = 0.3, STA = 0.5, SP = 0.45 } },
+              { "Enhancement",  { STR = 1, AGI = 0.7, STA = 0.5, INT = 0.3, AP = 0.5 } },
+              { "Restoration",  { INT = 1, SPI = 0.4, STA = 0.4, HEAL = 0.35, SP = 0.1 } } },
+  MAGE    = { { "Arcane",       { INT = 1, SPI = 0.5, STA = 0.5, SP = 0.45 } },
+              { "Fire",         { INT = 1, SPI = 0.5, STA = 0.5, SP = 0.45 } },
+              { "Frost",        { INT = 1, SPI = 0.5, STA = 0.5, SP = 0.45 } } },
+  WARLOCK = { { "Affliction",   { INT = 0.9, STA = 1, SPI = 0.3, SP = 0.45 } },
+              { "Demonology",   { STA = 1, INT = 0.9, SPI = 0.3, SP = 0.4 } },
+              { "Destruction",  { INT = 1, STA = 0.8, SPI = 0.3, SP = 0.45 } } },
+  DRUID   = { { "Balance",      { INT = 1, SPI = 0.6, STA = 0.4, SP = 0.45 } },
+              { "Feral",        { AGI = 1, STR = 0.9, STA = 0.8, ARMOR = 0.02, AP = 0.4 } },
+              { "Restoration",  { INT = 1, SPI = 1, STA = 0.4, HEAL = 0.35, SP = 0.1 } } },
 }
 local CLASSDEFAULT = {   -- before talents (and if the game won't say): what levels each class best
   WARRIOR = 1, PALADIN = 3, HUNTER = 1, ROGUE = 2, PRIEST = 3, SHAMAN = 2, MAGE = 3, WARLOCK = 1, DRUID = 2,
@@ -223,8 +223,11 @@ local CLASSDEFAULT = {   -- before talents (and if the game won't say): what lev
 local CLASSWORD = { WARRIOR = "Warrior", PALADIN = "Paladin", HUNTER = "Hunter", ROGUE = "Rogue", PRIEST = "Priest",
   SHAMAN = "Shaman", MAGE = "Mage", WARLOCK = "Warlock", DRUID = "Druid" }
 local STATKEY = { ITEM_MOD_STRENGTH_SHORT = "STR", ITEM_MOD_AGILITY_SHORT = "AGI", ITEM_MOD_STAMINA_SHORT = "STA",
-  ITEM_MOD_INTELLECT_SHORT = "INT", ITEM_MOD_SPIRIT_SHORT = "SPI", RESISTANCE0_NAME = "ARMOR" }
-local STATWORD = { STR = "Strength", AGI = "Agility", STA = "Stamina", INT = "Intellect", SPI = "Spirit", ARMOR = "Armor" }
+  ITEM_MOD_INTELLECT_SHORT = "INT", ITEM_MOD_SPIRIT_SHORT = "SPI", RESISTANCE0_NAME = "ARMOR",
+  ITEM_MOD_SPELL_POWER_SHORT = "SP", ITEM_MOD_SPELL_DAMAGE_DONE_SHORT = "SP", ITEM_MOD_SPELL_HEALING_DONE_SHORT = "HEAL",
+  ITEM_MOD_ATTACK_POWER_SHORT = "AP" }
+local STATWORD = { STR = "Strength", AGI = "Agility", STA = "Stamina", INT = "Intellect", SPI = "Spirit", ARMOR = "Armor",
+  SP = "Spell Power", HEAL = "Healing", AP = "Attack Power" }
 
 local function ClassKey()
   if not UnitClass then return "WARRIOR" end
@@ -274,7 +277,9 @@ local function Weights()
 end
 function LS.MainStat()
   local best, bw
-  for k, w in pairs(Weights()) do if k ~= "STA" and k ~= "ARMOR" and (not bw or w > bw) then best, bw = k, w end end
+  for k, w in pairs(Weights()) do
+    if (k == "STR" or k == "AGI" or k == "INT" or k == "SPI") and (not bw or w > bw) then best, bw = k, w end
+  end
   if not best then best = "STA" end
   return STATWORD[best], best
 end
@@ -362,49 +367,115 @@ function LS.GearUpgrades(max)
   return list
 end
 
--- Enchants for slots that have none (when the open profession is Enchanting).
-local ENCHSLOT = { Bracer = 9, Chest = 5, Cloak = 15, Boots = 8, Gloves = 10, Shield = 17, ["2H Weapon"] = 16, Weapon = 16 }
-local TIER = { Minor = 1, Lesser = 2, Greater = 4, Superior = 5, Major = 6 }
-local EFFECT = { Strength = "STR", Agility = "AGI", Stamina = "STA", Intellect = "INT", Spirit = "SPI", Health = "STA", Mana = "INT" }
-local function EnchantValue(effect)
-  local tier, rest = effect:match("^(%a+) (.+)$")
-  local t = TIER[tier or ""]
-  if not t then rest, t = effect, 3 end
+-- WoW Forever's enchants by slot, with about the Enchanting skill each needs (from the 1.60.1 client data; credit: the
+-- SkillUp Forever project's published extracts). Used to suggest enchants to ask an enchanter for.
+LS.ENCHANTS = {
+  ["2H Weapon"] = { { "Lesser Intellect", 100 }, { "Lesser Spirit", 110 }, { "Minor Impact", 110 }, { "Lesser Impact", 150 }, { "Impact", 200 }, { "Lesser Agility", 210 }, { "Lesser Strength", 220 }, { "Greater Impact", 240 }, { "Grand Arcanist", 280 }, { "Grand Inquisitor", 280 }, { "Agility", 290 }, { "Strength", 290 }, { "Superior Impact", 295 }, { "Major Intellect", 300 }, { "Major Spirit", 300 }, { "Mighty Healing Power", 300 }, { "Mighty Spell Power", 300 }, { "Spellblasting", 300 } },
+  ["Boots"] = { { "Minor Agility", 125 }, { "Minor Stamina", 130 }, { "Lesser Agility", 160 }, { "Lesser Stamina", 170 }, { "Lesser Spirit", 190 }, { "Stamina", 215 }, { "Minor Speed", 225 }, { "Agility", 235 }, { "Greater Stamina", 260 }, { "Spirit", 275 }, { "Speed", 280 }, { "Greater Agility", 295 } },
+  ["Bracer"] = { { "Inferior Stamina", 1 }, { "Minor Deflect", 60 }, { "Minor Spirit", 60 }, { "Minor Intellect", 70 }, { "Minor Stamina", 80 }, { "Minor Strength", 80 }, { "Minor Healing Power", 90 }, { "Minor Agility", 95 }, { "Lesser Spirit", 120 }, { "Lesser Stamina", 135 }, { "Lesser Agility", 140 }, { "Lesser Strength", 140 }, { "Lesser Intellect", 155 }, { "Spirit", 165 }, { "Lesser Deflection", 170 }, { "Stamina", 170 }, { "Strength", 180 }, { "Agility", 190 }, { "Lesser Healing Power", 205 }, { "Intellect", 210 }, { "Greater Spirit", 220 }, { "Deflection", 235 }, { "Greater Agility", 240 }, { "Greater Strength", 240 }, { "Greater Stamina", 245 }, { "Greater Intellect", 255 }, { "Superior Spirit", 270 }, { "Mana Regeneration", 290 }, { "Superior Agility", 295 }, { "Superior Strength", 295 }, { "Greater Spellpower", 300 }, { "Healing Power", 300 }, { "Spell Power", 300 }, { "Superior Deflection", 300 }, { "Superior Intellect", 300 }, { "Superior Stamina", 300 } },
+  ["Chest"] = { { "Minor Intellect", 20 }, { "Inferior Stamina", 50 }, { "Minor Absorption", 70 }, { "Lesser Intellect", 80 }, { "Lesser Stamina", 85 }, { "Stamina", 125 }, { "Lesser Absorption", 145 }, { "Intellect", 150 }, { "Minor Stats", 155 }, { "Greater Stamina", 160 }, { "Retricutioner", 180 }, { "Greater Intellect", 185 }, { "Lesser Stats", 200 }, { "Absorption", 220 }, { "Superior Stamina", 220 }, { "Superior Intellect", 230 }, { "Stats", 245 }, { "Major Stamina", 275 }, { "Major Intellect", 290 }, { "Greater Stats", 300 }, { "Living Stats", 300 } },
+  ["Cloak"] = { { "Minor Resistance", 75 }, { "Minor Protection", 90 }, { "Minor Agility", 110 }, { "Lesser Protection", 120 }, { "Lesser Fire Resistance", 130 }, { "Lesser Shadow Resistance", 135 }, { "Defense", 155 }, { "Fire Resistance", 175 }, { "Greater Defense", 205 }, { "Resistance", 205 }, { "Lesser Agility", 225 }, { "Greater Resistance", 265 }, { "Superior Defense", 285 }, { "Agility", 300 }, { "Dodge", 300 }, { "Greater Fire Resistance", 300 }, { "Greater Nature Resistance", 300 }, { "Stealth", 300 }, { "Subtlety", 300 } },
+  ["Gloves"] = { { "Fishing", 145 }, { "Herbalism", 145 }, { "Mining", 145 }, { "Skinning", 200 }, { "Agility", 210 }, { "Advanced Mining", 215 }, { "Advanced Herbalism", 225 }, { "Strength", 225 }, { "Advanced Skinning", 250 }, { "Minor Haste", 250 }, { "Riding Skill", 250 }, { "Greater Agility", 270 }, { "Greater Strength", 295 }, { "Lotus Claw", 295 }, { "Arcane Power", 300 }, { "Fire Power", 300 }, { "Frost Power", 300 }, { "Healing Power", 300 }, { "Holy Power", 300 }, { "Natural Power", 300 }, { "Shadow Power", 300 }, { "Superior Agility", 300 }, { "Superior Strength", 300 }, { "Threat", 300 } },
+  ["Necklace"] = { { "Agility", 210 }, { "Deflection", 210 }, { "Healing Power", 210 }, { "Spell Power", 210 }, { "Strength", 210 } },
+  ["Off-Hand"] = { { "Excellent Spirit", 300 }, { "Superior Intellect", 300 }, { "Wisdom", 300 } },
+  ["Shield"] = { { "Minor Stamina", 110 }, { "Lesser Protection", 115 }, { "Lesser Spirit", 135 }, { "Lesser Stamina", 155 }, { "Spirit", 180 }, { "Lesser Block", 195 }, { "Stamina", 210 }, { "Greater Spirit", 230 }, { "Frost Resistance", 235 }, { "Greater Stamina", 265 }, { "Superior Spirit", 280 }, { "Critical Strike", 300 }, { "Excellent Stamina", 300 }, { "Law of Nature", 300 } },
+  ["Weapon"] = { { "Minor Beastslayer", 90 }, { "Minor Striking", 100 }, { "Insight", 140 }, { "Recovery", 140 }, { "Revelation", 140 }, { "Lesser Striking", 145 }, { "Lesser Beastslayer", 175 }, { "Lesser Elemental Slayer", 175 }, { "Dismantle", 180 }, { "Winter's Might", 190 }, { "Striking", 195 }, { "Demonslaying", 230 }, { "Greater Striking", 245 }, { "Fiery Weapon", 265 }, { "Grand Crusader", 280 }, { "Grand Sorcerer", 280 }, { "Icy Chill", 285 }, { "Agility", 290 }, { "Strength", 290 }, { "Unholy Weapon", 295 }, { "Crusader", 300 }, { "Healing Power", 300 }, { "Lifestealing", 300 }, { "Mighty Intellect", 300 }, { "Mighty Spirit", 300 }, { "Spell Power", 300 }, { "Superior Striking", 300 } },
+}
+
+-- Which equipped slot each kind of enchant goes on, and what the item there must be.
+local ENCHSLOT = { Bracer = 9, Chest = 5, Cloak = 15, Boots = 8, Gloves = 10, Shield = 17, ["2H Weapon"] = 16, Weapon = 16,
+  Necklace = 2, ["Off-Hand"] = 17 }
+local NEEDLOC = { Shield = "INVTYPE_SHIELD", ["2H Weapon"] = "INVTYPE_2HWEAPON", ["Off-Hand"] = "INVTYPE_HOLDABLE" }
+local TIER = { Inferior = 1, Minor = 1, Lesser = 2, Greater = 5, Superior = 7, Major = 9, Excellent = 12, Mighty = 15 }
+local STATNAME = { Strength = "STR", Agility = "AGI", Stamina = "STA", Intellect = "INT", Spirit = "SPI", Health = "STA", Mana = "INT" }
+local SCHOOL = { ["Arcane Power"] = { MAGE = 1, DRUID = 1 }, ["Fire Power"] = { MAGE = 1, WARLOCK = 1, SHAMAN = 1 },
+  ["Frost Power"] = { MAGE = 1, SHAMAN = 1 }, ["Shadow Power"] = { WARLOCK = 1, PRIEST = 1 }, ["Holy Power"] = { PALADIN = 1, PRIEST = 1 },
+  ["Natural Power"] = { DRUID = 1, SHAMAN = 1 }, ["Winter's Might"] = { MAGE = 1, SHAMAN = 1 } }
+
+-- What an enchant is worth to your spec, in "stat points": plain stats by tier and your weights; spell power and healing by
+-- your caster weights; WoW Forever's effect enchants by who they help (Insight: Spirit users; Revelation: damage casters;
+-- Recovery: tanks). Resistances, gathering and the like aren't upgrades here: nil.
+local function EnchantValue(where, effect)
   local w = Weights()
-  if rest == "Stats" then return t * 1.5 end
-  local k = EFFECT[rest]
-  if not k then return nil end
-  local v = (w[k] or 0.1) * t
-  if rest == "Health" or rest == "Mana" then v = v * 0.8 end
-  return v, k
-end
-local function Unenchanted(slot)
-  local link = GetInventoryItemLink and GetInventoryItemLink("player", slot)
-  if not link then return false end
-  local ench = link:match("item:%d+:(%d*)")
-  return ench == nil or ench == "" or ench == "0", link
+  local tierWord, rest = effect:match("^(%a+) (.+)$")
+  local t = TIER[tierWord or ""]
+  if not t then rest, t = effect, 3 end
+  local big = (where == "2H Weapon" or where == "Weapon") and 2 or 1       -- weapon stat enchants are bigger
+  local tank = (w.ARMOR or 0) >= 0.02
+  local melee = math.max(w.STR or 0, w.AGI or 0) >= 0.9
+  local caster = (w.SP or 0) >= 0.4
+  local healer = (w.HEAL or 0) >= 0.3
+  if STATNAME[rest] then return (w[STATNAME[rest]] or 0.1) * t * big, STATNAME[rest] end
+  if rest == "Stats" or effect == "Living Stats" then return ((w.STR or 0) + (w.AGI or 0) + (w.STA or 0) + (w.INT or 0) + (w.SPI or 0)) * math.ceil(t / 2) end
+  if rest == "Spell Power" or rest == "Spellpower" or effect == "Spellblasting" then
+    local amt = (effect == "Spellblasting" and 65) or (tierWord == "Mighty" and 55) or 3 * t
+    return amt * ((w.SP or 0) + (w.HEAL or 0) * 0.5), "SP"
+  end
+  if rest == "Healing Power" then local amt = (tierWord == "Mighty" and 100) or 6 * t; return amt * ((w.HEAL or 0) + (w.SP or 0) * 0.35), "HEAL" end
+  if SCHOOL[effect] then return SCHOOL[effect][ClassKey()] and caster and 20 * (w.SP or 0) * 0.6 or nil end
+  if effect == "Insight" then return (w.SPI or 0) * 10, "SPI" end
+  if effect == "Revelation" then return caster and (w.INT or 0) * 8 or nil, "INT" end
+  if effect == "Recovery" then return tank and (w.STA or 0) * 8 or nil end
+  if effect == "Wisdom" then return (w.INT or 0) * 6 + (w.SPI or 0) * 5 end
+  if effect == "Mana Regeneration" then return (caster or healer) and (w.SPI or 0) * 6 or nil end
+  if rest == "Deflection" or rest == "Deflect" or rest == "Defense" or rest == "Dodge" or rest == "Absorption" or rest == "Protection" or rest == "Block" then
+    return tank and (w.STA or 0) * t or nil
+  end
+  if effect == "Crusader" or effect == "Grand Crusader" then return melee and (w.STR or 0) * 12 or nil end
+  if rest == "Striking" or rest == "Impact" or effect == "Fiery Weapon" or effect == "Icy Chill" or effect == "Lifestealing" or effect == "Unholy Weapon" then
+    return melee and math.max(w.STR or 0, w.AGI or 0) * t * 1.5 or nil
+  end
+  if effect == "Minor Speed" or effect == "Speed" then return 4 end                  -- run speed: worth it for everyone leveling
+  return nil
 end
 
+-- Is the item in that slot bare, and does the enchant fit it? Returns true and the item's link.
+local function BareFit(where)
+  local slot = ENCHSLOT[where]
+  local link = slot and GetInventoryItemLink and GetInventoryItemLink("player", slot)
+  if not link then return false end
+  local ench = link:match("item:%d+:(%d*)")
+  if not (ench == nil or ench == "" or ench == "0") then return false end
+  local need = NEEDLOC[where]
+  if need then
+    local loc = select(9, (GetItemInfo or function() end)(link))
+    if loc ~= need then return false end
+  end
+  return true, link
+end
+
+-- Enchants for slots that have none. Enchanters: the best ones they know (can make them now?). Everyone else: Forever's best
+-- enchants for their spec and level, to ask an enchanter for. Up to max { name, slot, text, rid, can, ask }.
 function LS.EnchantUpgrades(max)
-  if LS.prof ~= "enchanting" or not (TS and ((LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen)) then return {} end
+  local open = (LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen
   local best = {}
-  for _, rid in ipairs(Safe(TS.GetAllRecipeIDs) or {}) do
-    local ri = Safe(TS.GetRecipeInfo, rid)
-    local nm = type(ri) == "table" and ri.learned ~= false and ri.name
-    local where, effect = nm and nm:match("^Enchant (.-) %- (.+)$")
-    local slot = where and ENCHSLOT[where]
-    if slot then
-      local v, k = EnchantValue(effect)
-      local bare, link = Unenchanted(slot)
-      local fits = bare
-      if fits and where == "2H Weapon" then
-        local loc = select(9, (GetItemInfo or function() end)(link))
-        fits = loc == "INVTYPE_2HWEAPON"
-      end
-      if fits and v and v >= 0.5 and (not best[slot] or v > best[slot].v) then
-        local can = Safe(TS.GetCraftableCount, rid) or ri.numAvailable or 0
-        best[slot] = { v = v, rid = rid, name = nm, icon = ri.icon, can = can, slot = SLOTNAME[slot],
-          text = "Your " .. SLOTNAME[slot] .. " have no enchant" .. ((k and k == select(2, LS.MainStat())) and (": " .. (STATWORD[k] or "") .. " is your main stat") or "") .. "." }
+  local function consider(where, effect, rid, can, icon, ask)
+    local v = EnchantValue(where, effect)
+    if not v or v < 1 then return end
+    local ok = BareFit(where)
+    if not ok then return end
+    local slot = ENCHSLOT[where]
+    if not best[slot] or v > best[slot].v then
+      local _, k = EnchantValue(where, effect)
+      local mine = k and k == select(2, LS.MainStat())
+      best[slot] = { v = v, rid = rid, can = can, icon = icon, ask = ask, name = "Enchant " .. where .. " - " .. effect, slot = SLOTNAME[slot],
+        text = "Your " .. SLOTNAME[slot] .. " " .. ((slot == 2 or slot == 15 or slot == 5 or slot == 16 or slot == 17) and "has" or "have") .. " no enchant"
+          .. (mine and (": " .. STATWORD[k] .. " is what your " .. LS.SpecName() .. " wants most") or (": a good fit for your " .. LS.SpecName())) .. "." }
+    end
+  end
+  if LS.prof == "enchanting" and TS and open then
+    for _, rid in ipairs(Safe(TS.GetAllRecipeIDs) or {}) do
+      local ri = Safe(TS.GetRecipeInfo, rid)
+      local nm = type(ri) == "table" and ri.learned ~= false and ri.name
+      local where, effect = nm and nm:match("^Enchant (.-) %- (.+)$")
+      if where and ENCHSLOT[where] then consider(where, effect, rid, Safe(TS.GetCraftableCount, rid) or ri.numAvailable or 0, ri.icon, false) end
+    end
+  else
+    local level = (UnitLevel and UnitLevel("player")) or 1
+    local cap = level * 6 + 30                                     -- enchants that suit your level's gear and budget
+    for where, list in pairs(LS.ENCHANTS) do
+      if ENCHSLOT[where] then
+        for _, e in ipairs(list) do if e[2] <= cap then consider(where, e[1], nil, nil, 136244, true) end end
       end
     end
   end
@@ -415,6 +486,73 @@ function LS.EnchantUpgrades(max)
   return list
 end
 
+-- Merchant's Favor and Craftsman's Writs ---------------------------------------------------------------------------------
+-- Your Merchant's Favor (WoW Forever's merchant currency), read from the game; nil if the game doesn't list it.
+function LS.FavorBalance()
+  local CI = C_CurrencyInfo
+  if CI and CI.GetCurrencyInfo then
+    local t = Safe(CI.GetCurrencyInfo, 3402)
+    if type(t) == "table" and t.name and t.name:find("Merchant", 1, true) then return t.quantity or 0 end
+  end
+  if CI and CI.GetCurrencyListSize and CI.GetCurrencyListInfo then
+    for i = 1, (Safe(CI.GetCurrencyListSize) or 0) do
+      local t = Safe(CI.GetCurrencyListInfo, i)
+      if type(t) == "table" and t.name and t.name:find("Merchant's Favor", 1, true) then return t.quantity or 0 end
+    end
+  end
+end
+
+-- Where to spend it: your faction's merchant camp, where each profession has a recipe vendor.
+function LS.FavorCamp()
+  local f = UnitFactionGroup and UnitFactionGroup("player")
+  if f == "Horde" then return { name = "Durotar Supply and Logistics", zone = "The Barrens, west of the Crossroads", map = 1413, x = 42.0, y = 33.5 } end
+  return { name = "Azeroth Commerce Authority", zone = "Three Corners, Redridge Mountains", map = 1433, x = 11.0, y = 72.5 }
+end
+
+-- Craftsman's Writs you hold ("Craftsman's Writ: Azure Silk Hood") and quests asking for an item this profession makes.
+-- Returns { { item = name, from = "writ" | "quest", rid = recipe you know or nil, can = how many you can make } }.
+function LS.Writs()
+  local want, seen = {}, {}
+  local CC = C_Container
+  local nbags = (NUM_BAG_SLOTS or 4)
+  for bag = 0, nbags do
+    local n = (CC and CC.GetContainerNumSlots and Safe(CC.GetContainerNumSlots, bag)) or (GetContainerNumSlots and Safe(GetContainerNumSlots, bag)) or 0
+    for slot = 1, n do
+      local link = (CC and CC.GetContainerItemLink and Safe(CC.GetContainerItemLink, bag, slot)) or (GetContainerItemLink and Safe(GetContainerItemLink, bag, slot))
+      local nm = type(link) == "string" and link:match("%[(.-)%]")
+      local item = nm and nm:match("^Craftsman's Writ: (.+)$")
+      if item and not seen[item] then seen[item] = true; want[#want + 1] = { item = item, from = "writ" } end
+    end
+  end
+  -- quests: an objective naming an item you can make in the open window ("Azure Silk Hood: 0/1")
+  local QL = C_QuestLog
+  local names = {}
+  if TS and ((LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen) then
+    for _, rid in ipairs(Safe(TS.GetAllRecipeIDs) or {}) do
+      local ri = Safe(TS.GetRecipeInfo, rid)
+      if type(ri) == "table" and ri.learned ~= false and ri.name then names[ri.name] = rid end
+    end
+  end
+  if QL and QL.GetNumQuestLogEntries and QL.GetInfo and QL.GetQuestObjectives then
+    for i = 1, (Safe(QL.GetNumQuestLogEntries) or 0) do
+      local q = Safe(QL.GetInfo, i)
+      if type(q) == "table" and q.questID and not q.isHeader then
+        for _, o in ipairs(Safe(QL.GetQuestObjectives, q.questID) or {}) do
+          local item = type(o.text) == "string" and o.text:match("^(.-):%s*%d+/%d+")
+          if item and names[item] and not seen[item] and not o.finished then
+            seen[item] = true; want[#want + 1] = { item = item, from = "quest", quest = q.title }
+          end
+        end
+      end
+    end
+  end
+  for _, w in ipairs(want) do
+    w.rid = names[w.item]
+    if w.rid then w.can = Safe(TS.GetCraftableCount, w.rid) or 0 end
+  end
+  return want
+end
+
 -- Everything for the window and the card, worked out at most every 10 seconds per skill level and bag state.
 local cache = {}
 function LS.Advice(force, skill, guideRid)
@@ -423,7 +561,8 @@ function LS.Advice(force, skill, guideRid)
   local key = tostring(LS.prof) .. ":" .. tostring(skill) .. ":" .. tostring(guideRid)
   if not force and cache.key == key and now - (cache.at or 0) < 10 then return cache.val end
   local np = LS.NextPoint(guideRid)
-  local val = np and { next = np, sell = LS.SellAdvice(4), gear = LS.GearUpgrades(3), enchants = LS.EnchantUpgrades(3) } or nil
+  local val = np and { next = np, sell = LS.SellAdvice(4), gear = LS.GearUpgrades(3), enchants = LS.EnchantUpgrades(3),
+                       writs = LS.Writs(), favor = LS.FavorBalance() } or nil
   cache.key, cache.at, cache.val = key, now, val
   return val
 end
@@ -455,6 +594,6 @@ end
 -- A respec or new talent point changes what counts as an upgrade.
 do
   local f = CreateFrame("Frame")
-  for _, e in ipairs({ "CHARACTER_POINTS_CHANGED", "PLAYER_TALENT_UPDATE", "PLAYER_EQUIPMENT_CHANGED" }) do pcall(f.RegisterEvent, f, e) end
+  for _, e in ipairs({ "CHARACTER_POINTS_CHANGED", "PLAYER_TALENT_UPDATE", "PLAYER_EQUIPMENT_CHANGED", "QUEST_LOG_UPDATE", "CURRENCY_DISPLAY_UPDATE" }) do pcall(f.RegisterEvent, f, e) end
   f:SetScript("OnEvent", function() LS.AdviceReset() end)
 end

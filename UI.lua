@@ -397,6 +397,7 @@ local function BuildNotes(st, s)
   end
   if s.alt then out[#out + 1] = Paint(C.faint, "Alt") .. "   " .. s.alt end
   if s.note then out[#out + 1] = Paint(C.faint, "Tip") .. "   " .. s.note end
+  if s.writ then out[#out + 1] = Paint(C.gold, "Writ") .. "   " .. s.writ end
   if s.upgrade then out[#out + 1] = Paint(C.good, "Upgrade") .. "   " .. s.upgrade .. " See What next." end
   return out
 end

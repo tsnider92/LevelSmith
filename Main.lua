@@ -231,8 +231,8 @@ local HELP = {
   "  /ls open             show the craft-now recipe in your profession window",
   "  /ls craft [n|all]    craft the craft-now recipe (no clicking: good for a macro or a controller)",
   "  /ls check            check this profession's route against your game's own recipe list",
-  "  /ls options [chat]   crafting options: every recipe that still gives points, with cost, profit and cost a point",
-  "  /ls cheapest [on|off] let the craft card use the recipe whose skill points cost least at live prices",
+  "  /ls advice [chat]    what next: your best next point, what to sell, upgrades you can make",
+  "  /ls auto [on|off]     let the craft card follow LevelSmith's advice (guaranteed points, your materials first)",
   "  /ls plan [chat]      profession planner: what each profession costs to 300 at today's prices",
   "  /ls welcome          the 30-second tour of the panel again",
   "  /ls go [rank]        walk to a trainer: journeyman, expert or artisan",
@@ -268,6 +268,7 @@ end
 function Cmd.settings() LS.ToggleSettings() end
 function Cmd.open() LS.OpenCurrent() end
 function Cmd.options(arg) if arg == "chat" then LS.PrintOptions() else LS.ToggleOptions() end end
+Cmd.advice = Cmd.options
 function Cmd.check()
   local issues = LS.RouteCheck()
   if not issues then say("open your " .. tostring(LS.PROFNAME) .. " window first, then type /ls check.") return end
@@ -287,14 +288,15 @@ function Cmd.check()
 end
 function Cmd.plan(arg) if arg == "chat" then LS.PrintPlan() else LS.TogglePlanner() end end
 function Cmd.welcome() if LS.ShowWelcome then LS.ShowWelcome() end end
-function Cmd.cheapest(arg)
+function Cmd.auto(arg)
   local on
-  if arg == "on" then on = true elseif arg == "off" then on = false else on = not LS.DB().cheapest end
-  LS.SetCheapest(on)
-  say(on and "cheapest at your skill: on. The craft card uses the recipe whose skill points cost least at live prices, when it clearly beats the guide's."
-         or "cheapest at your skill: off. The craft card follows the guide.")
+  if arg == "on" then on = true elseif arg == "off" then on = false else on = not LS.SmartOn() end
+  LS.SetSmart(on)
+  say(on and "the craft card follows LevelSmith's advice: guaranteed points with your own materials first, never green."
+         or "the craft card follows the guide's route.")
   if LS.OptionsUpdate then LS.OptionsUpdate() end
 end
+Cmd.cheapest = Cmd.auto
 function Cmd.craft(arg) LS.CraftCurrent(arg ~= "" and arg or nil) end
 function Cmd.go(arg) LS.GoTrainer(arg:match("^(%a+)")) end
 function Cmd.stop() LS.NavStop() end

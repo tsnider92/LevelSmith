@@ -129,6 +129,7 @@ local function SellPrice(id)
   if v == nil and GetItemInfo then local t = { pcall(GetItemInfo, id) }; if t[1] then v = t[12] end end
   if type(v) == "number" and v > 0 then return v end
 end
+LS.SellPrice = SellPrice
 local function DiffWord(ri, D)
   local v = ri.relativeDifficulty
   if v == D.Optimal then return "optimal" elseif v == D.Medium then return "medium" elseif v == D.Easy then return "easy" end
@@ -421,6 +422,7 @@ function LS.GetState()
     return true
   end
   local guideName = st.step.name
+  st.step.guideSpell = sid
   local pick = pd.pick
   if pick and pick.step ~= idx then pd.pick = nil; pick = nil end
   if pick then
@@ -429,12 +431,9 @@ function LS.GetState()
     else
       pd.pick = nil
     end
-  elseif LS.DB().cheapest then
-    local best, save = LS.CheapestFor(idx, sid, skill)
-    if best and UseRecipe(best, "Cheapest at your skill at live prices: saves about " .. T_Money(save) .. " a skill point over the guide's "
-        .. tostring(guideName) .. ". Turn it off in Options.") then
-      st.step.cheapest = true
-    end
+  elseif LS.SmartOn() and LS.SmartPick then
+    local rid, why = LS.SmartPick(idx, sid, guideName, skill)
+    if rid and UseRecipe(rid, why) then st.step.smart = true end
   end
   st.step.mats = Mats(s, crafts)
   -- how many you can craft right now (only while the window is open: that's when the game knows)
@@ -451,6 +450,15 @@ function LS.GetState()
     local best = LS.LiveAlternative(sid)
     st.step.alt = best and ("Grey now (no more points). Try " .. best.name .. " (" .. best.word .. (best.can and best.can > 0
       and (", you can make " .. best.can) or "") .. ")") or "Grey now (no more points). Move on to the next step."
+  end
+  -- a big upgrade you can craft, or an enchant for a bare slot (only while the window is open: that's when the game knows)
+  if LS.DB().upgradeTips ~= false and LS.Advice and (LS.OpenWindowFrame and LS.OpenWindowFrame() or LS.windowOpen) then
+    local ok, adv = pcall(LS.Advice, false, skill, st.step.guideSpell)
+    if ok and adv then
+      local u = adv.gear and adv.gear[1]
+      if u and u.big then st.step.upgrade = u.name .. ": " .. u.text
+      elseif adv.enchants and adv.enchants[1] then local e = adv.enchants[1]; st.step.upgrade = e.name .. ": " .. e.text end
+    end
   end
   -- Working Overtime (WoW Forever's Legacy perk): skill-ups come more often on yellow and green recipes, so fewer crafts
   if LS.DB().overtime and (diff == "medium" or diff == "easy") and not st.step.grey then
@@ -683,41 +691,17 @@ function LS.CraftOptions()
   return list
 end
 
--- Cheapest at your skill: the recipe you know whose skill points cost least at live prices, when it beats the guide's own recipe
--- by at least a tenth (and a copper). Orange and yellow only, so the route stays quick. Worked out at most every 30 seconds per
--- skill level; with the window closed the last answer for this step stands. Returns the recipe and the saving per point.
-local cheap = {}
-function LS.CheapestFor(idx, guideRid, skill)
-  local pd = LS.PDB()
-  local now = GetTime and GetTime() or 0
-  local key = tostring(LS.prof) .. ":" .. tostring(idx) .. ":" .. tostring(skill)
-  if cheap.key ~= key or now - (cheap.at or 0) >= 30 then
-    local list = LS.CraftOptions()
-    if not list then
-      local a = pd.cheap
-      if a and a.step == idx then return a.rid, a.save end
-      return nil
-    end
-    cheap.key, cheap.at, cheap.rid, cheap.save = key, now, nil, nil
-    local guide, best
-    for _, o in ipairs(list) do
-      if o.id == guideRid then guide = o end
-      if o.perPoint and o.gain >= 0.6 and (not best or o.perPoint < best.perPoint) then best = o end
-    end
-    if guide and guide.perPoint and best and best.id ~= guideRid then
-      local save = guide.perPoint - best.perPoint
-      if save >= 1 and save >= math.abs(guide.perPoint) * 0.1 then cheap.rid, cheap.save = best.id, save end
-    end
-    pd.cheap = cheap.rid and { step = idx, rid = cheap.rid, save = cheap.save } or nil
-  end
-  return cheap.rid, cheap.save
-end
-function LS.SetCheapest(on)
-  LS.DB().cheapest = on and true or nil
-  cheap.key = nil
-  LS.PDB().cheap = nil
+-- "Let the craft card follow this advice" (Advisor.lua). The 1.1-1.5 "cheapest at your skill" switch carries over.
+function LS.SmartOn() local db = LS.DB(); return db.smart or (db.smart == nil and db.cheapest) or false end
+function LS.SetSmart(on)
+  local db = LS.DB()
+  db.smart = on and true or false
+  db.cheapest = nil
+  LS.PDB().smart = nil
+  if LS.AdviceReset then LS.AdviceReset() end
   LS.Refresh()
 end
+LS.SetCheapest = LS.SetSmart
 
 -- Make one of those the craft card's recipe for the current step (nil = back to the guide's own). The choice holds until the
 -- step changes, or until the game shows that recipe grey.

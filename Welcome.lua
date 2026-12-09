@@ -28,7 +28,7 @@ local LINES = {
   { "CRAFT NOW", "what to make next, how many, and the materials you still need after your bags and bank. Click the recipe to show it." },
   { "TRAINING", "lights up when your next rank is ready. Go there walks you to the trainer." },
   { "ROUTE", "checked against your own game when you open a profession, so you know the steps fit your realm." },
-  { "Options", "every recipe you know that still gives points, by cost per point or profit. Pick one, or let LevelSmith use the cheapest." },
+  { "What next", "your best next point (sure points from your own materials, never green), what to sell, and upgrades you can make." },
   { "Shopping list", "everything left to buy for the route, at real prices: Auctionator's, and what vendors you visit ask." },
   { "Planner", "what each profession costs to 300 at today's prices, cheapest first (Settings or /ls plan)." },
   { "Settings", "the sliders icon at the top. Right-click the panel for the compact view." },

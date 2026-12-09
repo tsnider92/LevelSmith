@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.0
+
+- What next (the panel's new What next button, or `/ls advice`) replaces the crafting options table with plain answers:
+  - Do this next: the recipe for your next guaranteed point. Orange recipes you already have the materials for come first (the cheapest materials to give up), then the orange one cheapest to buy for, then a yellow one you can make entirely from your own bags. Green is never suggested, and you're never told to spend gold on yellow.
+  - Sell instead: materials in your bags that only your green and grey recipes still use, and that none of your professions' routes need later, with what they fetch.
+  - Upgrades you can make: gear you can craft that beats what you wear, scored by your class's main stats ("Big upgrade for your head: +6 Intellect, +5 Stamina over what you wear"), checking your level and armor type. Enchanters also see the best enchant for each bare slot.
+- The craft card mentions a big upgrade or a missing enchant while your profession window is open.
+- "Let the craft card follow this advice" (or `/ls auto`) replaces "cheapest at your skill": when the guide's recipe would cost you gold or isn't a sure point, the card switches to What next's pick. Your own pick still comes first, and the old setting carries over.
+
 ## 1.5.0
 
 - Shopping list by bracket: a new switch shows what you need up to your next training (75, 150, 225) or everything to 300. Smaller batches mean less waste when skill-ups come early; Send to Auctionator and Print to chat follow your choice.

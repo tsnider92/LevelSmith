@@ -26,6 +26,7 @@ Update.lua
 UI.lua
 Settings.lua
 Shop.lua
+Advisor.lua
 Options.lua
 Farm.lua
 Planner.lua

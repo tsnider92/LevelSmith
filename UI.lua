@@ -347,10 +347,10 @@ for i = 1, ROUTEROWS do
 end
 
 f.btnOpen = T.Button(f, floor((CW - 12) / 3), 26, "Open recipe")
-f.btnOpts = T.Button(f, floor((CW - 12) / 3), 26, "Options")
+f.btnOpts = T.Button(f, floor((CW - 12) / 3), 26, "What next")
 f.btnShop = T.Button(f, floor((CW - 12) / 3), 26, "Shopping list")
-f.btnOpts.tipTitle = "Crafting options"
-f.btnOpts.tipText = "Every recipe you know that still gives points here, with cost, profit and the cost of a skill point. Pick another one for this step."
+f.btnOpts.tipTitle = "What next"
+f.btnOpts.tipText = "Your best next point (sure points from your own materials first, never green), materials worth selling, and upgrades you can make."
 T.OnClick(f.btnOpts, function() if LS.ToggleOptions then LS.ToggleOptions() end end)
 -- The button is dimmed when the recipe cannot be shown right now, but a click is never silent: it says why.
 f.btnOpen.flash = f.btnOpen:CreateTexture(nil, "OVERLAY"); f.btnOpen.flash:SetAllPoints(); f.btnOpen.flash:SetColorTexture(1, 1, 1, 0)
@@ -397,6 +397,7 @@ local function BuildNotes(st, s)
   end
   if s.alt then out[#out + 1] = Paint(C.faint, "Alt") .. "   " .. s.alt end
   if s.note then out[#out + 1] = Paint(C.faint, "Tip") .. "   " .. s.note end
+  if s.upgrade then out[#out + 1] = Paint(C.good, "Upgrade") .. "   " .. s.upgrade .. " See What next." end
   return out
 end
 

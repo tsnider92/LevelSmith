@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.14.2
+
+- Checked every route against WoW Forever's game data for build 1.60.1.71346 (the December 9 hotfixes): all recipes, skill-up levels and materials still match.
+- Cooking: the campfire tip now says the Journeyman Campfire Kit needs only Cooking 90 after the hotfix.
+- Working Overtime: the tip now gives the measured effect (about 4% more likely per rank on yellow and green recipes, about 20% at rank 5).
+- Craftsman's Writs: the tooltip says writs are one-time quests and that Expert writs need level 20 and Artisan writs level 35.
+
 ## 1.14.1
 
 - Fixed: the More window's tabs (Next, Shopping, Gear) didn't respond to clicks, because the window's drag area sat over them.

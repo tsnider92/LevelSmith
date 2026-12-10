@@ -502,7 +502,7 @@ function LS.GetState()
   end
   -- Working Overtime (WoW Forever's Legacy perk): skill-ups come more often on yellow and green recipes, so fewer crafts
   if LS.DB().overtime and (diff == "medium" or diff == "easy") and not st.step.grey then
-    st.step.note = (st.step.note and (st.step.note .. " ") or "") .. "Working Overtime: you'll likely need fewer crafts than shown here, so buy in smaller batches."
+    st.step.note = (st.step.note and (st.step.note .. " ") or "") .. "Working Overtime: each rank makes yellow and green skill-ups about 4% more likely (about 20% at rank 5, from players' logged crafts), so this step likely takes up to 1 in 6 fewer crafts than shown. Buy in smaller batches."
   end
   if s.also then
     st.step.also = {}

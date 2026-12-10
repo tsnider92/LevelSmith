@@ -187,7 +187,7 @@ function LS.OptionsUpdate()
         local info = w.rid and ((w.can or 0) > 0 and ("You know it and can make " .. w.can .. " now.") or "You know it; you're short of materials.")
           or "Not one of your " .. (LS.PROFNAME or "") .. " recipes."
         row(w.rid and LS.state and LS.state.step and LS.state.step.icon or 134943, w.item .. T.Paint(C.faint, w.from == "writ" and "   Craftsman's Writ" or "   quest"),
-          info, nil, nil, w.item, (w.from == "writ" and "A Craftsman's Writ in your bags asks for " or ("The quest " .. tostring(w.quest) .. " asks for ")) .. w.item
+          info, nil, nil, w.item, (w.from == "writ" and "A Craftsman's Writ in your bags asks for " or ("The quest " .. tostring(w.quest) .. " asks for ")) .. w.item .. (w.from == "writ" and ". Each writ is a one-time quest; Expert writs need character level 20 and Artisan writs level 35." or "")
           .. ". Deliver it for reputation with the merchant factions." .. (w.rid and " Click to show the recipe." or ""))
         local r = F.rows[ri]; if r and w.rid then r.open, r.openName = w.rid, w.item end
       end

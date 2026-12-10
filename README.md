@@ -19,6 +19,9 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 - **Where to farm.** Hover a material on the card or in the shopping list to see where to get it: the places you've actually looted it first (click to walk there), then the usual spots for your faction, labeled as classic-era spots that may differ on WoW Forever.
 - **Profession planner.** What leveling each profession to 300 would cost you at today's prices, cheapest first (Settings, or `/ls plan`).
 - **Craft in one press.** With the materials in your bags, the first panel button becomes "Craft N" and crafts the step.
+- **Net cost.** The Shopping tab and the planner show what selling the route's crafts brings back (vendor price, up to the auction price) and the net cost; the planner ranks professions by it.
+- **Cheaper alternatives.** Where a route step has an alternative recipe, LevelSmith prices both at your prices and the craft card says when the alternative is clearly cheaper.
+- **Your bags.** At a vendor, one line says what to sell at auction, disenchant or vendor; `/ls bags` lists each item.
 - **Send to Auctionator.** One button turns the shopping list into an Auctionator shopping list with the amounts, ready to buy at the auction house.
 - **Shopping list.** Everything the route still needs to your next training or to 300 (pick with the To 150 / To 300 switch), minus what you already hold. Materials you will craft yourself along the way are counted as crafted, not as things to buy.
 - **Click a recipe to show it.** Click the recipe on the card, or any step in the route list, and your profession window switches to it.
@@ -50,7 +53,8 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | `/ls auto [on\|off]` | Let the craft card follow More › Next's advice |
 | `/ls spec [name\|auto]` | The spec upgrades are judged for (default: the talent tree with the most points) |
 | `/ls plan [chat]` | Profession planner: each profession's cost to 300 at today's prices |
-| `/ls de [on\|off]` | Disenchant advice in item tooltips |
+| `/ls de [on\|off]` | Disenchant advice in item tooltips (and the bag summary at vendors) |
+| `/ls bags` | The gear in your bags: sell at auction, disenchant or vendor |
 | `/ls new` | What's new in this version |
 | `/ls check` | Check the open profession's route against your game's recipe list |
 | `/ls welcome` | The 30-second tour of the panel again |

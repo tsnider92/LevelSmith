@@ -3,6 +3,7 @@
 <p>Open your profession window and LevelSmith is already there: what to craft next, how many, what you still need to buy, and when to train. It knows your skill, your bags, your bank and your realm's prices, so the advice is about you, not a generic route.</p>
 <p><strong>Eight professions:</strong> Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, Tailoring.</p>
 <p><strong>Built for WoW Forever:</strong> every route is checked against WoW Forever's own game data and re-checked against your recipe list in game. Prices come from Auctionator and Forever's vendors, never from guesses.</p>
+<p><strong>Use Polestar or another guide?</strong> LevelSmith works alongside it and adds the gold side: what each recipe costs and earns at your prices, what leveling really costs after you sell what you make, and whether to sell or disenchant your gear.</p>
 <p>&nbsp;</p>
 <h3>Always know what to craft next</h3>
 <p><img alt="Always know what to craft next" src="https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/01-craft-next.png" /></p>
@@ -14,11 +15,12 @@
 <p>&nbsp;</p>
 <h3>Know exactly what to buy</h3>
 <p><img alt="Know exactly what to buy" src="https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/03-shopping-list.png" /></p>
-<p>One list to your next training or to 300, minus what you own, never double-counting what you craft along the way. One click turns it into an Auctionator shopping list.</p>
+<p>One list to your next training or to 300, minus what you own, never double-counting what you craft along the way. Under the total: what selling your crafts brings back, and the <strong>net cost</strong> of leveling after that. One click turns the list into an Auctionator shopping list.</p>
+<p>When a route step has an alternative recipe, LevelSmith prices both at your prices, counting what's already in your bags, and the craft card tells you when the alternative is clearly cheaper and by how much.</p>
 <p>&nbsp;</p>
 <h3>Sell or disenchant? Hover and know</h3>
 <p><img alt="Sell or disenchant" src="https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/05-sell-or-disenchant.png" /></p>
-<p>Every green, blue and purple item shows what it's worth as dust and whether to sell, disenchant or vendor it. Hold Shift for the likely results and the reasons.</p>
+<p>Every green, blue and purple item shows what it's worth as dust and whether to sell, disenchant or vendor it. Hold Shift for the likely results and the reasons. At a vendor, one line sums up the gear in your bags: how many to auction, disenchant or vendor, and what that earns over vendoring it all (<code>/ls bags</code> lists them).</p>
 <p>&nbsp;</p>
 <h3>Gear you can make, for your spec</h3>
 <p><img alt="Gear for your spec" src="https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/06-gear-for-your-spec.png" /></p>
@@ -30,7 +32,7 @@
 <p>&nbsp;</p>
 <h3>Also included</h3>
 <ul>
-<li><strong>Profession planner:</strong> what each profession would cost you to 300 at today's prices, cheapest first.</li>
+<li><strong>Profession planner:</strong> what each profession would cost you to 300 at today's prices, and net after selling what you make, cheapest first.</li>
 <li><strong>Craft in one press:</strong> with the materials in your bags, the first button crafts the whole step.</li>
 <li><strong>Where to farm:</strong> LevelSmith learns where you loot each material and walks you back there.</li>
 <li><strong>Craftsman's Writs and Merchant's Favor:</strong> writs you can fill, your Favor balance and the recipe vendors.</li>
@@ -50,10 +52,10 @@
 <p><strong>Does the upgrade advice fit my class?</strong> Yes. LevelSmith reads your talents (or set it with <code>/ls spec</code>) and only suggests what that spec wants: no healing enchants for a Mage, no weapon-damage enchants for a Feral Druid. Its level-60 enchant picks match the WoW Forever class guides from Method, Timesaver and Rankedboost.</p>
 <p><strong>Why does a step say it differs from my game?</strong> WoW Forever changes some recipes, and LevelSmith always follows what your game says. Type <code>/ls check</code> and post the lines in a comment so the route gets fixed for everyone.</p>
 <p><strong>Is it heavy on performance?</strong> No. With no profession window open it does no work, and it only redraws when something on screen changes. It was tuned on the AYN Thor handheld.</p>
-<p><strong>Which game languages work?</strong> English is fully supported. Other languages may not match every recipe yet.</p>
+<p><strong>Which game languages work?</strong> Recipes match by their game ID, so the routes work on any client language. LevelSmith's own text is in English.</p>
 <p><strong>Where do I report a problem?</strong> In the comments here or on <a href="https://github.com/tsnider92/LevelSmith/issues">GitHub Issues</a>. Include the output of <code>/ls check</code> or <code>/ls debug</code>.</p>
 <p>&nbsp;</p>
 <h3>Commands</h3>
-<p><code>/ls</code> show or hide · <code>/ls settings</code> · <code>/ls help all</code> for everything else.</p>
+<p><code>/ls</code> show or hide · <code>/ls settings</code> · <code>/ls bags</code> · <code>/ls help all</code> for everything else.</p>
 <p><a href="https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/tsnider92/LevelSmith">Source and issues</a></p>
 <p><em>LevelSmith is a fan-made add-on, not affiliated with or endorsed by Blizzard Entertainment. Images show LevelSmith's own windows; prices in them are illustrative.</em></p>

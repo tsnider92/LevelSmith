@@ -37,14 +37,14 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.14.0",
-  title = "LevelSmith, simpler",
-  sub = "Same advice, less to read:",
+  version = "1.16.0",
+  title = "What's new in LevelSmith",
+  sub = "More gold in your pocket:",
   lines = {
-    { "One tip", "the craft card shows the single most useful tip for the step: a writ, what to farm, an upgrade, or the route's tip." },
-    { "More", "one button, three tabs: Next (other recipes, farming, what to sell), Shopping and Gear." },
-    { "Tooltips", "gear shows one disenchant line: its worth and what to do. Hold Shift for the details." },
-    { "Commands", "/ls and /ls settings are all you need; /ls help all lists the rest." },
+    { "Net cost", "Shopping and the planner now show what selling your crafts brings back, and what leveling really costs after that." },
+    { "Cheaper", "when the route's alternative recipe is clearly cheaper at your prices, the craft card says so and by how much." },
+    { "Your bags", "at a vendor, one line says which gear to sell at auction, disenchant or vendor. /ls bags lists them." },
+    { "Any language", "recipes now match by their game ID, so the route works on non-English clients too." },
   },
 }
 LS.NEWS = NEWS

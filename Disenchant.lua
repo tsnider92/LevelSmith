@@ -269,3 +269,83 @@ local ev = CreateFrame("Frame")
 pcall(ev.RegisterEvent, ev, "BAG_UPDATE_DELAYED")
 pcall(ev.RegisterEvent, ev, "SKILL_LINES_CHANGED")
 ev:SetScript("OnEvent", function() needs = nil end)
+
+-- Your bags: sell, disenchant or vendor? ------------------------------------------------------------------------------
+-- The same verdict as the tooltip, as data. Returns nil for items that can't be disenchanted; else
+-- { action = "auction" | "disenchant" | "vendor" | "unknown", value = copper the best way, vendor = copper, ... }.
+local function Action(v)
+  if not v.de then return (v.ah and (not v.vendor or v.ah > v.vendor)) and "auction" or "unknown" end
+  if v.need and v.enchanter then return (v.ah and v.ah > v.de * 1.5) and "auction" or "disenchant" end
+  local how, best = "disenchant", v.de
+  if v.ah and v.ah > best then how, best = "auction", v.ah end
+  if v.vendor and v.vendor > best then how = "vendor" end
+  return how
+end
+function LS.ItemAdvice(link, bound)
+  local res = LS.DisenchantResults(link)
+  if not res then return nil end
+  local id = tonumber(tostring(link):match("item:(%d+)"))
+  local de, unpriced = LS.DisenchantValue(res)
+  local vendor = select(11, ItemInfo(link))
+  if type(vendor) ~= "number" or vendor <= 0 then vendor = nil end
+  local ah = not bound and ItemAuction(link, id) or nil
+  if ah then ah = ah * 0.95 end
+  local n = EnchantNeeds()
+  local need
+  for _, r in ipairs(res) do if not need and n[r.id] and r.chance >= 0.2 then need = T.Commas(n[r.id]) .. " " .. (NAME[r.id] or "") end end
+  local v = { id = id, link = link, de = de, unpriced = unpriced, vendor = vendor, ah = ah, bound = bound, enchanter = n.skill ~= nil, need = need }
+  v.action = Action(v)
+  v.value = (v.action == "auction" and ah) or (v.action == "disenchant" and de) or (v.action == "vendor" and vendor) or nil
+  v.text, v.col = LS.DisenchantVerdict(v)
+  return v
+end
+
+local function Bags()
+  local CC = C_Container
+  local out = {}
+  for bag = 0, (NUM_BAG_SLOTS or 4) do
+    local n = (CC and CC.GetContainerNumSlots and Safe(CC.GetContainerNumSlots, bag)) or (GetContainerNumSlots and Safe(GetContainerNumSlots, bag)) or 0
+    for slot = 1, (type(n) == "number" and n or 0) do
+      local link = (CC and CC.GetContainerItemLink and Safe(CC.GetContainerItemLink, bag, slot)) or (GetContainerItemLink and Safe(GetContainerItemLink, bag, slot))
+      if type(link) == "string" then
+        local info = CC and CC.GetContainerItemInfo and Safe(CC.GetContainerItemInfo, bag, slot)
+        local bound = type(info) == "table" and info.isBound or false
+        out[#out + 1] = { link = link, bound = bound }
+      end
+    end
+  end
+  return out
+end
+
+-- Every gear item in your bags with its verdict, best gain first. Returns list, summary
+-- { auction = n, disenchant = n, vendor = n, unknown = n, gain = copper over vendoring everything, enchanter = bool }.
+function LS.BagAdvice()
+  local list, sum = {}, { auction = 0, disenchant = 0, vendor = 0, unknown = 0, gain = 0 }
+  for _, b in ipairs(Bags()) do
+    local v = LS.ItemAdvice(b.link, b.bound)
+    if v then
+      v.name = tostring(b.link):match("%[(.-)%]") or ("item " .. tostring(v.id))
+      v.gain = (v.value or 0) - (v.vendor or 0)
+      list[#list + 1] = v
+      sum[v.action] = (sum[v.action] or 0) + 1
+      if v.action ~= "vendor" and v.gain > 0 then sum.gain = sum.gain + v.gain end
+      sum.enchanter = sum.enchanter or v.enchanter
+    end
+  end
+  table.sort(list, function(a, b) if a.gain ~= b.gain then return a.gain > b.gain end return a.name < b.name end)
+  return list, sum
+end
+
+-- One line for the chat: what to do with the gear in your bags, or nil when there's nothing worth saying.
+function LS.BagSummary()
+  local list, s = LS.BagAdvice()
+  if #list == 0 or (s.auction + s.disenchant) == 0 then return nil end
+  local parts = {}
+  if s.disenchant > 0 then
+    parts[#parts + 1] = (s.enchanter and ("disenchant " .. s.disenchant) or (s.disenchant .. " worth more as dust (ask an enchanter)"))
+  end
+  if s.auction > 0 then parts[#parts + 1] = "auction " .. s.auction end
+  if s.vendor > 0 then parts[#parts + 1] = "vendor " .. s.vendor end
+  return #list .. " gear item" .. (#list == 1 and "" or "s") .. " in your bags: " .. table.concat(parts, ", ")
+    .. (s.gain > 0 and (", about " .. T.Money(s.gain) .. " more than vendoring them all") or "") .. ". /ls bags lists them."
+end

@@ -225,10 +225,14 @@ function LS.ResolveSpell(s)
   local db = LS.DB(); db.ids = db.ids or {}
   local key = (LS.prof or "") .. ":" .. s.name
   if db.ids[key] then return db.ids[key] end
+  -- the recipe's ID from WoW Forever's game data (Data.lua): matches in any game language, window open or not
+  local gen = LS.RECIPEID and LS.RECIPEID[LS.prof or ""]
+  local gid = gen and gen[s.name:lower()]
   local map = LS.RecipeMap()
-  if not map then return nil end
+  if not map then return gid end
   local rid = map[s.name:lower()]
   for _, n in ipairs(s.tryNames or {}) do rid = rid or map[n:lower()] end
+  rid = rid or gid
   if rid then db.ids[key] = rid return rid end
 end
 
@@ -500,6 +504,37 @@ function LS.GetState()
         .. (best.value and (". Saves about " .. LS.T.Money(best.value)) or "") .. "." .. (best.learned and " Click it under Materials to go there." or "")
     end
   end
+  -- the route's alternative for this stretch (Data.lua), priced at your prices: say so when it's clearly cheaper than the
+  -- guide's recipe, counting only what you'd still have to buy
+  local plan = LS.ALTS and LS.ALTS[LS.prof or ""] and LS.ALTS[LS.prof or ""][s[1] .. "-" .. s[2]]
+  if plan and st.step.mats and not st.step.picked and not st.step.smart and not st.step.grey then
+    local function BuyCost(mats)
+      local c = 0
+      for _, m in ipairs(mats) do
+        if (m.missing or 0) > 0 then
+          local p = LS.PriceInfo(m.id)
+          if not p then return nil end
+          c = c + p * m.missing
+        end
+      end
+      return c
+    end
+    local g = BuyCost(st.step.mats)
+    local lo = math.max(skill, s[1])
+    local n = math.max(1, math.ceil(plan.crafts * (s[2] - lo) / (s[2] - s[1])))
+    local am = {}
+    for _, m in ipairs(plan.m) do am[#am + 1] = { id = m[1], missing = math.max(0, m[2] * n - Have(m[1])) } end
+    local a = BuyCost(am)
+    if g and a and g - a >= math.max(500, g * 0.1) then
+      local rid = LS.ResolveSpell({ name = plan.name }) or plan.spell
+      local ri = rid and TS and Safe(TS.GetRecipeInfo, rid)
+      local known = type(ri) == "table" and ri.learned ~= false
+      local M = LS.T.Money
+      st.step.cheaper = plan.name .. ": about " .. M(a) .. " for " .. n .. " crafts instead of " .. M(g) .. "."
+        .. (known and " You know it: pick it in More." or " Learn or buy its recipe to use it.")
+      st.step.cheaperSave, st.step.cheaperName, st.step.cheaperKnown = g - a, plan.name, known
+    end
+  end
   -- Working Overtime (WoW Forever's Legacy perk): skill-ups come more often on yellow and green recipes, so fewer crafts
   if LS.DB().overtime and (diff == "medium" or diff == "easy") and not st.step.grey then
     st.step.note = (st.step.note and (st.step.note .. " ") or "") .. "Working Overtime: each rank makes yellow and green skill-ups about 4% more likely (about 20% at rank 5, from players' logged crafts), so this step likely takes up to 1 in 6 fewer crafts than shown. Buy in smaller batches."
@@ -635,7 +670,51 @@ function LS.ShopList(forKey, forSkill, upTo)
   table.sort(out, function(a, b) if a.name ~= b.name then return a.name < b.name end return a.id < b.id end)
   for _, e in ipairs(out) do if e.src == "vendor" then totals.vendor = (totals.vendor or 0) + 1 end end
   totals.untilSkill = untilS or LS.TOTAL
+  totals.back = LS.SellBack(skill, untilS)
   return out, skill, totals
+end
+
+-- What you can sell back of what the route makes from `skill` (to `upTo`): the products no later step uses and you don't
+-- keep as a tool. Returns { vendor = copper, auction = copper (the better of auction after its 5% cut and vendor),
+-- items = kinds, unpriced = kinds with no price yet, list = { [itemID] = count } }.
+LS.KEEP_ITEMS = { [6218] = true, [6339] = true, [11130] = true, [11145] = true, [16207] = true,   -- enchanting rods
+  [6219] = true, [10498] = true }                                                                -- spanner, micro-adjustor
+function LS.SellBack(skill, upTo)
+  local used = {}
+  for _, s in ipairs(LS.route or {}) do
+    for _, m in ipairs(s.m or {}) do used[m[1]] = true end
+    for _, a in ipairs(s.also or {}) do for _, m in ipairs(a.m or {}) do used[m[1]] = true end end
+  end
+  local list = {}
+  for _, s in ipairs(LS.route or {}) do
+    if skill < s[2] and (not upTo or s[1] < upTo) and not s.makes and not s.makesName then
+      local lo = math.max(skill, s[1])
+      local part = (upTo and s[2] > upTo) and ((upTo - lo) / (s[2] - lo)) or 1
+      local crafts = math.max(1, math.ceil(CraftsLeft(s, skill) * part))
+      local sid = LS.ResolveSpell(s)
+      local o = sid and LS.OUTPUT and LS.OUTPUT[sid]
+      if not o and s.name then                                   -- the game-data recipe, if the window gave another ID
+        local gen = LS.RECIPEID and LS.RECIPEID[LS.prof or ""]
+        local gid = gen and gen[s.name:lower()]
+        o = gid and LS.OUTPUT and LS.OUTPUT[gid]
+      end
+      local sch = sid and TS and Safe(TS.GetRecipeSchematic, sid, false)   -- the open window knows the product best
+      if type(sch) == "table" and type(sch.outputItemID) == "number" and sch.outputItemID > 0 then
+        o = { sch.outputItemID, (o and o[2]) or Yield(s) }
+      end
+      if o and o[1] and not used[o[1]] and not LS.KEEP_ITEMS[o[1]] then list[o[1]] = (list[o[1]] or 0) + crafts * (o[2] or 1) end
+    end
+  end
+  local r = { vendor = 0, auction = 0, items = 0, unpriced = 0, list = list }
+  for id, n in pairs(list) do
+    r.items = r.items + 1
+    ItemName(id)                                              -- asks the game for the item if it isn't cached yet
+    local v, a = SellPrice(id), AuctionPrice(id)
+    if v then r.vendor = r.vendor + v * n end
+    if v or a then r.auction = r.auction + math.max(v or 0, a and math.floor(a * 0.95) or 0) * n
+    else r.unpriced = r.unpriced + 1 end
+  end
+  return r
 end
 
 -- The best recipe you know in the open window that still gives points: orange before yellow, ones you can make now first.
@@ -813,6 +892,8 @@ function LS.Plan()
     else
       local list, _, totals = LS.ShopList(k, skill)
       row.items, row.cost, row.priced, row.unpriced = #list, totals.cost, totals.priced, totals.unpriced
+      row.back = totals.back
+      row.net = totals.cost - ((totals.back and totals.back.vendor) or 0)    -- what it costs after vendoring what you make
       local left = 0
       for _, r in ipairs(LS.route) do if skill < r[2] then left = left + 1 end end
       row.steps = left
@@ -822,8 +903,8 @@ function LS.Plan()
   LS.SetProfession(keep)
   table.sort(rows, function(a, b)
     if (a.done or false) ~= (b.done or false) then return not a.done end
-    local ca = (a.unpriced or 0) == 0 and a.cost or nil
-    local cb = (b.unpriced or 0) == 0 and b.cost or nil
+    local ca = (a.unpriced or 0) == 0 and (a.net or a.cost) or nil
+    local cb = (b.unpriced or 0) == 0 and (b.net or b.cost) or nil
     if (ca ~= nil) ~= (cb ~= nil) then return ca ~= nil end
     if ca and cb and ca ~= cb then return ca < cb end
     if (a.cost or 0) ~= (b.cost or 0) then return (a.cost or 0) < (b.cost or 0) end
@@ -858,4 +939,20 @@ function LS.Overview()
   end
   LS.SetProfession(keep)
   return rows
+end
+
+-- A cost after selling back what you make, as words. Long: the sure figure (selling to a vendor) and, when the auction
+-- house pays more, that one too ("19g 30s  ·  a profit of 2g at auction"). Short, for a narrow column: the best case
+-- ("net from 9g 10s", "can profit 2g").
+function LS.Net(cost, back, short)
+  local M, P, C = LS.T.Money, LS.T.Paint, LS.T.C
+  local hi = cost - (back and back.vendor or 0)
+  local lo = cost - (back and math.max(back.auction or 0, back.vendor or 0) or 0)
+  if short then
+    if lo < 0 then return "can profit " .. M(-lo) end
+    return (lo < hi and "net from " or "net ") .. M(lo)
+  end
+  local function one(v) if v < 0 then return "a profit of " .. M(-v) end return M(v) end
+  if lo >= hi then return one(hi) end
+  return one(hi) .. P(C and C.faint or { 0.5, 0.5, 0.5 }, "  ·  ") .. one(lo) .. P(C and C.faint or { 0.5, 0.5, 0.5 }, " at auction")
 end

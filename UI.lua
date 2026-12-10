@@ -431,6 +431,7 @@ local function BuildNotes(st, s)
   end
   -- one extra hint at most, the most useful one (the rest are in More)
   if s.writ then out[#out + 1] = Paint(C.gold, "Writ") .. "   " .. s.writ
+  elseif s.cheaper then out[#out + 1] = Paint(C.good, "Cheaper") .. "   " .. s.cheaper
   elseif s.farm then out[#out + 1] = Paint(C.info, "Farm") .. "   " .. s.farm
   elseif s.upgrade then out[#out + 1] = Paint(C.good, "Upgrade") .. "   " .. s.upgrade
   elseif s.note then out[#out + 1] = Paint(C.faint, "Tip") .. "   " .. s.note

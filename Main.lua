@@ -212,6 +212,11 @@ ev:SetScript("OnEvent", function(_, event)
   elseif event == "PLAYER_ENTERING_WORLD" then
     Welcome()
   elseif event == "MERCHANT_SHOW" or event == "MERCHANT_UPDATE" then
+    -- at a vendor: one line on the gear in your bags (sell, disenchant or vendor), once per visit
+    if event == "MERCHANT_SHOW" and LS.DB().deTips ~= false and LS.BagSummary then
+      local ok, line = pcall(LS.BagSummary)
+      if ok and line then LS.Say(line) end
+    end
     -- learn what this vendor charges for crafting materials; redraw only if a price changed and something shows prices
     local ok, n = pcall(LS.LearnMerchant)
     if not (ok and n and n > 0) then return end
@@ -241,7 +246,8 @@ local HELP_ALL = {
   "  /ls check            check this profession's route against your game's recipe list",
   "  /ls auto [on|off]    let the craft card follow LevelSmith's advice",
   "  /ls spec [name|auto] the spec gear is judged for (default: from your talents)",
-  "  /ls de [on|off]      disenchant line in item tooltips",
+  "  /ls de [on|off]      disenchant line in item tooltips, and the bag summary at vendors",
+  "  /ls bags             the gear in your bags: sell, disenchant or vendor",
   "  /ls plan, /ls shop, /ls advice, /ls new, /ls welcome, /ls status",
   "  /ls prof <name>      switch profession: alchemy, blacksmithing, cooking, enchanting,",
   "                       engineering, first aid, leatherworking, tailoring",
@@ -324,6 +330,21 @@ function Cmd.de(arg)
   if LS.RefreshSettings then LS.RefreshSettings() end
   say(on and "item tooltips show what an item likely disenchants into, what that's worth, and whether to sell or disenchant it."
          or "disenchant advice in item tooltips is off.")
+end
+function Cmd.bags()
+  local list, s = LS.BagAdvice()
+  if #list == 0 then say("no gear in your bags that can be disenchanted.") return end
+  say("the gear in your bags, best first:")
+  local M, P, C = LS.T.Money, LS.T.Paint, LS.T.C
+  local WORD = { auction = "auction", disenchant = s.enchanter and "disenchant" or "as dust", vendor = "vendor", unknown = "no prices yet" }
+  for i, v in ipairs(list) do
+    if i > 20 then print("  and " .. (#list - 20) .. " more") break end
+    local col = (v.action == "disenchant" and C.good) or (v.action == "auction" and C.info) or C.dim
+    print("  " .. v.link .. "  " .. P(col, WORD[v.action] or v.action) .. (v.value and ("  " .. M(v.value)) or "")
+      .. ((v.gain or 0) > 0 and v.action ~= "vendor" and P(C.faint, "  (+" .. M(v.gain) .. " over the vendor)") or ""))
+  end
+  local line = LS.BagSummary()
+  if line then say(line:gsub(" /ls bags lists them%.", "")) end
 end
 function Cmd.auto(arg)
   local on

@@ -49,6 +49,12 @@ local function Tip(row)
     if p.unpriced > 0 then
       GameTooltip:AddLine(p.unpriced .. " of them have no price yet, so the real cost is higher. Scan with Auctionator to fill them in.", 1, 0.78, 0.31, true)
     end
+    local b = p.back
+    if b and (b.vendor > 0 or b.auction > 0) then
+      GameTooltip:AddLine("Selling what you make brings back about " .. LS.T.Money(b.vendor) .. " at a vendor"
+        .. (b.auction > b.vendor and (", up to " .. LS.T.Money(b.auction) .. " at auction") or "") .. ".", 0.38, 0.84, 0.52, true)
+      GameTooltip:AddLine("Net cost: " .. LS.Net(p.cost, b) .. ".", 1, 1, 1, true)
+    end
   end
   GameTooltip:AddLine("Click to follow " .. p.name .. " and see its shopping list.", 0.6, 0.62, 0.7, true)
   GameTooltip:Show()
@@ -111,7 +117,12 @@ function LS.PlannerUpdate()
           r.cost:SetText(T.Paint(C.faint, p.items == 0 and "nothing to buy" or "no prices yet"))
         end
         if p.unpriced > 0 then anyUnpriced = true end
-        r.note:SetText(p.unpriced > 0 and (p.unpriced .. " unpriced") or (p.items .. " materials"))
+        local b = p.back
+        if p.priced > 0 and b and (b.vendor > 0 or b.auction > 0) then
+          r.note:SetText(LS.Net(p.cost, b, true))
+        else
+          r.note:SetText(p.unpriced > 0 and (p.unpriced .. " unpriced") or (p.items .. " materials"))
+        end
       end
       r:Show()
       y = y + ROWH
@@ -122,6 +133,7 @@ function LS.PlannerUpdate()
   y = y + 8
   F.rule2:ClearAllPoints(); F.rule2:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y); F.rule2:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -y)
   local note = "Everything the rest of each route needs, minus what you own, at Auctionator prices and vendor prices you've seen. "
+    .. "Net: after selling what you make (a vendor's price, up to the auction price). "
     .. "Professions you haven't learned start at skill 1; open a profession once so its skill is known."
   if not LS.PriceSource() then
     note = "Install Auctionator and scan the auction house to compare costs: until then only vendor-sold materials have a price. LevelSmith never guesses prices. " .. note

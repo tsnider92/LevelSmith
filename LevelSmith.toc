@@ -21,6 +21,7 @@ Blacksmithing.lua
 Engineering.lua
 Cooking.lua
 FirstAid.lua
+Data.lua
 State.lua
 Theme.lua
 Nav.lua

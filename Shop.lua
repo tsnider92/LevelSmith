@@ -112,6 +112,31 @@ F.rule2 = T.Hairline(F)
 F.totalLabel = T.Text(F, 10, C.faint); F.totalLabel:SetText("ESTIMATED COST")
 F.total = T.Text(F, 16, C.gold); F.total:SetJustifyH("RIGHT")
 F.note = T.Text(F, 10, C.faint); F.note:SetWidth(SW - 32)
+-- what you get back by selling what you make, and the net
+F.backLabel = T.Text(F, 10, C.faint); F.backLabel:SetText("SELL WHAT YOU MAKE")
+F.back = T.Text(F, 12, C.good); F.back:SetJustifyH("RIGHT")
+F.netLabel = T.Text(F, 10, C.faint); F.netLabel:SetText("NET COST")
+F.net = T.Text(F, 14, C.text); F.net:SetJustifyH("RIGHT")
+F.backHit = CreateFrame("Frame", nil, F); F.backHit:EnableMouse(true)
+F.backHit:SetScript("OnEnter", function(self)
+  local b = F.backInfo
+  if not (b and GameTooltip) then return end
+  GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+  GameTooltip:AddLine("Sell what you make", 1, 1, 1)
+  GameTooltip:AddLine("What the route's crafts bring back if you sell them: a vendor's price, up to the auction price after "
+    .. "the auction house's 5% cut. Parts a later step uses, and tools you keep, aren't counted.", 0.8, 0.82, 0.9, true)
+  local rows = {}
+  for id, n in pairs(b.list or {}) do rows[#rows + 1] = { id = id, n = n, name = LS.ItemName(id) } end
+  table.sort(rows, function(x, y) return x.name < y.name end)
+  for i, r in ipairs(rows) do
+    if i > 12 then GameTooltip:AddLine("and " .. (#rows - 12) .. " more", 0.6, 0.62, 0.7) break end
+    local v, a = LS.SellPrice(r.id), LS.AuctionPrice(r.id)
+    local each = math.max(v or 0, a and math.floor(a * 0.95) or 0)
+    GameTooltip:AddDoubleLine(r.n .. " " .. r.name, each > 0 and LS.T.Money(each * r.n) or "no price", 0.9, 0.9, 0.9, 0.6, 0.62, 0.7)
+  end
+  GameTooltip:Show()
+end)
+F.backHit:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
 F.print = T.Button(F, 100, 24, "Print to chat")
 T.OnClick(F.print, function() LS.PrintShop() end)
 F.auc = T.Button(F, 150, 24, "Send to Auctionator", "primary")
@@ -133,9 +158,21 @@ local function Layout()
   F.rule2:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -fy); F.rule2:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -fy)
   F.totalLabel:ClearAllPoints(); F.totalLabel:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(fy + 12))
   F.total:ClearAllPoints(); F.total:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -(fy + 8))
-  F.note:ClearAllPoints(); F.note:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(fy + 36))
+  local ny = fy + 36
+  local showBack = F.backInfo ~= nil
+  F.backLabel:SetShown(showBack); F.back:SetShown(showBack); F.netLabel:SetShown(showBack); F.net:SetShown(showBack)
+  F.backHit:SetShown(showBack)
+  if showBack then
+    F.backLabel:ClearAllPoints(); F.backLabel:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(fy + 36))
+    F.back:ClearAllPoints(); F.back:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -(fy + 34))
+    F.netLabel:ClearAllPoints(); F.netLabel:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(fy + 58))
+    F.net:ClearAllPoints(); F.net:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -(fy + 55))
+    F.backHit:ClearAllPoints(); F.backHit:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -(fy + 30)); F.backHit:SetSize(SW - 24, 22)
+    ny = fy + 82
+  end
+  F.note:ClearAllPoints(); F.note:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -ny)
   local noteH = (F.note:GetText() ~= "") and F.note:GetStringHeight() or 0
-  local by = fy + 36 + noteH + (noteH > 0 and 10 or 2)
+  local by = ny + noteH + (noteH > 0 and 10 or 2)
   F.print:Hide()                                                   -- the list lives here; chat printing stays a command
   F.auc:ClearAllPoints(); F.auc:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -by)
   F.done:ClearAllPoints(); F.done:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -by)
@@ -202,6 +239,16 @@ function LS.ShopUpdate()
   F.scope:SetShown(LS.NextBracket(skill) < LS.TOTAL)
   local api = Auctionator and Auctionator.API and Auctionator.API.v1
   F.auc:SetOff(not (api and api.CreateShoppingList) or #list == 0)
+  local b = totals.back
+  F.backInfo = nil
+  if #list > 0 and totals.priced > 0 and b and (b.vendor > 0 or b.auction > 0) then
+    F.backInfo = b
+    local parts = {}
+    if b.vendor > 0 then parts[#parts + 1] = LS.T.Money(b.vendor) .. T.Paint(C.faint, " at a vendor") end
+    if b.auction > b.vendor then parts[#parts + 1] = T.Paint(C.faint, "up to ") .. LS.T.Money(b.auction) .. T.Paint(C.faint, " at auction") end
+    F.back:SetText(table.concat(parts, T.Paint(C.faint, "  ·  ")))
+    F.net:SetText(LS.Net(totals.cost, b))
+  end
   if #list == 0 then
     F.total:SetText(""); F.totalLabel:SetText("ALL SET")
     F.note:SetText("")

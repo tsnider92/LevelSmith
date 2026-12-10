@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.16.0
+
+- Net cost: the Shopping tab and the profession planner show what selling the route's crafts brings back (a vendor's price, up to the auction price after its 5% cut) and the net cost after that. The planner ranks professions by it. Parts a later step uses and tools you keep aren't counted.
+- Cheaper alternatives: 19 route steps have an alternative recipe for the same stretch. LevelSmith prices both at your prices, counting what's in your bags, and the craft card says when the alternative is clearly cheaper and by how much.
+- Your bags: at a vendor, one chat line says how much of the gear in your bags to sell at auction, disenchant or vendor, and what that earns over vendoring it all. `/ls bags` lists every item. It follows the disenchant tooltip setting.
+- Any game language: every route step now carries its recipe's game ID (from WoW Forever's own data), so steps match on non-English clients and before the recipe list has loaded. LevelSmith's own text is still English.
+- What's new card for this version.
+
 ## 1.15.0
 
 - A step-done moment: when you finish a step, the craft card says STEP DONE for a few seconds, with a soft sound, then shows what's next.

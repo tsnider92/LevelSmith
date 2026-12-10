@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.15.0
+
+- A step-done moment: when you finish a step, the craft card says STEP DONE for a few seconds, with a soft sound, then shows what's next.
+- Shopping: a clear To 150 / To 300 switch replaces the old one-button toggle, so it's obvious which list you're looking at.
+- Gear: "Big upgrade" is only used when the stats say so. An empty slot filled with a few points of armor now reads "Fills your empty waist slot: +5 Armor."
+- Next: when your bags cover the guide's recipe, it says how many crafts you can make instead of "about 0c a craft".
+- Next: the "Use the guide's recipe" button only appears when you've picked another recipe.
+- LevelSmith's own icon in the add-on list and on the welcome card, and an entry in the minimap add-on menu where the game has one (click: profession planner; right-click: settings).
+- New CurseForge images and description for the current windows.
+
 ## 1.14.2
 
 - Checked every route against WoW Forever's game data for build 1.60.1.71346 (the December 9 hotfixes): all recipes, skill-up levels and materials still match.

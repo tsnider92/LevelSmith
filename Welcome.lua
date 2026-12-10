@@ -16,8 +16,11 @@ T.Skin(W, C.bg, C.border, true)
 W:Hide()
 if UISpecialFrames then table.insert(UISpecialFrames, "LevelSmithWelcome") end
 
+W.logo = W:CreateTexture(nil, "ARTWORK")
+W.logo:SetSize(20, 20); W.logo:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -11)
+W.logo:SetTexture("Interface\\AddOns\\LevelSmith\\Art\\LevelSmith")
 W.title = T.Text(W, 14, C.text); W.title:SetText("Welcome to LevelSmith")
-W.title:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -14)
+W.title:SetPoint("TOPLEFT", W, "TOPLEFT", 42, -14)
 W.close = T.IconButton(W, 20, "close", "Close")
 W.close:SetPoint("TOPRIGHT", W, "TOPRIGHT", -10, -11)
 T.OnClick(W.close, function() W:Hide() end)

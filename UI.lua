@@ -476,7 +476,11 @@ local function LayoutCraft(st, y)
   card.bar:SetColorTexture(D[1], D[2], D[3], 1)
   card:SetBackdropBorderColor(C.line[1], C.line[2], C.line[3], 1)
 
-  card.label:SetText(s.estimated and "CRAFT NOW  " .. Paint(C.faint, "(colour estimated)") or "CRAFT NOW")
+  if f.doneUntil and GetTime() < f.doneUntil then
+    card.label:SetText(Paint(C.good, "STEP DONE") .. Paint(C.faint, "   ·   next up"))
+  else
+    card.label:SetText(s.estimated and "CRAFT NOW  " .. Paint(C.faint, "(colour estimated)") or "CRAFT NOW")
+  end
   T.Place(card.label, card, TX, cy, 170)
   card.chip:Set(D.name:upper(), D); card.chip.diff = D
   card.chip:ClearAllPoints(); card.chip:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -8); card.chip:Show()
@@ -903,6 +907,15 @@ function LS.Render(st)
   SetBar(st.skill / st.total)
 
   UpdateButtons(st)
+  -- a step finished in this profession: say so on the card for a few seconds, with a soft sound
+  local key = (st.key or "") .. ":" .. tostring(st.stepNo)
+  if f.lastKey and f.lastKey ~= key and f.lastProf == st.key and st.stepNo and (f.lastStepNo or 0) < st.stepNo
+     and not st.complete and f:IsVisible() then
+    f.doneUntil = GetTime() + 4
+    if PlaySound and SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE then pcall(PlaySound, SOUNDKIT.IG_QUEST_LIST_COMPLETE) end
+    if C_Timer and C_Timer.After then C_Timer.After(4.1, function() if f:IsShown() and LS.Refresh then LS.Refresh() end end) end
+  end
+  f.lastProf, f.lastStepNo = st.key, st.stepNo
   local mode = db.compact and "compact" or "full"
   optRows = 0                                          -- other options: one line; the list is in More
   local h = Layout(st, mode)
@@ -918,7 +931,6 @@ function LS.Render(st)
   f.bCompact:SetShown(mode ~= "compact")
   f.bExpand:SetShown(mode == "compact")
   -- flash the craft card when the step changes (new recipe to craft)
-  local key = (st.key or "") .. ":" .. tostring(st.stepNo)
   if f.lastKey and f.lastKey ~= key and card:IsVisible() and not st.complete then
     local a = st.step and (T.DIFF[st.step.difficulty] or acc) or acc
     T.Tween("flash", 0.8, function(p) card.flash:SetColorTexture(a[1], a[2], a[3], 0.20 * (1 - p)) end,

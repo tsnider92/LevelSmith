@@ -120,7 +120,8 @@ function LS.RenderSig(st)
   local out = {}
   Sig(st, out)
   Sig({ db.alpha, db.compact, db.scale, db.mode, db.dockX, db.locked, db.nav, LS.navTarget and LS.navTarget.name,
-        LS.OpenWindowFrame() ~= nil, LS.windowOpen, UIParent and UIParent:GetHeight(), f:GetScale(), LS.PriceSource and LS.PriceSource() }, out)
+        LS.OpenWindowFrame() ~= nil, LS.windowOpen, UIParent and UIParent:GetHeight(), f:GetScale(), LS.PriceSource and LS.PriceSource(),
+        (f.doneUntil and GetTime() < f.doneUntil) and "done" or "" }, out)
   return table.concat(out)
 end
 
@@ -569,6 +570,22 @@ function Cmd.debug()
   local skill, live = LS.ReadSkill()
   print("skill:", tostring(skill), live and "(live)" or "(saved)")
 end
+
+-- The add-on button in the minimap's add-on menu (where the client has one): left-click shows the profession planner,
+-- right-click opens settings.
+function LevelSmith_OnAddonCompartmentClick(_, button)
+  if button == "RightButton" then LS.ToggleSettings() else LS.TogglePlanner() end
+end
+function LevelSmith_OnAddonCompartmentEnter(_, frame)
+  if not GameTooltip then return end
+  GameTooltip:SetOwner(frame or UIParent, "ANCHOR_LEFT")
+  GameTooltip:AddLine("LevelSmith")
+  GameTooltip:AddLine("Click: profession planner", 1, 1, 1)
+  GameTooltip:AddLine("Right-click: settings", 1, 1, 1)
+  GameTooltip:AddLine("Open a profession window for the guide.", 0.6, 0.6, 0.6)
+  GameTooltip:Show()
+end
+function LevelSmith_OnAddonCompartmentLeave() if GameTooltip then GameTooltip:Hide() end end
 
 SLASH_LEVELSMITH1, SLASH_LEVELSMITH2, SLASH_LEVELSMITH3 = "/ls", "/levelsmith", "/lsmith"
 SlashCmdList.LEVELSMITH = function(msg)

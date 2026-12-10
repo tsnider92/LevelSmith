@@ -1,10 +1,13 @@
 ## Interface: 16001
 ## Title: LevelSmith
-## Notes: Step-by-step 1-300 leveling guide for eight crafting professions: what to craft next, what to buy, and where to train. Uses real Auctionator prices when it is installed.
+## Notes: The 1-300 profession leveling guide for WoW Forever: what to craft next, what to buy at real prices, when to train, what to farm, and gear you can make.
+## AddonCompartmentFunc: LevelSmith_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: LevelSmith_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: LevelSmith_OnAddonCompartmentLeave
 ## Author: Pythagorean
 ## Version: @project-version@
 ## Category: Professions
-## IconTexture: Interface\Icons\Trade_Blacksmithing
+## IconTexture: Interface\AddOns\LevelSmith\Art\LevelSmith
 ## SavedVariables: LevelSmithDB
 ## OptionalDeps: Auctionator, TomTom
 ## X-License: All Rights Reserved

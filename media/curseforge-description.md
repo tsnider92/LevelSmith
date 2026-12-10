@@ -1,59 +1,73 @@
 ![LevelSmith](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/00-banner.png)
 
-## Level any crafting profession 1–300 without leaving the game
+## The 1–300 profession guide that plays alongside you
 
-LevelSmith sits beside your profession window and tells you exactly what to craft next, how many to make, what you still need to buy, and when to train. Every route is checked against WoW Forever's own game data and against your own game, and it only ever uses real prices.
+Open your profession window and LevelSmith is already there: what to craft next, how many, what you still need to buy, and when to train. It knows your skill, your bags, your bank and your realm's prices, so the advice is about you, not a generic route.
 
-**Professions:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, Tailoring.
+**Eight professions:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, Tailoring.
+
+**Built for WoW Forever:** every route is checked against WoW Forever's own game data and re-checked against your recipe list in game. Prices come from Auctionator and Forever's vendors, never from guesses.
+
+### Always know what to craft next
 
 ![Always know what to craft next](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/01-craft-next.png)
 
-### What you get
+The CRAFT NOW card shows the recipe for your skill, the crafts left, and only the materials you're still missing. When a step is done, the card says so and moves on. When your next rank is ready, TRAINING lights up and **Go there** walks you to the trainer.
 
-- **CRAFT NOW card:** the recipe for your current skill, how many crafts are left, and the materials you still need after your bags and bank. Other options right under it: more recipes that give you points, with whether you can make them now or what they cost. Click the recipe to open it, or craft with `/ls craft`.
-- **Route checked against your game:** WoW Forever has its own recipes. When you open a profession, LevelSmith checks every step against your recipe list, and the ROUTE line says "matches your game" or which steps differ. If your game shows a recipe grey, the card says so and names the best one you know that still gives points.
-- **Training on time:** the TRAINING card lights up when your next rank is ready, names the trainer for your faction, and walks you there (TomTom, map waypoint or built-in arrow).
-- **What next:** plain answers. The recipe for your next guaranteed point using materials you already have (never green, never gold on yellow), every other recipe that still gives points with what it earns or costs, materials worth selling instead, gear, weapons and class items you can craft that beat what you wear (armor counts, so it works from level 1), WoW Forever's best enchants for your bare slots (for every class and spec), Craftsman's Writs you can fill, and your Merchant's Favor.
-- **Shopping list:** everything left to buy, to your next training or to 300, minus what you own, never double-counting what you craft along the way.
-- **Profession planner:** see what leveling each profession to 300 would cost you at today's prices, cheapest first, before you spend a copper.
-- **Craft in one press:** with the materials in your bags, the panel's first button crafts the whole step.
-- **Send to Auctionator:** one click turns the shopping list into an Auctionator shopping list with the amounts, ready to buy.
-- **Sell or disenchant?** Hover any green, blue or purple gear to see what it likely disenchants into, what that's worth at Auctionator's prices, and whether selling, disenchanting or the vendor pays more. Enchanters see when their route still needs those materials.
-- **Farm instead of buying:** LevelSmith checks your level and gathering skills and tells you which materials you can farm yourself, how, where, and what that saves at auction prices.
-- **Where to farm:** hover any material to see where to get it. LevelSmith learns where you actually loot each one and walks you back there; before that, it shows the usual spots for your faction.
-- **Real prices only:** Auctionator's auction data, plus WoW Forever's own vendor prices for thread, dye, vials and flux. Items without a price are shown as such, never guessed.
-- **Your layout:** docked or floating, compact view, 70–150% size, adjustable opacity, key bindings for controller play.
-- **AYN Thor / DS Forever:** the companion add-on puts the guide on the bottom screen.
+### Easy decisions for your next point
 
-### Why an in-game guide beats a website
+![Easy decisions for your next point](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/02-crafting-options.png)
 
-- **It knows where you are.** Your skill, your bags and your bank: the counts and the shopping list update as you craft, so you never scroll a page to find your step.
-- **It checks itself.** Every route is checked against WoW Forever's own game data, and against your recipe list in game. If a recipe turns grey early, the card tells you and names what to make instead.
-- **Real prices from your realm.** Auctionator's prices and Forever's vendor prices, so the cheapest route is the cheapest for you today.
-- **It does the chores.** Shopping lists to your next training or to 300, one click to Auctionator, one press to craft the step, waypoints to trainers and to where you farm.
-- **Forever's quirks built in:** Working Overtime, Mooncloth, the Loom, campfire kits, Triage and more, right on the step where they matter.
+**More › Next** picks the guaranteed point that costs you least: never a green that wastes materials, never gold spent on a yellow. Every other recipe that still gives points is listed with what it costs or earns, next to what you can farm yourself instead of buying.
 
-![Compare recipes](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/02-crafting-options.png)
+### Know exactly what to buy
 
-![Know what to buy](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/03-shopping-list.png)
+![Know exactly what to buy](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/03-shopping-list.png)
+
+One list to your next training or to 300, minus what you own, never double-counting what you craft along the way. One click turns it into an Auctionator shopping list.
+
+### Sell or disenchant? Hover and know
+
+![Sell or disenchant](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/05-sell-or-disenchant.png)
+
+Every green, blue and purple item shows what it's worth as dust and whether to sell, disenchant or vendor it. Hold Shift for the likely results and the reasons.
+
+### Gear you can make, for your spec
+
+![Gear for your spec](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/06-gear-for-your-spec.png)
+
+LevelSmith reads your talents and shows the crafted gear and enchants your spec wants, for all nine classes and 27 specs. It only calls something a big upgrade when the stats say so.
+
+### Small screen? Go compact
 
 ![Compact view](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/04-compact-controller.png)
 
+A one-line view for handhelds and busy screens, key bindings for controller play, and the DS Forever companion for the AYN Thor's bottom screen.
+
+### Also included
+
+- **Profession planner:** what each profession would cost you to 300 at today's prices, cheapest first.
+- **Craft in one press:** with the materials in your bags, the first button crafts the whole step.
+- **Where to farm:** LevelSmith learns where you loot each material and walks you back there.
+- **Craftsman's Writs and Merchant's Favor:** writs you can fill, your Favor balance and the recipe vendors.
+- **Forever's quirks built in:** Working Overtime, Mooncloth, the Loom, campfire kits and Triage, on the steps where they matter.
+- **Your layout:** docked or floating, 70–150% size, adjustable opacity.
+
 ### Getting started
 
-1. Install LevelSmith (Auctionator and TomTom are optional but recommended).
+1. Install LevelSmith. Auctionator and TomTom are optional but recommended.
 2. Open a profession window (K). The guide appears beside it with a 30-second tour.
-3. Follow the CRAFT NOW card. When TRAINING says READY NOW, press Go there.
+3. Follow the CRAFT NOW card. Press **More** for other recipes, shopping and gear.
 
 ### FAQ
 
-**Does it work without Auctionator?** Yes. You still get the full route, materials and training, and vendor-sold materials are priced. Install Auctionator and scan the auction house to price the rest.
+**Does it work without Auctionator?** Yes. You get the full route, materials and training, and vendor-sold materials are priced. Install Auctionator and scan the auction house to price everything else.
 
-**Does the upgrade advice fit my class?** Yes, all nine classes and their 27 specs. LevelSmith reads your talents (or set it with `/ls spec`) and only suggests gear, weapons and enchants that spec wants: no healing enchants for a Mage, no weapon-damage enchants for a Feral Druid, Shadow Power for a Warlock. Its level-60 enchant picks match the WoW Forever class guides (Method, Timesaver, Rankedboost) for every spec, and use Forever's own enchant amounts.
+**Does the upgrade advice fit my class?** Yes. LevelSmith reads your talents (or set it with `/ls spec`) and only suggests what that spec wants: no healing enchants for a Mage, no weapon-damage enchants for a Feral Druid. Its level-60 enchant picks match the WoW Forever class guides from Method, Timesaver and Rankedboost.
 
-**Why does a step say it differs from my game?** WoW Forever changes some recipes. LevelSmith always follows what your game says. Click the ROUTE line (or type `/ls check`) and post the lines in a comment so the route gets fixed for everyone.
+**Why does a step say it differs from my game?** WoW Forever changes some recipes, and LevelSmith always follows what your game says. Type `/ls check` and post the lines in a comment so the route gets fixed for everyone.
 
-**Is it heavy on performance?** No. With no profession window open it does no work at all, and it only redraws when something on screen changes. It was tuned on the AYN Thor handheld.
+**Is it heavy on performance?** No. With no profession window open it does no work, and it only redraws when something on screen changes. It was tuned on the AYN Thor handheld.
 
 **Which game languages work?** English is fully supported. Other languages may not match every recipe yet.
 
@@ -61,7 +75,7 @@ LevelSmith sits beside your profession window and tells you exactly what to craf
 
 ### Commands
 
-`/ls` show or hide · `/ls settings` · `/ls shop` · `/ls plan` · `/ls advice` · `/ls auto` · `/ls check` · `/ls craft` · `/ls go` · `/ls help` for everything.
+`/ls` show or hide · `/ls settings` · `/ls help all` for everything else.
 
 [Changelog](https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md) · [Source and issues](https://github.com/tsnider92/LevelSmith)
 

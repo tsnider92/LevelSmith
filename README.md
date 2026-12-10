@@ -8,20 +8,21 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 
 ## What it does
 
-- **CRAFT NOW card.** The recipe to make at your current skill, how many to make, and its materials. The material counts already subtract what is in your bags and bank. Under them, OTHER OPTIONS lists other recipes that give you points right now, with whether you can make them from your bags or what they cost (a green + marks gear that's an upgrade for you); click one to craft it instead. The Upgrade line names the best gear you can make.
+- **CRAFT NOW card.** The recipe to make at your current skill (when you finish a step, the card says STEP DONE for a moment and moves on), how many to make, and its materials. The material counts already subtract what is in your bags and bank. Under them, OTHER OPTIONS lists other recipes that give you points right now, with whether you can make them from your bags or what they cost (a green + marks gear that's an upgrade for you); click one to craft it instead. The Upgrade line names the best gear you can make.
 - **Real prices only.** Costs come from Auctionator's auction data and from what vendors you visit actually ask, whichever is cheaper. Materials vendors usually sell (thread, dye, vials, flux) are marked "vendor". An item with no price shows "no price" and is left out of the total. LevelSmith never guesses a price.
 - **Route check.** When you open a profession, LevelSmith checks every step of its route against your game's own recipe list. The ROUTE line says "matches your game", or how many steps differ (click it for the list, or type `/ls check`). Where they differ, the craft card follows your game.
 - **More.** One window, three tabs: Next, Shopping and Gear. **Next** gives plain answers, from your recipes, bags, gear and prices: the recipe for your next guaranteed point (your own materials first; never green, and yellow only when your materials cover it), every other recipe that still gives points with what it earns or costs per craft (Show all lists them all), materials worth selling because only green and grey recipes still use them, gear, weapons and class items you can craft that beat what you wear, armor included (GEAR YOU CAN MAKE, while your profession window is open; for every class and spec: weapon types you can use, librams, totems and idols, wands, scopes and the Heart of the Mountain trinkets), enchants for bare slots (WoW Forever's own enchants, chosen for your spec; non-enchanters get ones to ask for), Craftsman's Writs you can fill, and your Merchant's Favor with where to spend it. Let the craft card follow it with one switch.
 - **TRAINING card.** The next rank to train, whether you can train it yet (skill and level needed), and the trainer's name and location for your faction. Ranks that come from a book or a quest say so.
 - **Go there.** Sends you to the trainer with TomTom, a map waypoint, or LevelSmith's own on-screen arrow. Auto picks the best one you have.
 - **Disenchant advice.** Hover any green, blue or purple gear: what it likely disenchants into (with chances), what that's worth at Auctionator's prices next to its auction and vendor price, and whether to sell, disenchant or vendor it. Enchanters see when their Enchanting route still needs those materials. `/ls de off` turns it off.
-- **Farm instead of buying.** What next lists the materials your route needs up to your next training that you can farm yourself (by your level and your Skinning, Herbalism, Mining or Fishing skill): how, where, and what it saves at auction prices. The craft card's Farm line names the best one for the step, and the shopping list tags them "farm". What you can't farm yet says why.
+- **Farm instead of buying.** More › Next lists the materials your route needs up to your next training that you can farm yourself (by your level and your Skinning, Herbalism, Mining or Fishing skill): how, where, and what it saves at auction prices. The craft card's Farm line names the best one for the step, and the shopping list tags them "farm". What you can't farm yet says why.
 - **Where to farm.** Hover a material on the card or in the shopping list to see where to get it: the places you've actually looted it first (click to walk there), then the usual spots for your faction, labeled as classic-era spots that may differ on WoW Forever.
 - **Profession planner.** What leveling each profession to 300 would cost you at today's prices, cheapest first (Settings, or `/ls plan`).
 - **Craft in one press.** With the materials in your bags, the first panel button becomes "Craft N" and crafts the step.
 - **Send to Auctionator.** One button turns the shopping list into an Auctionator shopping list with the amounts, ready to buy at the auction house.
-- **Shopping list.** Everything the route still needs, minus what you already hold. Materials you will craft yourself along the way are counted as crafted, not as things to buy.
+- **Shopping list.** Everything the route still needs to your next training or to 300 (pick with the To 150 / To 300 switch), minus what you already hold. Materials you will craft yourself along the way are counted as crafted, not as things to buy.
 - **Click a recipe to show it.** Click the recipe on the card, or any step in the route list, and your profession window switches to it.
+- **Add-on menu button.** Where the game has the minimap add-on menu, LevelSmith's entry opens the profession planner (right-click: settings).
 - **Your layout.** Dock it beside the profession window or let it float, resize it from 70% to 150%, set the background opacity, or switch to the compact view (right-click the panel).
 
 ## Install
@@ -46,7 +47,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | `/ls shop` | The Shopping tab (`/ls shop auc` sends it to Auctionator) |
 | `/ls open` | Show the craft-now recipe in your profession window |
 | `/ls help all` | Every command |
-| `/ls auto [on\|off]` | Let the craft card follow What next's advice |
+| `/ls auto [on\|off]` | Let the craft card follow More › Next's advice |
 | `/ls spec [name\|auto]` | The spec upgrades are judged for (default: the talent tree with the most points) |
 | `/ls plan [chat]` | Profession planner: each profession's cost to 300 at today's prices |
 | `/ls de [on\|off]` | Disenchant advice in item tooltips |

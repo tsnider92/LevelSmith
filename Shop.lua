@@ -35,17 +35,17 @@ F.sub:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -33); F.sub:SetWidth(SW - 32)
 F.close = T.IconButton(hdr, 20, "close", "Close")
 F.close:SetPoint("TOPRIGHT", hdr, "TOPRIGHT", -10, -12)
 T.OnClick(F.close, function() F:Hide() end)
-F.scope = T.Button(hdr, 112, 20, "To 300")
-F.scope:SetPoint("TOPRIGHT", hdr, "TOPRIGHT", -40, -12)
-F.scope.tipTitle = "How far ahead"
-F.scope.tipText = "Switch between what you need up to your next training (75, 150, 225) and everything to 300. Smaller batches waste "
-  .. "less if you get lucky with skill-ups. Send to Auctionator follows this choice."
-T.OnClick(F.scope, function()
-  local db = LS.DB()
-  db.shopScope = (LS.ShopScope() == "rank") and "all" or "rank"
+F.scope = T.Segmented(hdr, { "To 150", "To 300" }, 128, 20, function(i)
+  LS.DB().shopScope = (i == 1) and "rank" or "all"
   F.offset = 0
   LS.ShopUpdate()
 end)
+F.scope:SetPoint("TOPRIGHT", hdr, "TOPRIGHT", -40, -12)
+for _, b in ipairs(F.scope.items) do
+  b.tipTitle = "How far ahead"
+  b.tipText = "What you need up to your next training (75, 150, 225), or everything to 300. Smaller batches waste less if you "
+    .. "get lucky with skill-ups. Send to Auctionator follows this choice."
+end
 F.rule = T.Hairline(F)
 F.rule:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -HEAD); F.rule:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -HEAD)
 
@@ -197,7 +197,8 @@ function LS.ShopUpdate()
   F.farmOK = {}                                                    -- materials you can farm yourself get a "farm" tag
   for _, m in ipairs(LS.FarmPlan and LS.FarmPlan(nil, list) or {}) do if m.ok then F.farmOK[m.id] = true end end
   F.sub:SetText((LS.PROFNAME or "") .. "   ·   skill " .. floor(skill) .. " to " .. (totals.untilSkill or LS.TOTAL) .. "   ·   minus bags and bank")
-  F.scope:SetLabel(LS.ShopScope() == "rank" and ("Show: to " .. LS.TOTAL) or ("Show: to " .. LS.NextBracket(skill)))
+  F.scope.items[1]:SetLabel("To " .. LS.NextBracket(skill)); F.scope.items[2]:SetLabel("To " .. LS.TOTAL)
+  F.scope:Select(LS.ShopScope() == "rank" and 1 or 2)
   F.scope:SetShown(LS.NextBracket(skill) < LS.TOTAL)
   local api = Auctionator and Auctionator.API and Auctionator.API.v1
   F.auc:SetOff(not (api and api.CreateShoppingList) or #list == 0)

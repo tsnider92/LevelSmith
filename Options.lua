@@ -315,13 +315,13 @@ function LS.OptionsUpdate()
   F.rule2:ClearAllPoints(); F.rule2:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y); F.rule2:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -y)
   F.note:ClearAllPoints(); F.note:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(y + 10))
   local by = y + 10 + (F.note:GetStringHeight() or 24) + 10
-  F.auto:SetShown(not gearTab); F.guide:SetShown(not gearTab)
+  local picked = LS.PDB().pick ~= nil
+  F.auto:SetShown(not gearTab); F.guide:SetShown(not gearTab and picked)
   if gearTab then F.done:ClearAllPoints(); F.done:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -by); F:SetHeight(by + 24 + 16) return end
   F.auto:SetLabel("Let the craft card follow this advice: " .. (LS.SmartOn() and "on" or "off"))
   F.auto:SetSelected(LS.SmartOn())
   F.auto:ClearAllPoints(); F.auto:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -by)
   by = by + 32
-  F.guide:SetOff(LS.PDB().pick == nil)
   F.guide:ClearAllPoints(); F.guide:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -by)
   F.done:ClearAllPoints(); F.done:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -by)
   F:SetHeight(by + 24 + 16)

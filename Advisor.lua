@@ -53,6 +53,13 @@ function LS.NextPoint(guideRid)
     local green = o.diff == "easy" and (o.can or 0) >= 1                     -- green only when your bags already cover it
     if o.diff == "optimal" or o.diff == "medium" or green then
       local worth, buy = Costs(o)
+      if (o.can or 0) < 1 and buy == 0 and o.mats and #o.mats > 0 then        -- your bags cover a craft: count how many
+        local n
+        for _, m in ipairs(o.mats) do
+          if (m.per or 0) > 0 then local k = math.floor((m.have or 0) / m.per); n = n and math.min(n, k) or k end
+        end
+        if n and n >= 1 then o.can = n end
+      end
       local free = (o.can or 0) >= 1
       local c = { o = o, kind = (o.diff == "optimal") and "sure" or (green and "low") or "likely", free = free, worth = worth, buy = buy,
                   guide = (o.id == guideRid) }
@@ -422,11 +429,17 @@ local function Evaluate(itemID, level)
       local empty = not cur
       local need = math.max(0.5, level * 0.05)                     -- worth mentioning: about +1 stat at level 20, +3 at 60
       if ns > 0 and (empty or ns >= worst + math.max(need, worst * 0.1)) and (not best or ns - worst > best.gain) then
-        local big = empty or ns >= worst * 1.5 + need
+        -- "big" only when the stats say so: an empty slot filled with a few points of armor is an upgrade, not a big one
+        local big = (empty and ns >= need * 3) or (not empty and ns >= worst * 1.5 + need)
         local diff = StatDiff(new, cs)
-        best = { id = itemID, name = name, icon = icon, slot = SLOTNAME[sl] or "gear", gain = ns - worst, big = big,
-          text = (big and "Big upgrade" or "Upgrade") .. " for your " .. (SLOTNAME[sl] or "gear") .. (empty and " (nothing there now)" or "")
-            .. (diff ~= "" and (": " .. diff .. (empty and "" or " over what you have")) or "") .. "." }
+        local slotName = SLOTNAME[sl] or "gear"
+        local text
+        if empty then
+          text = (big and "Big upgrade: fills" or "Fills") .. " your empty " .. slotName .. " slot" .. (diff ~= "" and (": " .. diff) or "") .. "."
+        else
+          text = (big and "Big upgrade" or "Upgrade") .. " for your " .. slotName .. (diff ~= "" and (": " .. diff .. " over what you have") or "") .. "."
+        end
+        best = { id = itemID, name = name, icon = icon, slot = slotName, gain = ns - worst, big = big, empty = empty, text = text }
       end
     end
   end

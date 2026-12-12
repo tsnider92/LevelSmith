@@ -176,8 +176,10 @@ local function ShowMatTip(row)
   if not GameTooltip or not row.itemID then return end
   GameTooltip:SetOwner(row, "ANCHOR_LEFT")
   local ok = false
+  LS.suppressMatTip = true                    -- this tooltip adds its own farming lines below
   if GameTooltip.SetItemByID then ok = pcall(GameTooltip.SetItemByID, GameTooltip, row.itemID) end
   if not ok then pcall(GameTooltip.SetHyperlink, GameTooltip, "item:" .. row.itemID) end
+  LS.suppressMatTip = nil
   GameTooltip:AddLine(" ")
   GameTooltip:AddLine("This step needs " .. T.Commas(row.need) .. " and you have " .. T.Commas(row.have) .. " (bags and bank).", 0.8, 0.82, 0.9, true)
   if LS.AddFarmTip then LS.AddFarmTip(GameTooltip, row.itemID) end

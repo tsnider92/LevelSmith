@@ -497,8 +497,19 @@ function LS.GetState()
         list[#list + 1] = { id = m.id, name = m.name, missing = m.missing, cost = p and p * m.missing or nil, vendor = LS.IsVendorItem(m.id) }
       end
     end
-    local best = LS.FarmPlan(1, list)[1]
-    if best and best.ok then
+    local plan = LS.FarmPlan(nil, list)
+    local trip = LS.FarmTrips and LS.FarmTrips(plan)[1]
+    local best = plan[1]
+    if trip and #trip.items > 1 then                                  -- several of the step's materials on one trip
+      local names, value = {}, 0
+      for _, o in ipairs(trip.items) do
+        names[#names + 1] = LS.T.Commas(o.missing) .. " " .. o.name
+        value = value + (o.value or 0)
+      end
+      local last = table.remove(names)
+      st.step.farm = "Farm " .. table.concat(names, ", ") .. " and " .. last .. " together in " .. trip.zone .. ": "
+        .. LS.TripLabel(trip.items) .. (value > 0 and (". Saves about " .. LS.T.Money(value)) or "") .. "."
+    elseif best and best.ok then
       local how = best.label:gsub(", levels (%d+%-%d+)", " (levels %1)")
       st.step.farm = LS.T.Commas(best.missing) .. " " .. best.name .. ": " .. how .. (best.learned and " at your spot in " or " in ") .. best.where
         .. (best.value and (". Saves about " .. LS.T.Money(best.value)) or "") .. "." .. (best.learned and " Click it under Materials to go there." or "")

@@ -30,6 +30,12 @@ One list to your next training or to 300, minus what you own, never double-count
 
 When a route step has an alternative recipe, LevelSmith prices both at your prices, counting what's already in your bags, and the craft card tells you when the alternative is clearly cheaper and by how much.
 
+### Farm together, save the trip
+
+![Farm together](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/07-farm-together.png)
+
+Hover any material your professions use, in your bags, the auction house or a link, with no profession window open: LevelSmith shows how many you still need, how to get it, the best place, and what else you can farm in the same zone. Light and Medium Leather, cloth and herbs that share a zone become one trip, on the craft card and in More › Next too. Hold Shift for every spot.
+
 ### Sell or disenchant? Hover and know
 
 ![Sell or disenchant](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/05-sell-or-disenchant.png)
@@ -79,7 +85,7 @@ A one-line view for handhelds and busy screens, key bindings for controller play
 
 ### Commands
 
-`/ls` show or hide · `/ls settings` · `/ls bags` · `/ls help all` for everything else.
+`/ls` show or hide · `/ls settings` · `/ls bags` · `/ls mat` · `/ls help all` for everything else.
 
 [Changelog](https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md) · [Source and issues](https://github.com/tsnider92/LevelSmith)
 

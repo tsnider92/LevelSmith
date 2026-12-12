@@ -54,8 +54,10 @@ local function ShowTip(row)
   if not (GameTooltip and row.itemID) then return end
   GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
   local ok = false
+  LS.suppressMatTip = true                    -- this tooltip adds its own farming lines below
   if GameTooltip.SetItemByID then ok = pcall(GameTooltip.SetItemByID, GameTooltip, row.itemID) end
   if not ok then pcall(GameTooltip.SetHyperlink, GameTooltip, "item:" .. row.itemID) end
+  LS.suppressMatTip = nil
   GameTooltip:AddLine(" ")
   if row.made and row.made > 0 and row.gross then
     GameTooltip:AddLine("The steps use " .. T.Commas(row.gross) .. ". Your route crafts " .. T.Commas(row.made) .. " of them itself.", 0.8, 0.82, 0.9, true)

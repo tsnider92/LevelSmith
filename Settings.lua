@@ -64,6 +64,15 @@ end)
 S.detips:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
 S.detips.tipTitle = "Disenchant advice"
 S.detips.tipText = "Item tooltips show what the item likely disenchants into, what that's worth at Auctionator's prices, and whether selling or disenchanting pays more."
+y = y + 22 + 4
+
+-- Farming help in material tooltips (Farm.lua): how to get it, where, and what else to farm on the same trip
+S.mattips = T.Check(S, SW - 28, "Farming help in material tooltips", function(v)
+  LS.DB().matTips = v and true or false
+end)
+S.mattips:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
+S.mattips.tipTitle = "Farming help"
+S.mattips.tipText = "Hover any material your professions use (in your bags, the auction house or a link) to see how many you still need, how to get it, the best place, and what else you can farm on the same trip. Hold Shift for every spot."
 y = y + 22 + 12
 
 local NAVS = { "auto", "tomtom", "blizzard", "arrow" }
@@ -123,7 +132,7 @@ y = y + 14 + 12
 S:SetHeight(y)
 
 T.OnAccent(function()
-  S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle(); S.overtime:Restyle(); S.detips:Restyle(); S.plan:Restyle()
+  S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle(); S.overtime:Restyle(); S.detips:Restyle(); S.mattips:Restyle(); S.plan:Restyle()
 end)
 
 local function Pct(v) return floor(v * 100 + 0.5) .. "%" end
@@ -134,6 +143,7 @@ function LS.RefreshSettings()
   S.lock:SetChecked(db.locked and true or false)
   S.overtime:SetChecked(db.overtime and true or false)
   S.detips:SetChecked(db.deTips ~= false)
+  S.mattips:SetChecked(db.matTips ~= false)
   local nav = db.nav or "auto"
   local idx = 1
   for i, n in ipairs(NAVS) do if n == nav then idx = i end end

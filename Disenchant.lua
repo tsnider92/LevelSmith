@@ -231,7 +231,7 @@ local function HasLines(tt)
   for i = 1, (tt.NumLines and tt:NumLines()) or 0 do
     local fs = _G[nm .. "TextLeft" .. i]
     local t = fs and fs.GetText and fs:GetText()
-    if t and t:sub(1, #HEADER) == HEADER then return true end
+    if t and t:sub(1, #"LevelSmith · ") == "LevelSmith · " then return true end   -- disenchant or material lines
   end
   return false
 end
@@ -247,6 +247,10 @@ local function OnItem(tt, data)
   local before = (tt.NumLines and tt:NumLines()) or 0
   local ok, err = pcall(LS.AddDisenchantLines, tt, link)
   if not ok then LS.lastError = err end
+  if LS.AddMaterialLines then                                       -- materials: how to get them and the same trip
+    ok, err = pcall(LS.AddMaterialLines, tt, link)
+    if not ok then LS.lastError = err end
+  end
   if ((tt.NumLines and tt:NumLines()) or 0) > before and tt.IsShown and tt:IsShown() then tt:Show() end   -- resize to the new lines
 end
 LS.DisenchantTooltipHook = OnItem

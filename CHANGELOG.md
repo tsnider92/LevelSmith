@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.17.0
+
+- Material tooltips anywhere: hover a material your professions use (in your bags, the auction house, a chat link or loot) and LevelSmith adds how many you still need across all your professions, how to get it, your best spot or the usual spots, and what else you can farm on the same trip. No profession window needed. Hold Shift for what each profession needs and every spot. Settings has a switch, and `/ls mat on|off`.
+- Farm together: materials you can farm in the same zone are grouped into one trip. Light and Medium Leather, cloth and herbs that share a zone, or mobs of overlapping levels, become one row in More › Next and one Farm tip on the craft card ("Farm 26 Silverleaf and 26 Peacebloom together in Elwynn Forest").
+- What's new card for this version.
+
 ## 1.16.0
 
 - Net cost: the Shopping tab and the profession planner show what selling the route's crafts brings back (a vendor's price, up to the auction price after its 5% cut) and the net cost after that. The planner ranks professions by it. Parts a later step uses and tools you keep aren't counted.

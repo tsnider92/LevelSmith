@@ -37,14 +37,14 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.16.0",
+  version = "1.17.0",
   title = "What's new in LevelSmith",
-  sub = "More gold in your pocket:",
+  sub = "Farm smarter:",
   lines = {
-    { "Net cost", "Shopping and the planner now show what selling your crafts brings back, and what leveling really costs after that." },
-    { "Cheaper", "when the route's alternative recipe is clearly cheaper at your prices, the craft card says so and by how much." },
-    { "Your bags", "at a vendor, one line says which gear to sell at auction, disenchant or vendor. /ls bags lists them." },
-    { "Any language", "recipes now match by their game ID, so the route works on non-English clients too." },
+    { "Tooltips", "hover any material your professions use, in your bags, the auction house or a link: how many you need, how to get it and where. No profession window needed." },
+    { "Together", "materials you can farm in the same zone are grouped into one trip, in tooltips, on the craft card and in More › Next." },
+    { "Shift", "hold Shift on a material for what each profession needs and every spot." },
+    { "Setting", "turn it off in Settings or with /ls mat off." },
   },
 }
 LS.NEWS = NEWS

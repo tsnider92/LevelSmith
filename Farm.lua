@@ -454,3 +454,246 @@ function LS.FarmPlan(max, list)
   if max then for i = #out, max + 1, -1 do out[i] = nil end end
   return out
 end
+
+-- Farming trips: materials you can get in the same zone, grouped into one trip ----------------------------------------
+-- Classic-era level ranges of the zones the usual spots name, so mob drops (cloth, leather) that overlap a zone's levels are
+-- grouped there too: beasts around level 20 give both Light and Medium Leather.
+local ZONE_LV = {
+  ["Elwynn Forest"] = { 1, 10 }, ["Dun Morogh"] = { 1, 10 }, ["Teldrassil"] = { 1, 10 }, ["Durotar"] = { 1, 10 },
+  ["Mulgore"] = { 1, 10 }, ["Tirisfal Glades"] = { 1, 10 }, ["Westfall"] = { 10, 20 }, ["Loch Modan"] = { 10, 20 },
+  ["Darkshore"] = { 10, 20 }, ["Silverpine Forest"] = { 10, 20 }, ["The Barrens"] = { 10, 25 }, ["Redridge Mountains"] = { 15, 25 },
+  ["Stonetalon Mountains"] = { 15, 27 }, ["Ashenvale"] = { 18, 30 }, ["Wetlands"] = { 20, 30 }, ["Hillsbrad Foothills"] = { 20, 30 },
+  ["Thousand Needles"] = { 25, 35 }, ["Alterac Mountains"] = { 30, 40 }, ["Arathi Highlands"] = { 30, 40 }, ["Desolace"] = { 30, 40 },
+  ["Stranglethorn Vale"] = { 30, 45 }, ["Dustwallow Marsh"] = { 35, 45 }, ["Badlands"] = { 35, 45 }, ["Swamp of Sorrows"] = { 35, 45 },
+  ["Tanaris"] = { 40, 50 }, ["Feralas"] = { 40, 50 }, ["The Hinterlands"] = { 40, 50 }, ["Searing Gorge"] = { 43, 50 },
+  ["Azshara"] = { 45, 55 }, ["Blasted Lands"] = { 45, 55 }, ["Felwood"] = { 48, 55 }, ["Un'Goro Crater"] = { 48, 55 },
+  ["Burning Steppes"] = { 50, 58 }, ["Western Plaguelands"] = { 51, 58 }, ["Eastern Plaguelands"] = { 53, 60 },
+  ["Winterspring"] = { 55, 60 }, ["Silithus"] = { 55, 60 },
+}
+local ZONE_ALIAS = { ["Elwynn"] = "Elwynn Forest", ["Redridge"] = "Redridge Mountains", ["Silverpine"] = "Silverpine Forest",
+  ["Tirisfal"] = "Tirisfal Glades" }
+local function ZoneName(z)
+  z = z:gsub(" coast and lakes$", ""):gsub(" coast$", ""):gsub(" %(.-%)$", "")
+  return ZONE_ALIAS[z] or z
+end
+LS.ZoneName = ZoneName
+local MOBKIND = { cloth = true, skin = true }
+
+-- The zones a material can be farmed in, for your faction: your proven spots, the usual spots, and (cloth, leather) zones of
+-- the right levels that have those mobs. { [zone] = "learned" | "usual" | "levels" }
+local kindZonesBySide = {}
+local function KindZones(kind)
+  local side = Side()
+  local kindZones = kindZonesBySide[side or "any"]
+  if not kindZones then
+    kindZones = {}
+    kindZonesBySide[side or "any"] = kindZones
+    for _, f in pairs(LS.FARM) do
+      if f.kind then
+        kindZones[f.kind] = kindZones[f.kind] or {}
+        for _, s in ipairs(f) do
+          if not s.side or not side or s.side == side then
+            for part in s.z:gmatch("[^/]+") do kindZones[f.kind][ZoneName(part:match("^%s*(.-)%s*$"))] = true end
+          end
+        end
+      end
+    end
+  end
+  return kindZones[kind] or {}
+end
+function LS.FarmZones(id)
+  local f = LS.FARM[id]
+  local out = {}
+  for _, s in ipairs(LS.LearnedSpots(id)) do if s.zone then out[s.zone] = "learned" end end
+  if not f then return out end
+  local side = Side()
+  for _, s in ipairs(f) do
+    if not s.side or not side or s.side == side then
+      for part in s.z:gmatch("[^/]+") do
+        local z = ZoneName(part:match("^%s*(.-)%s*$"))
+        out[z] = out[z] or "usual"
+      end
+    end
+  end
+  if MOBKIND[f.kind or ""] and f.lo and f.hi then
+    for z in pairs(KindZones(f.kind)) do
+      local lv = ZONE_LV[z]
+      if lv and not out[z] and math.min(lv[2], f.hi) - math.max(lv[1], f.lo) >= 3 then out[z] = "levels" end
+    end
+  end
+  return out
+end
+
+-- Group farmable materials into trips: the zone that covers the most of them (by what they'd cost to buy) first, and so on.
+-- items: { id, name, missing, value }. Returns { { zone, items = {...}, value, learned = true if one is your proven spot } }.
+function LS.FarmTrips(items)
+  local left, zonesOf = {}, {}
+  for _, e in ipairs(items or {}) do
+    local f = LS.FARM[e.id]
+    if f and FARMABLE[f.kind or ""] and not e.vendor and (e.missing or 0) > 0 and CanFarm(f) then
+      left[#left + 1] = e; zonesOf[e.id] = LS.FarmZones(e.id)
+    end
+  end
+  local trips = {}
+  while #left > 0 do
+    local best, bestScore
+    local seen = {}
+    for _, e in ipairs(left) do
+      for z in pairs(zonesOf[e.id]) do
+        if not seen[z] then
+          seen[z] = true
+          local n, v, learned, usual = 0, 0, 0, 0
+          for _, o in ipairs(left) do
+            local how = zonesOf[o.id][z]
+            if how then
+              n = n + 1; v = v + (o.value or 1)
+              if how == "learned" then learned = learned + 1 elseif how == "usual" then usual = usual + 1 end
+            end
+          end
+          local score = n * 1e12 + learned * 1e11 + usual * 1e10 + v
+          if not bestScore or score > bestScore or (score == bestScore and z < best) then best, bestScore = z, score end
+        end
+      end
+    end
+    if not best then break end
+    local trip = { zone = best, items = {}, value = 0 }
+    local rest = {}
+    for _, o in ipairs(left) do
+      local how = zonesOf[o.id][best]
+      if how then
+        trip.items[#trip.items + 1] = o; trip.value = trip.value + (o.value or 0)
+        if how == "learned" then trip.learned = true end
+      else rest[#rest + 1] = o end
+    end
+    trips[#trips + 1] = trip
+    left = rest
+  end
+  return trips
+end
+
+-- How a trip's materials are gotten, in one phrase: "Herbalism 85" for two herbs (the higher skill), "skin beasts (levels
+-- 5-30)" for two leathers (the levels together).
+function LS.TripLabel(items)
+  local byKind, order = {}, {}
+  for _, o in ipairs(items) do
+    local f = LS.FARM[o.id]
+    if f and f.kind then
+      local k = byKind[f.kind]
+      if not k then k = { lo = f.lo, hi = f.hi, skill = f.skill or 1, f = f }; byKind[f.kind] = k; order[#order + 1] = f.kind
+      else
+        if f.lo then k.lo = math.min(k.lo or f.lo, f.lo) end
+        if f.hi then k.hi = math.max(k.hi or f.hi, f.hi) end
+        k.skill = math.max(k.skill, f.skill or 1)
+      end
+    end
+  end
+  local out = {}
+  for _, kind in ipairs(order) do
+    local k = byKind[kind]
+    local lv = k.lo and (" (levels " .. k.lo .. "-" .. k.hi .. ")") or ""
+    if kind == "cloth" then out[#out + 1] = "humanoids" .. lv
+    elseif kind == "skin" then out[#out + 1] = "skin beasts" .. lv
+    elseif kind == "herb" then out[#out + 1] = "Herbalism " .. k.skill
+    elseif kind == "stone" then out[#out + 1] = "Mining " .. k.skill
+    elseif kind == "bar" then out[#out + 1] = "mine and smelt, Mining " .. k.skill
+    else out[#out + 1] = (Label(k.f):gsub(", levels (%d+%-%d+)", " (levels %1)")) end
+  end
+  return table.concat(out, ", ")
+end
+
+-- What every profession you have still needs to buy or farm (to your next training, or to 300 with the To 300 switch),
+-- minus what you own: { [itemID] = { total = n, by = { { name, n, to } } } }. Cached for half a minute.
+local needCache, needAt = nil, -100
+function LS.MaterialNeeds(fresh)
+  local now = (GetTime and GetTime()) or 0
+  if needCache and not fresh and now - needAt < 30 then return needCache end
+  local keep, out = LS.prof, {}
+  for k in pairs(LS.PROFS or {}) do
+    LS.SetProfession(k)
+    local skill = LS.ReadSkill()
+    if skill and skill < LS.TOTAL then
+      local up = (LS.ShopScope and LS.ShopScope() == "rank" and LS.NextBracket) and LS.NextBracket(skill) or nil
+      local list = LS.ShopList(k, skill, up)
+      for _, e in ipairs(list) do
+        if (e.missing or 0) > 0 then
+          local t = out[e.id] or { total = 0, by = {}, name = e.name, value = 0 }
+          t.total = t.total + e.missing
+          t.value = t.value + (e.cost or 0)
+          t.vendor = t.vendor or e.vendor
+          t.by[#t.by + 1] = { name = LS.PROFNAME, n = e.missing, to = up or LS.TOTAL }
+          out[e.id] = t
+        end
+      end
+    end
+  end
+  LS.SetProfession(keep)
+  needCache, needAt = out, now
+  return out
+end
+function LS.MaterialNeedsReset() needCache = nil end
+
+-- Item tooltips anywhere (bags, auction house, links, loot): for a material your professions use, how to get it, the best
+-- place, and what else you can farm on the same trip. Hold Shift for every spot. Off with /ls mat off.
+local MHEAD = "LevelSmith · material"
+LS.MATERIAL_HEADER = MHEAD
+function LS.AddMaterialLines(tt, link)
+  if not (tt and link) or LS.DB().matTips == false or LS.suppressMatTip then return end
+  local id = tonumber(tostring(link):match("item:(%d+)"))
+  if not id then return end
+  local f = LS.FARM[id]
+  local vendor = LS.VENDOR_ITEMS and LS.VENDOR_ITEMS[id]
+  local ok, needs = pcall(LS.MaterialNeeds)
+  needs = ok and needs or {}
+  local need = needs[id]
+  if not (f or vendor or need or (Wanted()[id])) then return end
+  local shift = IsShiftKeyDown and IsShiftKeyDown()
+  local right = need and ("you need " .. LS.T.Commas(need.total)) or ""
+  if tt.AddDoubleLine then tt:AddDoubleLine(MHEAD, right, 1, 0.82, 0, 0.92, 0.94, 0.96) else tt:AddLine(MHEAD, 1, 0.82, 0) end
+  if need and (#need.by > 1 or shift) then
+    local parts = {}
+    for _, b in ipairs(need.by) do parts[#parts + 1] = b.name .. " " .. LS.T.Commas(b.n) .. " (to " .. b.to .. ")" end
+    tt:AddLine(table.concat(parts, ", "), 0.8, 0.82, 0.9, true)
+  end
+  if vendor and not f then
+    tt:AddLine("Sold by trade supply vendors, usually cheaper than the auction house.", 0.8, 0.82, 0.9, true)
+  end
+  if f then
+    local okf, why = CanFarm(f)
+    tt:AddLine(f.how .. ((not okf and why) and (" You can't farm it yet: " .. why .. ".") or ""), 0.92, 0.94, 0.96, true)
+    local spot = LS.LearnedSpots(id)[1]
+    if shift then
+      -- every spot comes below
+    elseif spot then
+      tt:AddLine("Your best spot: " .. Where(f, spot) .. " (" .. spot.n .. " looted)", 0.38, 0.84, 0.52, true)
+    else
+      local w = Where(f)
+      if w ~= "" then tt:AddLine("Usual spots: " .. w, 0.8, 0.82, 0.9, true) end
+    end
+    -- the same trip: other materials you need that you can farm in one of this one's zones
+    if FARMABLE[f.kind or ""] and okf then
+      local list = { { id = id, name = (need and need.name) or LS.ItemName(id), missing = math.max(1, need and need.total or 1), value = need and need.value or 0 } }
+      for oid, t in pairs(needs) do
+        if oid ~= id and not t.vendor then list[#list + 1] = { id = oid, name = t.name, missing = t.total, value = t.value } end
+      end
+      for _, trip in ipairs(LS.FarmTrips(list)) do
+        local mine
+        for _, o in ipairs(trip.items) do if o.id == id then mine = true end end
+        if mine and #trip.items > 1 then
+          local rest = {}
+          for _, o in ipairs(trip.items) do if o.id ~= id then rest[#rest + 1] = o end end
+          table.sort(rest, function(a, b) if (a.value or 0) ~= (b.value or 0) then return (a.value or 0) > (b.value or 0) end return a.missing > b.missing end)
+          local others = {}
+          for i = 1, math.min(3, #rest) do others[#others + 1] = LS.T.Commas(rest[i].missing) .. " " .. rest[i].name end
+          tt:AddLine("Farm together in " .. trip.zone .. ": " .. table.concat(others, ", ") .. (#rest > 3 and (" and " .. (#rest - 3) .. " more") or "") .. ".",
+            0.38, 0.84, 0.52, true)
+          break
+        end
+      end
+    end
+    if shift then
+      for i, l in ipairs(LS.FarmLines(id, 4)) do if i > 1 then tt:AddLine(l[1], l[2], l[3], l[4], true) end end
+    else
+      tt:AddLine("Hold Shift for every spot and the fastest way.", 0.5, 0.52, 0.6)
+    end
+  end
+end

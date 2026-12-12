@@ -225,8 +225,41 @@ function LS.OptionsUpdate()
       y = y + 4
       heading("FARM INSTEAD OF BUYING  ·  TO SKILL " .. (LS.NextBracket and LS.NextBracket(st and st.skill or 1) or LS.TOTAL))
       local shown, cant, order = 0, {}, {}
+      -- materials you can farm in the same zone make one trip: one row for the trip
+      local byId, done = {}, {}
+      for _, m in ipairs(farm) do byId[m.id] = m end
+      for _, trip in ipairs(LS.FarmTrips and LS.FarmTrips(farm) or {}) do
+        if #trip.items > 1 and shown < 4 then
+          shown = shown + 1
+          local names, labels, seenLabel, lines, goId, goWhere = {}, {}, {}, {}, nil, nil
+          for _, o in ipairs(trip.items) do
+            local m = byId[o.id] or o
+            done[o.id] = true
+            names[#names + 1] = T.Commas(m.missing) .. " " .. m.name
+            if m.label and not seenLabel[m.label] then seenLabel[m.label] = true; labels[#labels + 1] = m.label end
+            lines[#lines + 1] = T.Commas(m.missing) .. " " .. m.name .. ": " .. (LS.FARM[o.id] and LS.FARM[o.id].how or "")
+            if not goId and m.learned and m.learned.zone == trip.zone then goId = o.id; goWhere = m.where end
+          end
+          local right = goId and T.Paint(C.info, "go there") or (trip.value > 0 and T.Paint(C.good, "saves " .. T.Money(trip.value))) or T.Paint(C.faint, "no price")
+          -- one line: the names that fit, then "+N" (the counts are in the tooltip)
+          local short, used = {}, 0
+          for k, o in ipairs(trip.items) do
+            local nm = (byId[o.id] or o).name or ""
+            if k == 1 or used + #nm <= 34 then short[#short + 1] = nm; used = used + #nm + 2 end
+          end
+          local more = #trip.items - #short
+          row(T.ItemIcon(trip.items[1].id), table.concat(short, ", ") .. (more > 0 and T.Paint(C.faint, "  +" .. more) or ""),
+            LS.TripLabel(trip.items) .. " · " .. (goId and ("your spot: " .. goWhere) or trip.zone), right, nil,
+            "Farm together in " .. trip.zone, "One trip for all of these:\n" .. table.concat(lines, "\n")
+              .. (trip.value > 0 and ("\nBuying them would cost about " .. T.Money(trip.value) .. ".") or "")
+              .. (goId and "\nClick to go to your best spot there." or ""))
+          local r = F.rows[ri]; if r and goId then r.farm = goId end
+        end
+      end
       for _, m in ipairs(farm) do
-        if m.ok and shown < 4 then
+        if m.ok and done[m.id] then
+          -- already in a trip row
+        elseif m.ok and shown < 4 then
           shown = shown + 1
           local right = m.learned and T.Paint(C.info, "go there") or (m.value and T.Paint(C.good, "saves " .. T.Money(m.value))) or T.Paint(C.faint, "no price")
           local lines = {}

@@ -248,6 +248,7 @@ local HELP_ALL = {
   "  /ls spec [name|auto] the spec gear is judged for (default: from your talents)",
   "  /ls de [on|off]      disenchant line in item tooltips, and the bag summary at vendors",
   "  /ls bags             the gear in your bags: sell, disenchant or vendor",
+  "  /ls mat [on|off]     farming help in material tooltips",
   "  /ls plan, /ls shop, /ls advice, /ls new, /ls welcome, /ls status",
   "  /ls prof <name>      switch profession: alchemy, blacksmithing, cooking, enchanting,",
   "                       engineering, first aid, leatherworking, tailoring",
@@ -330,6 +331,15 @@ function Cmd.de(arg)
   if LS.RefreshSettings then LS.RefreshSettings() end
   say(on and "item tooltips show what an item likely disenchants into, what that's worth, and whether to sell or disenchant it."
          or "disenchant advice in item tooltips is off.")
+end
+function Cmd.mat(arg)
+  local db = LS.DB()
+  local on
+  if arg == "on" then on = true elseif arg == "off" then on = false else on = db.matTips == false end
+  db.matTips = on
+  if LS.RefreshSettings then LS.RefreshSettings() end
+  say(on and "material tooltips show how many you need, how to get it, the best place and what else to farm on the same trip."
+         or "farming help in material tooltips is off.")
 end
 function Cmd.bags()
   local list, s = LS.BagAdvice()

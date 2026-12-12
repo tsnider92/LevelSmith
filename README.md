@@ -19,6 +19,8 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 - **Where to farm.** Hover a material on the card or in the shopping list to see where to get it: the places you've actually looted it first (click to walk there), then the usual spots for your faction, labeled as classic-era spots that may differ on WoW Forever.
 - **Profession planner.** What leveling each profession to 300 would cost you at today's prices, cheapest first (Settings, or `/ls plan`).
 - **Craft in one press.** With the materials in your bags, the first panel button becomes "Craft N" and crafts the step.
+- **Material tooltips anywhere.** Hover a material your professions use, in your bags, the auction house or a link, for how many you need, how to get it, the best place and what else to farm on the same trip. Hold Shift for every spot.
+- **Farm together.** Materials you can farm in the same zone are grouped into one trip on the craft card and in More › Next.
 - **Net cost.** The Shopping tab and the planner show what selling the route's crafts brings back (vendor price, up to the auction price) and the net cost; the planner ranks professions by it.
 - **Cheaper alternatives.** Where a route step has an alternative recipe, LevelSmith prices both at your prices and the craft card says when the alternative is clearly cheaper.
 - **Your bags.** At a vendor, one line says what to sell at auction, disenchant or vendor; `/ls bags` lists each item.
@@ -55,6 +57,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | `/ls plan [chat]` | Profession planner: each profession's cost to 300 at today's prices |
 | `/ls de [on\|off]` | Disenchant advice in item tooltips (and the bag summary at vendors) |
 | `/ls bags` | The gear in your bags: sell at auction, disenchant or vendor |
+| `/ls mat [on\|off]` | Farming help in material tooltips |
 | `/ls new` | What's new in this version |
 | `/ls check` | Check the open profession's route against your game's recipe list |
 | `/ls welcome` | The 30-second tour of the panel again |

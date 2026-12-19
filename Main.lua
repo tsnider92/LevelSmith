@@ -514,7 +514,7 @@ function Cmd.debug()
     .. " (window open " .. tostring(ls.open) .. ", hidden setting " .. tostring(ls.hidden) .. ", " .. tostring(ls.mode) .. ")") or "none",
     "| panel shown:", tostring(LS.frame:IsShown()), "alpha:", string.format("%.2f", LS.frame:GetAlpha() or -1))
   print("layout:", LS.Mode(), "hidden:", tostring(db.hidden), "scale:", tostring(db.scale), "alpha:", tostring(db.alpha),
-        "view:", tostring(LS.frame.layoutMode), "tracking:", tostring(LS.prof), "key from window:", tostring(LS.ProfKey(info)))
+        "view:", tostring(LS.frame.layoutMode), "tracking:", tostring(LS.prof), "key from window:", tostring((LS.ProfKey(info))))
   print("font:", tostring(LS.T and LS.T.FONT), "| nav options here:", LS.NavProviders and LS.NavProviders() or "?",
         "| GetPlayerFacing:", GetPlayerFacing and "yes" or "NO", "| GetMapWorldSize:", (C_Map and C_Map.GetMapWorldSize) and "yes" or "NO")
   print("TomTom:", TomTom and "yes" or "no", "Auctionator:", LS.PriceSource() or "no", "nav:", db.nav or "auto",

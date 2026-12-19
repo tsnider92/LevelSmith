@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.17.1
+
+- Fixed: an error when switching to Enchanting with "Let the craft card follow this advice" on and a bare gear slot. Reading the enchants you know lost each enchant's effect, so valuing them failed and the craft card couldn't update.
+- The craft card can no longer be stopped by the advice: if working out the advice ever fails, the card keeps the guide's recipe and the error goes to /ls debug.
+- Fixed: /ls debug itself could fail with "bad argument #1 to 'tostring'" when no profession window was open.
+
 ## 1.17.0
 
 - Material tooltips anywhere: hover a material your professions use (in your bags, the auction house, a chat link or loot) and LevelSmith adds how many you still need across all your professions, how to get it, your best spot or the usual spots, and what else you can farm on the same trip. No profession window needed. Hold Shift for what each profession needs and every spot. Settings has a switch, and `/ls mat on|off`.

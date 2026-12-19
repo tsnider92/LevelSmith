@@ -660,6 +660,7 @@ end
 -- much weapon damage your spec gets from it; Revelation about two percent spell crit; Insight a Spirit proc; Recovery a tank
 -- heal. ctx: { slot = 16 or 17, speed = weapon speed }. Returns value and the stat it's mostly about.
 local function EnchantValue(where, effect, ctx)
+  if type(where) ~= "string" or type(effect) ~= "string" then return nil end
   ctx = ctx or {}
   if SKIP[effect] or SKIP[where .. "|" .. effect] then return nil end
   local w = Weights()
@@ -757,7 +758,8 @@ function LS.EnchantUpgrades(max)
     for _, rid in ipairs(Safe(TS.GetAllRecipeIDs) or {}) do
       local ri = Safe(TS.GetRecipeInfo, rid)
       local nm = type(ri) == "table" and ri.learned ~= false and ri.name
-      local where, effect = nm and nm:match("^Enchant (.-) %- (.+)$")
+      local where, effect
+      if nm then where, effect = nm:match("^Enchant (.-) %- (.+)$") end     -- not "nm and nm:match()": that keeps only `where`
       if where and ENCHSLOT[where] then
         local can = Safe(TS.GetCraftableCount, rid) or ri.numAvailable or 0
         consider(where, effect, rid, can, ri.icon, false)

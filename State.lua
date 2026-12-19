@@ -436,7 +436,9 @@ function LS.GetState()
       pd.pick = nil
     end
   elseif LS.SmartOn() and LS.SmartPick then
-    local rid, why = LS.SmartPick(idx, sid, guideName, skill)
+    -- the advice must never stop the card: on a failure the card keeps the guide's recipe and the error is kept for /ls debug
+    local ok, rid, why = pcall(LS.SmartPick, idx, sid, guideName, skill)
+    if not ok then LS.lastError = rid; rid = nil end
     if rid and UseRecipe(rid, why) then st.step.smart = true end
   end
   st.step.mats = Mats(s, crafts)

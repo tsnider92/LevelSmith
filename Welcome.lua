@@ -43,7 +43,7 @@ local NEWS = {
   lines = {
     { "Tooltips", "hover any material your professions use, in your bags, the auction house or a link: how many you need, how to get it and where. No profession window needed." },
     { "Together", "materials you can farm in the same zone are grouped into one trip, in tooltips, on the craft card and in More › Next." },
-    { "Shift", "hold Shift on a material for what each profession needs and every spot." },
+    { "Shift", "hold Shift as you hover a material for what each profession needs and every spot." },
     { "Setting", "turn it off in Settings or with /ls mat off." },
   },
 }

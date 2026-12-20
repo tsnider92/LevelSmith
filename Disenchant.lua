@@ -212,19 +212,12 @@ function LS.AddDisenchantLines(tt, link)
   tt:AddLine(text, col[1], col[2], col[3], true)
 end
 
--- Shift pressed or released while an item tooltip is up: redraw it with or without the details.
-local mod = CreateFrame("Frame")
-pcall(mod.RegisterEvent, mod, "MODIFIER_STATE_CHANGED")
-mod:SetScript("OnEvent", function(_, _, key)
-  if key and not key:find("SHIFT") then return end
-  local tt = GameTooltip
-  if tt and tt.IsShown and tt:IsShown() and tt.GetItem and select(2, tt:GetItem()) and tt.RefreshData then pcall(tt.RefreshData, tt) end
-end)
-
--- Hook item tooltips every way a client may fill them: the newer tooltip system, the classic OnTooltipSetItem script, and right
--- after the usual ways an item gets into GameTooltip (bags, character, links, vendors, loot, auction house, mail, trade). Some
--- clients have the newer system's table without routing every tooltip through it, so all are hooked; the header line already
--- in the tooltip stops a second copy.
+-- Item tooltips, the way the WoW Forever client means add-ons to add lines (as Polestar does, checked against Forever's
+-- own UI source): the tooltip system's post-call, which runs after the item's lines and before the client shows and sizes
+-- the tooltip. Nothing here calls Show(), RefreshData() or hooks the tooltip's Set* methods: doing that from an add-on runs
+-- the client's own tooltip code tainted, and then clicking a bag item (drinking, eating, using) is blocked as "LevelSmith
+-- has been blocked from an action". Clients without the post-call get the classic OnTooltipSetItem script, which fires
+-- before the tooltip is sized, so Show() there only resizes it. Hold Shift as you hover for the details.
 local function HasLines(tt)
   local nm = tt.GetName and tt:GetName()
   if not nm then return false end
@@ -235,15 +228,16 @@ local function HasLines(tt)
   end
   return false
 end
-local function OnItem(tt, data)
-  if tt ~= GameTooltip and tt ~= ItemRefTooltip then return end
+local function Decorate(tt, data)
+  if tt ~= GameTooltip and tt ~= ItemRefTooltip then return 0 end
+  if tt.IsForbidden and tt:IsForbidden() then return 0 end
   local link
   if tt.GetItem then local _, l = tt:GetItem(); link = l end
   if not link and type(data) == "table" then
     link = data.hyperlink
     if not link and data.id then link = select(2, ItemInfo(data.id)) end
   end
-  if not link or HasLines(tt) then return end
+  if not link or HasLines(tt) then return 0 end
   local before = (tt.NumLines and tt:NumLines()) or 0
   local ok, err = pcall(LS.AddDisenchantLines, tt, link)
   if not ok then LS.lastError = err end
@@ -251,20 +245,18 @@ local function OnItem(tt, data)
     ok, err = pcall(LS.AddMaterialLines, tt, link)
     if not ok then LS.lastError = err end
   end
-  if ((tt.NumLines and tt:NumLines()) or 0) > before and tt.IsShown and tt:IsShown() then tt:Show() end   -- resize to the new lines
+  return ((tt.NumLines and tt:NumLines()) or 0) - before
 end
-LS.DisenchantTooltipHook = OnItem
-if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType and Enum.TooltipDataType.Item then
-  pcall(TooltipDataProcessor.AddTooltipPostCall, Enum.TooltipDataType.Item, OnItem)
-end
-for _, tt in ipairs({ GameTooltip, ItemRefTooltip }) do
-  if tt and tt.HookScript then pcall(tt.HookScript, tt, "OnTooltipSetItem", OnItem) end
-end
-if hooksecurefunc and GameTooltip then
-  for _, m in ipairs({ "SetBagItem", "SetInventoryItem", "SetHyperlink", "SetItemByID", "SetMerchantItem", "SetBuybackItem",
-      "SetLootItem", "SetLootRollItem", "SetAuctionItem", "SetAuctionSellItem", "SetInboxItem", "SetSendMailItem",
-      "SetTradePlayerItem", "SetTradeTargetItem", "SetQuestItem", "SetQuestLogItem", "SetGuildBankItem" }) do
-    if type(GameTooltip[m]) == "function" then pcall(hooksecurefunc, GameTooltip, m, function(self) OnItem(self) end) end
+LS.DisenchantTooltipHook = function(tt, data) return Decorate(tt, data) end
+local P = TooltipDataProcessor
+local Item = Enum and Enum.TooltipDataType and Enum.TooltipDataType.Item
+if P and P.AddTooltipPostCall and Item then
+  pcall(P.AddTooltipPostCall, Item, function(tt, data) Decorate(tt, data) end)
+else
+  for _, tt in ipairs({ GameTooltip, ItemRefTooltip }) do
+    if tt and tt.HookScript then
+      pcall(tt.HookScript, tt, "OnTooltipSetItem", function(t) if Decorate(t) > 0 and t.Show then t:Show() end end)
+    end
   end
 end
 

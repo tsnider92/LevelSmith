@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.17.2
+
+- Fixed: "LevelSmith has been blocked from an action" when using an item from your bags (drinking, eating). LevelSmith's tooltip lines now go in only the way the WoW Forever client means add-ons to add them: its tooltip post-call, without calling Show() or redrawing the tooltip and without hooking the tooltip's own functions. Those ran the game's tooltip code from an add-on, which tainted bag buttons.
+- The details now show when you hold Shift as you hover (the tooltip no longer redraws when you press Shift on one that's already up).
+
 ## 1.17.1
 
 - Fixed: an error when switching to Enchanting with "Let the craft card follow this advice" on and a bare gear slot. Reading the enchants you know lost each enchant's effect, so valuing them failed and the craft card couldn't update.

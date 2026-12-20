@@ -693,7 +693,7 @@ function LS.AddMaterialLines(tt, link)
     if shift then
       for i, l in ipairs(LS.FarmLines(id, 4)) do if i > 1 then tt:AddLine(l[1], l[2], l[3], l[4], true) end end
     else
-      tt:AddLine("Hold Shift for every spot and the fastest way.", 0.5, 0.52, 0.6)
+      tt:AddLine("Hold Shift as you hover for every spot and the fastest way.", 0.5, 0.52, 0.6)
     end
   end
 end

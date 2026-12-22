@@ -37,5 +37,21 @@ Check("mining status at the cap", out:find("Mining 75/300: train first, then gat
 s.At(186, 60, 75); out = s.Slash("status")
 Check("mining status below the cap", out:find("Mining 60/300: gather ", 1, true), out)
 
+-- "Next trainer": the choice survives refreshes and goes round the whole list
+s = Login({ side = "Horde", level = 10, live = { [171] = { 75, 75 } } }); s.Open(171)
+local function Trainer() return s.LS.state.training.trainer.name end
+local first, seen, kinds = Trainer(), {}, 0
+local n = s.LS.state.training.count
+Check("alchemy has trainers to choose from", n > 2, n)
+for _ = 1, n do
+  s.LS.NextTrainer("Journeyman"); s.Refresh()
+  local name = Trainer(); s.Refresh()
+  Check("trainer kept after a refresh", Trainer() == name, Trainer())
+  Check("Go there uses the chosen trainer", s.LS.PickTrainer("Journeyman").name == name, s.LS.PickTrainer("Journeyman").name)
+  if not seen[name] then seen[name] = true; kinds = kinds + 1 end
+end
+Check("every trainer can be reached", kinds == n, kinds)
+Check("back to the first after a full round", Trainer() == first, Trainer())
+
 print(("%d checks, %d failed"):format(count, failed))
 os.exit(failed == 0 and 0 or 1)

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: "Next trainer" (and `/ls next`) jumped back to the first trainer at the next refresh, so "Go there" led to the wrong one and a third trainer could never be reached. Your choice now stays.
+
 ## 1.18.0
 
 - New: Mining, Herbalism, Skinning and Fishing, each with a route from 1 to 300. The card shows what to gather at your skill (in the game's orange, yellow, green and grey), the zones to do it in for your faction, and when to train.

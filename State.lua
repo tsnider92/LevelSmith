@@ -360,9 +360,8 @@ end
 function LS.PickTrainer(rank)
   local list = LS.TrainersFor(rank)
   if #list == 0 then return nil, 0, 0 end
-  local db = LS.PDB()
-  db.pick = db.pick or {}
-  local i = db.pick[rank]
+  local chosen = LS.PDB().trainer                          -- { [rank] = the one picked with "Next trainer" }; PDB().pick is the recipe pick
+  local i = chosen and chosen[rank]
   if not i or i > #list then
     i = 1
     local map = C_Map and Safe(C_Map.GetBestMapForUnit, "player")
@@ -373,7 +372,10 @@ end
 
 function LS.NextTrainer(rank)
   local _, i, n = LS.PickTrainer(rank)
-  if n > 0 then LS.PDB().pick[rank] = (i % n) + 1 end
+  if n == 0 then return end
+  local db = LS.PDB()
+  db.trainer = db.trainer or {}
+  db.trainer[rank] = (i % n) + 1
 end
 
 -- First rank you have not trained yet and are eligible for, or about to be (within 15 skill points).

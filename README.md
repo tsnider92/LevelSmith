@@ -85,7 +85,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 
 WoW Forever has its own recipes and changes, so LevelSmith never takes the guide's word over your game's:
 
-- Every route is cross-checked against WoW Forever's own game data (client build 1.60.1): each recipe's skill colours, its exact materials, and vendor prices. Thanks to the [SkillUp Forever](https://github.com/cjber/skillup-forever) project, whose published extracts of that data made the check possible (nothing of it is bundled).
+- Every route is cross-checked against WoW Forever's own game data (client build 1.60.1, tables from [wago.tools](https://wago.tools)): each recipe's skill colours, its exact materials, and vendor prices. Thanks to the [SkillUp Forever](https://github.com/cjber/skillup-forever) project, whose published extracts of that data made the check possible (nothing of it is bundled).
 
 - Gathering routes follow the WoW Forever guides by [wow-professions.com](https://www.wow-professions.com/forever/mining-leveling-guide), [Icy Veins](https://www.icy-veins.com/wow-forever/herbalism-leveling-guide), [Method](https://www.method.gg/wow-forever/mining-in-wow-forever-leveling-guide-mining-items-enchants-trainers) and [Warcraft Tavern](https://www.warcrafttavern.com/forever/guides/profession-trainers/), with node, herb and smelting skill levels from [Warcraft Wiki](https://warcraft.wiki.gg/wiki/Forever_mining_techniques). A zone is listed when at least two of them name it for that skill; one that only a single guide names is marked "one guide only". The guides disagree on the character level the Journeyman and Expert Fishing ranks need, and the training card says so.
 
@@ -98,6 +98,19 @@ WoW Forever has its own recipes and changes, so LevelSmith never takes the guide
 - Prices are only ever real ones: Auctionator, or what a vendor asked you.
 
 If a step looks wrong, type `/ls check` (and `/ls debug` if a recipe click doesn't work) and send the lines on the project page. Routes are fixed from those reports.
+
+## Checking the recipe data
+
+For development, with Python 3.10 or newer:
+
+```
+pip install -r tools/requirements.txt
+python tools/refresh_data.py              # pull the latest live build's recipes from wago.tools, rewrite Data.lua, then check
+python tools/check_data.py                # check the routes against the saved game data, offline
+python -m unittest discover -s tests      # test the route, training and shopping logic
+```
+
+`tools/gamedata.json` is the saved copy of the game's recipes, one per line, so a refresh shows exactly what a new build changed. The offline check and the tests run on every pull request. The routes themselves are written by hand: when the check prints `OUTDATED`, correct that line in the profession's file.
 
 ## License
 

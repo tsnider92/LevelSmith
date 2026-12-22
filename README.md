@@ -1,14 +1,15 @@
 # LevelSmith
 
-A step-by-step leveling guide for eight crafting professions, 1 to 300, for the WoW Forever client.
+A step-by-step leveling guide for eight crafting and four gathering professions, 1 to 300, for the WoW Forever client.
 
 LevelSmith shows what to craft next, how many to make, what you still have to buy, and where to train. It sits beside your profession window and follows the profession you open.
 
-**Professions:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking and Tailoring.
+**Professions:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking and Tailoring, plus Mining, Herbalism, Skinning and Fishing.
 
 ## What it does
 
 - **CRAFT NOW card.** The recipe to make at your current skill (when you finish a step, the card says STEP DONE for a moment and moves on), how many to make, and its materials. The material counts already subtract what is in your bags and bank. Under them, OTHER OPTIONS lists other recipes that give you points right now, with whether you can make them from your bags or what they cost (a green + marks gear that's an upgrade for you); click one to craft it instead. The Upgrade line names the best gear you can make.
+- **Gathering routes.** For Mining, Herbalism, Skinning and Fishing the card shows what to gather at your skill, in the game's difficulty colors, and the zones for your faction. Mining names the smelting that still gives points, Skinning the highest beast level you can skin, and Fishing the lure that stops fish getting away. `/ls prof mining` or "Keep on screen" keeps the panel up while you gather. Click a zone you've gathered in before to go back to your best spot.
 - **Real prices only.** Costs come from Auctionator's auction data and from what vendors you visit actually ask, whichever is cheaper. Materials vendors usually sell (thread, dye, vials, flux) are marked "vendor". An item with no price shows "no price" and is left out of the total. LevelSmith never guesses a price.
 - **Route check.** When you open a profession, LevelSmith checks every step of its route against your game's own recipe list. The ROUTE line says "matches your game", or how many steps differ (click it for the list, or type `/ls check`). Where they differ, the craft card follows your game.
 - **More.** One window, three tabs: Next, Shopping and Gear. **Next** gives plain answers, from your recipes, bags, gear and prices: the recipe for your next guaranteed point (your own materials first; never green, and yellow only when your materials cover it), every other recipe that still gives points with what it earns or costs per craft (Show all lists them all), materials worth selling because only green and grey recipes still use them, gear, weapons and class items you can craft that beat what you wear, armor included (GEAR YOU CAN MAKE, while your profession window is open; for every class and spec: weapon types you can use, librams, totems and idols, wands, scopes and the Heart of the Mountain trinkets), enchants for bare slots (WoW Forever's own enchants, chosen for your spec; non-enchanters get ones to ask for), Craftsman's Writs you can fill, and your Merchant's Favor with where to spend it. Let the craft card follow it with one switch.
@@ -64,7 +65,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | `/ls craft [n\|all]` | Craft the craft-now recipe without clicking (good for a macro or a controller) |
 | `/ls go [rank]` | Walk to a trainer: journeyman, expert or artisan |
 | `/ls next`, `/ls stop` | Other trainer, cancel navigation |
-| `/ls prof <name>` | Switch the guide to another profession |
+| `/ls prof <name>` | Switch the guide to another profession (mining, herbalism, skinning and fishing stay on screen while you gather) |
 | `/ls status` | Every profession at a glance |
 | `/ls dock`, `/ls float` | Choose the layout |
 | `/ls scale <70-150>`, `/ls alpha <40-100>` | Panel size and background opacity, in percent |
@@ -85,6 +86,8 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 WoW Forever has its own recipes and changes, so LevelSmith never takes the guide's word over your game's:
 
 - Every route is cross-checked against WoW Forever's own game data (client build 1.60.1): each recipe's skill colours, its exact materials, and vendor prices. Thanks to the [SkillUp Forever](https://github.com/cjber/skillup-forever) project, whose published extracts of that data made the check possible (nothing of it is bundled).
+
+- Gathering routes follow the WoW Forever guides by [wow-professions.com](https://www.wow-professions.com/forever/mining-leveling-guide), [Icy Veins](https://www.icy-veins.com/wow-forever/herbalism-leveling-guide), [Method](https://www.method.gg/wow-forever/mining-in-wow-forever-leveling-guide-mining-items-enchants-trainers) and [Warcraft Tavern](https://www.warcrafttavern.com/forever/guides/profession-trainers/), with node, herb and smelting skill levels from [Warcraft Wiki](https://warcraft.wiki.gg/wiki/Forever_mining_techniques). A zone is listed when at least two of them name it for that skill; one that only a single guide names is marked "one guide only". The guides disagree on the character level the Journeyman and Expert Fishing ranks need, and the training card says so.
 
 - Upgrade and enchant advice follows the WoW Forever class guides by [Method](https://www.method.gg/wow-forever), [Icy Veins](https://www.icy-veins.com/wow-forever/), [Timesaver](https://timesaver.gg/tools/wow-forever/bis/enchants), [Rankedboost](https://rankedboost.com/world-of-warcraft/forever/enchants/) and [Skycoach](https://skycoach.gg/blog/wow-forever/articles/best-enchants-in-forever), with enchant amounts from Rankedboost and [Blizzard Watch](https://blizzardwatch.com/2026/09/21/every-new-enchant-world-warcraft-forever/). At level 60, every slot pick for all 27 specs matches at least one guide's recommendation.
 

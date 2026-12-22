@@ -9,7 +9,7 @@ local W, PAD = 304, 10
 local CW = W - PAD * 2            -- card width
 local TX = 15                     -- text inset inside a card (after the accent bar)
 local TW = CW - TX - 10           -- text width inside a card
-local MAXMATS, MAXNOTES, ROUTEROWS, MAXOPTS = 5, 7, 3, 3
+local MAXMATS, MAXNOTES, ROUTEROWS, MAXOPTS = 5, 7, 3, 4
 local BODY_Y = 66
 
 -- Main frame --------------------------------------------------------------------------------------------------
@@ -24,7 +24,7 @@ f:Hide()
 
 local function StartDrag()
   local db = LS.DB()
-  if LS.Mode() == "float" and not db.locked then f.isMoving = true; f:StartMoving() end
+  if (LS.Mode() == "float" or LS.Tracking()) and not db.locked then f.isMoving = true; f:StartMoving() end
 end
 local function StopDrag()
   if not f.isMoving then return end
@@ -181,7 +181,7 @@ local function ShowMatTip(row)
   if not ok then pcall(GameTooltip.SetHyperlink, GameTooltip, "item:" .. row.itemID) end
   LS.suppressMatTip = nil
   GameTooltip:AddLine(" ")
-  GameTooltip:AddLine("This step needs " .. T.Commas(row.need) .. " and you have " .. T.Commas(row.have) .. " (bags and bank).", 0.8, 0.82, 0.9, true)
+  if row.need then GameTooltip:AddLine("This step needs " .. T.Commas(row.need) .. " and you have " .. T.Commas(row.have) .. " (bags and bank).", 0.8, 0.82, 0.9, true) end
   if LS.AddFarmTip then LS.AddFarmTip(GameTooltip, row.itemID) end
   GameTooltip:Show()
 end
@@ -218,7 +218,7 @@ local function NewOptRow(card)
   r:SetScript("OnLeave", function(self) self.hl:Hide(); T.HideTip() end)
   r:SetScript("OnClick", function(self)
     if T.Click then T.Click() end
-    if self.guide then LS.PickOption(nil) elseif self.rid then LS.PickOption(self.rid) end
+    if self.zone then LS.GoZone(self.zone) elseif self.guide then LS.PickOption(nil) elseif self.rid then LS.PickOption(self.rid) end
   end)
   r:Hide()
   return r
@@ -255,7 +255,7 @@ local optRows = MAXOPTS
 
 card.chip:SetScript("OnEnter", function(self)
   local d = self.diff
-  if d then T.ShowTip(self, "ANCHOR_TOP", d.name .. " recipe", d.hint) end
+  if d then T.ShowTip(self, "ANCHOR_TOP", d.title or (d.name .. " recipe"), d.hint) end
 end)
 card.chip:SetScript("OnLeave", T.HideTip)
 card.chip:EnableMouse(true)
@@ -376,6 +376,7 @@ for i = 1, ROUTEROWS do
   end)
   r:SetScript("OnLeave", function(self) self.over:SetColorTexture(1, 1, 1, 0); T.HideTip() end)
   r:SetScript("OnClick", function(self)
+    if LS.IsGather() then return end
     T.Click()
     OpenFrom(self, self.spell, self.recipeName)
   end)
@@ -401,6 +402,13 @@ f.btnOpen:SetScript("OnClick", function(self)
   if st and st.step and not st.complete then OpenFrom(self, st.step.spell, st.step.name) else LS.OpenCurrent() end
 end)
 T.OnClick(f.btnShop, function() if LS.ToggleShop then LS.ToggleShop() end end)
+
+-- Gathering professions: one button that keeps the panel up (or stops) in place of Open recipe and More
+f.btnTrack = T.Button(f, CW, 26, "Keep on screen", "primary")
+T.OnClick(f.btnTrack, function()
+  if LS.TrackKey() == LS.prof then LS.Track(nil) else LS.Track(LS.prof) end
+end)
+T.OnAccent(function() f.btnTrack:Restyle() end)
 
 -- Compact view
 local cp = CreateFrame("Frame", nil, f)
@@ -550,7 +558,7 @@ local function LayoutCraft(st, y)
   PlaceRule(card.rule1, card, cy); cy = cy + 9
 
   -- materials
-  card.mlabel:Show(); T.Place(card.mlabel, card, TX, cy, 100)
+  card.mlabel:SetText("MATERIALS"); card.mlabel:Show(); T.Place(card.mlabel, card, TX, cy, 100)
   local missingCount = 0
   for _, m in ipairs(s.mats) do if m.missing > 0 then missingCount = missingCount + 1 end end
   card.price:SetWidth(TW - 90)
@@ -592,7 +600,7 @@ local function LayoutCraft(st, y)
   local opts = s.options
   if opts and #opts > 0 and optRows >= 0 then
     PlaceRule(card.rule3, card, cy); cy = cy + 9
-    card.olabel:Show(); T.Place(card.olabel, card, TX, cy, 140)
+    card.olabel:SetText("OTHER OPTIONS"); card.olabel:Show(); T.Place(card.olabel, card, TX, cy, 140)
     card.oall.text:SetText(#opts .. (#opts == 1 and " more recipe" or " more recipes") .. "  ›")
     card.oall:ClearAllPoints(); card.oall:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -(cy - 2)); card.oall:Show()
     cy = cy + 15
@@ -606,7 +614,8 @@ local function LayoutCraft(st, y)
         r.name:SetText((c.upgrade and Paint(C.good, "+ ") or "") .. (best and Paint(T.accent, o.name) or o.name))
         local tail = c.free and ("make " .. o.can) or (c.buy and T.Money(c.buy)) or "no price yet"
         r.info:SetText(Paint(DC, OPTWORD[c.kind] or "") .. Paint(C.dim, " · " .. tail))
-        r.rid, r.guide = o.id, (o.id == s.guideSpell) or nil
+        r.name:SetWidth(TW - 16 - 112); r.info:SetWidth(110)
+        r.zone, r.rid, r.guide = nil, o.id, (o.id == s.guideSpell) or nil
         r.tipTitle = o.name
         local money = ""
         if o.net then
@@ -662,13 +671,15 @@ end
 
 -- t.how: what to do when it is not a plain trainer visit ("Buy and read the Expert Cookbook", "Do the Triage quest").
 local function TrainingDesc(t)
+  if t.desc then return t.desc end
+  local past = " before you " .. (t.verb or "craft") .. " past skill "
   local lead = t.how or "Learn it"
   if t.status == "ready" then
-    return lead .. " before you craft past skill " .. t.capSkill .. "."
+    return lead .. past .. t.capSkill .. "."
   elseif t.status == "level" then
-    return "You are level " .. t.level .. "; this rank needs level " .. t.minLevel .. ". " .. lead .. " before you craft past skill " .. t.capSkill .. "."
+    return "You are level " .. t.level .. "; this rank needs level " .. t.minLevel .. ". " .. lead .. past .. t.capSkill .. "."
   end
-  local d = (t.how and "Available" or "Train") .. " at skill " .. t.minSkill .. " (" .. t.away .. " away) and level " .. t.minLevel .. ". " .. lead .. " before you craft past skill " .. t.capSkill .. "."
+  local d = (t.how and "Available" or "Train") .. " at skill " .. t.minSkill .. " (" .. t.away .. " away)" .. (t.minLevel > 1 and (" and level " .. t.minLevel) or "") .. ". " .. lead .. past .. t.capSkill .. "."
   if t.level < t.minLevel then d = d .. " " .. Paint(C.bad, "You are level " .. t.level .. ".") end
   return d
 end
@@ -779,7 +790,7 @@ local function LayoutRoute(st, y)
     if e then
       r:ClearAllPoints(); r:SetPoint("TOPLEFT", rt, "TOPLEFT", 0, -ry)
       r.spell, r.recipeName = e.spell, e.name
-      r.tip = "Skill " .. e.from .. " to " .. e.to .. ". "
+      r.tip = e.tip or "Skill " .. e.from .. " to " .. e.to .. ". "
         .. (e.spell and "Click to show this recipe in your profession window." or "Open your profession window so I can match this recipe by name.")
       r.range:SetText(e.range)
       r.name:SetText(e.name)
@@ -822,6 +833,26 @@ local function LayoutRoute(st, y)
   return ry
 end
 
+-- the compact view's training line; returns the height after it
+local function CompactTraining(st, cy)
+  local t = st.training
+  if t then
+    local col = TrainingColor(t)
+    local word = t.status == "ready" and "ready" or (t.status == "level" and ("level " .. t.minLevel) or ("skill " .. t.minSkill))
+    cp.train:SetText(Paint(col, "Train ") .. t.rank .. Paint(C.dim, "  ·  " .. word))
+    cp.train:ClearAllPoints(); cp.train:SetPoint("TOPLEFT", cp, "TOPLEFT", 0, -(cy + 3)); cp.train:SetWidth(CW - 70)
+    cp.train:Show()
+    cp.go:ClearAllPoints(); cp.go:SetPoint("TOPRIGHT", cp, "TOPRIGHT", 0, -cy)
+    cp.go:SetLabel(LS.navTarget and "Stop" or "Go there")
+    cp.go:SetStyle(LS.navTarget and "danger" or "primary")
+    cp.go:SetShown(t.trainer ~= nil)
+    cy = cy + 24
+  else
+    cp.train:Hide(); cp.go:Hide()
+  end
+  return cy
+end
+
 local function LayoutCompact(st, y)
   local cy = y
   cp:ClearAllPoints(); cp:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
@@ -859,27 +890,163 @@ local function LayoutCompact(st, y)
   end
   cy = 26
   cy = cy + T.Place(cp.mats, cp, 0, cy, CW) + 8
-  local t = st.training
-  if t then
-    local col = TrainingColor(t)
-    local word = t.status == "ready" and "ready" or (t.status == "level" and ("level " .. t.minLevel) or ("skill " .. t.minSkill))
-    cp.train:SetText(Paint(col, "Train ") .. t.rank .. Paint(C.dim, "  ·  " .. word))
-    cp.train:ClearAllPoints(); cp.train:SetPoint("TOPLEFT", cp, "TOPLEFT", 0, -(cy + 3)); cp.train:SetWidth(CW - 70)
-    cp.train:Show()
-    cp.go:ClearAllPoints(); cp.go:SetPoint("TOPRIGHT", cp, "TOPRIGHT", 0, -cy)
-    cp.go:SetLabel(LS.navTarget and "Stop" or "Go there")
-    cp.go:SetStyle(LS.navTarget and "danger" or "primary")
-    cp.go:SetShown(t.trainer ~= nil)
-    cy = cy + 24
-  else
-    cp.train:Hide(); cp.go:Hide()
-  end
+  cy = CompactTraining(st, cy)
   cp:SetHeight(cy)
   return cy
 end
 
+-- Gathering card: what to gather now (in the game's own difficulty colours), where, and what helps. Same card, other rows.
+local GATHER_NOW = { mine = "MINE NOW", pick = "PICK NOW", skin = "SKIN NOW", fish = "FISH NOW" }
+local GATHER_HINT = { optimal = "Every one should give you a point.", medium = "Most give you a point.", easy = "Points are getting rare.",
+  trivial = "No more points from these." }
+local function GatherCapped(t) return "No skill points past " .. t.capSkill .. " until you learn " .. t.rank .. "." end
+local function GatherColor(s) return s.capped and C.gold or (s.chip and T.DIFF[s.difficulty]) or T.accent end
+
+local function GatherNotes(st, s)
+  local out = {}
+  local function add(col, head, text) out[#out + 1] = Paint(col, head) .. "   " .. text end
+  if s.tool then add(C.bad, "Tool", "Carry a " .. s.tool .. ". Trade supply vendors sell it.") end
+  if s.trackOff then add(C.warn, "Tracking", s.trackOff .. " is off. Turn it on to see nodes on your minimap.") end
+  if s.train and st.training then add(C.gold, "Train", Paint(C.text, s.train)) end
+  if s.advice then add(C.info, st.gather == "skin" and "Beasts" or "Lure", s.advice) end
+  if s.smelt and #s.smelt > 0 then
+    local names = {}
+    for _, b in ipairs(s.smelt) do names[#names + 1] = Paint(T.DIFF[b.diff], b.name) end
+    add(C.info, "Smelt", table.concat(names, ", ") .. (#names == 1 and " gives" or " give") .. " points too.")
+  end
+  if s.note then add(C.faint, "Tip", s.note) end
+  return out
+end
+
+local function ZoneTip(z)
+  local out = {}
+  if z.text then out[#out + 1] = z.text:sub(1, 1):upper() .. z.text:sub(2) .. "." end
+  if z.levels then out[#out + 1] = "Zone levels about " .. z.levels[1] .. "-" .. z.levels[2] .. " (classic-era, may differ on WoW Forever)." end
+  out[#out + 1] = z.one and "Unconfirmed: only one of the WoW Forever guides LevelSmith checks names this zone for this skill."
+    or "At least two WoW Forever guides name this zone for this skill."
+  if z.spot then out[#out + 1] = "You've gathered here: " .. z.spot.n .. " " .. LS.ItemName(z.spot.id) .. ". Click to go back to your spot." end
+  return table.concat(out, " ")
+end
+
+local function LayoutGather(st, y)
+  if st.complete then return LayoutCraft(st, y) end
+  local s = st.step
+  local D = GatherColor(s)
+  local cy = 10
+  card:ClearAllPoints(); card:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
+  card.bar:SetColorTexture(D[1], D[2], D[3], 1)
+  card:SetBackdropBorderColor(C.line[1], C.line[2], C.line[3], 1)
+  card.hit:Hide(); card.price:Hide(); card.more:Hide(); card.oall:Hide()
+  local done = f.doneUntil and GetTime() < f.doneUntil
+  card.label:SetText(st.unlearned and "START HERE" or s.capped and "TRAIN FIRST"
+    or done and (Paint(C.good, "STEP DONE") .. Paint(C.faint, "   ·   next up")) or GATHER_NOW[st.gather])
+  T.Place(card.label, card, TX, cy, 170)
+  card.chip.diff = (s.chip and not s.capped) and { title = D.name .. " at your skill", hint = GATHER_HINT[s.difficulty] } or nil
+  if s.capped then card.chip:Set("SKILL CAP", C.gold) elseif s.chip then card.chip:Set(D.name:upper(), D) end
+  card.chip:ClearAllPoints(); card.chip:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -8)
+  card.chip:SetShown((s.capped or s.chip) and true or false)
+  cy = cy + 18
+
+  local first = s.chip and s.targets[1]
+  card.icon:ClearAllPoints(); card.icon:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy)
+  card.icon:SetIcon(first and T.ItemIcon(first.id) or st.icon); card.icon:SetBorder(D); card.icon:Show()
+  card.name:SetText(s.name); card.name:SetTextColor(D[1], D[2], D[3], 1)
+  local nh = T.Place(card.name, card, TX + 45, cy + 1, TW - 45)
+  card.sub:SetText(s.capped and GatherCapped(st.training)
+    or (Paint(C.text, s.points .. (s.points == 1 and " point" or " points") .. " to go") .. Paint(C.dim, "   ·   until skill " .. s.to)))
+  local sh = T.Place(card.sub, card, TX + 45, cy + 1 + nh + 3, TW - 45)
+  cy = cy + max(36, nh + sh + 4) + 10
+
+  -- what to gather (for Fishing: the lures you can use)
+  if #s.targets > 0 then
+    PlaceRule(card.rule1, card, cy); cy = cy + 9
+    card.mlabel:SetText(st.gather == "fish" and "LURES" or "WHAT TO GATHER"); card.mlabel:Show(); T.Place(card.mlabel, card, TX, cy, 160)
+    cy = cy + 16
+  else
+    card.rule1:Hide(); card.mlabel:Hide()
+  end
+  for i = 1, MAXMATS do
+    local row, g = card.rows[i], s.targets[i]
+    if g then
+      local col = g.have and (g.best and C.good or C.dim) or (g.diff and T.DIFF[g.diff]) or C.faint
+      row.itemID, row.need, row.have = g.id, nil, nil
+      row:ClearAllPoints(); row:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy)
+      row.icon:SetIcon(T.ItemIcon(g.id)); row.icon:SetBorder(T.Mix(C.border, col, 0.5))
+      row.name:SetText((g.diff or g.have) and g.name or Paint(C.faint, g.name))
+      row.count:SetText(Paint(col, g.have and ("have " .. T.Commas(g.have)) or g.word))
+      row:Show()
+      cy = cy + 21
+    else
+      row:Hide()
+    end
+  end
+  if #s.targets > 0 then cy = cy + 3 end
+
+  PlaceRule(card.rule3, card, cy); cy = cy + 9
+  card.olabel:SetText("WHERE TO GO"); card.olabel:Show(); T.Place(card.olabel, card, TX, cy, 160)
+  cy = cy + 15
+  for i = 1, MAXOPTS do
+    local r, z = card.opts[i], s.zones[i]
+    if z then
+      local col = z.here and C.good or z.spot and C.info or T.accent
+      r.dot:SetColorTexture(col[1], col[2], col[3], 1)
+      r.name:SetWidth(110); r.info:SetWidth(TW - 16 - 114)
+      r.name:SetText(z.zone)
+      r.info:SetText(z.here and Paint(C.good, "you're here") or z.one and Paint(C.warn, "one guide only") or z.spot and Paint(C.info, "your spot")
+        or z.text or z.levels and ("levels " .. z.levels[1] .. "-" .. z.levels[2]) or "")
+      r.rid, r.guide, r.zone = nil, nil, z
+      r.tipTitle, r.tip = z.zone, ZoneTip(z)
+      r:ClearAllPoints(); r:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy); r:Show()
+      cy = cy + 19
+    else
+      r:Hide(); r.zone = nil
+    end
+  end
+  cy = cy + 3
+
+  local notes = GatherNotes(st, s)
+  if #notes > 0 then PlaceRule(card.rule2, card, cy); cy = cy + 9 else card.rule2:Hide() end
+  for i = 1, MAXNOTES do
+    local n = card.notes[i]
+    if notes[i] then n:SetText(notes[i]); n:Show(); cy = cy + T.Place(n, card, TX, cy, TW) + 5
+    else n:SetText(""); n:Hide() end
+  end
+  cy = cy + 5
+  card:SetHeight(cy)
+  return cy
+end
+
+local function LayoutGatherCompact(st, y)
+  if st.complete then return LayoutCompact(st, y) end
+  local s = st.step
+  local D = GatherColor(s)
+  cp:ClearAllPoints(); cp:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
+  cp.hit:Hide()
+  local first = s.chip and s.targets[1]
+  cp.icon:ClearAllPoints(); cp.icon:SetPoint("TOPLEFT", cp, "TOPLEFT", 0, 0)
+  cp.icon:SetIcon(first and T.ItemIcon(first.id) or st.icon); cp.icon:SetBorder(D)
+  cp.name:SetText(s.capped and "Train first" or s.name); cp.name:SetTextColor(D[1], D[2], D[3], 1)
+  cp.name:ClearAllPoints(); cp.name:SetPoint("TOPLEFT", cp, "TOPLEFT", 30, -3); cp.name:SetWidth(CW - 30 - 62)
+  cp.left:SetText("to " .. s.to); cp.left:ClearAllPoints(); cp.left:SetPoint("TOPRIGHT", cp, "TOPRIGHT", 0, -4); cp.left:SetWidth(60)
+  local zones = {}
+  for i = 1, min(3, #s.zones) do zones[i] = s.zones[i].zone end
+  cp.mats:SetText(s.capped and GatherCapped(st.training) or table.concat(zones, ", "))
+  local cy = CompactTraining(st, 26 + T.Place(cp.mats, cp, 0, 26, CW) + 8)
+  cp:SetHeight(cy)
+  return cy
+end
+
+local function UpdateTrackButton()
+  local on = LS.TrackKey() == LS.prof
+  f.btnTrack:SetLabel(on and "Stop following" or "Keep on screen")
+  f.btnTrack:SetStyle(not on and "primary" or nil)
+  f.btnTrack.tipTitle = on and "Stop following" or "Keep on screen"
+  f.btnTrack.tipText = on and "Puts the panel away until you open a profession window."
+    or "Keeps this panel up after you close the window, so you can follow it while you gather. Drag it anywhere."
+end
+
 local function HideAllBody()
-  card:Hide(); tc:Hide(); rt:Hide(); cp:Hide(); f.btnOpen:Hide(); f.btnShop:Hide(); f.btnOpts:Hide()
+  card:Hide(); tc:Hide(); rt:Hide(); cp:Hide(); f.btnOpen:Hide(); f.btnShop:Hide(); f.btnOpts:Hide(); f.btnTrack:Hide()
 end
 
 -- mode: "full" | "slim" (no route list, used when the panel would be taller than the screen) | "compact"
@@ -888,11 +1055,11 @@ local function Layout(st, mode)
   local y = BODY_Y
   if mode == "compact" then
     cp:Show()
-    local h = LayoutCompact(st, y)
+    local h = (st.gather and LayoutGatherCompact or LayoutCompact)(st, y)
     return y + h + 12
   end
   card:Show()
-  y = y + LayoutCraft(st, y) + 8
+  y = y + (st.gather and LayoutGather or LayoutCraft)(st, y) + 8
   if st.complete then return y + 4 end
   if st.training then
     tc:Show()
@@ -903,6 +1070,10 @@ local function Layout(st, mode)
   if mode == "full" then
     rt:Show()
     y = y + LayoutRoute(st, y) + 8
+  end
+  if st.gather then
+    f.btnTrack:ClearAllPoints(); f.btnTrack:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y); f.btnTrack:Show()
+    return y + 26 + 12
   end
   local w2 = floor((CW - 6) / 2)
   f.btnOpen:SetWidth(w2); f.btnOpts:SetWidth(CW - w2 - 6)
@@ -968,7 +1139,7 @@ function LS.Render(st)
   bar.fill:SetColorTexture(acc[1], acc[2], acc[3], 1)
   SetBar(st.skill / st.total)
 
-  UpdateButtons(st)
+  if st.gather then UpdateTrackButton() else UpdateButtons(st) end
   -- a step finished in this profession: say so on the card for a few seconds, with a soft sound
   local key = (st.key or "") .. ":" .. tostring(st.stepNo)
   if f.lastKey and f.lastKey ~= key and f.lastProf == st.key and st.stepNo and (f.lastStepNo or 0) < st.stepNo

@@ -195,6 +195,8 @@ end
 function LS.Detect()
   local open = (LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen
   local key = open and LS.ProfKey(LS.ProfInfo())
+  local track = not open and LS.TrackKey()               -- a gathering profession kept on screen (Gather.lua)
+  if track then if track ~= LS.prof then LS.SetProfession(track) end return end
   if key then
     if key ~= LS.prof then LS.SetProfession(key) end
     LS.CharDB().active = key
@@ -206,6 +208,7 @@ function LS.Detect()
 end
 
 function LS.ReadSkill()
+  if LS.P.gather then return LS.ReadGather() end
   local info = LS.ProfInfo()
   if info and LS.ProfKey(info) == LS.prof and info.skillLevel then
     if info.maxSkillLevel and info.maxSkillLevel > 0 then LS.PDB().maxSkill = info.maxSkillLevel end
@@ -399,6 +402,7 @@ end
 function LS.GetState()
   LS.Detect()
   local skill, live = LS.ReadSkill()
+  local known = skill
   skill = skill or 1
   if live then LS.PDB().skill = skill end
   local st = { skill = skill, live = live, total = LS.TOTAL, prof = LS.PROFNAME, key = LS.prof, ladder = {},
@@ -408,6 +412,7 @@ function LS.GetState()
   st.training = LS.TrainingStatus(skill)
   st.capped = st.training and st.training.atCap or nil   -- the card and the button say to train before crafting
   st.check = LS.checkResult and LS.checkResult[LS.prof] or nil
+  if LS.P.gather then return LS.GatherState(st, known) end
 
   local idx
   for i, s in ipairs(LS.route) do if skill < s[2] then idx = i break end end
@@ -626,6 +631,7 @@ end
 function LS.ShopList(forKey, forSkill, upTo)
   if not forKey then LS.Detect() end
   local skill = forSkill or LS.ReadSkill() or 1
+  if LS.P.gather then return {}, skill, { cost = 0, priced = 0, unpriced = 0, untilSkill = LS.TOTAL } end   -- nothing to buy
   local untilS = upTo or ((not forKey and LS.ShopScope() == "rank") and LS.NextBracket(skill) or nil)
   if untilS and untilS >= LS.TOTAL then untilS = nil end
   local tot, gross, made, madeByName, maker = {}, {}, {}, {}, {}
@@ -876,6 +882,7 @@ end
 -- profession checked against the window's own list. "missing" = no recipe of that name here (not taught yet, or named differently);
 -- "grey" = the game says the recipe goes grey before the step ends (its maxTrivialLevel). Returns the issues, or nil with no window.
 function LS.RouteCheck()
+  if LS.P.gather then return nil end
   local map = LS.RecipeMap()
   if not map then return nil end
   local out = {}
@@ -919,7 +926,7 @@ end
 function LS.Plan()
   local keep = LS.prof
   local rows = {}
-  for k in pairs(LS.PROFS) do
+  for k in pairs(LS.PROFS) do if not LS.PROFS[k].gather then      -- gathering costs nothing: the planner lists it apart
     LS.SetProfession(k)
     local skill, live = LS.ReadSkill()
     local known = skill ~= nil
@@ -936,7 +943,7 @@ function LS.Plan()
       row.steps = left
     end
     rows[#rows + 1] = row
-  end
+  end end
   LS.SetProfession(keep)
   table.sort(rows, function(a, b)
     if (a.done or false) ~= (b.done or false) then return not a.done end
@@ -960,17 +967,18 @@ function LS.Overview()
   for _, k in ipairs(keys) do
     LS.SetProfession(k)
     local pd = LS.PDB()
-    local row = { name = LS.PROFNAME, skill = pd.skill, total = LS.TOTAL }
-    if pd.skill then
+    local row = { name = LS.PROFNAME, skill = pd.skill, total = LS.TOTAL, gather = LS.P.gather }
+    if row.gather then row.skill = LS.ReadGather() end
+    if row.skill then
       for _, r in ipairs(LS.route) do
-        if pd.skill < r[2] then
+        if row.skill < r[2] then
           local nm, solid = StepName(r, nil)
           row.step = solid and nm or "next step"
           row.range = Range(r)
           break
         end
       end
-      row.training = LS.TrainingStatus(pd.skill)
+      row.training = LS.TrainingStatus(row.skill)
     end
     rows[#rows + 1] = row
   end

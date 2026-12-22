@@ -29,7 +29,7 @@ W.sub:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -36)
 W.sub:SetText("Your profession, 1 to 300, one step at a time. Here's the panel in 30 seconds:")
 
 local LINES = {
-  { "CRAFT NOW", "what to make, how many, the materials you still need, and one tip. Click the recipe to show it." },
+  { "CRAFT NOW", "what to make, how many, the materials you still need, and one tip. Click the recipe to show it. Gathering professions show what to gather and where." },
   { "TRAINING", "lights up when your next rank is ready. Go there walks you to the trainer." },
   { "ROUTE", "the next steps, checked against your own game." },
   { "More", "Next (other recipes, farming, what to sell), Shopping (everything to buy) and Gear (upgrades you can make)." },
@@ -37,14 +37,14 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.17.0",
+  version = "1.18.0",
   title = "What's new in LevelSmith",
-  sub = "Farm smarter:",
+  sub = "Mining, Herbalism, Skinning and Fishing, 1 to 300:",
   lines = {
-    { "Tooltips", "hover any material your professions use, in your bags, the auction house or a link: how many you need, how to get it and where. No profession window needed." },
-    { "Together", "materials you can farm in the same zone are grouped into one trip, in tooltips, on the craft card and in More › Next." },
-    { "Shift", "hold Shift as you hover a material for what each profession needs and every spot." },
-    { "Setting", "turn it off in Settings or with /ls mat off." },
+    { "The card", "what to gather at your skill, in the game's colors, and the zones to do it in." },
+    { "On screen", "/ls prof mining (or herbalism, skinning, fishing) keeps the panel up while you gather. Its X puts it away. The profession planner has a button for each." },
+    { "Your spots", "gather in a zone a few times and a click on it takes you back to where it went best." },
+    { "Training", "the next rank and the way to its trainer, book or quest." },    { "Fixed", "at a skill cap the card now says to train first. Each character keeps its own skills: open each profession window once so LevelSmith can read them." },
   },
 }
 LS.NEWS = NEWS

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- DS Forever: at a skill cap without the next rank trained, the bottom screen now says to train first instead of offering the craft.
+- DS Forever: with the guide tracked on Home, material counts and training keep up while you gather, shop and train with no profession window open. They used to stay as they were when you last closed it.
+- DS Forever: the Guide tab now appears in game clients that aren't in English.
+- DS Forever: following Mining, Herbalism, Skinning or Fishing no longer sends the bottom screen a step to "craft". Those routes have no page there yet.
+- DS Forever: making room for the panel no longer changes your own Polestar show or hide switch.
+
 ## 1.18.0
 
 - New: Mining, Herbalism, Skinning and Fishing, each with a route from 1 to 300. The card shows what to gather at your skill (in the game's orange, yellow, green and grey), the zones to do it in for your faction, and when to train.

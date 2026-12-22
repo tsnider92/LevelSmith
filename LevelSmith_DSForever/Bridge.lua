@@ -7,7 +7,7 @@
 -- installed; without DS Forever (a PC) it does nothing and shows no "missing dependency" in the AddOns list.
 --
 -- SAFETY (DS Forever's rule, Safety.lua): every value sent is a plain Lua value checked with WC.isPlain, and nothing is ever
--- concatenated here; WC.encode guards the document again. A value that is not plain is left out, never sent as text.
+-- concatenated here except LevelSmith's own words (CapLine); WC.encode guards the document again. A value that is not plain is left out, never sent as text.
 --
 -- WHAT IT SENDS, only when it changed (the encoded document is the dedupe key):
 --   {"type":"lsguide","v":"lsds1","who":"Name-Realm","p":{
@@ -15,7 +15,10 @@
 --      "step":{"name","rid","n","from","to","diff","learned","get","gold","grey","alt"},
 --      "mats":[{"id","name","need","have"}, ...]   (at most 6),
 --      "train":{"rank","st","at","cap","lvl","level","how","who","zone"}}}
--- and the same document again every 30 s with no flush of its own (the app keeps it in memory only; the next flush carries it).
+-- "prof" is the profession's name as the game says it (the room matches its page by that name, in any client language). At a rank's
+-- skill cap the step goes out as "grey" with the training as its "alt", and no "n": crafting gives no points until the rank is trained.
+-- A gathering profession sends nothing: the room only words crafting steps, and would say "Craft" to a vein.
+-- And the same document again every 30 s with no flush of its own (the app keeps it in memory only; the next flush carries it).
 
 local WC = _G.WowCompanion
 local API = _G.LevelSmithAPI
@@ -46,10 +49,30 @@ local function Who()
   if ok then return PS(k) end
 end
 
+-- the profession's name in the game's own language (nil when the game doesn't list it)
+local function GameName(line)
+  if type(GetProfessions) ~= "function" or type(GetProfessionInfo) ~= "function" or not PN(line) then return nil end
+  local list = { pcall(GetProfessions) }
+  for i = 2, 8 do
+    if list[1] and list[i] then
+      local t = { pcall(GetProfessionInfo, list[i]) }        -- ok, name, icon, skill, cap, abilities, offset, skill line
+      if t[1] and PN(t[8]) == line then return PS(t[2]) end
+    end
+  end
+end
+
+-- at a rank's skill cap: what to do before crafting (short: the card has one line for it)
+local function CapLine(t)
+  local rank = type(t) == "table" and PS(t.rank)
+  if not rank then return nil end
+  local lvl = t.status == "level" and PN(t.minLevel)
+  return "At the skill cap: train " .. rank .. " first" .. (lvl and (" (level " .. lvl .. ")") or "")
+end
+
 -- LevelSmith's state -> the document (nil when there is nothing to say)
 local function Doc(st)
-  if type(st) ~= "table" then return nil end
-  local p = { prof = PS(st.prof), key = PS(st.key), skill = PN(st.skill), total = PN(st.total),
+  if type(st) ~= "table" or st.gather then return nil end
+  local p = { prof = GameName(st.line) or PS(st.prof), key = PS(st.key), skill = PN(st.skill), total = PN(st.total),
               done = st.complete and true or false, n = PN(st.stepNo), of = PN(st.stepTotal) }
   if not p.prof then return nil end
   local s = st.step
@@ -57,6 +80,8 @@ local function Doc(st)
     p.step = { name = PS(s.name), rid = PN(s.spell), n = PN(s.craftsLeft), from = PN(s.from), to = PN(s.to),
                diff = PS(s.difficulty), learned = s.learned ~= false, get = PS(s.formula), gold = PN(s.gold),
                grey = s.grey and true or nil, alt = s.grey and PS(s.alt) or nil }
+    local cap = st.capped and CapLine(st.training)
+    if cap then p.step.grey, p.step.alt, p.step.n = true, cap, nil end
     local mats = {}
     for _, m in ipairs(type(s.mats) == "table" and s.mats or {}) do
       if #mats >= MAX_MATS then break end
@@ -92,7 +117,8 @@ end
 -- POLESTAR STEPS ASIDE WHILE A PROFESSION IS OPEN (LevelSmith API 3). DS Forever's hub already hides Polestar on the top screen with
 -- its Polestar switch (WC.hub.psSet: alpha 0 and no touches, Polestar's own code and settings untouched). While a guided profession
 -- window is open, this asks the hub to hide it, and LevelSmith's panel takes the place where Polestar's guide window sits. When the
--- window closes, the switch goes back to exactly what it was. Without Polestar (or an older LevelSmith) nothing here happens.
+-- window closes, the switch goes back to exactly what it was. DS Forever's own hook for this (WC.guideStepAside) is used where it
+-- has one: it never touches the player's Polestar switch. Without Polestar (or an older LevelSmith) nothing here happens.
 local ps = { on = false, was = nil }
 local function PolestarGuide()
   local g = _G.PolestarGuideFrame
@@ -107,7 +133,10 @@ local function StepAside(open)
   if open and type(db) == "table" and (db.hidden or db.mode == "float") then open = false end
   if open and not ps.on and guide then
     ps.on = true
-    if hub and type(hub.psSet) == "function" and type(hub.ps) == "table" then
+    if type(WC.guideStepAside) == "function" then
+      ps.asked = true
+      pcall(WC.guideStepAside, "LevelSmith", true)
+    elseif hub and type(hub.psSet) == "function" and type(hub.ps) == "table" then
       ps.was = hub.ps.hidden and true or false
       pcall(hub.psSet, true)
     end
@@ -115,7 +144,10 @@ local function StepAside(open)
   elseif (not open) and ps.on then
     ps.on = false
     API.SetDockTarget(nil)
-    if hub and type(hub.psSet) == "function" and ps.was ~= nil then pcall(hub.psSet, ps.was) end
+    if ps.asked then
+      ps.asked = nil
+      pcall(WC.guideStepAside, "LevelSmith", false)
+    elseif hub and type(hub.psSet) == "function" and ps.was ~= nil then pcall(hub.psSet, ps.was) end
     ps.was = nil
   end
 end
@@ -144,6 +176,10 @@ if type(API.RegisterPick) == "function" then
     end
   end)
 end
+
+-- DS Forever keeps the guide on screen (its tracker, Home) while you gather, shop and train with no profession window open
+-- (LevelSmith API 5)
+if type(API.Watch) == "function" then API.Watch(true) end
 
 if C_Timer and C_Timer.NewTicker then
   C_Timer.NewTicker(RESEND, function()

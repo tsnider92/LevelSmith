@@ -11,6 +11,7 @@ GAME = """
 BAGS, AH, LEVEL, FACTION = {}, {}, 60, "Alliance"
 C_Item = { GetItemCount = function(id) return BAGS[id] or 0 end }
 Auctionator = { API = { v1 = { GetAuctionPriceByItemID = function(_, id) return AH[id] end } } }
+function CreateFrame() return setmetatable({}, { __index = function() return function() end end }) end
 function UnitLevel() return LEVEL end
 function UnitFactionGroup() return FACTION end
 """
@@ -18,9 +19,10 @@ function UnitFactionGroup() return FACTION end
 
 class RouteTest(unittest.TestCase):
     def setUp(self):
-        self.lua, self.ls = lsdata.load(lsdata.ROUTE_FILES + ["Data.lua", "State.lua"], GAME)
+        self.lua, self.ls = lsdata.load(lsdata.LOGIC_FILES, GAME)
         self.ls.T = self.lua.eval("{ Money = function(c) return tostring(c) end }")
         self.g = self.lua.globals()
+        self.crafts = lsdata.crafting(self.ls)
 
     def at(self, prof, skill, cap=300):
         self.ls.SetProfession(prof)
@@ -37,8 +39,8 @@ class RouteTest(unittest.TestCase):
 
 class Routes(RouteTest):
     def test_all_eight_professions_cover_1_to_300_without_gaps(self):
-        self.assertEqual(len(list(self.ls.PROFS.keys())), 8)
-        for prof, p in self.ls.PROFS.items():
+        self.assertEqual(len(self.crafts), 8)
+        for prof, p in self.crafts.items():
             at = 1
             for step in p.route.values():
                 self.assertEqual(step[1], at, f"{prof}: gap or overlap at {at}")
@@ -59,7 +61,7 @@ class Routes(RouteTest):
                 self.assertIn(span, spans, prof)
 
     def test_crafted_intermediates_are_used_later(self):
-        for prof, p in self.ls.PROFS.items():
+        for prof, p in self.crafts.items():
             used = set()
             for r in lsdata.route_recipes(self.ls):
                 if r["prof"] == prof:
@@ -75,7 +77,7 @@ class CraftCard(RouteTest):
         self.assertEqual(self.at("alchemy", 56).step.name, "Minor Mana Potion")
 
     def test_every_skill_level_has_a_step(self):
-        for prof in self.ls.PROFS.keys():
+        for prof in self.crafts:
             for skill in range(1, 300):
                 step = self.at(prof, skill).step
                 self.assertTrue(step["from"] <= skill < step.to, f"{prof} {skill}")
@@ -118,7 +120,7 @@ class Training(RouteTest):
     def test_trainers_match_faction(self):
         for faction in ("Alliance", "Horde"):
             self.g.FACTION = faction
-            for prof in self.ls.PROFS.keys():
+            for prof in self.crafts:
                 self.ls.SetProfession(prof)
                 for rank in ("Journeyman", "Expert", "Artisan"):
                     found = list(self.ls.TrainersFor(rank).values())

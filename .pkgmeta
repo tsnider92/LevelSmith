@@ -7,7 +7,5 @@ ignore:
   - .packager
   - ds
   - media
-
-manual-changelog:
-  filename: CHANGELOG.md
-  markup-type: markdown
+  - tests
+  - tools

@@ -2,3 +2,4 @@
 ds/
 .packager/
 *.zip
+__pycache__/

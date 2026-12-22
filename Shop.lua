@@ -278,6 +278,7 @@ end
 local function AucAPI() return Auctionator and Auctionator.API and Auctionator.API.v1 end
 function LS.AuctionatorListName() return "LevelSmith " .. tostring(LS.PROFNAME or "") end
 function LS.SendToAuctionator()
+  if LS.NoRecipes() then return false end
   local api = AucAPI()
   if not (api and api.CreateShoppingList) then
     LS.Say("install Auctionator to send this list to the auction house.") return false
@@ -311,6 +312,7 @@ function LS.SendToAuctionator()
 end
 
 function LS.ToggleShop()
+  if LS.NoRecipes() then return end
   if F:IsShown() then F:Hide() else
     F.offset = 0
     F:Show()
@@ -322,6 +324,7 @@ F:SetScript("OnShow", function() F:SetAlpha(0); T.Tween("shopfade", 0.15, functi
 
 -- Plain chat version (/ls shop chat).
 function LS.PrintShop()
+  if LS.NoRecipes() then return end
   local list, skill, totals = LS.ShopList()
   LS.Say("shopping list, skill " .. floor(skill) .. " to " .. (totals.untilSkill or LS.TOTAL) .. ", minus what you own:")
   if #list == 0 then print("  Nothing to buy.") return end

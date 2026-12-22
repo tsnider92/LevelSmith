@@ -86,6 +86,16 @@ for i = 1, 8 do
   F.rows[i] = r
 end
 
+-- Gathering professions have no cost to compare: one button each to follow them.
+F.gatherLabel = T.Text(F, 11, C.dim); F.gatherLabel:SetText("Or gather: LevelSmith shows what and where, and stays on screen")
+F.gather = {}
+for i, key in ipairs({ "mining", "herbalism", "skinning", "fishing" }) do
+  local b = T.Button(F, floor((SW - 32 - 18) / 4), 24, LS.PROFS[key].name)
+  b.key = key
+  T.OnClick(b, function(self) SlashCmdList.LEVELSMITH("prof " .. self.key) end)
+  F.gather[i] = b
+end
+
 F.rule2 = T.Hairline(F)
 F.note = T.Text(F, 10, C.faint); F.note:SetWidth(SW - 32)
 F.done = T.Button(F, 90, 24, "Close", "primary")
@@ -130,7 +140,12 @@ function LS.PlannerUpdate()
       r.plan = nil; r:Hide()
     end
   end
-  y = y + 8
+  y = y + 10
+  F.gatherLabel:ClearAllPoints(); F.gatherLabel:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -y)
+  for i, b in ipairs(F.gather) do
+    b:ClearAllPoints(); b:SetPoint("TOPLEFT", F, "TOPLEFT", 16 + (i - 1) * (b:GetWidth() + 6), -(y + 18))
+  end
+  y = y + 18 + 24 + 10
   F.rule2:ClearAllPoints(); F.rule2:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y); F.rule2:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -y)
   local note = "Everything the rest of each route needs, minus what you own, at Auctionator prices and vendor prices you've seen. "
     .. "Net: after selling what you make (a vendor's price, up to the auction price). "

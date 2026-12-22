@@ -244,6 +244,7 @@ end
 -- The recipe on the craft card right now.
 function LS.OpenCurrent()
   local st = LS.state or LS.GetState()
+  if LS.NoRecipes() then return false end
   if not st or st.complete or not st.step then
     LS.Say("this route is finished: there is no next recipe to open.")
     return false
@@ -287,14 +288,22 @@ end
 -- Crafts the craft-now recipe without touching the profession window: for a controller (the AYN Thor), a macro "/ls craft" or the
 -- key binding. One call to the game's own C_TradeSkillUI.CraftRecipe, the call the window's Create button makes.
 -- arg: nil = what the step still needs (capped by what the bags allow), a number = that many, "all" = as many as can be made.
+-- At an untrained skill cap, nil crafts nothing and says to train first.
 -- An enchant goes on an item, so it is cast once and the game then asks for the item.
 function LS.CraftCurrent(arg)
   local st = LS.state or LS.GetState()
+  if LS.NoRecipes() then return false end
   if not st or st.complete or not st.step then
     LS.Say("this route is finished: there is nothing left to craft.")
     return false
   end
   local name = st.step.name or "that recipe"
+  -- at a skill cap the step gives no points: only craft when the player asks for a number (or all) on purpose
+  if st.capped and arg ~= "all" and not tonumber(arg or "") then
+    LS.Say("crafting gives no skill points at " .. st.training.capSkill .. " until you learn " .. st.training.rank .. " " .. tostring(LS.PROFNAME)
+      .. ". Train first (/ls go). To craft anyway, type how many: /ls craft 5.")
+    return false
+  end
   if not ((LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen) then
     LS.Say("open your " .. tostring(LS.PROFNAME) .. " window first, then craft again.")
     return false

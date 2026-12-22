@@ -7,6 +7,8 @@ ignore:
   - .packager
   - ds
   - media
+  - tests
+  - tools
 
 manual-changelog:
   filename: CHANGELOG.md

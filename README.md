@@ -84,7 +84,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 
 WoW Forever has its own recipes and changes, so LevelSmith never takes the guide's word over your game's:
 
-- Every route is cross-checked against WoW Forever's own game data (client build 1.60.1): each recipe's skill colours, its exact materials, and vendor prices. Thanks to the [SkillUp Forever](https://github.com/cjber/skillup-forever) project, whose published extracts of that data made the check possible (nothing of it is bundled).
+- Every route is cross-checked against WoW Forever's own game data (client build 1.60.1, tables from [wago.tools](https://wago.tools)): each recipe's skill colours, its exact materials, and vendor prices. Thanks to the [SkillUp Forever](https://github.com/cjber/skillup-forever) project, whose published extracts of that data made the check possible (nothing of it is bundled).
 
 - Upgrade and enchant advice follows the WoW Forever class guides by [Method](https://www.method.gg/wow-forever), [Icy Veins](https://www.icy-veins.com/wow-forever/), [Timesaver](https://timesaver.gg/tools/wow-forever/bis/enchants), [Rankedboost](https://rankedboost.com/world-of-warcraft/forever/enchants/) and [Skycoach](https://skycoach.gg/blog/wow-forever/articles/best-enchants-in-forever), with enchant amounts from Rankedboost and [Blizzard Watch](https://blizzardwatch.com/2026/09/21/every-new-enchant-world-warcraft-forever/). At level 60, every slot pick for all 27 specs matches at least one guide's recommendation.
 
@@ -95,6 +95,19 @@ WoW Forever has its own recipes and changes, so LevelSmith never takes the guide
 - Prices are only ever real ones: Auctionator, or what a vendor asked you.
 
 If a step looks wrong, type `/ls check` (and `/ls debug` if a recipe click doesn't work) and send the lines on the project page. Routes are fixed from those reports.
+
+## Checking the recipe data
+
+For development, with Python 3.10 or newer:
+
+```
+pip install -r tools/requirements.txt
+python tools/refresh_data.py              # pull the latest live build's recipes from wago.tools, rewrite Data.lua, then check
+python tools/check_data.py                # check the routes against the saved game data, offline
+python -m unittest discover -s tests      # test the route, training and shopping logic
+```
+
+`tools/gamedata.json` is the saved copy of the game's recipes, one per line, so a refresh shows exactly what a new build changed. The offline check and the tests run on every pull request. The routes themselves are written by hand: when the check prints `OUTDATED`, correct that line in the profession's file.
 
 ## License
 

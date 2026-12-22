@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Superior Mana Potion now takes 1 Sungrass and 1 Blindweed (it was 2 of each), so its price as the alternative to Elixir of Greater Defense from 265 to 300 is right again.
+- Checked every route recipe against WoW Forever's game data for build 1.60.1.71619 (December 22): materials, what each craft makes and when each recipe goes grey all match.
+
 ## 1.17.2
 
 - Fixed: "LevelSmith has been blocked from an action" when using an item from your bags (drinking, eating). LevelSmith's tooltip lines now go in only the way the WoW Forever client means add-ons to add them: its tooltip post-call, without calling Show() or redrawing the tooltip and without hooking the tooltip's own functions. Those ran the game's tooltip code from an add-on, which tainted bag buttons.

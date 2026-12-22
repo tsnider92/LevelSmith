@@ -20,6 +20,8 @@
 - The craft key binding and `/ls craft` also say to train first at a cap. `/ls craft 5` or `/ls craft all` still crafts, for when you want the items.
 - Fixed: a character could be shown another character's profession skill (in the profession planner, `/ls status` and the craft card). Skills, the ranks you've trained, your recipe picks and the profession you follow are now saved for each character.
 - Your settings, vendor prices and farming finds are kept. The skills saved by earlier versions didn't say which character they belonged to, so they are dropped: if the planner says "not learned yet" for a profession you know, open its window once on that character.
+- Superior Mana Potion now takes 1 Sungrass and 1 Blindweed (it was 2 of each), so its price as the alternative to Elixir of Greater Defense from 265 to 300 is right again.
+- Checked every route recipe against WoW Forever's game data for build 1.60.1.71619 (December 22): materials, what each craft makes and when each recipe goes grey all match.
 
 ## 1.17.2
 

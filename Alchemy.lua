@@ -57,7 +57,7 @@ local route = {
   { 265, 300, 0, 44, name = "Elixir of Greater Defense", tryNames = { "Elixir of Superior Defense" },
     m = { {13423,2}, {8838,1}, {8925,1} },
     formulaName = "Recipe: Elixir of Superior Defense (Kor'geld in Orgrimmar or Soolie Berryfizz in Ironforge); it teaches Elixir of Greater Defense",
-    alt = { 0, "No Stonescale Oil? Make 55 Superior Mana Potion (110 Sungrass, 110 Blindweed, 55 Crystal Vial). Recipe: Superior Mana Potion from Algernon in Undercity or Ulthir in Darnassus." },
+    alt = { 0, "No Stonescale Oil? Make 55 Superior Mana Potion (55 Sungrass, 55 Blindweed, 55 Crystal Vial). Recipe: Superior Mana Potion from Algernon in Undercity or Ulthir in Darnassus." },
     note = "Turns yellow around 280, so make a few extra if you do not reach 300." },
 }
 

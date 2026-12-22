@@ -427,7 +427,7 @@ function Cmd.prof(arg)
         .. LS.PROFS[key].name .. " instead.")
       return
     end
-    LS.SetProfession(key); LS.DB().active = key; LS.DB().hidden = false
+    LS.SetProfession(key); LS.CharDB().active = key; LS.DB().hidden = false
     say("tracking " .. LS.PROFNAME .. "."); LS.Refresh()
     return
   end

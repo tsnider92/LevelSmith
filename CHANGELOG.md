@@ -5,6 +5,9 @@
 - Fixed: at a skill cap (75, 150 or 225) without the next rank trained, the craft card still said CRAFT NOW and the button offered to craft, though those crafts give no skill points. The card now says TRAIN FIRST, names the rank and what to craft after it, and the button takes you to the trainer. The compact view and `/ls status` say the same.
 - The craft key binding and `/ls craft` also say to train first at a cap. `/ls craft 5` or `/ls craft all` still crafts, for when you want the items.
 
+- Fixed: a character could be shown another character's profession skill (in the profession planner, `/ls status` and the craft card). Skills, the ranks you've trained, your recipe picks and the profession you follow are now saved for each character.
+- Your settings, vendor prices and farming finds are kept. The skills saved by earlier versions didn't say which character they belonged to, so they are dropped: if the planner says "not learned yet" for a profession you know, open its window once on that character.
+
 ## 1.17.2
 
 - Fixed: "LevelSmith has been blocked from an action" when using an item from your bags (drinking, eating). LevelSmith's tooltip lines now go in only the way the WoW Forever client means add-ons to add them: its tooltip post-call, without calling Show() or redrawing the tooltip and without hooking the tooltip's own functions. Those ran the game's tooltip code from an add-on, which tainted bag buttons.

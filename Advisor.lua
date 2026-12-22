@@ -132,8 +132,7 @@ local function ProfSkill(k, P)
   if k == LS.prof and LS.state and LS.state.skill then return LS.state.skill end
   local p = TS and P.skillLine and Safe(TS.GetProfessionInfoBySkillLineID, P.skillLine)
   if type(p) == "table" and p.skillLevel and p.skillLevel > 0 then return p.skillLevel end
-  local db = LS.DB().p
-  return db and db[k] and db[k].skill
+  return LS.PDB(k).skill
 end
 local function RouteNeeds()
   local need = {}

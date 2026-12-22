@@ -14,7 +14,27 @@ local function Safe(fn, ...)
 end
 LS.Safe = Safe
 
+-- Saved data. LevelSmithDB itself holds what every character shares: settings, vendor prices, recipe ids, farming finds.
+-- What belongs to one character is in LevelSmithDB.chars[its GUID] (a GUID outlives a rename and is never reused by a remade
+-- character): name, realm and class, the profession it follows (active), and p[profession] = { skill, maxSkill, ... } (LS.PDB).
 function LS.DB() LevelSmithDB = LevelSmithDB or {}; return LevelSmithDB end
+
+local nobody = {}                                                   -- never saved: only used until the game says who is playing
+function LS.CharDB()
+  local db = LS.DB()
+  db.p = nil    -- up to 1.17.2: one skill per profession with no word on whose it was, so it can't be given to anyone
+  local id = Safe(UnitGUID, "player")
+  if type(id) ~= "string" then return nobody end
+  if type(db.chars) ~= "table" then db.chars = {} end
+  local c = db.chars[id]
+  if type(c) ~= "table" then c = {}; db.chars[id] = c end
+  if LS.char ~= c then
+    LS.char = c
+    c.name, c.realm = Safe(UnitName, "player"), Safe(GetRealmName)
+    if UnitClass then c.class = select(2, UnitClass("player")) end
+  end
+  return c
+end
 function LS.RegisterCallback(fn) LS.callbacks[#LS.callbacks + 1] = fn end
 
 -- Prefer the game's own item name; fall back to the built-in list while it isn't cached yet.
@@ -162,11 +182,13 @@ function LS.SetProfession(key)
 end
 LS.SetProfession("enchanting")
 
-function LS.PDB()
-  local db = LS.DB()
-  db.p = db.p or {}
-  db.p[LS.prof] = db.p[LS.prof] or {}
-  return db.p[LS.prof]
+-- What this character has saved for a profession (the one being followed when no key is given).
+function LS.PDB(key)
+  local c = LS.CharDB()
+  key = key or LS.prof
+  if type(c.p) ~= "table" then c.p = {} end
+  if type(c.p[key]) ~= "table" then c.p[key] = {} end
+  return c.p[key]
 end
 
 -- Follow the profession window you have open; otherwise use the one you used last.
@@ -175,10 +197,10 @@ function LS.Detect()
   local key = open and LS.ProfKey(LS.ProfInfo())
   if key then
     if key ~= LS.prof then LS.SetProfession(key) end
-    LS.DB().active = key
+    LS.CharDB().active = key
   elseif not LS.activeLoaded then
     LS.activeLoaded = true
-    local a = LS.DB().active
+    local a = LS.CharDB().active or LS.DB().active                  -- DB().active: up to 1.17.2, shared by every character
     if a and a ~= LS.prof then LS.SetProfession(a) end
   end
 end

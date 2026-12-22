@@ -4,7 +4,9 @@
 
 Open your profession window and LevelSmith is already there: what to craft next, how many, what you still need to buy, and when to train. It knows your skill, your bags, your bank and your realm's prices, so the advice is about you, not a generic route.
 
-**Eight professions:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, Tailoring.
+**Eight crafting professions:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, Tailoring.
+
+**Four gathering professions:** Mining, Herbalism, Skinning, Fishing. What to gather at your skill, where, and when to train, in a panel that stays on screen while you gather.
 
 **Built for WoW Forever:** every route is checked against WoW Forever's own game data and re-checked against your recipe list in game. Prices come from Auctionator and Forever's vendors, never from guesses.
 

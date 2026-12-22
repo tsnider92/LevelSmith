@@ -361,6 +361,7 @@ function LS.OptionsUpdate()
 end
 
 function LS.ToggleOptions(open)
+  if LS.NoRecipes() then return end
   if open then F:Show(); LS.OptionsUpdate() return end
   if F:IsShown() then F:Hide() else F:Show(); LS.OptionsUpdate() end
 end
@@ -368,6 +369,7 @@ F:SetScript("OnShow", function() F:SetAlpha(0); T.Tween("optfade", 0.15, functio
 
 -- Chat version (/ls advice chat).
 function LS.PrintOptions()
+  if LS.NoRecipes() then return end
   local st = LS.state
   local adv = LS.Advice and LS.Advice(true, st and st.skill, st and st.step and st.step.guideSpell)
   if not adv then LS.Say("open your " .. tostring(LS.PROFNAME) .. " window first.") return end

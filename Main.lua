@@ -21,7 +21,7 @@ local function ProfessionWindowOpen()
   if not info then return true end
   if LS.ProfKey(info) ~= nil then return true end
   -- a window whose profession can't be read yet (seen while dead or a ghost, or while it is still loading): the guide's own,
-  -- rather than hiding the panel; a window that names another profession (Mining, Fishing) still hides it
+  -- rather than hiding the panel; a window of a profession without a route still hides it
   local named = (type(info.professionName) == "string" and info.professionName ~= "")
   local id = tonumber(info.professionID) or 0
   return not named and id == 0
@@ -29,6 +29,7 @@ end
 
 function LS.Hide()
   LS.DB().hidden = true
+  LS.SetTrack(nil)
   f:Hide()
   if LS.shopFrame then LS.shopFrame:Hide() end
 end
@@ -48,7 +49,7 @@ end
 local function DoRefresh()
   local db0 = LS.DB()
   if LS.Mode() == "dock" and not ProfessionWindowOpen() and not f:IsShown() and LS.dockTarget == nil
-     and not (LS.shopFrame and LS.shopFrame:IsShown()) and not (LS.optionsFrame and LS.optionsFrame:IsShown()) and LS.state then
+     and not LS.TrackKey() and not (LS.shopFrame and LS.shopFrame:IsShown()) and not (LS.optionsFrame and LS.optionsFrame:IsShown()) and LS.state then
     -- docked, no profession window, nothing on screen: nothing to work out until a window opens (bags change all the time while
     -- questing and looting; working the guide out for each of those cost a handheld heat for nothing)
     LS.lastShow = { show = false, open = false, hidden = db0.hidden and true or false, mode = "dock", idle = true }
@@ -60,7 +61,7 @@ local function DoRefresh()
   local db = LS.DB()
   local open = ProfessionWindowOpen()
   -- once a session per profession, a short word when the route and the game disagree on something that matters (grey early)
-  if open and LS.ProfKey(LS.ProfInfo()) == LS.prof then
+  if open and not st.gather and LS.ProfKey(LS.ProfInfo()) == LS.prof then
     LS.checked = LS.checked or {}
     if not LS.checked[LS.prof] then
       local issues = LS.RouteCheck()
@@ -74,7 +75,7 @@ local function DoRefresh()
   end
   local show
   if db.hidden then show = false
-  elseif LS.Mode() == "dock" then show = open
+  elseif LS.Mode() == "dock" then show = open or LS.Tracking()
   else show = true end
   if st.complete and not open then show = false end
   LS.lastShow = { show = show, open = open, hidden = db.hidden and true or false, mode = LS.Mode(), at = GetTime and GetTime() or 0 }
@@ -82,6 +83,8 @@ local function DoRefresh()
     f:Hide()
     return
   end
+  -- gathering has nothing to buy or craft: the More windows belong to the profession you left
+  if st.gather then for _, w in ipairs({ LS.shopFrame, LS.optionsFrame }) do if w:IsShown() then w:Hide() end end end
   LS.ApplyPosition()
   -- draw only when something the panel shows changed (most refreshes change nothing on screen)
   local sig = LS.RenderSig(st)
@@ -252,6 +255,7 @@ local HELP_ALL = {
   "  /ls plan, /ls shop, /ls advice, /ls new, /ls welcome, /ls status",
   "  /ls prof <name>      switch profession: alchemy, blacksmithing, cooking, enchanting,",
   "                       engineering, first aid, leatherworking, tailoring",
+  "                       mining, herbalism, skinning, fishing (these stay on screen while you gather)",
   "  /ls dock, /ls float, /ls compact, /ls lock, /ls reset",
   "  /ls scale <70-150>, /ls alpha <40-100>, /ls nav <auto|tomtom|blizzard|arrow>, /ls dockx <n>, /ls debug",
 }
@@ -281,6 +285,7 @@ function Cmd.open() LS.OpenCurrent() end
 function Cmd.options(arg) if arg == "chat" then LS.PrintOptions() else LS.ToggleOptions() end end
 Cmd.advice = Cmd.options
 function Cmd.check()
+  if LS.NoRecipes() then return end
   local issues = LS.RouteCheck()
   if not issues then say("open your " .. tostring(LS.PROFNAME) .. " window first, then type /ls check.") return end
   LS.NoteCheck(issues); LS.Refresh()
@@ -392,7 +397,7 @@ end
 
 -- Short names people actually type. Anything else is matched as the start of a profession name ("ench", "first").
 local PROF_ALIAS = { lw = "leatherworking", bs = "blacksmithing", fa = "firstaid", alch = "alchemy", eng = "engineering",
-                     ench = "enchanting", tail = "tailoring", cook = "cooking", smith = "blacksmithing", leather = "leatherworking" }
+                     ench = "enchanting", tail = "tailoring", cook = "cooking", herb = "herbalism", herbs = "herbalism", skin = "skinning", fish = "fishing", smith = "blacksmithing", leather = "leatherworking" }
 
 -- Returns the profession key for what was typed, or nil plus the list of keys it could have meant.
 local function MatchProfession(arg)
@@ -419,6 +424,9 @@ end
 
 function Cmd.prof(arg)
   local key, hits = MatchProfession(arg)
+  local windowOpen = LS.OpenWindowFrame() or LS.windowOpen
+  if key and LS.IsGather(key) and not windowOpen then LS.Track(key) return end
+  if key and not windowOpen then LS.SetTrack(nil) end          -- a crafting profession takes over from the one kept on screen
   if key then
     -- the guide always follows an open profession window, so there is nothing to switch while one is open
     local openKey = (LS.OpenWindowFrame() or LS.windowOpen) and LS.ProfKey(LS.ProfInfo())
@@ -427,7 +435,7 @@ function Cmd.prof(arg)
         .. LS.PROFS[key].name .. " instead.")
       return
     end
-    LS.SetProfession(key); LS.DB().active = key; LS.DB().hidden = false
+    LS.SetProfession(key); LS.CharDB().active = key; LS.DB().hidden = false
     say("tracking " .. LS.PROFNAME .. "."); LS.Refresh()
     return
   end
@@ -448,8 +456,9 @@ function Cmd.status()
     elseif not r.step then
       print("  " .. r.name .. " " .. r.skill .. "/" .. r.total .. ": route complete")
     else
-      local line = "  " .. r.name .. " " .. r.skill .. "/" .. r.total .. ": craft " .. r.step .. " (" .. r.range .. ")"
+      local line = "  " .. r.name .. " " .. r.skill .. "/" .. r.total .. ": "
       local t = r.training
+      line = line .. (t and t.atCap and "train first, then " or "") .. (r.gather and "gather " or "craft ") .. r.step .. " (" .. r.range .. ")"
       if t then
         line = line .. " | train " .. t.rank .. ": " .. (t.status == "ready" and "ready now" or (t.status == "level" and ("needs level " .. t.minLevel) or ("at skill " .. t.minSkill)))
         if t.trainer then line = line .. " (" .. t.trainer.name .. ", " .. t.trainer.zone .. ")" end

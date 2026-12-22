@@ -14,7 +14,27 @@ local function Safe(fn, ...)
 end
 LS.Safe = Safe
 
+-- Saved data. LevelSmithDB itself holds what every character shares: settings, vendor prices, recipe ids, farming finds.
+-- What belongs to one character is in LevelSmithDB.chars[its GUID] (a GUID outlives a rename and is never reused by a remade
+-- character): name, realm and class, the profession it follows (active), and p[profession] = { skill, maxSkill, ... } (LS.PDB).
 function LS.DB() LevelSmithDB = LevelSmithDB or {}; return LevelSmithDB end
+
+local nobody = {}                                                   -- never saved: only used until the game says who is playing
+function LS.CharDB()
+  local db = LS.DB()
+  db.p = nil    -- up to 1.17.2: one skill per profession with no word on whose it was, so it can't be given to anyone
+  local id = Safe(UnitGUID, "player")
+  if type(id) ~= "string" then return nobody end
+  if type(db.chars) ~= "table" then db.chars = {} end
+  local c = db.chars[id]
+  if type(c) ~= "table" then c = {}; db.chars[id] = c end
+  if LS.char ~= c then
+    LS.char = c
+    c.name, c.realm = Safe(UnitName, "player"), Safe(GetRealmName)
+    if UnitClass then c.class = select(2, UnitClass("player")) end
+  end
+  return c
+end
 function LS.RegisterCallback(fn) LS.callbacks[#LS.callbacks + 1] = fn end
 
 -- Prefer the game's own item name; fall back to the built-in list while it isn't cached yet.
@@ -162,28 +182,33 @@ function LS.SetProfession(key)
 end
 LS.SetProfession("enchanting")
 
-function LS.PDB()
-  local db = LS.DB()
-  db.p = db.p or {}
-  db.p[LS.prof] = db.p[LS.prof] or {}
-  return db.p[LS.prof]
+-- What this character has saved for a profession (the one being followed when no key is given).
+function LS.PDB(key)
+  local c = LS.CharDB()
+  key = key or LS.prof
+  if type(c.p) ~= "table" then c.p = {} end
+  if type(c.p[key]) ~= "table" then c.p[key] = {} end
+  return c.p[key]
 end
 
 -- Follow the profession window you have open; otherwise use the one you used last.
 function LS.Detect()
   local open = (LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen
   local key = open and LS.ProfKey(LS.ProfInfo())
+  local track = not open and LS.TrackKey()               -- a gathering profession kept on screen (Gather.lua)
+  if track then if track ~= LS.prof then LS.SetProfession(track) end return end
   if key then
     if key ~= LS.prof then LS.SetProfession(key) end
-    LS.DB().active = key
+    LS.CharDB().active = key
   elseif not LS.activeLoaded then
     LS.activeLoaded = true
-    local a = LS.DB().active
+    local a = LS.CharDB().active or LS.DB().active                  -- DB().active: up to 1.17.2, shared by every character
     if a and a ~= LS.prof then LS.SetProfession(a) end
   end
 end
 
 function LS.ReadSkill()
+  if LS.P.gather then return LS.ReadGather() end
   local info = LS.ProfInfo()
   if info and LS.ProfKey(info) == LS.prof and info.skillLevel then
     if info.maxSkillLevel and info.maxSkillLevel > 0 then LS.PDB().maxSkill = info.maxSkillLevel end
@@ -367,6 +392,7 @@ function LS.TrainingStatus(skill)
       else
         return nil
       end
+      out.atCap = skill >= t.capSkill or nil     -- no recipe gives points until this rank is learned
       out.trainer, out.pick, out.count = LS.PickTrainer(t.rank)
       return out
     end
@@ -376,6 +402,7 @@ end
 function LS.GetState()
   LS.Detect()
   local skill, live = LS.ReadSkill()
+  local known = skill
   skill = skill or 1
   if live then LS.PDB().skill = skill end
   local st = { skill = skill, live = live, total = LS.TOTAL, prof = LS.PROFNAME, key = LS.prof, ladder = {},
@@ -383,7 +410,9 @@ function LS.GetState()
   st.maxSkill = LS.PDB().maxSkill
   st.rank = st.maxSkill and RANK[st.maxSkill] or nil
   st.training = LS.TrainingStatus(skill)
+  st.capped = st.training and st.training.atCap or nil   -- the card and the button say to train before crafting
   st.check = LS.checkResult and LS.checkResult[LS.prof] or nil
+  if LS.P.gather then return LS.GatherState(st, known) end
 
   local idx
   for i, s in ipairs(LS.route) do if skill < s[2] then idx = i break end end
@@ -602,6 +631,7 @@ end
 function LS.ShopList(forKey, forSkill, upTo)
   if not forKey then LS.Detect() end
   local skill = forSkill or LS.ReadSkill() or 1
+  if LS.P.gather then return {}, skill, { cost = 0, priced = 0, unpriced = 0, untilSkill = LS.TOTAL } end   -- nothing to buy
   local untilS = upTo or ((not forKey and LS.ShopScope() == "rank") and LS.NextBracket(skill) or nil)
   if untilS and untilS >= LS.TOTAL then untilS = nil end
   local tot, gross, made, madeByName, maker = {}, {}, {}, {}, {}
@@ -852,6 +882,7 @@ end
 -- profession checked against the window's own list. "missing" = no recipe of that name here (not taught yet, or named differently);
 -- "grey" = the game says the recipe goes grey before the step ends (its maxTrivialLevel). Returns the issues, or nil with no window.
 function LS.RouteCheck()
+  if LS.P.gather then return nil end
   local map = LS.RecipeMap()
   if not map then return nil end
   local out = {}
@@ -895,7 +926,7 @@ end
 function LS.Plan()
   local keep = LS.prof
   local rows = {}
-  for k in pairs(LS.PROFS) do
+  for k in pairs(LS.PROFS) do if not LS.PROFS[k].gather then      -- gathering costs nothing: the planner lists it apart
     LS.SetProfession(k)
     local skill, live = LS.ReadSkill()
     local known = skill ~= nil
@@ -912,7 +943,7 @@ function LS.Plan()
       row.steps = left
     end
     rows[#rows + 1] = row
-  end
+  end end
   LS.SetProfession(keep)
   table.sort(rows, function(a, b)
     if (a.done or false) ~= (b.done or false) then return not a.done end
@@ -936,17 +967,18 @@ function LS.Overview()
   for _, k in ipairs(keys) do
     LS.SetProfession(k)
     local pd = LS.PDB()
-    local row = { name = LS.PROFNAME, skill = pd.skill, total = LS.TOTAL }
-    if pd.skill then
+    local row = { name = LS.PROFNAME, skill = pd.skill, total = LS.TOTAL, gather = LS.P.gather }
+    if row.gather then row.skill = LS.ReadGather() end
+    if row.skill then
       for _, r in ipairs(LS.route) do
-        if pd.skill < r[2] then
+        if row.skill < r[2] then
           local nm, solid = StepName(r, nil)
           row.step = solid and nm or "next step"
           row.range = Range(r)
           break
         end
       end
-      row.training = LS.TrainingStatus(pd.skill)
+      row.training = LS.TrainingStatus(row.skill)
     end
     rows[#rows + 1] = row
   end

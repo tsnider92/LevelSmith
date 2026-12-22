@@ -57,7 +57,26 @@ LS.FARM = {
   [8831]  = { how = "Herbalism, skill 210. Often near ruins.", S("Feralas"), S("Tanaris"), S("The Hinterlands"), S("Azshara") },
   [8838]  = { how = "Herbalism, skill 230.", S("Feralas"), S("The Hinterlands"), S("Un'Goro Crater"), S("Felwood") },
   [8839]  = { how = "Herbalism, skill 235. Swamps.", S("Swamp of Sorrows"), S("Un'Goro Crater") },
-  -- ore and stone: mining, then smelt the ore into bars
+  [2453]  = { how = "Herbalism, skill 100. By buildings and on hills.", S("Hillsbrad Foothills"), S("Stonetalon Mountains"), S("Wetlands", nil, A) },
+  [3355]  = { how = "Herbalism, skill 115. On hillsides and cliffs.", S("Hillsbrad Foothills"), S("Stonetalon Mountains"), S("Wetlands", nil, A) },
+  [3818]  = { how = "Herbalism, skill 160. Near trees.", S("Stranglethorn Vale"), S("Arathi Highlands") },
+  [3821]  = { how = "Herbalism, skill 170. On hillsides and cliffs.", S("Stranglethorn Vale"), S("Arathi Highlands") },
+  [8845]  = { how = "Herbalism, skill 245. In caves.", S("The Hinterlands") },
+  [8846]  = { how = "Herbalism, skill 250.", S("Felwood"), S("Desolace"), S("Blasted Lands"), S("Ashenvale") },
+  [13464] = { how = "Herbalism, skill 260.", S("The Hinterlands"), S("Felwood"), S("Feralas") },
+  [13463] = { how = "Herbalism, skill 270.", S("Felwood") },
+  [13465] = { how = "Herbalism, skill 280. On hillsides and cliffs.", S("Felwood") },
+  [13466] = { how = "Herbalism, skill 285.", S("Felwood"), S("Western Plaguelands"), S("Eastern Plaguelands") },
+  -- ore: mining
+  [2770]  = { how = "Mining copper veins (mining skill 1).", S("Elwynn Forest / Dun Morogh", nil, A), S("Durotar / Mulgore / Tirisfal Glades", nil, H) },
+  [2771]  = { how = "Mining tin veins (mining skill 65).", S("Wetlands / Redridge Mountains", nil, A), S("The Barrens", nil, H), S("Hillsbrad Foothills"), S("Ashenvale") },
+  [2775]  = { how = "Mining silver veins (mining skill 75): rarer than tin, in the same zones.", S("Redridge Mountains", nil, A), S("The Barrens", nil, H), S("Hillsbrad Foothills") },
+  [2772]  = { how = "Mining iron deposits (mining skill 125).", S("Thousand Needles"), S("Riverglades"), S("Arathi Highlands"), S("Desolace") },
+  [2776]  = { how = "Mining gold veins (mining skill 155): rarer than iron, in the same zones.", S("Thousand Needles"), S("Arathi Highlands"), S("Badlands") },
+  [3858]  = { how = "Mining mithril deposits (mining skill 175).", S("The Hinterlands"), S("Tanaris"), S("Badlands") },
+  [7911]  = { how = "Mining truesilver deposits (mining skill 230): rarer than mithril.", S("The Hinterlands"), S("Winterspring"), S("Un'Goro Crater") },
+  [10620] = { how = "Mining small thorium veins (mining skill 245) and rich ones (275).", S("Un'Goro Crater"), S("Winterspring"), S("Eastern Plaguelands"), S("Burning Steppes") },
+  -- stone comes with the ore; bars are smelted from it
   [2835]  = { how = "Mining copper veins (mining skill 1).", S("Elwynn / Westfall / Loch Modan", "copper veins", A), S("Durotar / The Barrens / Silverpine", "copper veins", H) },
   [2840]  = { how = "Smelt Copper Ore at a forge (mining skill 1): copper veins.", S("Elwynn / Westfall / Loch Modan", "copper veins", A), S("Durotar / The Barrens / Silverpine", "copper veins", H) },
   [2836]  = { how = "Mining tin veins (mining skill 65).", S("Redridge Mountains"), S("Wetlands"), S("Hillsbrad Foothills"), S("Stonetalon Mountains") },
@@ -122,7 +141,8 @@ LS.VENDOR_ITEMS[8932], LS.VENDOR_ITEMS[5956] = true, true
 local KIND = {
   cloth = { 2589, 2592, 4306, 4338, 14047 },
   skin  = { 2934, 2318, 783, 2319, 4232, 4234, 4235, 4304, 8170 },
-  herb  = { 2447, 765, 2449, 785, 2450, 3820, 3356, 3357, 3358, 4625, 8831, 8838, 8839 },
+  herb  = { 2447, 765, 2449, 785, 2450, 3820, 3356, 3357, 3358, 4625, 8831, 8838, 8839, 2453, 3355, 3818, 3821, 8845, 8846, 13464, 13463, 13465, 13466 },
+  ore   = { 2770, 2771, 2775, 2772, 2776, 3858, 7911, 10620 },
   stone = { 2835, 2836, 2838, 7912, 12365 },
   bar   = { 2840, 2841, 2842, 3575, 3859, 3860, 12359 },
   gem   = { 1206, 1210, 3864, 7909, 7910 },
@@ -141,6 +161,7 @@ LS.FARM_TIPS = {
   skin  = "Needs Skinning: skin every beast you kill (beasts above level 20 need about 5 skill per level). No Skinning? Buy it at the auction house or ask a skinner.",
   herb  = "Needs Herbalism at that skill. Turn on Find Herbs to see them on the minimap and ride a loop around the zone. Or buy at the auction house.",
   stone = "Needs Mining. Turn on Find Minerals and ride a loop around the zone; every vein of that ore also gives this stone. Or buy at the auction house.",
+  ore   = "Needs Mining. Turn on Find Minerals and ride a loop around the zone. Or buy at the auction house.",
   bar   = "Needs Mining: turn on Find Minerals, mine the ore and smelt it at any forge. Or buy the bars at the auction house.",
   gem   = "A random bonus while mining, so it can't be farmed directly. Usually quicker to buy at the auction house.",
   clam  = "Open (right-click) the clams those mobs drop. Or buy at the auction house.",
@@ -166,7 +187,7 @@ for id, t in pairs(FAST) do if LS.FARM[id] then LS.FARM[id].fast = t end end
 -- (clams, disenchanting) and anything else random are never offered as a place to farm.
 local LEARN = {
   cloth = { mob = true }, skin = { mob = true }, drop = { mob = true },
-  herb = { node = true }, stone = { node = true }, gem = { node = true, mob = true },
+  herb = { node = true }, ore = { node = true }, stone = { node = true }, gem = { node = true, mob = true },
   fish = { fish = true },
 }
 LS.FARM_LEARN = LEARN
@@ -360,8 +381,8 @@ for _, f in pairs(LS.FARM) do                                     -- levels and 
   f.lo, f.hi = tonumber(a), tonumber(b)
   f.skill = tonumber(f.how:match("[Ss]kill (%d+)"))
 end
-local FARMABLE = { cloth = true, skin = true, herb = true, stone = true, bar = true, fish = true, drop = true, clam = true }
-local GATHER = { skin = { 393, "Skinning" }, herb = { 182, "Herbalism" }, stone = { 186, "Mining" }, bar = { 186, "Mining" },
+local FARMABLE = { cloth = true, skin = true, herb = true, ore = true, stone = true, bar = true, fish = true, drop = true, clam = true }
+local GATHER = { skin = { 393, "Skinning" }, herb = { 182, "Herbalism" }, ore = { 186, "Mining" }, stone = { 186, "Mining" }, bar = { 186, "Mining" },
                  fish = { 356, "Fishing" } }
 -- Skinning needed for beasts of a level: 1 up to level 10, then 10 per level to 20, then 5 per level.
 local function SkinSkill(lvl) lvl = lvl or 1; if lvl <= 10 then return 1 elseif lvl <= 20 then return (lvl - 10) * 10 end return lvl * 5 end
@@ -408,7 +429,7 @@ local function Label(f)
   if f.kind == "cloth" then return "humanoids" .. lv end
   if f.kind == "skin" then return "skin beasts" .. lv end
   if f.kind == "herb" then return "Herbalism " .. (f.skill or 1) end
-  if f.kind == "stone" then return "Mining " .. (f.skill or 1) end
+  if f.kind == "stone" or f.kind == "ore" then return "Mining " .. (f.skill or 1) end
   if f.kind == "bar" then return "mine and smelt, Mining " .. (f.skill or 1) end
   if f.kind == "fish" then return "fishing" end
   if f.kind == "clam" then return "clams from coastal mobs" .. lv end
@@ -470,6 +491,7 @@ local ZONE_LV = {
   ["Burning Steppes"] = { 50, 58 }, ["Western Plaguelands"] = { 51, 58 }, ["Eastern Plaguelands"] = { 53, 60 },
   ["Winterspring"] = { 55, 60 }, ["Silithus"] = { 55, 60 },
 }
+LS.ZONE_LV = ZONE_LV
 local ZONE_ALIAS = { ["Elwynn"] = "Elwynn Forest", ["Redridge"] = "Redridge Mountains", ["Silverpine"] = "Silverpine Forest",
   ["Tirisfal"] = "Tirisfal Glades" }
 local function ZoneName(z)
@@ -594,7 +616,7 @@ function LS.TripLabel(items)
     if kind == "cloth" then out[#out + 1] = "humanoids" .. lv
     elseif kind == "skin" then out[#out + 1] = "skin beasts" .. lv
     elseif kind == "herb" then out[#out + 1] = "Herbalism " .. k.skill
-    elseif kind == "stone" then out[#out + 1] = "Mining " .. k.skill
+    elseif kind == "stone" or kind == "ore" then out[#out + 1] = "Mining " .. k.skill
     elseif kind == "bar" then out[#out + 1] = "mine and smelt, Mining " .. k.skill
     else out[#out + 1] = (Label(k.f):gsub(", levels (%d+%-%d+)", " (levels %1)")) end
   end

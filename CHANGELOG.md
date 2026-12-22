@@ -1,7 +1,17 @@
 # Changelog
 
-## Unreleased
+## 1.18.0
 
+- New: Mining, Herbalism, Skinning and Fishing, each with a route from 1 to 300. The card shows what to gather at your skill (in the game's orange, yellow, green and grey), the zones to do it in for your faction, and when to train.
+- Gathering happens with no profession window open, so the panel can stay on screen: "Keep on screen" on the panel, `/ls prof mining` (or herbalism, skinning, fishing), or the buttons in the profession planner. Its X puts it away, and opening a crafting window still shows that profession's guide.
+- Mining also names the smelting that gives points at your skill. Skinning says the highest beast level you can skin. Fishing says which lure stops fish getting away.
+- Click a zone you've gathered in a few times to go back to where it went best.
+- Zones are listed when at least two WoW Forever guides name them for that skill. One that only a single guide names is marked "one guide only".
+- Material tooltips and farming tips now know ore and ten more herbs.
+- Fixed: at a skill cap (75, 150 or 225) without the next rank trained, the craft card still said CRAFT NOW and the button offered to craft, though those crafts give no skill points. The card now says TRAIN FIRST, names the rank and what to craft after it, and the button takes you to the trainer. The compact view and `/ls status` say the same.
+- The craft key binding and `/ls craft` also say to train first at a cap. `/ls craft 5` or `/ls craft all` still crafts, for when you want the items.
+- Fixed: a character could be shown another character's profession skill (in the profession planner, `/ls status` and the craft card). Skills, the ranks you've trained, your recipe picks and the profession you follow are now saved for each character.
+- Your settings, vendor prices and farming finds are kept. The skills saved by earlier versions didn't say which character they belonged to, so they are dropped: if the planner says "not learned yet" for a profession you know, open its window once on that character.
 - Superior Mana Potion now takes 1 Sungrass and 1 Blindweed (it was 2 of each), so its price as the alternative to Elixir of Greater Defense from 265 to 300 is right again.
 - Checked every route recipe against WoW Forever's game data for build 1.60.1.71619 (December 22): materials, what each craft makes and when each recipe goes grey all match.
 

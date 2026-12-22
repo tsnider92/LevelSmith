@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: LevelSmith
-## Notes: The 1-300 profession leveling guide for WoW Forever: what to craft next, what to buy at real prices, when to train, what to farm, and gear you can make.
+## Notes: The 1-300 profession leveling guide for WoW Forever: what to craft next, what to buy at real prices, when to train, what to farm, where to gather, and gear you can make.
 ## AddonCompartmentFunc: LevelSmith_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: LevelSmith_OnAddonCompartmentEnter
 ## AddonCompartmentFuncOnLeave: LevelSmith_OnAddonCompartmentLeave
@@ -21,8 +21,10 @@ Blacksmithing.lua
 Engineering.lua
 Cooking.lua
 FirstAid.lua
+GatherRoutes.lua
 Data.lua
 State.lua
+Gather.lua
 Theme.lua
 Nav.lua
 Open.lua

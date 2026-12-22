@@ -16,7 +16,11 @@ It needs DS Forever's companion add-on (WowCompanion). Without it, this add-on d
 ## What it sends
 
 - `{"type":"lsguide"}`: the current step, through DS Forever's own channel, only when it changes, plus a quiet repeat every 30 seconds.
+- `{"type":"lsshop"}`: the shopping list, only while the bottom screen has it open.
 - `{"type":"lspick"}`: a recipe the player picked in LevelSmith.
+
+In a DS Forever version with buttons in the Guide tab, presses come back through its `WC.professionKeys`: another recipe for the step,
+another trainer, the shopping list and its reach, and whether the guide follows LevelSmith's advice.
 
 It reads LevelSmith's public `LevelSmithAPI` and changes nothing in DS Forever's add-ons. Gathering professions are not sent: DS
 Forever has no page for their steps yet.

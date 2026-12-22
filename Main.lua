@@ -684,6 +684,24 @@ _G.LevelSmithAPI = {
   end,
   -- version 5: the guide is on show somewhere with no profession window open, so material counts and training keep up there too
   Watch = function(on) LS.watched = on and true or nil end,
+  -- version 5: the panel's choices, for a companion that shows them elsewhere. PickRecipe(id): the step's recipe (nil = the guide's
+  -- own); AdviceOn / SetAdvice: the card follows LevelSmith's advice; NextTrainer: the next one that teaches the rank that is due;
+  -- Shop(): the shopping list and its totals; SetShopScope("rank" | "all"): up to the next training, or the whole route
+  PickRecipe = function(id) if not LS.P.gather then LS.PickOption(id) end end,
+  AdviceOn = function() return LS.SmartOn() and true or false end,
+  SetAdvice = function(on) LS.SetSmart(on) end,
+  NextTrainer = function()
+    local t = LS.state and LS.state.training
+    if t then LS.NextTrainer(t.rank); LS.Refresh() end
+  end,
+  Shop = function()
+    local list, _, totals = LS.ShopList()
+    return list, totals, LS.ShopScope()
+  end,
+  SetShopScope = function(scope)
+    LS.DB().shopScope = scope == "rank" and "rank" or "all"
+    if LS.ShopUpdate then LS.ShopUpdate() end
+  end,
   SetDockTarget = function(frame)
     if frame ~= nil and type(frame) ~= "table" then return end
     if LS.dockTarget ~= frame then LS.dockTarget = frame; if f:IsShown() then LS.ApplyPosition() end end

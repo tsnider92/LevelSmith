@@ -114,6 +114,81 @@ Test("a gathering profession is not sent as something to craft", function()
   Eq(#S.sent, n)
 end)
 
+-- DS Forever with buttons: Press(key) as its Professions add-on would run it; the game with recipes of its own
+local function Buttons(who)
+  local pressed
+  local S = Bridge(who, { professionKeys = function(owner, keys, fn)
+    Eq(owner, "LevelSmith")
+    local known = {}
+    for _, k in ipairs(keys) do known[k] = true end
+    pressed = function(k) assert(known[k], k .. " has no cell"); return fn(k) end
+  end })
+  S.Press = pressed
+  return S
+end
+
+Test("buttons: another recipe for the step, and back to the guide's own", function()
+  local S = Buttons({ live = { [197] = { 60, 75 } } })
+  local guide = S.Open(197).step.spell
+  S.G.Enum = { TradeskillRelativeDifficulty = { Optimal = 0, Medium = 1, Easy = 2, Trivial = 3 } }
+  local names = { [guide] = "Guide Recipe", [901] = "Orange One", [902] = "Yellow One" }
+  local T = S.G.C_TradeSkillUI
+  T.GetAllRecipeIDs = function() return { guide, 901, 902 } end
+  T.GetRecipeInfo = function(id) return names[id] and { name = names[id], learned = true, relativeDifficulty = id == 902 and 1 or 0 } end
+  S.LS.AdviceReset(); S.Refresh()
+  local o = S.Last().p.opts
+  Eq(#o, 3); Eq(o[1].guide, true); Eq(o[1].cur, true); assert(o[2].tag, "says why")
+  local at
+  for i, x in ipairs(o) do if x.id == 902 then at = i end end
+  Eq(S.Press("opt:" .. at), true)
+  Eq(S.Last().p.step.rid, 902); Eq(S.Last().p.step.name, "Yellow One")
+  o = S.Last().p.opts
+  Eq(o[1].id, guide, "the guide's own stays first"); Eq(o[1].cur, nil); Eq(o[2].id, 902); Eq(o[2].cur, true)
+  Eq(S.Press("opt:1"), true)
+  Eq(S.Last().p.step.rid, guide)
+  Eq((S.Press("opt:6")), false, "an empty place")
+end)
+
+Test("buttons: another trainer stays chosen, and comes with its place on the map", function()
+  local S = Buttons({ live = { [197] = { 75, 75 } } })
+  S.G.CreateVector2D = function(x, y) return { x = x, y = y } end
+  S.G.C_Map = { GetWorldPosFromMapPos = function(_, v) return 0, { x = v.x * 1000, y = v.y * 1000 } end }
+  S.Open(197); S.Refresh()
+  local t = S.Last().p.train
+  Eq(t.more, true); Eq(t.pos.c, 0); Eq(t.pos.wx, t.pos.x * 1000)
+  Eq(S.Press("trainer"), true)
+  local other = S.Last().p.train.who
+  assert(other ~= t.who, "the same trainer: " .. tostring(other))
+  S.Refresh(); S.Refresh()
+  Eq(S.LS.state.training.trainer.name, other, "after a refresh")
+  S.Open(nil); S.LS.frame:Hide(); S.Refresh()
+  S.Press("trainer")
+  assert(S.Last().p.train.who ~= other, "with the window closed too")
+end)
+
+Test("buttons: the shopping list comes only while it is open", function()
+  local S = Buttons({ items = {}, live = { [197] = { 60, 75 } } })
+  S.Open(197)
+  for _, d in ipairs(S.sent) do Eq(d.type, "lsguide") end
+  Eq(S.Press("shop:1"), true)
+  local d = S.Last()
+  Eq(d.type, "lsshop"); Eq(d.p.prof, "Tailoring"); Eq(d.p["until"], 300); assert(#d.p.rows > 5 and #d.p.rows <= 40)
+  assert(d.p.rows[1].name and d.p.rows[1].n > 0)
+  S.Press("scope:rank"); Eq(S.Last().p["until"], 75); Eq(S.Last().p.scope, "rank")
+  S.Press("shop:0"); Eq(S.Last().p.off, true)
+  local n = #S.sent
+  S.who.items[2589] = 5; S.Refresh()
+  for i = n + 1, #S.sent do Eq(S.sent[i].type, "lsguide") end
+end)
+
+Test("buttons: following LevelSmith's advice, on and off", function()
+  local S = Buttons({ live = { [197] = { 60, 75 } } })
+  S.Open(197)
+  Eq(S.Last().p.adv, false)
+  S.Press("adv:1"); Eq(S.Last().p.adv, true); Eq(S.LS.SmartOn(), true)
+  S.Press("adv:0"); Eq(S.Last().p.adv, false)
+end)
+
 Test("Polestar: DS Forever's own hook is used, and the player's switch left alone", function()
   local asks, switched = {}, 0
   local S = Bridge({ live = { [197] = { 60, 75 } } }, {

@@ -361,8 +361,7 @@ function LS.PickTrainer(rank)
   local list = LS.TrainersFor(rank)
   if #list == 0 then return nil, 0, 0 end
   local db = LS.PDB()
-  db.pick = db.pick or {}
-  local i = db.pick[rank]
+  local i = db.trainer and db.trainer[rank]
   if not i or i > #list then
     i = 1
     local map = C_Map and Safe(C_Map.GetBestMapForUnit, "player")
@@ -373,7 +372,10 @@ end
 
 function LS.NextTrainer(rank)
   local _, i, n = LS.PickTrainer(rank)
-  if n > 0 then LS.PDB().pick[rank] = (i % n) + 1 end
+  if n == 0 then return end
+  local db = LS.PDB()
+  db.trainer = db.trainer or {}                -- not in db.pick: that is the recipe picked for the step, and goes with the step
+  db.trainer[rank] = (i % n) + 1
 end
 
 -- First rank you have not trained yet and are eligible for, or about to be (within 15 skill points).
@@ -425,7 +427,8 @@ function LS.Recount(st)
   if changed then st.step.gold = MissingCost(mats) end
   LS.ReadSkill()                                            -- notes the rank's cap when the game reports it
   local was, now = st.training, LS.TrainingStatus(st.skill)
-  if (was and was.rank) ~= (now and now.rank) or (was and was.status) ~= (now and now.status) then changed = true end
+  if (was and was.rank) ~= (now and now.rank) or (was and was.status) ~= (now and now.status)
+     or (was and was.trainer) ~= (now and now.trainer) then changed = true end
   st.maxSkill = LS.PDB().maxSkill
   st.rank = st.maxSkill and RANK[st.maxSkill] or nil
   st.training, st.capped = now, now and now.atCap or nil
@@ -488,7 +491,7 @@ function LS.GetState()
     return true
   end
   local guideName = st.step.name
-  st.step.guideSpell = sid
+  st.step.guideSpell, st.step.guideName = sid, guideName
   local pick = pd.pick
   if pick and pick.step ~= idx then pd.pick = nil; pick = nil end
   if pick then

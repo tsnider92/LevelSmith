@@ -392,6 +392,10 @@ T.OnClick(f.btnOpts, function() if LS.ToggleMore then LS.ToggleMore() end end)
 f.btnOpen.flash = f.btnOpen:CreateTexture(nil, "OVERLAY"); f.btnOpen.flash:SetAllPoints(); f.btnOpen.flash:SetColorTexture(1, 1, 1, 0)
 f.btnOpen:SetScript("OnClick", function(self)
   T.Click()
+  if self.train then                                    -- at a skill cap: the same as Go there on the training card
+    if LS.navTarget then LS.NavStop() else LS.GoTrainer() end
+    return
+  end
   if self.craft then LS.CraftCurrent() return end      -- "Craft N": the whole step in one press (handy on a controller)
   local st = LS.state
   if st and st.step and not st.complete then OpenFrom(self, st.step.spell, st.step.name) else LS.OpenCurrent() end
@@ -447,6 +451,9 @@ local function CountColor(m)
   return C.bad
 end
 
+-- What the card says at a skill cap whose next rank isn't trained: crafting gives no points, so training comes first.
+local function CappedText(t) return "No skill points from crafting at " .. t.capSkill .. " until you learn " .. t.rank .. "." end
+
 -- returns the card height
 local function LayoutCraft(st, y)
   card:ClearAllPoints(); card:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
@@ -475,6 +482,40 @@ local function LayoutCraft(st, y)
   end
 
   local s = st.step
+  if st.capped then
+    local t = st.training
+    card.bar:SetColorTexture(C.gold[1], C.gold[2], C.gold[3], 1)
+    card:SetBackdropBorderColor(C.line[1], C.line[2], C.line[3], 1)
+    local done = f.doneUntil and GetTime() < f.doneUntil
+    card.label:SetText(done and (Paint(C.good, "STEP DONE") .. Paint(C.faint, "   ·   now train")) or "TRAIN FIRST")
+    T.Place(card.label, card, TX, cy, 170)
+    card.chip:Set("SKILL CAP", C.gold); card.chip.diff = nil
+    card.chip:ClearAllPoints(); card.chip:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -8); card.chip:Show()
+    cy = cy + 18
+    card.icon:ClearAllPoints(); card.icon:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy)
+    card.icon:SetIcon(st.icon); card.icon:SetBorder(C.gold); card.icon:Show()
+    card.name:SetText(t.rank .. " " .. (st.prof or "")); card.name:SetTextColor(C.text[1], C.text[2], C.text[3], 1)
+    local nh = T.Place(card.name, card, TX + 45, cy + 1, TW - 45)
+    card.sub:SetText(CappedText(t))
+    local sh = T.Place(card.sub, card, TX + 45, cy + 1 + nh + 3, TW - 45)
+    cy = cy + max(36, nh + sh + 4) + 10
+    card.rule1:Hide(); card.mlabel:Hide(); card.price:Hide(); card.more:Hide(); card.hit:Hide()
+    for _, r in ipairs(card.rows) do r:Hide() end
+    HideOptions()
+    PlaceRule(card.rule2, card, cy); cy = cy + 9
+    for i, n in ipairs(card.notes) do
+      if i == 1 then
+        n:SetText(Paint(C.info, "Then") .. "   " .. Paint(C.text, "Craft " .. s.craftsLeft .. " " .. s.name) .. " until skill " .. s.to .. ".")
+        n:Show(); cy = cy + T.Place(n, card, TX, cy, TW) + 5
+      else
+        n:SetText(""); n:Hide()
+      end
+    end
+    cy = cy + 5
+    card:SetHeight(cy)
+    return cy
+  end
+
   local D = T.DIFF[s.difficulty] or T.DIFF.medium
   card.bar:SetColorTexture(D[1], D[2], D[3], 1)
   card:SetBackdropBorderColor(C.line[1], C.line[2], C.line[3], 1)
@@ -790,6 +831,12 @@ local function LayoutCompact(st, y)
     cp.name:ClearAllPoints(); cp.name:SetPoint("TOPLEFT", cp, "TOPLEFT", 30, -3); cp.name:SetWidth(CW - 30)
     cp.left:SetText(""); cp.mats:SetText("")
     cp.hit:Hide()
+  elseif st.capped then
+    cp.icon:ClearAllPoints(); cp.icon:SetPoint("TOPLEFT", cp, "TOPLEFT", 0, 0); cp.icon:SetIcon(st.icon); cp.icon:SetBorder(C.gold)
+    cp.name:SetText("Train first"); cp.name:SetTextColor(C.gold[1], C.gold[2], C.gold[3], 1)
+    cp.name:ClearAllPoints(); cp.name:SetPoint("TOPLEFT", cp, "TOPLEFT", 30, -3); cp.name:SetWidth(CW - 30)
+    cp.left:SetText(""); cp.mats:SetText(CappedText(st.training))
+    cp.hit:Hide()
   else
     local s = st.step
     local D = T.DIFF[s.difficulty] or T.DIFF.medium
@@ -866,6 +913,18 @@ local function Layout(st, mode)
 end
 
 local function UpdateButtons(st)
+  f.btnOpen.train = st.capped
+  if st.capped then
+    local t = st.training
+    f.btnOpen.craft = nil
+    f.btnOpen:SetLabel(LS.navTarget and "Stop navigation" or "Train first")
+    f.btnOpen:SetStyle(LS.navTarget and "danger" or (t.status == "ready" and "primary" or nil))
+    f.btnOpen:SetOff(not (t.trainer or LS.navTarget))
+    f.btnOpen.tipTitle = "Train " .. t.rank .. " first"
+    f.btnOpen.tipText = CappedText(t) .. (t.status == "level" and (" It needs character level " .. t.minLevel .. ".") or "")
+      .. (t.trainer and (" Click for the way to " .. t.trainer.name .. ", " .. t.trainer.zone .. ".") or "")
+    return
+  end
   local win = (LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen
   local can = st.step and st.step.spell and win
   -- with the materials in your bags, the first button crafts the step; otherwise it shows the recipe

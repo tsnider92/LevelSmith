@@ -448,8 +448,9 @@ function Cmd.status()
     elseif not r.step then
       print("  " .. r.name .. " " .. r.skill .. "/" .. r.total .. ": route complete")
     else
-      local line = "  " .. r.name .. " " .. r.skill .. "/" .. r.total .. ": craft " .. r.step .. " (" .. r.range .. ")"
+      local line = "  " .. r.name .. " " .. r.skill .. "/" .. r.total .. ": "
       local t = r.training
+      line = line .. (t and t.atCap and "train first, then craft " or "craft ") .. r.step .. " (" .. r.range .. ")"
       if t then
         line = line .. " | train " .. t.rank .. ": " .. (t.status == "ready" and "ready now" or (t.status == "level" and ("needs level " .. t.minLevel) or ("at skill " .. t.minSkill)))
         if t.trainer then line = line .. " (" .. t.trainer.name .. ", " .. t.trainer.zone .. ")" end

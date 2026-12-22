@@ -367,6 +367,7 @@ function LS.TrainingStatus(skill)
       else
         return nil
       end
+      out.atCap = skill >= t.capSkill or nil     -- no recipe gives points until this rank is learned
       out.trainer, out.pick, out.count = LS.PickTrainer(t.rank)
       return out
     end
@@ -383,6 +384,7 @@ function LS.GetState()
   st.maxSkill = LS.PDB().maxSkill
   st.rank = st.maxSkill and RANK[st.maxSkill] or nil
   st.training = LS.TrainingStatus(skill)
+  st.capped = st.training and st.training.atCap or nil   -- the card and the button say to train before crafting
   st.check = LS.checkResult and LS.checkResult[LS.prof] or nil
 
   local idx

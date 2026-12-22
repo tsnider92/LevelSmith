@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.18.0
+
+- New: Mining, Herbalism, Skinning and Fishing, each with a route from 1 to 300. The card shows what to gather at your skill (in the game's orange, yellow, green and grey), the zones to do it in for your faction, and when to train.
+- Gathering happens with no profession window open, so the panel can stay on screen: "Keep on screen" on the panel, `/ls prof mining` (or herbalism, skinning, fishing), or the buttons in the profession planner. Its X puts it away, and opening a crafting window still shows that profession's guide.
+- Mining also names the smelting that gives points at your skill. Skinning says the highest beast level you can skin. Fishing says which lure stops fish getting away.
+- Click a zone you've gathered in a few times to go back to where it went best.
+- Zones are listed when at least two WoW Forever guides name them for that skill. One that only a single guide names is marked "one guide only".
+- Material tooltips and farming tips now know ore and ten more herbs.
+
 ## 1.17.2
 
 - Fixed: "LevelSmith has been blocked from an action" when using an item from your bags (drinking, eating). LevelSmith's tooltip lines now go in only the way the WoW Forever client means add-ons to add them: its tooltip post-call, without calling Show() or redrawing the tooltip and without hooking the tooltip's own functions. Those ran the game's tooltip code from an add-on, which tainted bag buttons.

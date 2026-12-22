@@ -244,6 +244,7 @@ end
 -- The recipe on the craft card right now.
 function LS.OpenCurrent()
   local st = LS.state or LS.GetState()
+  if LS.NoRecipes() then return false end
   if not st or st.complete or not st.step then
     LS.Say("this route is finished: there is no next recipe to open.")
     return false
@@ -290,6 +291,7 @@ end
 -- An enchant goes on an item, so it is cast once and the game then asks for the item.
 function LS.CraftCurrent(arg)
   local st = LS.state or LS.GetState()
+  if LS.NoRecipes() then return false end
   if not st or st.complete or not st.step then
     LS.Say("this route is finished: there is nothing left to craft.")
     return false

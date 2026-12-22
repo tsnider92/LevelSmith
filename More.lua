@@ -50,6 +50,7 @@ end
 LS.moreTab = "next"
 -- Open the More window on a tab (default: the one you used last), where the window already is.
 function LS.ShowMore(tab)
+  if LS.NoRecipes() then return end
   tab = tab or LS.moreTab or "next"
   local to = FrameFor(tab)
   local from

@@ -5,8 +5,9 @@ from lupa.lua51 import LuaRuntime, lua_type
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT = ROOT / "tools" / "gamedata.json"
-ROUTE_FILES = ["Route.lua", "Tailoring.lua", "Leatherworking.lua", "Alchemy.lua", "Blacksmithing.lua",
-               "Engineering.lua", "Cooking.lua", "FirstAid.lua"]
+TOC = [line for line in (ROOT / "LevelSmith.toc").read_text(encoding="utf-8").splitlines() if line.endswith(".lua")]
+ROUTE_FILES = TOC[:TOC.index("Data.lua")]           # the professions' own files
+LOGIC_FILES = TOC[:TOC.index("Theme.lua")]          # ... with Data.lua and everything that computes but draws nothing
 
 
 def load(files, setup=""):
@@ -35,6 +36,11 @@ def reagents(mats):
     return {int(i): int(n) for i, n in (mats or [])}
 
 
+def crafting(ls):
+    """The professions that craft, by key. Gathering ones (gather = ...) have routes too, but no recipes."""
+    return {k: ls.PROFS[k] for k in sorted(ls.PROFS.keys()) if not ls.PROFS[k].gather}
+
+
 def route_recipes(ls):
     """Every recipe the routes name, one dict each: the steps, their side recipes, and the priced alternatives of Data.lua."""
     ids = plain(ls.RECIPEID) if ls.RECIPEID else {}
@@ -43,8 +49,8 @@ def route_recipes(ls):
     def spell_of(prof, spell, name):
         return spell or (ids.get(prof, {}).get(name.lower()) if name else None)
 
-    for prof in sorted(ls.PROFS.keys()):
-        for step in ls.PROFS[prof].route.values():
+    for prof, p in crafting(ls).items():
+        for step in p.route.values():
             lo, hi, spell, crafts = step[1], step[2], step[3], step[4]
             where = f"{prof} {lo}-{hi}"
             out.append({"kind": "step", "prof": prof, "where": where, "from": lo, "to": hi, "crafts": crafts,
@@ -67,8 +73,8 @@ def route_recipes(ls):
 
 def route_texts(ls):
     """(where, text) for every note and alternative a player reads, since those quote material counts too."""
-    for prof in sorted(ls.PROFS.keys()):
-        for step in ls.PROFS[prof].route.values():
+    for prof, p in crafting(ls).items():
+        for step in p.route.values():
             where = f"{prof} {step[1]}-{step[2]}"
             if step.note:
                 yield where + " note", step.note

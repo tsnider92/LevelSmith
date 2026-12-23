@@ -99,6 +99,12 @@ jobs:
           PID=$(sed -n 's/^## X-Curse-Project-ID:[[:space:]]*\([0-9][0-9]*\).*/\1/p' LevelSmith.toc | head -n 1)
           if [ -z "$PID" ]; then echo "No X-Curse-Project-ID in LevelSmith.toc: skipping CurseForge."; exit 0; fi
           V="$VERSION"
+          # CurseForge doesn't allow file updates that change nothing for players there. When the version's desktop notes are only
+          # "- Nothing new on desktop...", it goes to GitHub (and DS Forever) alone.
+          ITEMS=$(awk -v v="## $V" '$0 == v { on = 1; next } /^## / { on = 0 } on && /^- /' CHANGELOG.md)
+          if [ -n "$ITEMS" ] && ! grep -qv '^- Nothing new on desktop' <<< "$ITEMS"; then
+            echo "Nothing new on desktop in $V: skipping CurseForge."; exit 0
+          fi
           Z=$(ls .release/LevelSmith-*.zip | head -n 1)
           curl -sSf -H "X-Api-Token: $CF_API_KEY" https://wow.curseforge.com/api/game/versions -o versions.json
           python3 - "$V" <<'PY' > metadata.json

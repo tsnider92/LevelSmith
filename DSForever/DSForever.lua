@@ -59,7 +59,7 @@ end
 function Cmd.picker() LS.TogglePicker() end
 function Cmd.help()
   for _, l in ipairs({
-    "|cff9fb4ffLevelSmith for DS Forever|r: the guide is on the bottom screen, in the Professions room's Guide tab.",
+    "|cff9fb4ffDS LevelSmith|r: the guide is on the bottom screen, in the Professions room's Guide tab.",
     "  /ls                  choose a profession",
     "  /ls shop, /ls advice the shopping list, and what to craft, sell or wear next, in chat",
     "  /ls plan             what each profession would cost to level",

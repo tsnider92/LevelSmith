@@ -103,9 +103,9 @@ If a step looks wrong, type `/ls check` (and `/ls debug` if a recipe click doesn
 
 ## Two editions, one guide
 
-LevelSmith comes in two editions, built from this repository with the same version number:
+LevelSmith comes in two editions, LevelSmith for desktop and DS LevelSmith for DS Forever, built from this repository with the same version number:
 
-| | Desktop | DS Forever (AYN Thor) |
+| | LevelSmith (desktop) | DS LevelSmith (DS Forever, AYN Thor) |
 | --- | --- | --- |
 | Shows the guide | Panel and windows beside the profession window | The bottom screen's Professions room; on the top screen only the profession picker |
 | Files of its own | `Main.lua`, `UI.lua`, `Settings.lua`, `Shop.lua`, `Options.lua`, `More.lua`, `Welcome.lua` | `DSForever/`, and `LevelSmith_DSForever/`, which feeds the bottom screen |
@@ -114,6 +114,8 @@ LevelSmith comes in two editions, built from this repository with the same versi
 | Comes from | CurseForge and GitHub releases | DS Forever's Settings > Add-ons, from the GitHub release |
 
 Everything else (recipes, routes, trainers, prices, advice, commands) is shared: change it once and both editions have it. A new shared file goes in both file lists; `tests/dsforever.lua` fails when one is missing. `tools/build_dsforever.sh <version>` builds the DS Forever package.
+
+DS LevelSmith's folders, saved data and zip keep the LevelSmith names, because DS Forever's installer looks for them; `tests/test_dsforever_package.py` checks the package against its rules.
 
 A release always has the desktop package. It has a DS Forever package when `CHANGELOG-DSForever.md` has a heading for that version.
 

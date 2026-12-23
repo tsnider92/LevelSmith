@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: LevelSmith
+## Title: DS LevelSmith
 ## Notes: The 1-300 profession leveling guide for WoW Forever, made for DS Forever: the guide is on the bottom screen's Professions room.
 ## AddonCompartmentFunc: LevelSmith_OnAddonCompartmentClick
 ## Author: Pythagorean

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.21.1
 
 - Fixed: with the game's profession book (K) open, LevelSmith thought a profession was open. Choosing one you hadn't learned said CRAFT NOW instead of START HERE and the way to a trainer, and after looking at one profession you couldn't choose another until you closed the book.
 

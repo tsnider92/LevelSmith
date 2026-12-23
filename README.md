@@ -107,7 +107,7 @@ LevelSmith comes in two editions, LevelSmith for desktop and DS LevelSmith for D
 
 | | LevelSmith (desktop) | DS LevelSmith (DS Forever, AYN Thor) |
 | --- | --- | --- |
-| Shows the guide | Panel and windows beside the profession window | The bottom screen's Professions room; on the top screen only the profession picker |
+| Shows the guide | Panel and windows beside the profession window | The bottom screen's Professions room; on the top screen only the profession picker, a card for a profession just chosen and the arrow to a trainer |
 | Files of its own | `Main.lua`, `UI.lua`, `Settings.lua`, `Shop.lua`, `Options.lua`, `More.lua`, `Welcome.lua` | `DSForever/`, and `LevelSmith_DSForever/`, which feeds the bottom screen |
 | File list | `LevelSmith.toc` | `DSForever/LevelSmith.toc` |
 | Changelog | `CHANGELOG.md` | `CHANGELOG-DSForever.md` |

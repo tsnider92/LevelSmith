@@ -4,8 +4,15 @@ What changed for players on the AYN Thor. The desktop edition has its own (CHANG
 without an entry here had nothing new for DS Forever and no DS Forever package. Up to 1.19.0 both editions were one, and CHANGELOG.md
 has their notes.
 
-## Unreleased
+## 1.21.1
 
+- Fixed: choosing a profession you haven't learned showed nothing. DS Forever's Guide tab only exists for professions you know. Now a START HERE card comes up on the top screen: who teaches it and where, a "Show the way" button with an arrow, other trainers, and what to bring for your first crafts. Once you've learned it, the card points you to the guide on the bottom screen.
+- Fixed: the arrow to a trainer never showed on the Thor.
+- Fixed: the picker looked frozen after choosing a profession. Typing `/ls` again now always leaves it open, and a choice always shows something.
+- Gathering professions show what to gather and where on the same card.
+- New characters without a profession are offered the picker once, from level 5, with nothing to type. Close it and it stays away.
+- While the card or the arrow is up, Polestar's windows on the top screen step aside, and come back after. Your Polestar settings aren't touched.
+- Fixed: the picker's settings button did nothing but close it. It's gone here, because this edition has no settings window.
 - Fixed: with the game's profession book (K) open, LevelSmith thought a profession was open. Choosing one you hadn't learned said CRAFT NOW instead of START HERE and the way to a trainer, and after looking at one profession you couldn't choose another until you closed the book.
 
 ## 1.21.0

@@ -31,13 +31,13 @@ end
 local function Login(who)
   local G = setmetatable({}, { __index = _G })
   G._G = G
-  local S = { G = G, who = who }
+  local S = { G = G, who = who, frames = {} }
   local printed = {}
   G.print = function(...) local t = { ... }; for i = 1, #t do t[i] = tostring(t[i]) end; printed[#printed + 1] = table.concat(t, " ") end
   G.DEFAULT_CHAT_FRAME = { AddMessage = function(_, t) printed[#printed + 1] = t end }
   G.UIParent, G.GameTooltip = Widget(), Widget()
   G.UIParent.h = 2000
-  G.CreateFrame = function(_, name) local w = Widget(); if name then G[name] = w end return w end
+  G.CreateFrame = function(_, name) local w = Widget(); if name then G[name] = w end S.frames[#S.frames + 1] = w return w end
   G.SlashCmdList, G.UISpecialFrames = {}, {}
   G.C_Timer = { After = function() end, NewTicker = function() return Widget() end }
   G.GetTime = function() return 100 end

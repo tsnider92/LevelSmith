@@ -1,14 +1,17 @@
 ![LevelSmith](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/00-banner.png)
 
-## The 1–300 profession guide that plays alongside you
+## Level any profession from 1 to 300, one clear step at a time
 
-Open your profession window and LevelSmith is already there: what to craft next, how many, what you still need to buy, and when to train. It knows your skill, your bags, your bank and your realm's prices, so the advice is about you, not a generic route.
+Click the minimap icon, pick a profession, and LevelSmith tells you what to do next: what to craft or gather, how many, what you still need to buy, and which trainer to visit. It counts what's in your bags and bank and uses your realm's prices, so the advice fits your character.
 
-**Eight crafting professions:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, Tailoring.
+**All 12 professions:**
 
-**Four gathering professions:** Mining, Herbalism, Skinning, Fishing. What to gather at your skill, where, and when to train, in a panel that stays on screen while you gather.
+- **Crafting:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking and Tailoring.
+- **Gathering:** Mining, Herbalism, Skinning and Fishing, with what to gather at your skill and the best zones for your faction.
 
-**Built for WoW Forever:** every route is checked against WoW Forever's own game data and re-checked against your recipe list in game. Prices come from Auctionator and Forever's vendors, never from guesses.
+**New to professions?** You don't need to have learned one yet. The guide starts with the nearest trainer and what to bring for your first crafts.
+
+**Built for WoW Forever:** every crafting route is checked against WoW Forever's own game data, and again against your recipe list in game. Prices come from Auctionator and the vendors you visit, never from guesses.
 
 **Use Polestar or another guide?** LevelSmith works alongside it and adds the gold side: what each recipe costs and earns at your prices, what leveling really costs after you sell what you make, and whether to sell or disenchant your gear.
 
@@ -68,7 +71,7 @@ A one-line view for handhelds and busy screens, key bindings for controller play
 ### Getting started
 
 1. Install LevelSmith. Auctionator and TomTom are optional but recommended.
-2. Open a profession window (K). The guide appears beside it with a 30-second tour.
+2. Click the LevelSmith icon on the minimap and choose a profession. Its guide opens and stays on screen until you close it. It also appears beside your profession window (K).
 3. Follow the CRAFT NOW card. Press **More** for other recipes, shopping and gear.
 
 ### FAQ
@@ -79,7 +82,7 @@ A one-line view for handhelds and busy screens, key bindings for controller play
 
 **Why does a step say it differs from my game?** WoW Forever changes some recipes, and LevelSmith always follows what your game says. Type `/ls check` and post the lines in a comment so the route gets fixed for everyone.
 
-**Is it heavy on performance?** No. With no profession window open it does no work, and it only redraws when something on screen changes. It was tuned on the AYN Thor handheld.
+**Is it heavy on performance?** No. It only redraws when something on screen changes. It was tuned on the AYN Thor handheld.
 
 **Which game languages work?** Recipes match by their game ID, so the routes work on any client language. LevelSmith's own text is in English.
 

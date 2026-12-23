@@ -230,6 +230,10 @@ LS.ALTS = {
   },
   blacksmithing = {
     ["126-140"] = { spell = 9985, name = "Bronze Warhammer", crafts = 14, m = { {2319,1}, {2841,8}, {3466,1} } },
+    ["235-240"] = { spell = 10005, name = "Dazzling Mithril Rapier", crafts = 5, m = { {1206,2}, {1705,2}, {3860,14}, {4338,2}, {7909,1}, {7966,1} } },
+    ["240-245"] = { spell = 10005, name = "Dazzling Mithril Rapier", crafts = 6, m = { {1206,2}, {1705,2}, {3860,14}, {4338,2}, {7909,1}, {7966,1} } },
+    ["275-290"] = { spell = 16662, name = "Thorium Leggings", crafts = 15, m = { {11186,4}, {12359,26} } },
+    ["290-300"] = { spell = 16662, name = "Thorium Leggings", crafts = 12, m = { {11186,4}, {12359,26} } },
   },
   cooking = {
     ["1-50"] = { spell = 7752, name = "Slitherskin Mackerel", crafts = 50, m = { {6303,1} } },

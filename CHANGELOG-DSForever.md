@@ -1,7 +1,7 @@
 # LevelSmith for DS Forever: changelog
 
 What changed for players on the AYN Thor. The desktop edition has its own (CHANGELOG.md). Both use the same version numbers; a version
-without an entry here had nothing new for DS Forever and no DS Forever package. Up to 1.19.0-beta1 both editions were one, and CHANGELOG.md
+without an entry here had nothing new for DS Forever and no DS Forever package. Up to 1.19.0 both editions were one, and CHANGELOG.md
 has their notes.
 
 ## Unreleased

@@ -7,7 +7,7 @@
 -- installed; without DS Forever (a PC) it does nothing and shows no "missing dependency" in the AddOns list.
 --
 -- SAFETY (DS Forever's rule, Safety.lua): every value sent is a plain Lua value checked with WC.isPlain, and nothing is ever
--- concatenated here except LevelSmith's own words (CapLine); WC.encode guards the document again. A value that is not plain is left out, never sent as text.
+-- concatenated here except LevelSmith's own words (CapLine) and a name already checked with it; WC.encode guards the document again. A value that is not plain is left out, never sent as text.
 --
 -- WHAT IT SENDS, only when it changed (the encoded document is the dedupe key):
 --   {"type":"lsguide","v":"lsds1","who":"Name-Realm","p":{
@@ -132,6 +132,7 @@ local function Doc(st)
                diff = PS(s.difficulty), learned = s.learned ~= false, get = PS(s.formula), gold = PN(s.gold),
                grey = s.grey and true or nil, alt = s.grey and PS(s.alt) or nil }
     local cap = st.capped and CapLine(st.training)
+    if st.unlearned then cap = "Learn " .. p.prof .. " from a trainer first" end      -- chosen in the picker before it is learned
     if cap then p.step.grey, p.step.alt, p.step.n = true, cap, nil end
     local mats = {}
     for _, m in ipairs(type(s.mats) == "table" and s.mats or {}) do
@@ -214,7 +215,7 @@ end
 -- BUTTONS ON THE BOTTOM SCREEN. The Guide tab's presses arrive here through DS Forever's Professions add-on
 -- (WC.professionKeys(owner, keys, fn), Professions.lua p32): each key gets a cell of its own, a press runs fn(key) and its answer goes
 -- back to the app. None of them does anything in the game: they change what LevelSmith shows.
-local KEYS = { "adv:1", "adv:0", "trainer", "shop:1", "shop:0", "scope:rank", "scope:all" }
+local KEYS = { "picker", "adv:1", "adv:0", "trainer", "shop:1", "shop:0", "scope:rank", "scope:all" }
 for k = 1, OPT_KEYS do KEYS[#KEYS + 1] = "opt:" .. k end
 local function Press(key)
   local n = tonumber(key:match("^opt:(%d+)$"))
@@ -226,6 +227,10 @@ local function Press(key)
   elseif key == "adv:1" or key == "adv:0" then
     if type(API.SetAdvice) ~= "function" then return false, "needs a newer LevelSmith" end
     API.SetAdvice(key == "adv:1")
+    return true
+  elseif key == "picker" then
+    if type(API.OpenPicker) ~= "function" then return false, "needs a newer LevelSmith" end
+    API.OpenPicker()
     return true
   elseif key == "trainer" then
     if type(API.NextTrainer) ~= "function" then return false, "needs a newer LevelSmith" end
@@ -243,46 +248,7 @@ local function Press(key)
 end
 if type(WC.professionKeys) == "function" and type(API.PickRecipe) == "function" then pcall(WC.professionKeys, "LevelSmith", KEYS, Press) end
 
--- POLESTAR STEPS ASIDE WHILE A PROFESSION IS OPEN (LevelSmith API 3). DS Forever's hub already hides Polestar on the top screen with
--- its Polestar switch (WC.hub.psSet: alpha 0 and no touches, Polestar's own code and settings untouched). While a guided profession
--- window is open, this asks the hub to hide it, and LevelSmith's panel takes the place where Polestar's guide window sits. When the
--- window closes, the switch goes back to exactly what it was. DS Forever's own hook for this (WC.guideStepAside) is used where it
--- has one: it never touches the player's Polestar switch. Without Polestar (or an older LevelSmith) nothing here happens.
-local ps = { on = false, was = nil }
-local function PolestarGuide()
-  local g = _G.PolestarGuideFrame
-  if type(g) == "table" and type(g.GetLeft) == "function" then return g end
-end
-local function StepAside(open)
-  if type(API.SetDockTarget) ~= "function" then return end
-  local hub = type(WC.hub) == "table" and WC.hub or nil
-  local guide = PolestarGuide()
-  local db = _G.LevelSmithDB
-  -- LevelSmith's panel switched off, or floating where the player put it: Polestar stays
-  if open and type(db) == "table" and (db.hidden or db.mode == "float") then open = false end
-  if open and not ps.on and guide then
-    ps.on = true
-    if type(WC.guideStepAside) == "function" then
-      ps.asked = true
-      pcall(WC.guideStepAside, "LevelSmith", true)
-    elseif hub and type(hub.psSet) == "function" and type(hub.ps) == "table" then
-      ps.was = hub.ps.hidden and true or false
-      pcall(hub.psSet, true)
-    end
-    API.SetDockTarget(guide)
-  elseif (not open) and ps.on then
-    ps.on = false
-    API.SetDockTarget(nil)
-    if ps.asked then
-      ps.asked = nil
-      pcall(WC.guideStepAside, "LevelSmith", false)
-    elseif hub and type(hub.psSet) == "function" and ps.was ~= nil then pcall(hub.psSet, ps.was) end
-    ps.was = nil
-  end
-end
-
 API.RegisterCallback(function(st)
-  if type(API.WindowOpen) == "function" then pcall(StepAside, API.WindowOpen() and true or false) end
   Send(st, false)
   SendShop()
 end)
@@ -320,4 +286,4 @@ if C_Timer and C_Timer.NewTicker then
 end
 
 -- for the tests and /dump: the document as it would be sent now
-LevelSmithDS = { Doc = Doc, Send = Send, version = V, StepAside = StepAside, ps = ps, Press = Press }
+LevelSmithDS = { Doc = Doc, Send = Send, version = V, Press = Press }

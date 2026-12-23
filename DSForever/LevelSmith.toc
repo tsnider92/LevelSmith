@@ -1,0 +1,38 @@
+## Interface: 16001
+## Title: LevelSmith
+## Notes: The 1-300 profession leveling guide for WoW Forever, made for DS Forever: the guide is on the bottom screen's Professions room.
+## AddonCompartmentFunc: LevelSmith_OnAddonCompartmentClick
+## Author: Pythagorean
+## Version: @project-version@
+## Category: Professions
+## IconTexture: Interface\AddOns\LevelSmith\Art\LevelSmith
+## SavedVariables: LevelSmithDB
+## OptionalDeps: Auctionator
+## X-License: All Rights Reserved
+## X-Edition: DS Forever
+
+Route.lua
+Tailoring.lua
+Leatherworking.lua
+Alchemy.lua
+Blacksmithing.lua
+Engineering.lua
+Cooking.lua
+FirstAid.lua
+GatherRoutes.lua
+Apprentice.lua
+Data.lua
+State.lua
+Gather.lua
+Theme.lua
+Nav.lua
+Open.lua
+Update.lua
+Advisor.lua
+Farm.lua
+Planner.lua
+Picker.lua
+Disenchant.lua
+Core.lua
+Commands.lua
+DSForever.lua

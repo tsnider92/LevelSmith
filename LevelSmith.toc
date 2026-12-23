@@ -41,4 +41,6 @@ Picker.lua
 Disenchant.lua
 More.lua
 Welcome.lua
+Core.lua
+Commands.lua
 Main.lua

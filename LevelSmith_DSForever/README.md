@@ -20,7 +20,7 @@ It needs DS Forever's companion add-on (WowCompanion). Without it, this add-on d
 - `{"type":"lspick"}`: a recipe the player picked in LevelSmith.
 
 In a DS Forever version with buttons in the Guide tab, presses come back through its `WC.professionKeys`: another recipe for the step,
-another trainer, the shopping list and its reach, and whether the guide follows LevelSmith's advice.
+another trainer, another profession (LevelSmith's picker, on the top screen), the shopping list and its reach, and whether the guide follows LevelSmith's advice.
 
 It reads LevelSmith's public `LevelSmithAPI` and changes nothing in DS Forever's add-ons. Gathering professions are not sent: DS
 Forever has no page for their steps yet.

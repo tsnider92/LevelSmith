@@ -54,9 +54,10 @@ B.why = T.Text(B, 11, C.dim); B.why:SetWidth(SW - 90)
 B.why:SetPoint("TOPLEFT", B, "TOPLEFT", 58, -48)
 B.use = T.Button(B, 190, 22, "Put it on the craft card", "primary")
 B.use:SetPoint("BOTTOMLEFT", B, "BOTTOMLEFT", 58, 10)
-B.use.tipTitle = "Put it on the craft card"
-B.use.tipText = "The craft card shows this recipe for the current step, with its materials. Use the guide's recipe goes back."
-T.OnClick(B.use, function() if B.rid then LS.PickOption(B.rid) end end)
+T.OnClick(B.use, function()
+  if B.train then if LS.navTarget then LS.NavStop() else LS.GoTrainer() end
+  elseif B.rid then LS.PickOption(B.rid) end
+end)
 T.OnAccent(function() B.use:Restyle() end)
 
 -- Section headings and rows, laid out each update
@@ -120,6 +121,25 @@ local function DiffRGB(kind)
   return 1, 0.6, 0.2
 end
 
+-- No recipe gives a point until a rank is trained (not learned yet, or at a skill cap): the box says which, where, and when.
+local function TrainBox(st)
+  local t = st.training
+  local tr, late = t.trainer, t.status == "level"
+  B.head:SetText("TRAIN FIRST")
+  B.icon:SetIcon(st.icon)
+  B.name:SetText(t.rank .. " " .. (st.prof or ""))
+  B.why:SetText((st.unlearned and "Crafting starts once you've learned it" or ("No recipe gives you points at " .. t.capSkill .. " until you learn it")) .. ". "
+    .. (late and ("It needs character level " .. t.minLevel .. ", and you are level " .. t.level .. ". ") or "")
+    .. (t.how and (t.how .. ". ") or "")
+    .. (tr and (tr.name .. (tr.zone and (", " .. tr.zone) or "") .. ".") or ""))
+  B.bar:SetColorTexture(C.gold[1], C.gold[2], C.gold[3], 1)
+  B.use:SetLabel(LS.navTarget and "Stop navigation" or "Go there")
+  B.use:SetStyle(LS.navTarget and "danger" or "primary")
+  B.use.tipTitle = LS.navTarget and "Stop navigation" or "Go there"
+  B.use.tipText = LS.navTarget and "Puts the directions away." or (tr and ("Shows the way to " .. tr.name .. ".") or nil)
+  B.use:SetShown(tr ~= nil)
+end
+
 function LS.OptionsUpdate()
   if not F:IsShown() then return end
   local st = LS.state
@@ -147,16 +167,34 @@ function LS.OptionsUpdate()
     y = y + ROWH
   end
 
-  if not adv then
+  local train = st and (st.capped or st.unlearned) and st.training and not gearTab
+  B.train = train and true or nil
+  if train then
+    B.rid = nil
+    TrainBox(st)
+    B:ClearAllPoints(); B:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y)
+    B:SetHeight(52 + (B.why:GetStringHeight() or 14) + (st.training.trainer and 36 or 6))
+    B:Show()
+    y = y + B:GetHeight() + 10
+  end
+
+  if not adv and train then
+    F.note:SetText(st.unlearned and "Once you've learned it, open its window to see every recipe that gives you points here."
+      or "Open your profession window to see which recipes give you points after that.")
+  elseif not adv then
     B:Hide()
     heading("OPEN YOUR " .. string.upper(LS.PROFNAME or "PROFESSION") .. " WINDOW")
     F.note:SetText("What next reads your recipes, bags and gear from the open profession window.")
   else
     local np = adv.next
     local best = np.best
-    if gearTab then B:Hide() else
+    if gearTab then B:Hide() elseif not train then
     B:ClearAllPoints(); B:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y)
     local onCard
+    B.head:SetText("DO THIS NEXT")
+    B.use:SetLabel("Put it on the craft card"); B.use:SetStyle("primary")
+    B.use.tipTitle = "Put it on the craft card"
+    B.use.tipText = "The craft card shows this recipe for the current step, with its materials. Use the guide's recipe goes back."
     if best then
       local o = best.o
       B.rid = o.id
@@ -193,11 +231,14 @@ function LS.OptionsUpdate()
       end
     end
 
-    if not gearTab and #np.others > 0 then
-      heading("OTHER RECIPES THAT GIVE POINTS")
+    -- at a cap the best one isn't in the box, so it leads the list
+    local others = np.others
+    if train and best then others = { best }; for _, c in ipairs(np.others) do others[#others + 1] = c end end
+    if not gearTab and #others > 0 then
+      heading(train and "THESE GIVE POINTS ONCE YOU'VE TRAINED" or "OTHER RECIPES THAT GIVE POINTS")
       local SHOWN = 5
-      for i = 1, (F.showAll and #np.others or math.min(SHOWN, #np.others)) do
-        local c = np.others[i]
+      for i = 1, (F.showAll and #others or math.min(SHOWN, #others)) do
+        local c = others[i]
         local o = c.o
         local right, money = nil, ""
         if o.net then                                                      -- per craft, at today's prices
@@ -210,10 +251,10 @@ function LS.OptionsUpdate()
         end
         local name = o.name .. (c.guide and T.Paint(C.faint, "   the guide's recipe") or "")
         if c.kind == "low" then name = T.Paint(C.dim, o.name) end
-        row(o.icon, name, c.tag, right, o.id, o.name, (c.why or c.tag) .. money .. " Click to put it on the craft card.")
+        row(o.icon, name, c.tag, right, o.id, o.name, (train and "Once you've trained. " or "") .. (c.why or c.tag) .. money .. " Click to put it on the craft card.")
       end
-      if #np.others > SHOWN then
-        F.more.text:SetText(F.showAll and "Show fewer" or ("Show all " .. #np.others .. " recipes"))
+      if #others > SHOWN then
+        F.more.text:SetText(F.showAll and "Show fewer" or ("Show all " .. #others .. " recipes"))
         F.more:ClearAllPoints(); F.more:SetPoint("TOPLEFT", F, "TOPLEFT", 52, -(y + 2)); F.more:Show()
         y = y + 24
       end
@@ -341,6 +382,7 @@ function LS.OptionsUpdate()
     end
     F.note:SetText(gearTab and ((#gear + #ench == 0) and "Nothing you can make beats what you wear right now. Upgrades show here as your skill grows." or
       "Judged for your spec from your talents. Crafted gear comes from the open profession's recipes.")
+      or train and "Learn the rank first: crafting before it uses up materials for no points."
       or "Do this next never picks green (a point now and then) or yellow you'd have to buy for. They're listed so you can choose them yourself.")
   end
 

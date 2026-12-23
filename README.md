@@ -134,6 +134,7 @@ pip install -r tools/requirements.txt
 python tools/refresh_data.py              # pull the latest live build's recipes from wago.tools, rewrite Data.lua, then check
 python tools/check_data.py                # check the routes against the saved game data, offline
 python -m unittest discover -s tests      # test the route, training and shopping logic
+python -m unittest discover -s tests/desktop   # play the desktop windows in a stand-in for the game (needs pillow and a Liberation font)
 ```
 
 `tools/gamedata.json` is the saved copy of the game's recipes, one per line, so a refresh shows exactly what a new build changed. The offline check and the tests run on every pull request. The routes themselves are written by hand: when the check prints `OUTDATED`, correct that line in the profession's file.

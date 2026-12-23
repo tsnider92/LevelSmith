@@ -223,7 +223,7 @@ Test("the DS Forever edition has the guide's files and none of the desktop's scr
   local desktop, ds = Files("LevelSmith.toc"), Files("DSForever/LevelSmith.toc")
   local screens = { UI = true, Settings = true, Shop = true, Options = true, More = true, Welcome = true, MapIcon = true, Main = true }
   for _, n in ipairs(desktop) do Eq(ds[n] or false, not screens[n], n .. ".lua in the DS Forever edition") end
-  for _, n in ipairs(ds) do assert(desktop[n] or n == "DSForever", n .. ".lua is in the DS Forever edition only") end
+  for _, n in ipairs(ds) do assert(desktop[n] or n == "DSForever" or n == "StartCard", n .. ".lua is in the DS Forever edition only") end
 end)
 
 Test("no desktop panel, and Polestar is left alone", function()
@@ -270,15 +270,16 @@ Test("buttons: choose a profession opens the picker, and never closes it", funct
   Eq(S.Press("picker"), true); Eq(S.LS.pickerFrame:IsShown(), true)
 end)
 
-Test("a gathering profession in the picker: said in chat, and the bottom screen keeps its guide", function()
+Test("a gathering profession in the picker: on the card, and the bottom screen keeps its guide", function()
   for _, live in ipairs({ { [197] = { 60, 75 } }, { [197] = { 60, 75 }, [186] = { 80, 150 } } }) do
     local S = Bridge({ live = live })
     S.Open(197); S.Open(nil)
-    local said = {}
-    S.LS.Say = function(t) said[#said + 1] = t end
     S.LS.Cmd.picker(); S.LS.Choose("mining"); S.Refresh()
     Eq(S.LS.TrackKey(), nil)
-    assert(S.Slash("prof mining"):find("no page for gathering", 1, true)); Eq(S.LS.TrackKey(), nil)
+    local card = S.LS.startCard
+    Eq(card:IsShown(), true); Eq(card.label:GetText(), live[186] and "GATHER  80 / 300" or "START HERE")
+    S.LS.CharDB().card = nil; S.LS.CardUpdate(); Eq(card:IsShown(), false)
+    S.Slash("prof mining"); Eq(S.LS.TrackKey(), nil); Eq(card:IsShown(), true)
     Eq(S.LS.state.key, "tailoring"); Eq(S.LS.prof, "tailoring"); Eq(S.Last().p.prof, "Tailoring")
   end
 end)
@@ -290,6 +291,80 @@ Test("saved progress carries over from the edition with the panel", function()
   S.G.LevelSmithDB = desktop.G.LevelSmithDB
   S.Open(197)
   Eq(S.LS.PDB().trainer.Expert, 2); Eq(S.LS.PDB().skill, 60); Eq(S.Last().p.skill, 60)
+end)
+
+local function Click(b) b.scripts.OnClick(b, "LeftButton") end
+local function Card(S) local c = S.LS.startCard return c:IsShown() and c.title:GetText() or nil end
+-- another profession's window was looked at before, and the game's profession book is showing
+local function Book(S, line)
+  S.G.ProfessionsFrame = { IsShown = function() return true end, BookPage = { IsShown = function() return true end } }
+  S.Open(line); S.LS.windowOpen = false; S.Refresh()
+end
+
+Test("Tyler's report: a level 7 with no Alchemy picks it, then types /ls again", function()
+  for _, book in ipairs({ false, true }) do
+    local S = Bridge({ live = book and { [185] = { 5, 75 } } or {}, level = 7 })
+    if book then Book(S, 185) end
+    local picker = S.LS.pickerFrame
+    for _ = 1, 2 do
+      for _, pick in ipairs({ { "alchemy", "Learn Alchemy" }, { "tailoring", "Learn Tailoring" }, { "mining", "Learn Mining" }, { "alchemy", "Learn Alchemy" } }) do
+        S.Slash(""); Eq(picker:IsShown(), true, "/ls")
+        S.Slash(""); Eq(picker:IsShown(), true, "/ls typed again")
+        Click(picker.tiles[pick[1]]); assert(not S.LS.lastError, S.LS.lastError)
+        Eq(picker:IsShown(), false, "picked"); Eq(Card(S), pick[2]); S.Refresh(); Eq(Card(S), pick[2])
+      end
+    end
+  end
+end)
+
+Test("the card: the way to the trainer, another one, and what comes after learning", function()
+  local S = Bridge({ live = {}, level = 7 })
+  local c = S.LS.startCard
+  S.LS.Choose("alchemy")
+  local first = S.LS.state.training.trainer.name
+  assert(c.body:GetText():find(first, 1, true), c.body:GetText())
+  Click(c.other); local second = S.LS.state.training.trainer.name
+  assert(second ~= first); assert(c.body:GetText():find(second, 1, true))
+  Click(c.go); Eq(S.LS.navTarget.name, second); Eq(S.LS.nav.provider, "arrow"); Eq(Card(S), nil, "away while the arrow leads")
+  Eq(S.G.LevelSmithArrow, nil, "DS Forever hides that name"); Eq(S.G.LevelSmithWayArrow:IsShown(), true)
+  S.LS.NavStop(); Eq(Card(S), "Learn Alchemy")
+  S.who.live = { [171] = { 1, 75 } }; S.Refresh()
+  Eq(Card(S), "Alchemy guide"); assert(c.body:GetText():find("Guide", 1, true)); Eq(S.LS.CharDB().card, nil)
+  S.Refresh(); Eq(Card(S), "Alchemy guide")
+  Click(c.go); Eq(Card(S), nil); S.Refresh(); Eq(Card(S), nil)
+end)
+
+Test("the card stays closed once closed, and a choice brings it back", function()
+  local S = Bridge({ live = {}, level = 7 })
+  S.LS.Choose("alchemy"); Click(S.LS.startCard.close); S.Refresh(); Eq(Card(S), nil)
+  S.LS.Choose("cooking"); Eq(Card(S), "Learn Cooking")
+end)
+
+Test("a new character is offered the picker without typing; nobody else is", function()
+  local function At(who) local S = Bridge(who); S.LS.startCard.Login(); return S end
+  local S = At({ live = {}, level = 7 })
+  Eq(Card(S), "Learn a profession?"); Click(S.LS.startCard.go); Eq(S.LS.pickerFrame:IsShown(), true)
+  Click(S.LS.startCard.close); S.Refresh(); Eq(Card(S), nil)
+  Eq(Card(At({ live = {}, level = 4 })), nil); Eq(Card(At({ live = { [197] = { 60, 75 } }, level = 7 })), nil)
+end)
+
+Test("Polestar steps aside only while the card or the arrow is up, by DS Forever's own hook", function()
+  local on, calls = nil, 0
+  local S = Bridge({ live = {}, level = 7 }, { guideStepAside = function(owner, v) Eq(owner, "LevelSmith"); on = v; calls = calls + 1; return true end })
+  S.LS.startCard.Login(); Eq(calls, 0, "the offer leaves it")
+  S.LS.Choose("alchemy"); Eq(on, true); S.Refresh(); Eq(calls, 1)
+  Click(S.LS.startCard.go); Eq(on, true); S.LS.NavStop(); Eq(on, true); Eq(calls, 1)
+  Click(S.LS.startCard.close); Eq(on, false)
+end)
+
+Test("every button of the picker, the card and the cost comparison does something here", function()
+  local S = Bridge({ live = { [197] = { 60, 75 } } })
+  S.Slash(""); Eq(S.LS.pickerFrame.cog:IsShown(), false, "no settings window here")
+  local n = 0
+  for _, w in ipairs(S.frames) do
+    if w.scripts.OnClick and w ~= S.LS.pickerFrame.cog then S.Slash(""); S.Slash("plan"); Click(w); n = n + 1; S.Refresh() end
+  end
+  assert(n > 15, n)
 end)
 
 print(("%d tests, %d failed"):format(count, failed))

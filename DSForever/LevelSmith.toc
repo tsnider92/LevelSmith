@@ -35,4 +35,5 @@ Picker.lua
 Disenchant.lua
 Core.lua
 Commands.lua
+StartCard.lua
 DSForever.lua

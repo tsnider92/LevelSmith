@@ -129,7 +129,7 @@ F:SetHeight(y + 26 + 14)
 
 function LS.PickerUpdate()
   if not F:IsShown() then return end
-  F.note:SetText("The guide stays on screen until you close it.")
+  F.note:SetText(LS.pickNote or "The guide stays on screen until you close it.")
   for key, r in pairs(LS.PickerRows()) do
     local b = tiles[key]
     if b then
@@ -156,6 +156,7 @@ end
 
 function LS.TogglePicker(open)                               -- open = true: only ever opens it
   if F:IsShown() then if not open then F:Hide() end return end
+  F.cog:SetShown(LS.ToggleSettings ~= nil)                   -- the DS Forever edition has no settings window
   F:Show(); LS.PickerUpdate()
 end
 

@@ -24,6 +24,7 @@ local function Choose()
   elseif pref == "blizzard" then if HasBlizzard() then return "blizzard" end
   elseif pref == "arrow" then return "arrow" end
   if pref ~= "auto" then say(pref .. " isn't available here, using the best other option.") end
+  if LS.navAuto then return LS.navAuto end                    -- the DS Forever edition
   if HasTomTom() then return "tomtom" end
   if HasBlizzard() then return "blizzard" end
   return "arrow"
@@ -67,7 +68,7 @@ end
 local function BuildArrow()
   if arrow then return arrow end
   local T, C = LS.T, LS.T.C
-  local a = T.Box(UIParent, "LevelSmithArrow")
+  local a = T.Box(UIParent, LS.arrowName or "LevelSmithArrow")   -- the DS Forever edition has its own name for it
   a:SetSize(216, 68)
   a:SetFrameStrata("HIGH")
   a:SetClampedToScreen(true)

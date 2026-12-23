@@ -4,6 +4,10 @@ name: Virtual Thor
 
 on:
   pull_request:
+  # on main only when the tooling changes: a pull request can use the downloads main keeps, but not another pull request's
+  push:
+    branches: [main]
+    paths: [.github/workflows/thor.yml, tools/virtual_thor.sh, tests/thor/mirror.init.gradle]
   workflow_dispatch:
 
 permissions:
@@ -32,7 +36,8 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/wrapper
             ~/.m2/repository/org/robolectric
-          key: thor-${{ hashFiles('tools/virtual_thor.sh') }}
+          key: thor-${{ hashFiles('tools/virtual_thor.sh', 'tests/thor/mirror.init.gradle') }}
+          restore-keys: thor-
       - run: pip install -r tools/requirements.txt pillow==12.0.0
       - run: sudo apt-get update && sudo apt-get install -y fonts-liberation
       - run: tools/virtual_thor.sh thor-pictures

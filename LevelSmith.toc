@@ -27,6 +27,11 @@ Data.lua
 State.lua
 Gather.lua
 Theme.lua
+Locales/Names.lua
+Locales/deDE.lua
+Locales/frFR.lua
+Locales/esES.lua
+Locale.lua
 Nav.lua
 Open.lua
 Update.lua

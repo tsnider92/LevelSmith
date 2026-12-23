@@ -58,21 +58,21 @@ local function ShowTip(row)
   if GameTooltip.SetItemByID then ok = pcall(GameTooltip.SetItemByID, GameTooltip, row.itemID) end
   if not ok then pcall(GameTooltip.SetHyperlink, GameTooltip, "item:" .. row.itemID) end
   LS.suppressMatTip = nil
-  GameTooltip:AddLine(" ")
+  LS.Tip():AddLine(" ")
   if row.made and row.made > 0 and row.gross then
-    GameTooltip:AddLine("The steps use " .. T.Commas(row.gross) .. ". Your route crafts " .. T.Commas(row.made) .. " of them itself.", 0.8, 0.82, 0.9, true)
+    LS.Tip():AddLine("The steps use " .. T.Commas(row.gross) .. ". Your route crafts " .. T.Commas(row.made) .. " of them itself.", 0.8, 0.82, 0.9, true)
   end
-  GameTooltip:AddLine("Need " .. T.Commas(row.need) .. " in total, you have " .. T.Commas(row.have) .. ".", 0.8, 0.82, 0.9, true)
+  LS.Tip():AddLine("Need " .. T.Commas(row.need) .. " in total, you have " .. T.Commas(row.have) .. ".", 0.8, 0.82, 0.9, true)
   for _, x in ipairs(row.extras or {}) do
-    GameTooltip:AddLine("Includes " .. T.Commas(x.raw) .. " to craft " .. T.Commas(x.count) .. " more " .. x.name ..
+    LS.Tip():AddLine("Includes " .. T.Commas(x.raw) .. " to craft " .. T.Commas(x.count) .. " more " .. x.name ..
       " for later steps. Buy those instead if they are cheaper.", 0.8, 0.82, 0.9, true)
   end
   if row.price then
-    GameTooltip:AddLine((row.src == "vendor" and "Vendor price each: " or "Auction price each: ") .. T.Money(row.price), 0.8, 0.82, 0.9, true)
+    LS.Tip():AddLine((row.src == "vendor" and "Vendor price each: " or "Auction price each: ") .. T.Money(row.price), 0.8, 0.82, 0.9, true)
   end
   if LS.AddFarmTip and not row.vendor then LS.AddFarmTip(GameTooltip, row.itemID) end
   if row.vendor and row.src ~= "vendor" then
-    GameTooltip:AddLine("Usually sold by trade supply vendors, often cheaper than the auction house. Open a vendor that sells it "
+    LS.Tip():AddLine("Usually sold by trade supply vendors, often cheaper than the auction house. Open a vendor that sells it "
       .. "and LevelSmith uses the price that vendor asks.", 0.6, 0.62, 0.7, true)
   end
   GameTooltip:Show()
@@ -124,17 +124,17 @@ F.backHit:SetScript("OnEnter", function(self)
   local b = F.backInfo
   if not (b and GameTooltip) then return end
   GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-  GameTooltip:AddLine("Sell what you make", 1, 1, 1)
-  GameTooltip:AddLine("What the route's crafts bring back if you sell them: a vendor's price, up to the auction price after "
+  LS.Tip():AddLine("Sell what you make", 1, 1, 1)
+  LS.Tip():AddLine("What the route's crafts bring back if you sell them: a vendor's price, up to the auction price after "
     .. "the auction house's 5% cut. Parts a later step uses, and tools you keep, aren't counted.", 0.8, 0.82, 0.9, true)
   local rows = {}
   for id, n in pairs(b.list or {}) do rows[#rows + 1] = { id = id, n = n, name = LS.ItemName(id) } end
   table.sort(rows, function(x, y) return x.name < y.name end)
   for i, r in ipairs(rows) do
-    if i > 12 then GameTooltip:AddLine("and " .. (#rows - 12) .. " more", 0.6, 0.62, 0.7) break end
+    if i > 12 then LS.Tip():AddLine("and " .. (#rows - 12) .. " more", 0.6, 0.62, 0.7) break end
     local v, a = LS.SellPrice(r.id), LS.AuctionPrice(r.id)
     local each = math.max(v or 0, a and math.floor(a * 0.95) or 0)
-    GameTooltip:AddDoubleLine(r.n .. " " .. r.name, each > 0 and LS.T.Money(each * r.n) or "no price", 0.9, 0.9, 0.9, 0.6, 0.62, 0.7)
+    LS.Tip():AddDoubleLine(r.n .. " " .. r.name, each > 0 and LS.T.Money(each * r.n) or "no price", 0.9, 0.9, 0.9, 0.6, 0.62, 0.7)
   end
   GameTooltip:Show()
 end)

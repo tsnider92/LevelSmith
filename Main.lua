@@ -249,9 +249,11 @@ end
 function LevelSmith_OnAddonCompartmentEnter(_, frame)
   if not GameTooltip then return end
   GameTooltip:SetOwner(frame or UIParent, "ANCHOR_LEFT")
-  GameTooltip:AddLine("LevelSmith")
-  GameTooltip:AddLine("Click: choose a profession", 1, 1, 1)
-  GameTooltip:AddLine("Right-click: settings", 1, 1, 1)
+  LS.Tip():AddLine("LevelSmith")
+  LS.Tip():AddLine("Click: choose a profession", 1, 1, 1)
+  LS.Tip():AddLine("Right-click: settings", 1, 1, 1)
   GameTooltip:Show()
 end
 function LevelSmith_OnAddonCompartmentLeave() if GameTooltip then GameTooltip:Hide() end end
+
+if LS.L10N.Tooltips then LS.L10N.Tooltips(); LS.L10N.Professions() end

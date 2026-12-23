@@ -81,7 +81,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 
 - Built for the WoW Forever client (interface 16001). Other clients are not supported.
 - Auctionator and TomTom are optional. Without them LevelSmith still works: prices are left out, and directions use the map waypoint or the built-in arrow.
-- Recipe names are matched in English, so other game languages may not work well.
+- Languages: English, German, French and Spanish, following your game. Settings has a switch back to English. Other game languages show English text with your game's own recipe names. The three translations are machine-made and not yet checked by native speakers: corrections are welcome, one line each in `Locales/`. In a game that isn't English, enchant advice in More › Gear leaves out the enchants in your own open Enchanting window, and `/ls` chat messages with lists stay partly English.
 
 ## Accuracy
 
@@ -120,6 +120,10 @@ DS LevelSmith's folders, saved data and zip keep the LevelSmith names, because D
 A release always has the desktop package. It has a DS Forever package when `CHANGELOG-DSForever.md` has a heading for that version.
 
 ### The virtual Thor
+
+### Translations (desktop only)
+
+The code writes English. `Locale.lua` translates each text on its way to the screen from `Locales/<language>.lua`, so a new or changed English text only needs a line there; without one it stays English. `Locales/Names.lua` holds the game's own names for items, recipes and zones: run `python tools/build_names.py` after adding any. DS LevelSmith loads none of this. `tests/desktop/test_locales.py` checks the lines and plays the windows in each language.
 
 `tools/virtual_thor.sh` tests DS LevelSmith without a Thor. It fetches DS Forever, loads its game add-ons and DS LevelSmith together in a stand-in for the game, plays a level 7 character through Alchemy (choose, learn, craft to 75, train, on to 90), then draws the same run on DS Forever's own Professions room. It leaves a picture of both screens for every step. `--top` skips the bottom screen, which needs Java and the Android SDK. It runs on every pull request.
 

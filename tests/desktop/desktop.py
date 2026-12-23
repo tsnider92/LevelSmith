@@ -13,16 +13,43 @@ sys.path.insert(0, str(ROOT / "tests" / "thor"))
 from thor import Thor, measure  # noqa: E402
 
 
+# the profession names a translated game gives: the stand-in only knows the English ones
+LOCAL_PROFESSIONS = """
+for _, fn in ipairs({ "GetBaseProfessionInfo", "GetChildProfessionInfo", "GetProfessionInfoBySkillLineID" }) do
+  local real = C_TradeSkillUI[fn]
+  C_TradeSkillUI[fn] = function(...)
+    local i = real(...)
+    if i and i.professionName then i.professionName = LOCALNAMES[i.professionName] or i.professionName end
+    return i
+  end
+end
+"""
+
+
+def game_names(locale):
+    """English name -> the game's own in another language (Locales/Names.lua). The few it lacks stay English."""
+    col = {"deDE": 1, "frFR": 2, "esES": 3, "esMX": 3}.get(locale)
+    if not col:
+        return {}
+    rows = (r.split("|") for r in (ROOT / "Locales" / "Names.lua").read_text(encoding="utf-8").splitlines() if r.count("|") == 3)
+    return {r[0]: r[col] for r in rows if r[col]}
+
+
 class Desktop(Thor):
     """One login. `saved`: Lua run before the add-on loads (saved settings). `prices`: { item: copper } as Auctionator would have them."""
 
-    def __init__(self, saved=None, prices=None, **me):
+    def __init__(self, saved=None, prices=None, locale=None, **me):
         self.dir = tempfile.TemporaryDirectory()
         self.read, self.parts, self.sent = 0, [], []
         self.lua = LuaRuntime(unpack_returned_tuples=True)
         g = self.g = self.lua.globals()
         g.MEASURE = measure
         data = json.loads((ROOT / "tools" / "gamedata.json").read_text(encoding="utf-8"))
+        names = game_names(locale)                          # a German game has German items, recipes and professions
+        for r in data["recipes"].values():
+            r["name"] = names.get(r["name"], r["name"])
+        for i, v in data["items"].items():
+            data["items"][i] = names.get(v, v) if isinstance(v, str) else {**v, "name": names.get(v.get("name"), v.get("name"))}
         to = self.lua.table_from
         g.ITEMS = to({int(k): v for k, v in data["items"].items()})
         g.RECIPES = to({int(k): to({"prof": r["prof"], "learn": r["learn"], "yellow": r["yellow"], "grey": r["grey"], "name": r["name"],
@@ -35,6 +62,10 @@ class Desktop(Thor):
         if prices:
             g.PRICES = to(prices)
             self.lua.execute("Auctionator = { API = { v1 = { GetAuctionPriceByItemID = function(_, id) return PRICES[id] end } } }")
+        if locale:
+            self.lua.execute("function GetLocale() return %s end" % json.dumps(locale))
+            g.LOCALNAMES = to(names)
+            self.lua.execute(LOCAL_PROFESSIONS)
         if saved:
             self.lua.execute(saved)
         self.load({"LevelSmith": ROOT})

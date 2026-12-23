@@ -308,7 +308,7 @@ function LS.OptionsUpdate()
           local tip = table.concat(lines, "\n")
             .. (m.value and ("\nAt auction prices, " .. T.Commas(m.missing) .. " cost about " .. T.Money(m.value) .. ".") or "")
             .. (m.learned and "\nClick to go to your best spot." or "")
-          row(T.ItemIcon(m.id), T.Commas(m.missing) .. " " .. m.name, m.label .. " · " .. (m.learned and "your spot: " or "") .. m.where,
+          row(T.ItemIcon(m.id), T.Commas(m.missing) .. " " .. m.name, m.label .. ((m.where or "") ~= "" and (" · " .. (m.learned and "your spot: " or "") .. m.where) or ""),
             right, nil, m.name, tip)
           local r = F.rows[ri]; if r and m.learned then r.farm = m.id end
         elseif not m.ok then
@@ -344,7 +344,7 @@ function LS.OptionsUpdate()
     for _, u in ipairs(adv.gear or {}) do gear[#gear + 1] = u end
     for _, u in ipairs(adv.classItems or {}) do gear[#gear + 1] = u end
     for _, e in ipairs(adv.enchants or {}) do ench[#ench + 1] = e end
-    for _, part in ipairs(gearTab and { { "GEAR YOU CAN MAKE  ·  FOR YOUR " .. string.upper(LS.SpecName and LS.SpecName() or ""), gear, 5 },
+    for _, part in ipairs(gearTab and { { "GEAR YOU CAN MAKE  ·  FOR YOUR " .. string.upper(LS.L10N.Tr(LS.SpecName and LS.SpecName() or "")), gear, 5 },
                             { "ENCHANTS FOR YOUR GEAR", ench, 3 } } or {}) do
       local ups = part[2]
       if #ups > 0 then

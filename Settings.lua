@@ -79,6 +79,20 @@ S.mapicon = T.Check(S, SW - 28, "Icon on the minimap", function(v) LS.ShowMapIco
 S.mapicon:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
 S.mapicon.tipTitle = "Minimap icon"
 S.mapicon.tipText = "Click it to choose a profession, right-click it for these settings, or drag it around the minimap. Without it, the add-on menu by the minimap's calendar button still has LevelSmith."
+
+-- Only in a game we have a translation for (Locale.lua): English texts for players who prefer them
+if LS.L10N.code then
+  y = y + 22 + 4
+  S.english = T.Check(S, SW - 28, "Show LevelSmith in English", function(v)
+    LS.DB().english = v or nil
+    LS.L10N.Switch(v)
+    LS.Refresh(); LS.RefreshSettings()
+  end)
+  S.english:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
+  local ev = CreateFrame("Frame")
+  ev:RegisterEvent("PLAYER_LOGIN")                                          -- the saved choice is loaded by now
+  ev:SetScript("OnEvent", function() if LS.DB().english then LS.L10N.Switch(true) end end)
+end
 y = y + 22 + 12
 
 local NAVS = { "auto", "tomtom", "blizzard", "arrow" }
@@ -140,6 +154,7 @@ S:SetHeight(y)
 
 T.OnAccent(function()
   S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle(); S.overtime:Restyle(); S.detips:Restyle(); S.mattips:Restyle(); S.mapicon:Restyle(); S.plan:Restyle()
+  if S.english then S.english:Restyle() end
 end)
 
 local function Pct(v) return floor(v * 100 + 0.5) .. "%" end
@@ -152,6 +167,7 @@ function LS.RefreshSettings()
   S.detips:SetChecked(db.deTips ~= false)
   S.mattips:SetChecked(db.matTips ~= false)
   S.mapicon:SetChecked(LS.MapIconShown())
+  if S.english then S.english:SetChecked(db.english and true or false) end
   local nav = db.nav or "auto"
   local idx = 1
   for i, n in ipairs(NAVS) do if n == nav then idx = i end end

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.20.1
+
+- Tailoring 215 to 225 is now 10 Runecloth Belts instead of 17 Red Mageweave Bags. At December 23's auction prices that saves 9 gold or more on every US and EU realm type, for both factions. The bags are the alternative, and you need 85 fewer Bolts of Mageweave.
+- Enchanting 270 to 275 stays on Lesser Mana Oil instead of switching to Greater Stamina Shields, which take 6 Dream Dust each. It saves about 4 gold.
+- Cooking 225 to 300 is now Filet of Redgill the whole way: one recipe to buy instead of two, and about 2 gold cheaper, for more crafts. Spotted Yellowtail and Nightfin Soup are the alternatives.
+- Blacksmithing 245 to 270 mentions Thorium Greatsword as a possible cheaper craft. Where it is taught isn't confirmed in WoW Forever, so the route doesn't use it.
+
 ## 1.20.0
 
 - LevelSmith now comes in two editions made from one guide: this one for desktop, and one for DS Forever on the AYN Thor. Nothing changes on desktop. Recipes, routes and trainers are shared, so a fix reaches both.

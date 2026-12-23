@@ -57,7 +57,7 @@ local route = {
     alt = { 0, "Plan-based: 17 Thorium Bracers from 240 to 255 (204 Thorium Bar, 68 Blue Power Crystal), or Mithril Spurs as above." } },
   { 245, 270, 0, 27, name = "Imperial Plate Bracers", m = { {12359,20}, {7910,1} },
     note = "Quest recipe from Derotain Mudsipper (Tanaris), after A Blue Light Bargain. The quest takes 20 Thorium Bars.",
-    alt = { 0, "Plan-based: Thorium Belt from 245 to 255 (16 crafts: 192 Thorium Bar, 64 Red Power Crystal), then 17 Imperial Plate Bracers to 270 (340 Thorium Bar, 17 Star Ruby)." } },
+    alt = { 0, "Plan-based: Thorium Belt from 245 to 255 (16 crafts: 192 Thorium Bar, 64 Red Power Crystal), then 17 Imperial Plate Bracers to 270 (340 Thorium Bar, 17 Star Ruby). Not confirmed: Thorium Greatsword (16 Thorium Bar, 2 Dense Grinding Stone, 4 Rugged Leather each) vendors for far more than the bracers. Make it only if a trainer already offers it to you." } },
   { 270, 290, 0, 20, name = "Imperial Plate Boots", m = { {12359,34}, {7910,1}, {7909,1} },
     note = "Quest recipe from Derotain Mudsipper (the Imperial Plate Boots and Leggings quests take 100 Thorium Bars between them).",
     alt = { 0, "Far less Thorium if you can buy plans: Radiant Boots from 270 (22 crafts: 308 Thorium Bar, 88 Heart of Fire) then Radiant Leggings to 300 (10 crafts: 200 Thorium Bar, 40 Heart of Fire). Both plans are world drops." } },

@@ -4,6 +4,13 @@ What changed for players on the AYN Thor. The desktop edition has its own (CHANG
 without an entry here had nothing new for DS Forever and no DS Forever package. Up to 1.19.0 both editions were one, and CHANGELOG.md
 has their notes.
 
+## 1.20.1
+
+- Tailoring 215 to 225 is now 10 Runecloth Belts instead of 17 Red Mageweave Bags. At December 23's auction prices that saves 9 gold or more on every US and EU realm type, for both factions. The bags are the alternative, and you need 85 fewer Bolts of Mageweave.
+- Enchanting 270 to 275 stays on Lesser Mana Oil instead of switching to Greater Stamina Shields, which take 6 Dream Dust each. It saves about 4 gold.
+- Cooking 225 to 300 is now Filet of Redgill the whole way: one recipe to buy instead of two, and about 2 gold cheaper, for more crafts. Spotted Yellowtail and Nightfin Soup are the alternatives.
+- Blacksmithing 245 to 270 mentions Thorium Greatsword as a possible cheaper craft. Where it is taught isn't confirmed in WoW Forever, so the route doesn't use it.
+
 ## 1.20.0
 
 - LevelSmith for DS Forever is now its own addon, DS LevelSmith. The desktop panel and its windows, which DS Forever kept hidden or behind commands, are gone, so the Thor has less to load and to work out. The guide is on the bottom screen as before, and your progress and choices are kept.

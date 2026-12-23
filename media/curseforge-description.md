@@ -87,7 +87,7 @@ A one-line view for handhelds and busy screens, key bindings for controller play
 
 ### Commands
 
-`/ls` show or hide · `/ls settings` · `/ls bags` · `/ls mat` · `/ls help all` for everything else.
+`/ls` choose a profession · `/ls settings` · `/ls bags` · `/ls mat` · `/ls help all` for everything else.
 
 [Changelog](https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md) · [Source and issues](https://github.com/tsnider92/LevelSmith)
 

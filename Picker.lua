@@ -15,15 +15,15 @@ local EXTRA = { "cooking", "firstaid", "fishing" }
 -- what it is in a few words, and who it goes well with
 local ABOUT = {
   alchemy        = { "Potions and elixirs", "Herbalism gathers its herbs." },
-  blacksmithing  = { "Weapons and mail or plate armor", "Mining gathers its ore and stone." },
+  blacksmithing  = { "Weapons, metal armor", "Mining gathers its ore and stone." },
   enchanting     = { "Magic for your gear", "Tailoring makes green gear to disenchant from cloth." },
-  engineering    = { "Bombs, scopes and gadgets", "Mining gathers its ore and stone." },
+  engineering    = { "Bombs and gadgets", "Mining gathers its ore and stone." },
   leatherworking = { "Leather and mail armor", "Skinning gathers its leather." },
   tailoring      = { "Cloth armor and bags", "Needs no gathering profession: cloth drops from humanoids. Enchanting turns what you sew into dust." },
   herbalism      = { "Pick herbs", "Alchemy uses them, or sell them." },
   mining         = { "Mine ore and smelt bars", "Blacksmithing and Engineering use them, or sell them." },
   skinning       = { "Skin the beasts you kill", "Leatherworking uses the leather, or sell it." },
-  cooking        = { "Food that heals and strengthens", "Fishing catches many of its ingredients." },
+  cooking        = { "Food that heals", "Fishing catches many of its ingredients." },
   firstaid       = { "Bandages from cloth", "Useful for every class." },
   fishing        = { "Catch fish", "Cooking uses many of them." },
 }

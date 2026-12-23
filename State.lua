@@ -399,8 +399,8 @@ end
 function LS.PickTrainer(rank)
   local list = LS.TrainersFor(rank)
   if #list == 0 then return nil, 0, 0 end
-  local chosen = LS.PDB().trainer                          -- { [rank] = the one picked with "Next trainer" }; PDB().pick is the recipe pick
-  local i = chosen and chosen[rank]
+  local db = LS.PDB()
+  local i = db.trainer and db.trainer[rank]
   if not i or i > #list then
     i = Nearest(list)
   end
@@ -411,7 +411,7 @@ function LS.NextTrainer(rank)
   local _, i, n = LS.PickTrainer(rank)
   if n == 0 then return end
   local db = LS.PDB()
-  db.trainer = db.trainer or {}
+  db.trainer = db.trainer or {}                -- not in db.pick: that is the recipe picked for the step, and goes with the step
   db.trainer[rank] = (i % n) + 1
 end
 
@@ -438,6 +438,40 @@ function LS.TrainingStatus(skill)
   end
 end
 
+-- What the materials you still miss cost, or nil when a price isn't known (or nothing is missing).
+local function MissingCost(mats)
+  local gold = 0
+  for _, m in ipairs(mats) do
+    if m.missing > 0 then
+      local p = Price(m.id)
+      if not p then return nil end
+      gold = gold + p * m.missing
+    end
+  end
+  return gold > 0 and gold or nil
+end
+
+-- What can change in a crafting state while no profession window is open: how many of the step's materials you have, and the
+-- training (a trainer visit, a level up). Updates st in place, cheaply; true when something changed.
+function LS.Recount(st)
+  if type(st) ~= "table" or st.gather or st.key ~= LS.prof then return false end
+  local changed = false
+  local mats = st.step and st.step.mats
+  for _, m in ipairs(mats or {}) do
+    local have = Have(m.id)
+    if have ~= m.have then m.have, m.missing, changed = have, math.max(0, m.need - have), true end
+  end
+  if changed then st.step.gold = MissingCost(mats) end
+  LS.ReadSkill()                                            -- notes the rank's cap when the game reports it
+  local was, now = st.training, LS.TrainingStatus(st.skill)
+  if (was and was.rank) ~= (now and now.rank) or (was and was.status) ~= (now and now.status)
+     or (was and was.trainer) ~= (now and now.trainer) then changed = true end
+  st.maxSkill = LS.PDB().maxSkill
+  st.rank = st.maxSkill and RANK[st.maxSkill] or nil
+  st.training, st.capped = now, now and now.atCap or nil
+  return changed
+end
+
 function LS.GetState()
   LS.Detect()
   local skill, live = LS.ReadSkill()
@@ -445,7 +479,7 @@ function LS.GetState()
   skill = skill or 1
   if live then LS.PDB().skill = skill end
   local st = { skill = skill, live = live, total = LS.TOTAL, prof = LS.PROFNAME, key = LS.prof, ladder = {},
-               accent = LS.P.accent, icon = LS.P.icon, stepTotal = #LS.route }
+               line = LS.P.skillLine, accent = LS.P.accent, icon = LS.P.icon, stepTotal = #LS.route }
   st.maxSkill = LS.PDB().maxSkill
   st.rank = st.maxSkill and RANK[st.maxSkill] or nil
   st.training = LS.TrainingStatus(skill)
@@ -500,7 +534,7 @@ function LS.GetState()
     return true
   end
   local guideName = st.step.name
-  st.step.guideSpell = sid
+  st.step.guideSpell, st.step.guideName = sid, guideName
   local pick = pd.pick
   if pick and pick.step ~= idx then pd.pick = nil; pick = nil end
   if pick then
@@ -633,14 +667,7 @@ function LS.GetState()
       st.step.also[#st.step.also + 1] = { name = a.name, crafts = n, makes = a.makes, mats = Mats(a, n) }
     end
   end
-  local gold, known = 0, true
-  for _, m in ipairs(st.step.mats) do
-    if m.missing > 0 then
-      local p = Price(m.id)
-      if p then gold = gold + p * m.missing else known = false end
-    end
-  end
-  if known and gold > 0 then st.step.gold = gold end
+  st.step.gold = MissingCost(st.step.mats)
 
   for i = math.max(1, idx - 1), math.min(#LS.route, idx + 3) do
     local r = LS.route[i]

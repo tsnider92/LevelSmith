@@ -108,6 +108,11 @@ T.OnClick(f.bCog, function() if LS.ToggleSettings then LS.ToggleSettings() end e
 f.bPick = T.IconButton(hdr, 20, "grid", "Change profession")
 f.bPick:SetPoint("TOPRIGHT", f.bCog, "TOPLEFT", -2, 0)
 T.OnClick(f.bPick, function() LS.TogglePicker() end)
+f.iconHit = CreateFrame("Button", nil, hdr)
+f.iconHit:SetAllPoints(f.picon)
+f.iconHit:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", "Change profession") end)
+f.iconHit:SetScript("OnLeave", T.HideTip)
+f.iconHit:SetScript("OnClick", function() T.Click(); LS.TogglePicker() end)
 
 -- Progress bar: one segment per rank (the gaps sit on the training gates).
 local bar = CreateFrame("Frame", nil, f)
@@ -1161,6 +1166,7 @@ function LS.Render(st)
   f.title:SetText(st.prof or "")
   local sub = Paint(C.text, floor(st.skill)) .. Paint(C.dim, " / " .. st.total)
   if st.rank then sub = sub .. Paint(C.faint, "   ·   " .. st.rank) end
+  if st.unlearned then sub = Paint(C.dim, "Not learned yet") end
   f.sub:SetText(sub)
   f.picon:SetIcon(st.icon); f.picon:SetBorder(acc)
   bar.fill:SetColorTexture(acc[1], acc[2], acc[3], 1)

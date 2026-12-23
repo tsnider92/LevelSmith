@@ -52,6 +52,8 @@ local function DoRefresh()
      and not LS.TrackKey() and not (LS.shopFrame and LS.shopFrame:IsShown()) and not (LS.optionsFrame and LS.optionsFrame:IsShown()) and LS.state then
     -- docked, no profession window, nothing on screen: nothing to work out until a window opens (bags change all the time while
     -- questing and looting; working the guide out for each of those cost a handheld heat for nothing)
+    -- a companion add-on still showing the guide somewhere else gets the few things that can change meanwhile
+    if LS.watched and LS.Recount(LS.state) then LS.Publish(LS.state) end
     LS.lastShow = { show = false, open = false, hidden = db0.hidden and true or false, mode = "dock", idle = true }
     return
   end
@@ -665,7 +667,7 @@ end
 -- RegisterCallback(fn): fn(state) runs after every refresh, with the same table the panel draws from. Treat it as read-only.
 -- GetState(): the last state, or nil before the first refresh.
 _G.LevelSmithAPI = {
-  version = 4,
+  version = 5,
   RegisterCallback = function(fn) if type(fn) == "function" then LS.RegisterCallback(fn) end end,
   GetState = function() return LS.state end,
   Refresh = function() LS.Refresh() end,
@@ -679,6 +681,26 @@ _G.LevelSmithAPI = {
     if type(fn) ~= "function" then return end
     LS.pickListeners = LS.pickListeners or {}
     LS.pickListeners[#LS.pickListeners + 1] = fn
+  end,
+  -- version 5: the guide is on show somewhere with no profession window open, so material counts and training keep up there too
+  Watch = function(on) LS.watched = on and true or nil end,
+  -- version 5: the panel's choices, for a companion that shows them elsewhere. PickRecipe(id): the step's recipe (nil = the guide's
+  -- own); AdviceOn / SetAdvice: the card follows LevelSmith's advice; NextTrainer: the next one that teaches the rank that is due;
+  -- Shop(): the shopping list and its totals; SetShopScope("rank" | "all"): up to the next training, or the whole route
+  PickRecipe = function(id) if not LS.P.gather then LS.PickOption(id) end end,
+  AdviceOn = function() return LS.SmartOn() and true or false end,
+  SetAdvice = function(on) LS.SetSmart(on) end,
+  NextTrainer = function()
+    local t = LS.state and LS.state.training
+    if t then LS.NextTrainer(t.rank); LS.Refresh() end
+  end,
+  Shop = function()
+    local list, _, totals = LS.ShopList()
+    return list, totals, LS.ShopScope()
+  end,
+  SetShopScope = function(scope)
+    LS.DB().shopScope = scope == "rank" and "rank" or "all"
+    if LS.ShopUpdate then LS.ShopUpdate() end
   end,
   SetDockTarget = function(frame)
     if frame ~= nil and type(frame) ~= "table" then return end

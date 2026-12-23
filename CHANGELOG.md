@@ -2,7 +2,17 @@
 
 ## Unreleased
 
-- Fixed: "Next trainer" (and `/ls next`) jumped back to the first trainer at the next refresh, so "Go there" led to the wrong one and a third trainer could never be reached. Your choice now stays.
+- New: `/ls` opens a profession picker. Every profession has a tile with what it makes and your skill in it; click one and its guide opens and stays on screen, with no profession window needed. The four squares at the top of the panel, its profession icon and the minimap's add-on menu open the picker too. `/ls show` and `/ls hide` do what `/ls` did.
+- New: guides start before you learn the profession. The card says START HERE, names a trainer who teaches the first rank, with Go there, and lists what to bring for the first crafts. Trainers for the first rank are other people than the Journeyman ones listed so far.
+- With no profession window open, the panel's first button opens the profession for you.
+- The trainer shown first is now the nearest one on your continent, for every rank.
+- DS Forever: at a skill cap without the next rank trained, the bottom screen now says to train first instead of offering the craft.
+- DS Forever: with the guide tracked on Home, material counts and training keep up while you gather, shop and train with no profession window open. They used to stay as they were when you last closed it.
+- DS Forever: the Guide tab now appears in game clients that aren't in English.
+- DS Forever: following Mining, Herbalism, Skinning or Fishing no longer sends the bottom screen a step to "craft". Those routes have no page there yet.
+- DS Forever: ready for buttons in the Guide tab (choose another recipe for the step, another trainer, the shopping list, follow LevelSmith's advice). They show once DS Forever has a version with them.
+- Fixed: the trainer you chose with the arrow or `/ls next` went back to the first one at the next refresh.
+- DS Forever: making room for the panel no longer changes your own Polestar show or hide switch.
 
 ## 1.18.0
 

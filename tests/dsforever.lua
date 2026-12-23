@@ -221,7 +221,7 @@ end
 
 Test("the DS Forever edition has the guide's files and none of the desktop's screens", function()
   local desktop, ds = Files("LevelSmith.toc"), Files("DSForever/LevelSmith.toc")
-  local screens = { UI = true, Settings = true, Shop = true, Options = true, More = true, Welcome = true, Main = true }
+  local screens = { UI = true, Settings = true, Shop = true, Options = true, More = true, Welcome = true, MapIcon = true, Main = true }
   for _, n in ipairs(desktop) do Eq(ds[n] or false, not screens[n], n .. ".lua in the DS Forever edition") end
   for _, n in ipairs(ds) do assert(desktop[n] or n == "DSForever", n .. ".lua is in the DS Forever edition only") end
 end)

@@ -1,6 +1,6 @@
 -- Profession picker: what /ls opens. A tile for every profession with what it makes and how far this character is; a click starts that
--- profession's guide and keeps it on screen, learned or not (LS.Choose). The grid button on the panel and the minimap's add-on menu
--- open it too.
+-- profession's guide and keeps it on screen, learned or not (LS.Choose). The minimap icon, the grid button on the panel and the
+-- minimap's add-on menu open it too.
 local _, LS = ...
 local T = LS.T
 local C = T.C
@@ -46,12 +46,16 @@ hdr:SetScript("OnDragStart", function() F:StartMoving() end)
 hdr:SetScript("OnDragStop", function() F:StopMovingOrSizing() end)
 F.title = T.Text(hdr, 16, C.text); F.title:SetText("Choose a profession")
 F.title:SetPoint("TOPLEFT", hdr, "TOPLEFT", PAD, -13)
-F.sub = T.Text(hdr, 11, C.dim); F.sub:SetWordWrap(false); F.sub:SetWidth(FW - 60)
+F.sub = T.Text(hdr, 11, C.dim); F.sub:SetWordWrap(false); F.sub:SetWidth(FW - 90)
 F.sub:SetPoint("TOPLEFT", hdr, "TOPLEFT", PAD, -35)
 F.sub:SetText("LevelSmith guides you from the first trainer to 300, one step at a time.")
 F.close = T.IconButton(hdr, 20, "close", "Close")
 F.close:SetPoint("TOPRIGHT", hdr, "TOPRIGHT", -10, -12)
 T.OnClick(F.close, function() F:Hide() end)
+
+F.cog = T.IconButton(hdr, 20, "cog", "Settings")
+F.cog:SetPoint("RIGHT", F.close, "LEFT", -6, 0)
+T.OnClick(F.cog, function() F:Hide(); LS.ToggleSettings() end)
 
 local tiles = {}
 F.tiles = tiles

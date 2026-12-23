@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- New: a LevelSmith icon on the minimap. Click it to choose a profession, right-click it for settings, and drag it around the map's edge; it stays where you put it. It glows until you click it for the first time. Settings has a switch to hide it. Nothing needs a typed command to start any more.
+- New LevelSmith icon, a gold arrow rising from an anvil, brighter and easier to spot. The add-on list and the add-on menu use it too.
+- The profession picker has a settings button.
+- Fixed: settings opened from the minimap's add-on menu could stay off screen when the panel hadn't been shown yet.
+
 ## 1.20.0
 
 - LevelSmith now comes in two editions made from one guide: this one for desktop, and one for DS Forever on the AYN Thor. Nothing changes on desktop. Recipes, routes and trainers are shared, so a fix reaches both.

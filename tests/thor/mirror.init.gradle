@@ -1,0 +1,14 @@
+// Downloads for the virtual Thor's app build come from Google's copy of Maven Central first: Maven Central itself refuses shared build
+// machines at busy times (429 Too Many Requests). What the copy doesn't have (404) still comes from Maven Central.
+def mirror = 'https://maven-central.storage-download.googleapis.com/maven2'
+beforeSettings { s ->
+  s.pluginManagement.repositories { maven { url = mirror }; google(); gradlePluginPortal() }
+  s.dependencyResolutionManagement.repositories { maven { url = mirror } }
+}
+// Robolectric fetches its Android itself while the test runs
+allprojects {
+  tasks.withType(Test).configureEach {
+    systemProperty 'robolectric.dependency.repo.url', mirror
+    systemProperty 'robolectric.dependency.repo.id', 'mirror'
+  }
+}

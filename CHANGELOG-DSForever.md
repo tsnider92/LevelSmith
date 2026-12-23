@@ -4,7 +4,7 @@ What changed for players on the AYN Thor. The desktop edition has its own (CHANG
 without an entry here had nothing new for DS Forever and no DS Forever package. Up to 1.19.0 both editions were one, and CHANGELOG.md
 has their notes.
 
-## Unreleased
+## 1.21.2
 
 - Fixed: the arrow to a trainer stayed up, and Polestar's guide stayed hidden, after you learned the profession from a different trainer.
 - At a skill cap, the Guide tab names the trainer to go to right under the step. Before, you had to scroll down past the materials to find it.

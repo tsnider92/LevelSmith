@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.21.2
 
 - Fixed: the arrow to a trainer stayed up after you learned the rank from a different trainer.
 

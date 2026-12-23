@@ -195,7 +195,7 @@ end
 function LS.Detect()
   local open = (LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen
   local key = open and LS.ProfKey(LS.ProfInfo())
-  local track = not open and LS.TrackKey()               -- a gathering profession kept on screen (Gather.lua)
+  local track = not open and LS.TrackKey()               -- the profession chosen in the picker, kept on screen (Gather.lua)
   if track then if track ~= LS.prof then LS.SetProfession(track) end return end
   if key then
     if key ~= LS.prof then LS.SetProfession(key) end
@@ -218,6 +218,11 @@ function LS.ReadSkill()
   if p and p.skillLevel and p.skillLevel > 0 then
     if p.maxSkillLevel and p.maxSkillLevel > 0 then LS.PDB().maxSkill = p.maxSkillLevel end
     return p.skillLevel, true
+  end
+  local skill, cap = LS.ListedSkill()
+  if skill then
+    if cap and cap > 0 then LS.PDB().maxSkill = cap end
+    return skill, true
   end
   return LS.PDB().skill, false
 end
@@ -357,15 +362,47 @@ function LS.TrainersFor(rank)
   return out
 end
 
+-- The trainer nearest to you on your continent; without a position, one on your map, else the first (a capital city).
+local function World(map, x, y)
+  if not (C_Map.GetWorldPosFromMapPos and CreateVector2D) then return nil end
+  local ok, cont, v = pcall(C_Map.GetWorldPosFromMapPos, map, CreateVector2D(x, y))
+  if not (ok and cont and v) then return nil end
+  local okXY, wx, wy = pcall(v.GetXY, v)
+  if okXY and type(wx) == "number" and type(wy) == "number" then return cont, wx, wy end
+end
+local spots = {}                                            -- trainers don't move: { continent, x, y } by trainer
+local function Nearest(list)
+  local map = C_Map and Safe(C_Map.GetBestMapForUnit, "player")
+  if not map then return 1 end
+  local pos = Safe(C_Map.GetPlayerMapPosition, map, "player")
+  local cont, px, py
+  if pos then
+    local ok, x, y = pcall(pos.GetXY, pos)
+    if ok and x and y then cont, px, py = World(map, x, y) end
+  end
+  local best, dist
+  if cont then
+    for k, t in ipairs(list) do
+      if not spots[t] then spots[t] = { World(t.map, t.x / 100, t.y / 100) } end
+      local w = spots[t]
+      if w[1] == cont then
+        local d = (w[2] - px) ^ 2 + (w[3] - py) ^ 2
+        if not dist or d < dist then best, dist = k, d end
+      end
+    end
+  end
+  if best then return best end
+  for k, t in ipairs(list) do if t.map == map then return k end end
+  return 1
+end
+
 function LS.PickTrainer(rank)
   local list = LS.TrainersFor(rank)
   if #list == 0 then return nil, 0, 0 end
   local chosen = LS.PDB().trainer                          -- { [rank] = the one picked with "Next trainer" }; PDB().pick is the recipe pick
   local i = chosen and chosen[rank]
   if not i or i > #list then
-    i = 1
-    local map = C_Map and Safe(C_Map.GetBestMapForUnit, "player")
-    for k, t in ipairs(list) do if t.map == map then i = k break end end
+    i = Nearest(list)
   end
   return list[i], i, #list
 end
@@ -415,6 +452,12 @@ function LS.GetState()
   st.capped = st.training and st.training.atCap or nil   -- the card and the button say to train before crafting
   st.check = LS.checkResult and LS.checkResult[LS.prof] or nil
   if LS.P.gather then return LS.GatherState(st, known) end
+  -- a crafting profession chosen before it is learned: the card starts with the way to its first trainer. Never while a window is
+  -- open: a window whose skill can't be read yet doesn't mean the profession isn't known.
+  if not known and not ((LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen) then
+    st.unlearned = true
+    st.training = LS.FirstRank("Learn it from a trainer to start. Already know it? Open its window once.")
+  end
 
   local idx
   for i, s in ipairs(LS.route) do if skill < s[2] then idx = i break end end
@@ -956,6 +999,22 @@ function LS.Plan()
     if (a.cost or 0) ~= (b.cost or 0) then return (a.cost or 0) < (b.cost or 0) end
     return a.name < b.name
   end)
+  return rows
+end
+
+-- What the picker's tiles show, by profession: name, icon, accent, total, skill (nil = not learned), train (the next rank can be learned
+-- now), following (the guide on screen).
+function LS.PickerRows()
+  local keep, rows = LS.prof, {}
+  local tracked = LS.TrackKey()
+  for k, P in pairs(LS.PROFS) do
+    LS.SetProfession(k)
+    local skill = LS.ReadSkill()
+    local t = skill and LS.TrainingStatus(skill)
+    rows[k] = { key = k, name = P.name, icon = P.icon, accent = P.accent, total = P.total, skill = skill,
+                train = t and t.status == "ready" or nil, following = tracked == k or nil }
+  end
+  LS.SetProfession(keep)
   return rows
 end
 

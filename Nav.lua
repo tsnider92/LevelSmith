@@ -204,7 +204,7 @@ function LS.NavTo(t, rank)
   nav.target, nav.provider = t, provider
   LS.navTarget = t
   local label = { tomtom = "TomTom arrow", blizzard = "the Blizzard map waypoint", arrow = "LevelSmith's arrow (drag it to move)" }
-  say("heading to " .. t.name .. " (" .. t.zone .. ") with " .. label[provider] .. ". /ls stop to cancel.")
+  say("heading to " .. t.name .. " (" .. t.zone .. ") with " .. label[provider] .. ". Click Stop navigation to cancel.")
   if t.warn then say(t.warn) end
   if LS.Refresh then LS.Refresh() end
 end
@@ -213,15 +213,15 @@ function LS.GoTrainer(arg)
   local rank
   if arg then
     arg = arg:lower()
-    for _, r in ipairs({ "Journeyman", "Expert", "Artisan" }) do
+    for _, r in ipairs({ "Apprentice", "Journeyman", "Expert", "Artisan" }) do
       if r:lower():sub(1, #arg) == arg then rank = r end
     end
-    if not rank then say("use /ls go journeyman, expert or artisan.") return end
+    if not rank then say("use /ls go apprentice, journeyman, expert or artisan.") return end
   else
     local st = LS.state or LS.GetState()
     if st and st.training then rank = st.training.rank end
   end
-  if not rank then say("no training due right now. Use /ls go journeyman, expert or artisan.") return end
+  if not rank then say("no training due right now. Use /ls go apprentice, journeyman, expert or artisan.") return end
   local t = LS.PickTrainer(rank)
   LS.NavTo(t, rank)
 end

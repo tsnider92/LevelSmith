@@ -33,7 +33,7 @@ local LINES = {
   { "TRAINING", "lights up when your next rank is ready. Go there walks you to the trainer." },
   { "ROUTE", "the next steps, checked against your own game." },
   { "More", "Next (other recipes, farming, what to sell), Shopping (everything to buy) and Gear (upgrades you can make)." },
-  { "Settings", "the sliders icon at the top, with the profession planner." },
+  { "Settings", "the sliders icon at the top. The four squares beside it switch to another profession." },
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {

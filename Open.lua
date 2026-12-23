@@ -252,6 +252,15 @@ function LS.OpenCurrent()
   return LS.OpenRecipe(st.step.spell, st.step.name)
 end
 
+-- Opens the followed profession's window (from a click only: the game refuses it otherwise).
+function LS.CanOpenProfession() return TS and type(TS.OpenTradeSkill) == "function" end
+function LS.OpenProfession()
+  local ok, opened
+  if LS.CanOpenProfession() then ok, opened = pcall(TS.OpenTradeSkill, LS.P.skillLine) end
+  if not ok or opened == false then LS.Say("press K and click " .. tostring(LS.PROFNAME) .. " to open its window.") return false end
+  return true
+end
+
 -- What the open window exposes and what the last click did, as lines for /ls debug.
 function LS.OpenReport()
   local out = {}

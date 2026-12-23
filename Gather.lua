@@ -1,6 +1,6 @@
 -- Gathering professions (Mining, Herbalism, Skinning, Fishing): works out the same kind of state the craft card gets, from
--- GatherRoutes.lua and your skill. It also keeps the panel on screen while you gather, since that happens with no profession window
--- open: "Keep on screen", or /ls prof mining. Draws nothing (UI.lua does).
+-- GatherRoutes.lua and your skill. Also here: keeping the panel on screen with no profession window open, for the profession chosen in
+-- the picker (/ls), with "Keep on screen", or with /ls prof mining. Draws nothing (UI.lua does).
 local _, LS = ...
 local TS = C_TradeSkillUI
 local Safe = LS.Safe
@@ -15,11 +15,11 @@ function LS.NoRecipes()
   return true
 end
 
--- Following a gathering profession with no window open. One character's choice, not the account's.
+-- Following a profession with no window open (saved as "gather": only gathering ones could be followed at first). One character's choice, not the account's.
 local function Store() return LS.CharDB and LS.CharDB() or LS.DB() end
 function LS.TrackKey()
   local k = Store().gather
-  if k and LS.PROFS[k] and LS.PROFS[k].gather then return k end
+  if k and LS.PROFS[k] then return k end
 end
 function LS.SetTrack(key) Store().gather = key end
 -- The panel is up only because of that: it floats then, whatever the layout is.
@@ -27,17 +27,9 @@ function LS.Tracking()
   return LS.TrackKey() ~= nil and not ((LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen)
 end
 
--- Your skill and its cap in a gathering profession: the open window, the game's profession info, or the character's skill list.
--- nil when the game doesn't list it (not learned).
-function LS.ReadGather()
-  local P = LS.P
-  local skill, cap
-  local info = LS.ProfInfo()
-  if info and LS.ProfKey(info) == LS.prof then skill, cap = info.skillLevel, info.maxSkillLevel end
-  if not (skill and skill > 0) then
-    local p = TS and Safe(TS.GetProfessionInfoBySkillLineID, P.skillLine)
-    if type(p) == "table" then skill, cap = p.skillLevel, p.maxSkillLevel end
-  end
+-- The followed profession's skill and cap from the character's own profession and skill lists (nil when neither names it).
+function LS.ListedSkill()
+  local P, skill, cap = LS.P, nil, nil
   if not (skill and skill > 0) and GetProfessions and GetProfessionInfo then
     local list = { pcall(GetProfessions) }
     for i = 2, 7 do                                              -- two primary professions, archaeology, fishing, cooking, first aid
@@ -53,6 +45,21 @@ function LS.ReadGather()
       if n == P.name and not header then skill, cap = rank, most end
     end
   end
+  if skill and skill > 0 then return skill, cap end
+end
+
+-- Your skill and its cap in a gathering profession: the open window, the game's profession info, or the character's skill list.
+-- nil when the game doesn't list it (not learned).
+function LS.ReadGather()
+  local P = LS.P
+  local skill, cap
+  local info = LS.ProfInfo()
+  if info and LS.ProfKey(info) == LS.prof then skill, cap = info.skillLevel, info.maxSkillLevel end
+  if not (skill and skill > 0) then
+    local p = TS and Safe(TS.GetProfessionInfoBySkillLineID, P.skillLine)
+    if type(p) == "table" then skill, cap = p.skillLevel, p.maxSkillLevel end
+  end
+  if not (skill and skill > 0) then skill, cap = LS.ListedSkill() end
   if not (skill and skill > 0) then LS.PDB().maxSkill = nil return nil, false end
   LS.PDB().maxSkill = (cap and cap > 0) and cap or nil
   return skill, true
@@ -128,15 +135,21 @@ local function Zones(s, skill)
   return out
 end
 
+-- The training card for a profession this character hasn't learned.
+function LS.FirstRank(desc)
+  local t = { rank = "Apprentice", status = "ready", minSkill = 1, capSkill = 1, minLevel = 1, level = 1, desc = desc }
+  t.trainer, t.pick, t.count = LS.PickTrainer("Apprentice")
+  return t
+end
+
 -- Fills st for a gathering profession. skill = nil when it isn't learned.
 function LS.GatherState(st, skill)
   local P = LS.P
   st.gather, st.unlearned = P.gather, skill == nil or nil
   skill = skill or 1
   if st.unlearned then
-    st.training = { rank = "Apprentice", status = "ready", minSkill = 1, capSkill = 1, minLevel = 1, level = 1, verb = P.gather,
-      desc = "The game doesn't list " .. P.name .. " for this character. Learn it from a trainer to start." }
-    st.training.trainer, st.training.pick, st.training.count = LS.PickTrainer("Apprentice")
+    st.training = LS.FirstRank("The game doesn't list " .. P.name .. " for this character. Learn it from a trainer to start.")
+    st.training.verb = P.gather
   elseif st.training then
     st.training.verb = P.gather
   end
@@ -205,12 +218,25 @@ function LS.GoZone(z)
   return true
 end
 
--- Follow a gathering profession on screen, or stop (nil).
+-- Show a profession's guide and keep it on screen, learned or not. False and the other profession's name when that one's window is
+-- open: the guide follows the open window, and the chosen one shows when it closes.
+function LS.Choose(key)
+  LS.SetTrack(key)
+  LS.CharDB().active = key
+  LS.DB().hidden = false
+  local open = ((LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen) and LS.ProfKey(LS.ProfInfo())
+  if open and open ~= key then LS.Refresh() return false, LS.PROFS[open].name end
+  LS.SetProfession(key)
+  LS.Refresh()
+  return true
+end
+
+-- Follow a profession on screen, or stop (nil).
 function LS.Track(key)
   LS.SetTrack(key)
   if key then
     LS.DB().hidden = false
-    LS.Say("following " .. LS.PROFS[key].name .. ". The panel stays on screen while you gather; its X closes it.")
+    LS.Say("following " .. LS.PROFS[key].name .. ". The panel stays on screen; its X closes it.")
   end
   LS.Refresh()
 end

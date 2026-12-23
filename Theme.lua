@@ -352,6 +352,8 @@ function T.IconButton(parent, size, kind, tipTitle, tipText)
     bar(10, 2, 0, -1)
   elseif kind == "max" then
     bar(10, 2, 0, 0); bar(2, 10, 0, 0)
+  elseif kind == "grid" then
+    bar(5, 5, -3.5, 3.5); bar(5, 5, 3.5, 3.5); bar(5, 5, -3.5, -3.5); bar(5, 5, 3.5, -3.5)
   else  -- settings: two sliders
     bar(12, 2, 0, 3); bar(12, 2, 0, -3); bar(4, 6, -2, 3); bar(4, 6, 3, -3)
   end

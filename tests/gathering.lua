@@ -219,7 +219,7 @@ end)
 Test("a crafting profession takes over from a followed one", function()
   local s = Login({ live = { [186] = { 10, 75 } } })
   s.Slash("prof mining"); s.Slash("prof tailoring")
-  Eq(s.LS.TrackKey(), nil); Eq(s.LS.state.key, "tailoring")
+  Eq(s.LS.TrackKey(), "tailoring"); Eq(s.LS.state.key, "tailoring"); Eq(s.LS.frame:IsShown(), true)
 end)
 
 Test("the Mining window shows the Mining guide; crafting commands explain instead of failing", function()

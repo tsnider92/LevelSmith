@@ -22,6 +22,7 @@ Engineering.lua
 Cooking.lua
 FirstAid.lua
 GatherRoutes.lua
+Apprentice.lua
 Data.lua
 State.lua
 Gather.lua
@@ -36,6 +37,7 @@ Advisor.lua
 Options.lua
 Farm.lua
 Planner.lua
+Picker.lua
 Disenchant.lua
 More.lua
 Welcome.lua

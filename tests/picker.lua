@@ -70,6 +70,27 @@ Is("the picker stays to say why", s.LS.pickerFrame:IsShown(), true)
 Check("says which window", s.LS.pickerFrame.note.text:find("Close your Tailoring window", 1, true), s.LS.pickerFrame.note.text)
 s.Open(nil); Is("then the chosen one", s.LS.state.key, "alchemy")
 
+-- WoW Forever's profession book (K) is a page of the profession window: with it showing, no profession is open
+s = Login({ live = {} })
+local book, shown = { shown = true, scripts = {} }, true
+function book.IsShown() return book.shown end
+function book.HookScript(b, n, fn) b.scripts[n] = fn end
+s.G.ProfessionsFrame = { BookPage = book, IsShown = function() return shown end, GetFrameStrata = function() return "HIGH" end,
+                         GetFrameLevel = function() return 1 end, HookScript = function() end }
+s.LS.HookWindows()
+s.Slash(""); Click(s.LS.pickerFrame.tiles.alchemy)
+Is("book open: the picker closes", s.LS.pickerFrame:IsShown(), false)
+Is("book open: the guide shows", s.LS.frame:IsShown(), true)
+Is("book open: the chosen guide", s.LS.state.key, "alchemy")
+Is("book open: not learned", s.LS.state.unlearned, true)
+Is("book open: card", s.LS.ui.card.label.text, "START HERE")
+s.who.live = { [171] = { 60, 75 }, [197] = { 30, 75 } }; book.shown = false
+Is("a profession opened from the book", s.Open(197).key, "tailoring")
+book.shown = true; book.scripts.OnShow(); Is("back to the book: the chosen guide again", s.Refresh().key, "alchemy")
+s.Slash(""); Click(s.LS.pickerFrame.tiles.tailoring)
+Is("the book doesn't refuse a choice", s.LS.state.key, "tailoring")
+Is("and the picker closes", s.LS.pickerFrame:IsShown(), false)
+
 -- a window whose skill can't be read doesn't mean the profession isn't learned
 s = Login({ live = {} }); s.LS.Choose("alchemy"); s.LS.windowOpen = true
 Is("unreadable window", s.Refresh().unlearned, nil)

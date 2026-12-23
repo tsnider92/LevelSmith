@@ -142,6 +142,7 @@ end
 -- Shows, updates or puts away the card (after every refresh).
 function LS.CardUpdate()
   if not loggedIn then return end
+  LS.NavCheck()
   local c = LS.CharDB()
   -- chosen in the picker before there was a card
   if not c.card and not c.cardOff and not readyKey then
@@ -199,7 +200,7 @@ T.OnClick(F.go, function()
   if not d.train then return Close() end
   local t, name = With(d.key, function() return LS.PickTrainer(d.train), LS.PROFNAME end)
   if not t then return end
-  LS.NavTo({ name = t.name, zone = t.zone, map = t.map, x = t.x, y = t.y, warn = t.warn, title = "Learn " .. d.train .. " " .. name .. ": " .. t.name })
+  LS.NavTo({ name = t.name, zone = t.zone, map = t.map, x = t.x, y = t.y, warn = t.warn, title = "Learn " .. d.train .. " " .. name .. ": " .. t.name }, d.train, d.key)
 end)
 
 -- the character's professions arrive a moment after entering the world: no offer before that

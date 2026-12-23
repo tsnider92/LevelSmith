@@ -119,6 +119,12 @@ DS LevelSmith's folders, saved data and zip keep the LevelSmith names, because D
 
 A release always has the desktop package. It has a DS Forever package when `CHANGELOG-DSForever.md` has a heading for that version.
 
+### The virtual Thor
+
+`tools/virtual_thor.sh` tests DS LevelSmith without a Thor. It fetches DS Forever, loads its game add-ons and DS LevelSmith together in a stand-in for the game, plays a level 7 character through Alchemy (choose, learn, craft to 75, train, on to 90), then draws the same run on DS Forever's own Professions room. It leaves a picture of both screens for every step. `--top` skips the bottom screen, which needs Java and the Android SDK. It runs on every pull request.
+
+It isn't the real game: the client, its protected actions, the server, touch input and the Thor's speed can only be tested on a Thor.
+
 ## Checking the recipe data
 
 For development, with Python 3.10 or newer:

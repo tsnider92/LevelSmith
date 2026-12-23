@@ -57,7 +57,7 @@ Test("at a skill cap every crafting profession says to train first", function()
       local S = Bridge({ live = { [line] = { cap, cap } } })
       S.Open(line)
       local s, name = S.Last().p.step, key .. " " .. cap
-      Eq(s.grey, true, name); Eq(s.n, nil, name .. " count"); Eq(s.alt, "At the skill cap: train " .. rank .. " first", name)
+      Eq(s.grey, true, name); Eq(s.n, nil, name .. " count"); Eq(s.alt:match("^(.- first): %u.+, .+$"), "At the skill cap: train " .. rank .. " first", name .. " with its trainer: " .. s.alt)
       S.who.live = { [line] = { cap, cap + 75 } }
       S.Refresh()
       s = S.Last().p.step

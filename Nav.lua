@@ -173,11 +173,13 @@ function LS.NavStop()
   if nav.provider == "blizzard" and C_Map and C_Map.ClearUserWaypoint then pcall(C_Map.ClearUserWaypoint) end
   if arrow then arrow:Hide(); arrow:SetScript("OnUpdate", nil) end
   nav.target, nav.provider, nav.uid, nav.contPos, nav.contMap = nil, nil, nil, nil, nil
+  nav.rank, nav.key = nil, nil
   LS.navTarget = nil
   if was and LS.Refresh then LS.Refresh() end
 end
 
-function LS.NavTo(t, rank)
+-- rank: the training it leads to, of profession [key] (the one shown when nil): the way ends once that is learned
+function LS.NavTo(t, rank, key)
   if not t then say("no trainer data for your faction.") return end
   if nav.target then LS.NavStop() end
   local provider = Choose()
@@ -203,12 +205,35 @@ function LS.NavTo(t, rank)
     ok = true
   end
   nav.target, nav.provider = t, provider
+  nav.rank, nav.key = rank, rank and (key or LS.prof) or nil
   LS.navTarget = t
   local label = { tomtom = "TomTom arrow", blizzard = "the Blizzard map waypoint", arrow = "LevelSmith's arrow (drag it to move)" }
   say("heading to " .. t.name .. " (" .. t.zone .. ") with " .. label[provider] .. ". Click Stop navigation to cancel.")
   if t.warn then say(t.warn) end
   if LS.Refresh then LS.Refresh() end
 end
+
+-- The training the way leads to was learned, from this trainer or another one: nothing left to walk to.
+local function Learned()
+  if not (nav.target and nav.key) then return false end
+  local was, done = LS.prof, false
+  LS.SetProfession(nav.key)
+  local ok, skill = pcall(LS.ReadSkill)
+  if ok and skill then
+    done = nav.rank == "Apprentice"
+    local cap = LS.PDB().maxSkill
+    for _, t in ipairs(LS.TRAINING) do if t.rank == nav.rank and cap and cap > t.capSkill then done = true end end
+  end
+  LS.SetProfession(was)
+  return done
+end
+local ending = false
+function LS.NavCheck()
+  if ending or not Learned() then return end
+  ending = true
+  C_Timer.After(0, function() ending = false; if Learned() then LS.NavStop() end end)       -- not in the middle of a refresh
+end
+LS.RegisterCallback(LS.NavCheck)
 
 function LS.GoTrainer(arg)
   local rank

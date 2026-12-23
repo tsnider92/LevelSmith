@@ -8,6 +8,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 
 ## What it does
 
+- **Choose a profession.** `/ls` shows every profession as a tile with what it makes and your skill in it. Click one and its guide opens and stays on screen. If you haven't learned it yet, the guide starts with the nearest trainer and what to bring.
 - **CRAFT NOW card.** The recipe to make at your current skill (when you finish a step, the card says STEP DONE for a moment and moves on), how many to make, and its materials. The material counts already subtract what is in your bags and bank. Under them, OTHER OPTIONS lists other recipes that give you points right now, with whether you can make them from your bags or what they cost (a green + marks gear that's an upgrade for you); click one to craft it instead. The Upgrade line names the best gear you can make.
 - **Gathering routes.** For Mining, Herbalism, Skinning and Fishing the card shows what to gather at your skill, in the game's difficulty colors, and the zones for your faction. Mining names the smelting that still gives points, Skinning the highest beast level you can skin, and Fishing the lure that stops fish getting away. `/ls prof mining` or "Keep on screen" keeps the panel up while you gather. Click a zone you've gathered in before to go back to your best spot.
 - **Real prices only.** Costs come from Auctionator's auction data and from what vendors you visit actually ask, whichever is cheaper. Materials vendors usually sell (thread, dye, vials, flux) are marked "vendor". An item with no price shows "no price" and is left out of the total. LevelSmith never guesses a price.
@@ -39,7 +40,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 
 ## Getting started
 
-1. Open a profession window (K). The guide appears beside it.
+1. Type `/ls` and click a profession, learned or not. Its guide opens and stays on screen; it also appears beside the profession window (K).
 2. Follow the CRAFT NOW card. When the TRAINING card says READY NOW, press Go there.
 3. Type `/ls settings` to change the layout, navigation, size and opacity.
 
@@ -47,7 +48,8 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 
 | Command | What it does |
 | --- | --- |
-| `/ls` | Show or hide the panel |
+| `/ls` | Choose a profession |
+| `/ls show`, `/ls hide` | Show or hide the panel |
 | `/ls settings` | Layout, navigation, size and opacity |
 | `/ls more` | The More window (Next, Shopping, Gear) |
 | `/ls shop` | The Shopping tab (`/ls shop auc` sends it to Auctionator) |
@@ -63,9 +65,9 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | `/ls check` | Check the open profession's route against your game's recipe list |
 | `/ls welcome` | The 30-second tour of the panel again |
 | `/ls craft [n\|all]` | Craft the craft-now recipe without clicking (good for a macro or a controller) |
-| `/ls go [rank]` | Walk to a trainer: journeyman, expert or artisan |
+| `/ls go [rank]` | Walk to a trainer: apprentice, journeyman, expert or artisan |
 | `/ls next`, `/ls stop` | Other trainer, cancel navigation |
-| `/ls prof <name>` | Switch the guide to another profession (mining, herbalism, skinning and fishing stay on screen while you gather) |
+| `/ls prof <name>` | Switch the guide to another profession (the panel stays on screen until you close it) |
 | `/ls status` | Every profession at a glance |
 | `/ls dock`, `/ls float` | Choose the layout |
 | `/ls scale <70-150>`, `/ls alpha <40-100>` | Panel size and background opacity, in percent |

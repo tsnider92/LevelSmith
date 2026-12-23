@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.19.0
 
+- New: `/ls` opens a profession picker. Every profession has a tile with what it makes and your skill in it; click one and its guide opens and stays on screen, with no profession window needed. The four squares at the top of the panel, its profession icon and the minimap's add-on menu open the picker too. `/ls show` and `/ls hide` do what `/ls` did.
+- New: guides start before you learn the profession. The card says START HERE, names a trainer who teaches the first rank, with Go there, and lists what to bring for the first crafts. Trainers for the first rank are other people than the Journeyman ones listed so far.
+- With no profession window open, the panel's first button opens the profession for you.
+- The trainer shown first is now the nearest one on your continent, for every rank.
 - DS Forever: at a skill cap without the next rank trained, the bottom screen now says to train first instead of offering the craft.
 - DS Forever: with the guide tracked on Home, material counts and training keep up while you gather, shop and train with no profession window open. They used to stay as they were when you last closed it.
 - DS Forever: the Guide tab now appears in game clients that aren't in English.

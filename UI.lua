@@ -87,12 +87,12 @@ f.picon = T.Icon(hdr, 28)
 f.picon:SetPoint("TOPLEFT", hdr, "TOPLEFT", PAD, -9)
 f.title = T.Text(hdr, 15, C.text)
 f.title:SetPoint("TOPLEFT", hdr, "TOPLEFT", 46, -8)
-f.title:SetWidth(170); f.title:SetWordWrap(false)
+f.title:SetWidth(154); f.title:SetWordWrap(false)
 f.sub = T.Text(hdr, 11, C.dim)
 f.sub:SetPoint("TOPLEFT", hdr, "TOPLEFT", 46, -27)
-f.sub:SetWidth(170); f.sub:SetWordWrap(false)
+f.sub:SetWidth(154); f.sub:SetWordWrap(false)
 
-f.bClose = T.IconButton(hdr, 20, "close", "Hide", "Type /ls to bring it back.")
+f.bClose = T.IconButton(hdr, 20, "close", "Hide", "Type /ls to choose a profession again.")
 f.bClose:SetPoint("TOPRIGHT", hdr, "TOPRIGHT", -8, -9)
 T.OnClick(f.bClose, function() LS.Hide() end)
 f.bCompact = T.IconButton(hdr, 20, "min", "Compact view", "Or right-click the panel.")
@@ -105,6 +105,14 @@ f.bExpand:Hide()
 f.bCog = T.IconButton(hdr, 20, "cog", "Settings")
 f.bCog:SetPoint("TOPRIGHT", f.bCompact, "TOPLEFT", -2, 0)
 T.OnClick(f.bCog, function() if LS.ToggleSettings then LS.ToggleSettings() end end)
+f.bPick = T.IconButton(hdr, 20, "grid", "Change profession")
+f.bPick:SetPoint("TOPRIGHT", f.bCog, "TOPLEFT", -2, 0)
+T.OnClick(f.bPick, function() LS.TogglePicker() end)
+f.iconHit = CreateFrame("Button", nil, hdr)
+f.iconHit:SetAllPoints(f.picon)
+f.iconHit:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", "Change profession") end)
+f.iconHit:SetScript("OnLeave", T.HideTip)
+f.iconHit:SetScript("OnClick", function() T.Click(); LS.TogglePicker() end)
 
 -- Progress bar: one segment per rank (the gaps sit on the training gates).
 local bar = CreateFrame("Frame", nil, f)
@@ -393,6 +401,8 @@ T.OnClick(f.btnOpts, function() if LS.ToggleMore then LS.ToggleMore() end end)
 f.btnOpen.flash = f.btnOpen:CreateTexture(nil, "OVERLAY"); f.btnOpen.flash:SetAllPoints(); f.btnOpen.flash:SetColorTexture(1, 1, 1, 0)
 f.btnOpen:SetScript("OnClick", function(self)
   T.Click()
+  if self.shop then LS.ToggleShop() return end          -- not learned yet: what to bring for the first step
+  if self.window then LS.OpenProfession() return end
   if self.train then                                    -- at a skill cap: the same as Go there on the training card
     if LS.navTarget then LS.NavStop() else LS.GoTrainer() end
     return
@@ -460,7 +470,10 @@ local function CountColor(m)
 end
 
 -- What the card says at a skill cap whose next rank isn't trained: crafting gives no points, so training comes first.
-local function CappedText(t) return "No skill points from crafting at " .. t.capSkill .. " until you learn " .. t.rank .. "." end
+local function CappedText(t)
+  if t.rank == "Apprentice" then return "Learn it from a trainer to start." end
+  return "No skill points from crafting at " .. t.capSkill .. " until you learn " .. t.rank .. "."
+end
 
 -- returns the card height
 local function LayoutCraft(st, y)
@@ -490,14 +503,14 @@ local function LayoutCraft(st, y)
   end
 
   local s = st.step
-  if st.capped then
+  if st.capped or st.unlearned then
     local t = st.training
     card.bar:SetColorTexture(C.gold[1], C.gold[2], C.gold[3], 1)
     card:SetBackdropBorderColor(C.line[1], C.line[2], C.line[3], 1)
     local done = f.doneUntil and GetTime() < f.doneUntil
-    card.label:SetText(done and (Paint(C.good, "STEP DONE") .. Paint(C.faint, "   ·   now train")) or "TRAIN FIRST")
+    card.label:SetText(done and (Paint(C.good, "STEP DONE") .. Paint(C.faint, "   ·   now train")) or st.unlearned and "START HERE" or "TRAIN FIRST")
     T.Place(card.label, card, TX, cy, 170)
-    card.chip:Set("SKILL CAP", C.gold); card.chip.diff = nil
+    card.chip:Set(st.unlearned and "NOT LEARNED" or "SKILL CAP", C.gold); card.chip.diff = nil
     card.chip:ClearAllPoints(); card.chip:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -8); card.chip:Show()
     cy = cy + 18
     card.icon:ClearAllPoints(); card.icon:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy)
@@ -514,6 +527,11 @@ local function LayoutCraft(st, y)
     for i, n in ipairs(card.notes) do
       if i == 1 then
         n:SetText(Paint(C.info, "Then") .. "   " .. Paint(C.text, "Craft " .. s.craftsLeft .. " " .. s.name) .. " until skill " .. s.to .. ".")
+        n:Show(); cy = cy + T.Place(n, card, TX, cy, TW) + 5
+      elseif i == 2 and st.unlearned and #s.mats > 0 then
+        local list = {}
+        for _, m in ipairs(s.mats) do list[#list + 1] = T.Commas(m.need) .. " " .. m.name .. (m.missing == 0 and Paint(C.good, " (have)") or "") end
+        n:SetText(Paint(C.info, "Bring") .. "   " .. Paint(C.text, table.concat(list, ", ")) .. ".")
         n:Show(); cy = cy + T.Place(n, card, TX, cy, TW) + 5
       else
         n:SetText(""); n:Hide()
@@ -862,9 +880,9 @@ local function LayoutCompact(st, y)
     cp.name:ClearAllPoints(); cp.name:SetPoint("TOPLEFT", cp, "TOPLEFT", 30, -3); cp.name:SetWidth(CW - 30)
     cp.left:SetText(""); cp.mats:SetText("")
     cp.hit:Hide()
-  elseif st.capped then
+  elseif st.capped or st.unlearned then
     cp.icon:ClearAllPoints(); cp.icon:SetPoint("TOPLEFT", cp, "TOPLEFT", 0, 0); cp.icon:SetIcon(st.icon); cp.icon:SetBorder(C.gold)
-    cp.name:SetText("Train first"); cp.name:SetTextColor(C.gold[1], C.gold[2], C.gold[3], 1)
+    cp.name:SetText(st.unlearned and "Learn it first" or "Train first"); cp.name:SetTextColor(C.gold[1], C.gold[2], C.gold[3], 1)
     cp.name:ClearAllPoints(); cp.name:SetPoint("TOPLEFT", cp, "TOPLEFT", 30, -3); cp.name:SetWidth(CW - 30)
     cp.left:SetText(""); cp.mats:SetText(CappedText(st.training))
     cp.hit:Hide()
@@ -1084,7 +1102,14 @@ local function Layout(st, mode)
 end
 
 local function UpdateButtons(st)
-  f.btnOpen.train = st.capped
+  f.btnOpen.train, f.btnOpen.shop, f.btnOpen.window = st.capped, nil, nil
+  if st.unlearned then
+    f.btnOpen.craft, f.btnOpen.shop = nil, true
+    f.btnOpen:SetLabel("Shopping list"); f.btnOpen:SetStyle(nil); f.btnOpen:SetOff(false)
+    f.btnOpen.tipTitle = "Shopping list"
+    f.btnOpen.tipText = "Everything to buy or gather up to your first training, so you can start crafting right after you learn it."
+    return
+  end
   if st.capped then
     local t = st.training
     f.btnOpen.craft = nil
@@ -1111,6 +1136,13 @@ local function UpdateButtons(st)
         .. ". Click the recipe on the card to just show it.")
     return
   end
+  if not win and not st.complete and LS.CanOpenProfession() then
+    f.btnOpen.window = true
+    f.btnOpen:SetLabel("Open " .. tostring(st.prof)); f.btnOpen:SetStyle("primary"); f.btnOpen:SetOff(false)
+    f.btnOpen.tipTitle = "Open " .. tostring(st.prof)
+    f.btnOpen.tipText = "Opens the profession window. With the materials in your bags, this button then crafts the step."
+    return
+  end
   f.btnOpen:SetLabel("Open recipe")
   f.btnOpen:SetStyle(nil)
   f.btnOpen:SetOff(not can)
@@ -1134,6 +1166,7 @@ function LS.Render(st)
   f.title:SetText(st.prof or "")
   local sub = Paint(C.text, floor(st.skill)) .. Paint(C.dim, " / " .. st.total)
   if st.rank then sub = sub .. Paint(C.faint, "   ·   " .. st.rank) end
+  if st.unlearned then sub = Paint(C.dim, "Not learned yet") end
   f.sub:SetText(sub)
   f.picon:SetIcon(st.icon); f.picon:SetBorder(acc)
   bar.fill:SetColorTexture(acc[1], acc[2], acc[3], 1)

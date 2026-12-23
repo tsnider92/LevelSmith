@@ -79,7 +79,7 @@ local function DoRefresh()
   if db.hidden then show = false
   elseif LS.Mode() == "dock" then show = open or LS.Tracking()
   else show = true end
-  if st.complete and not open then show = false end
+  if st.complete and not open and not LS.Tracking() then show = false end
   LS.lastShow = { show = show, open = open, hidden = db.hidden and true or false, mode = LS.Mode(), at = GetTime and GetTime() or 0 }
   if not show then
     f:Hide()
@@ -200,7 +200,7 @@ local function Welcome()
   local db = LS.DB()
   if db.seenVersion == LS.version then return end
   db.seenVersion = LS.version
-  LS.Say("v" .. LS.version .. " loaded. Open a profession window (K) and the guide appears beside it. Type /ls settings to adjust it, /ls help for everything.")
+  LS.Say("v" .. LS.version .. " loaded. Type /ls to choose a profession and start its guide.")
 end
 
 ev:SetScript("OnEvent", function(_, event)
@@ -237,8 +237,9 @@ local Cmd = {}
 
 -- Everything is on the panel (More, Settings); help shows the three commands you need, /ls help all the rest.
 local HELP = {
-  "|cff9fb4ffLevelSmith|r: everything is on the panel. Its More button has Next, Shopping and Gear.",
-  "  /ls                  show or hide the panel",
+  "|cff9fb4ffLevelSmith|r: type /ls and click a profession. Everything else is on the panel.",
+  "  /ls                  choose a profession",
+  "  /ls show, /ls hide   show or hide the panel",
   "  /ls settings         layout, size, navigation, and the profession planner",
   "  /ls help all         every command (for macros and controllers)",
 }
@@ -257,18 +258,19 @@ local HELP_ALL = {
   "  /ls plan, /ls shop, /ls advice, /ls new, /ls welcome, /ls status",
   "  /ls prof <name>      switch profession: alchemy, blacksmithing, cooking, enchanting,",
   "                       engineering, first aid, leatherworking, tailoring",
-  "                       mining, herbalism, skinning, fishing (these stay on screen while you gather)",
+  "                       mining, herbalism, skinning, fishing (each stays on screen until you close it)",
   "  /ls dock, /ls float, /ls compact, /ls lock, /ls reset",
   "  /ls scale <70-150>, /ls alpha <40-100>, /ls nav <auto|tomtom|blizzard|arrow>, /ls dockx <n>, /ls debug",
 }
 
 function Cmd.help(arg) for _, l in ipairs(arg == "all" and HELP_ALL or HELP) do print(l) end end
+function Cmd.picker() LS.TogglePicker() end
 function Cmd.more() if LS.ShowMore then LS.ShowMore() end end
 
 function Cmd.toggle()
   local db = LS.DB()
   db.hidden = not db.hidden
-  if db.hidden then say("hidden. Type /ls to show it again.")
+  if db.hidden then say("hidden. Type /ls to choose a profession, or /ls show to bring it back.")
   elseif LS.Mode() == "dock" and not ProfessionWindowOpen() then say("it will appear when you open one of your profession windows.")
   else say("shown.") end
   LS.Refresh()
@@ -427,8 +429,7 @@ end
 function Cmd.prof(arg)
   local key, hits = MatchProfession(arg)
   local windowOpen = LS.OpenWindowFrame() or LS.windowOpen
-  if key and LS.IsGather(key) and not windowOpen then LS.Track(key) return end
-  if key and not windowOpen then LS.SetTrack(nil) end          -- a crafting profession takes over from the one kept on screen
+  if key and not windowOpen then LS.CharDB().active = key; LS.Track(key) return end
   if key then
     -- the guide always follows an open profession window, so there is nothing to switch while one is open
     local openKey = (LS.OpenWindowFrame() or LS.windowOpen) and LS.ProfKey(LS.ProfInfo())
@@ -613,18 +614,17 @@ function Cmd.debug()
   print("skill:", tostring(skill), live and "(live)" or "(saved)")
 end
 
--- The add-on button in the minimap's add-on menu (where the client has one): left-click shows the profession planner,
+-- The add-on button in the minimap's add-on menu (where the client has one): left-click shows the profession picker,
 -- right-click opens settings.
 function LevelSmith_OnAddonCompartmentClick(_, button)
-  if button == "RightButton" then LS.ToggleSettings() else LS.TogglePlanner() end
+  if button == "RightButton" then LS.ToggleSettings() else LS.TogglePicker() end
 end
 function LevelSmith_OnAddonCompartmentEnter(_, frame)
   if not GameTooltip then return end
   GameTooltip:SetOwner(frame or UIParent, "ANCHOR_LEFT")
   GameTooltip:AddLine("LevelSmith")
-  GameTooltip:AddLine("Click: profession planner", 1, 1, 1)
+  GameTooltip:AddLine("Click: choose a profession", 1, 1, 1)
   GameTooltip:AddLine("Right-click: settings", 1, 1, 1)
-  GameTooltip:AddLine("Open a profession window for the guide.", 0.6, 0.6, 0.6)
   GameTooltip:Show()
 end
 function LevelSmith_OnAddonCompartmentLeave() if GameTooltip then GameTooltip:Hide() end end
@@ -633,7 +633,7 @@ SLASH_LEVELSMITH1, SLASH_LEVELSMITH2, SLASH_LEVELSMITH3 = "/ls", "/levelsmith", 
 SlashCmdList.LEVELSMITH = function(msg)
   msg = (msg or ""):lower():match("^%s*(.-)%s*$")
   local word, arg = msg:match("^(%S*)%s*(.-)$")
-  if word == "" then word = "toggle" end
+  if word == "" then word = "picker" end
   if word == "show" or word == "hide" then
     local db = LS.DB()
     if (word == "show") == (not db.hidden) then LS.Refresh() return end

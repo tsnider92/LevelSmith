@@ -1,11 +1,15 @@
 # Changelog
 
-## Unreleased
+## 1.21.0
 
 - New: a LevelSmith icon on the minimap. Click it to choose a profession, right-click it for settings, and drag it around the map's edge; it stays where you put it. It glows until you click it for the first time. Settings has a switch to hide it. Nothing needs a typed command to start any more.
 - New LevelSmith icon, a gold arrow rising from an anvil, brighter and easier to spot. The add-on list and the add-on menu use it too.
 - The profession picker has a settings button.
 - Fixed: settings opened from the minimap's add-on menu could stay off screen when the panel hadn't been shown yet.
+- Tailoring 215 to 225 is now 10 Runecloth Belts instead of 17 Red Mageweave Bags. At December 23's auction prices that saves 9 gold or more on every US and EU realm type, for both factions. The bags are the alternative, and you need 85 fewer Bolts of Mageweave.
+- Enchanting 270 to 275 stays on Lesser Mana Oil instead of switching to Greater Stamina Shields, which take 6 Dream Dust each. It saves about 4 gold.
+- Cooking 225 to 300 is now Filet of Redgill the whole way: one recipe to buy instead of two, and about 2 gold cheaper, for more crafts. Spotted Yellowtail and Nightfin Soup are the alternatives.
+- Blacksmithing: two cheap plans from the auction house are now priced against the route at your own prices, and the guide says when they are cheaper. Thorium Leggings from 275 to 300 and Dazzling Mithril Rapier from 235 saved roughly 90 to 165 gold together in the 15 live auction houses that had both plans for sale. The route itself still needs no plans. Imperial Plate Bracers now run to 275, where Thorium Leggings start.
 
 ## 1.20.0
 

@@ -35,15 +35,15 @@ local route = {
     formulaName = "Recipe: Roast Raptor (Keena in Hammerfall or Hammon Karwn in Refuge Pointe, Arathi Highlands; Ogg'marr or Helenia Olden in Dustwallow Marsh; Nerrist in Stranglethorn Vale). It binds when picked up.",
     alt = { 20916, "Or Mithril Headed Trout (1 Raw Mithril Head Trout; recipe from Kelsey Yance in Booty Bay and many fish vendors). Roast Raptor is usually the cheaper of the two." },
     note = "Turns yellow around 215." },
-  { 225, 285, 18238, 72, name = "Spotted Yellowtail", m = { {4603,1} },
+  { 225, 285, 18241, 72, name = "Filet of Redgill", m = { {13758,1} },
     once = { {12207,12}, {7974,10}, {8932,20} },
     train = "Artisan Cooking: the quest Clamlette Surprise from Dirge Quikcleave in the Gadgetzan inn, Tanaris (character level 35, skill 225). Hand in 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss. Do it BEFORE crafting past 225.",
-    formulaName = "Recipe: Spotted Yellowtail (Gikkix in Steamwheedle Port, Tanaris). Buy it on the same trip, together with Recipe: Nightfin Soup.",
-    alt = { 18241, "Or Filet of Redgill (1 Raw Redgill; recipe from Kelsey Yance in Booty Bay). Or Tender Wolf Steak (1 Tender Wolf Meat, 1 Soothing Spices; recipe from Dirge Quikcleave)." },
+    formulaName = "Recipe: Filet of Redgill (Kelsey Yance in Booty Bay). It lasts to 300, so it is the only recipe left to buy.",
+    alt = { 18238, "Or Spotted Yellowtail (1 Raw Spotted Yellowtail; recipe from Gikkix in Steamwheedle Port, Tanaris, near the Artisan quest). Or Tender Wolf Steak (1 Tender Wolf Meat, 1 Soothing Spices; recipe from Dirge Quikcleave)." },
     note = "Buy the Giant Eggs and Zesty Clam Meat on the auction house. Alterac Swiss: Ben Trias in Stormwind, Dwane Wertle in Dustwallow Marsh or Innkeeper Abeqwa at Freewind Post." },
-  { 285, 300, 18243, 18, name = "Nightfin Soup", m = { {13759,1}, {159,1} },
-    formulaName = "Recipe: Nightfin Soup (Gikkix in Steamwheedle Port, Tanaris)",
-    alt = { 18246, "Or Mightfish Steak (1 Large Raw Mightfish, 1 Hot Spices, 1 Soothing Spices) from 275; recipe from Vivianna (Alliance) or Sheendra Tallgrass (Horde). Or 69 Filet of Redgill if you fish your own." } },
+  { 285, 300, 18241, 69, name = "Filet of Redgill", m = { {13758,1} },
+    note = "Green by now, so many crafts give no point, but the fish is cheap and there is no recipe to buy.",
+    alt = { 18243, "Fewer crafts: 18 Nightfin Soup (18 Raw Nightfin Snapper, 18 Refreshing Spring Water; recipe from Gikkix in Steamwheedle Port, Tanaris). Or Mightfish Steak (1 Large Raw Mightfish, 1 Hot Spices, 1 Soothing Spices) from 275; recipe from Vivianna (Alliance) or Sheendra Tallgrass (Horde)." } },
 }
 
 local training = {

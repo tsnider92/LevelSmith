@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.22.0
+
+- Nothing new on desktop. DS LevelSmith, the edition for DS Forever, gets a guide window for the Thor's top screen.
+
 ## 1.21.2
 
 - Fixed: the arrow to a trainer stayed up after you learned the rank from a different trainer.

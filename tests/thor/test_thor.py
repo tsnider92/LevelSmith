@@ -17,6 +17,7 @@ from thor import Thor  # noqa: E402
 PACKAGE = os.environ.get("THOR_PACKAGE")            # another LevelSmith-DSForever zip, e.g. a release, instead of this checkout's
 OUT = os.environ.get("THOR_OUT")
 CARD, PICKER, ARROW = "LevelSmithStartCard", "LevelSmithPickerFrame", "LevelSmithWayArrow"
+BUTTON, GUIDE = "LevelSmithGuideButton", "LevelSmithGuideWindow"
 ALCHEMY, COOKING = 171, 185
 
 
@@ -91,6 +92,111 @@ class TopScreen(Case):
         t.wait(60)
         self.assertIsNone(t.see(CARD))
         self.assertEqual(t.g.PolestarGuideFrame.GetAlpha(t.g.PolestarGuideFrame), 1, "Polestar didn't come back")
+
+
+class GuideWindow(Case):
+    """Everything a finger can do with the guide on the top screen, starting from its button."""
+
+    def picture(self, name):
+        if OUT:
+            Path(OUT).mkdir(parents=True, exist_ok=True)
+            self.t.draw(Path(OUT) / ("guide-%s-top.png" % name))
+
+    def test_the_button_with_no_profession_opens_the_picker(self):
+        t = self.thor()
+        t.tap(BUTTON)
+        self.says(PICKER, "Choose a profession")
+        t.tap("Alchemy")
+        self.says(CARD, "Learn Alchemy")
+        t.tap(BUTTON)
+        self.assertIsNone(t.see(CARD), "tapped again, it goes away")
+        t.tap(BUTTON)
+        self.says(CARD, "Learn Alchemy")
+
+    def test_step_recipes_and_shopping(self):
+        t = self.thor()
+        t.learn(ALCHEMY, 30, 75)
+        t.tap(BUTTON)
+        self.says(GUIDE, "Alchemy", "Skill 30 / 75", "MORE", "Open Alchemy")
+        self.assertEqual(t.g.PolestarGuideFrame.GetAlpha(t.g.PolestarGuideFrame), 0)
+        self.picture("1-step")
+        t.tap("Recipes")
+        self.says(GUIDE, "Open Alchemy to choose")
+        for r, d in t.g.RECIPES.items():
+            if d["prof"] == "alchemy" and 30 < d["grey"] < 110:
+                t.g.KNOW(r)
+        for name in ("Silverleaf", "Peacebloom", "Earthroot", "Mageroyal", "Empty Vial", "Briarthorn", "Minor Healing Potion"):
+            t.g.GIVE(next(i for i, n in t.g.ITEMS.items() if n == name), 60)
+        t.tap("Open Alchemy")
+        self.says(GUIDE, "The guide's recipe", "In use")
+        self.picture("2-recipes")
+        guide = t.guide()["step"]["name"]
+        other = next(o["name"] for o in t.guide()["opts"] if not o.get("cur"))
+        t.tap(other)
+        self.assertEqual(t.guide()["step"]["name"], other, "the bottom screen didn't follow")
+        self.says(GUIDE, "Your pick")
+        t.tap(guide)
+        self.assertEqual(t.guide()["step"]["name"], guide)
+        t.tap("Shopping")
+        self.says(GUIDE, "To skill 75", "To 300", "1 / ")
+        whole = t.see(GUIDE)
+        t.tap("To skill 75")
+        self.assertNotEqual(t.see(GUIDE), whole)
+        t.tap("To 300")
+        t.tap("Next")
+        self.says(GUIDE, "2 / ")
+        self.picture("3-shopping")
+        t.tap("Step")
+        made = t.guide()["skill"]
+        t.tap(next(x for x in t.see(GUIDE).split("\n") if x.startswith("Craft ")))
+        t.wait(3)
+        self.assertGreater(t.guide()["skill"], made, "Craft crafted nothing")
+        t.tap(BUTTON)
+        self.assertIsNone(t.see(GUIDE))
+        self.assertEqual(t.g.PolestarGuideFrame.GetAlpha(t.g.PolestarGuideFrame), 1)
+
+    def test_at_a_cap_it_leads_to_the_trainer(self):
+        t = self.thor(level=20)
+        t.learn(ALCHEMY, 75, 75)
+        t.tap(BUTTON)
+        self.says(GUIDE, "TRAIN FIRST", "Learn Journeyman Alchemy", "Show the way")
+        self.picture("4-train")
+        t.tap("Other trainer")
+        t.tap("Show the way")
+        self.assertIsNotNone(t.see(ARROW))
+        t.tap(BUTTON)
+        t.tap("Stop the arrow")
+        self.assertIsNone(t.see(ARROW))
+
+    def test_changing_profession_from_the_window(self):
+        t = self.thor()
+        t.learn(ALCHEMY, 30, 75)
+        t.learn(COOKING, 10, 75)
+        t.tap(BUTTON)
+        t.tap("Professions")
+        t.tap("Cooking")
+        self.says(GUIDE, "Cooking", "Skill 10")
+        t.tap("Professions")
+        t.tap("Mining")
+        self.assertIsNone(t.see(GUIDE))
+        self.says(CARD, "Learn Mining")
+        t.tap("Change")
+        t.tap("Alchemy")
+        self.says(CARD, "Alchemy guide")
+        t.tap("Open the guide")
+        self.says(GUIDE, "Alchemy")
+
+    def test_hiding_the_button(self):
+        t = self.thor()
+        t.learn(ALCHEMY, 30, 75)
+        t.tap(BUTTON)
+        t.tap("Hide button")
+        self.assertIsNone(t.see(BUTTON))
+        t.type("/ls button")
+        self.assertIsNotNone(t.see(BUTTON))
+        t.type("/ls reset")
+        self.assertIsNotNone(t.see(BUTTON))
+        self.assertIsNone(t.see(GUIDE))
 
 
 class AlchemyRun(Case):

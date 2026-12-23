@@ -57,7 +57,7 @@ LevelSmith reads your talents and shows the crafted gear and enchants your spec 
 
 ![Compact view](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/04-compact-controller.png)
 
-A one-line view for handhelds and busy screens, key bindings for controller play, and the DS Forever companion for the AYN Thor's bottom screen.
+A one-line view for handhelds and busy screens, and key bindings for controller play.
 
 ### Also included
 

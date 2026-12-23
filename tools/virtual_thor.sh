@@ -25,10 +25,22 @@ rm -f "$OUT"/*-top.png "$OUT"/*-bottom.png "$OUT"/*-bottom.txt "$OUT"/*.log "$OU
 python3 "$ROOT/tests/thor/test_thor.py"
 if [ "$TOP" = 1 ]; then exit 0; fi
 TEST="$DSFOREVER_DIR/app/src/test/java/com/jrees/wowcompanion/LevelSmithBottomScreenTest.kt"
-trap 'rm -f "$TEST"' EXIT
-cp "$ROOT/tests/thor/BottomScreenTest.kt" "$TEST"
 # the three checks look for the app's Windows parts, which only a build of the whole app needs
-(cd "$DSFOREVER_DIR" && ./gradlew ${GRADLE_ARGS:-} :app:testModernDebugUnitTest --tests '*LevelSmithBottomScreenTest' --rerun \
-  -x checkSessionBridge -x checkTrimmedProton -x checkTestDrivers --console=plain)
+bottom() {
+  (cd "$DSFOREVER_DIR" && ./gradlew -I "$ROOT/tests/thor/mirror.init.gradle" ${GRADLE_ARGS:-} :app:testModernDebugUnitTest \
+    --tests '*LevelSmithBottomScreenTest' --rerun -x checkSessionBridge -x checkTrimmedProton -x checkTestDrivers --console=plain)
+}
+# only a failed download is tried again (after 1 and 3 minutes); a failed test or build stops here at once
+LOG="$(mktemp)"
+trap 'rm -f "$TEST" "$LOG"' EXIT
+cp "$ROOT/tests/thor/BottomScreenTest.kt" "$TEST"
+for WAIT in 60 180 0; do
+  if bottom 2>&1 | tee "$LOG"; then break; fi
+  if [ "$WAIT" = 0 ] || ! grep -qE "Could not (GET|HEAD|download)|Received status code (429|5[0-9][0-9])|Failed to fetch maven artifact" "$LOG"; then
+    exit 1
+  fi
+  echo "A download failed. Trying again in $WAIT seconds."
+  sleep "$WAIT"
+done
 [ -n "$(ls "$OUT"/*-bottom.png 2>/dev/null)" ] || { echo "the bottom screen drew nothing"; exit 1; }
 echo "Pictures: $OUT"

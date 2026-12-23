@@ -134,7 +134,7 @@ y = y + 24 + 12
 
 S.foot = T.Text(S, 10, C.faint)
 S.foot:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y); S.foot:SetWidth(SW - 28)
-S.foot:SetText("LevelSmith " .. (LS.version or "") .. "   ·   /ls help lists every command")
+S.foot:SetText("LevelSmith " .. (LS.version or "") .. "   ·   /ls help for commands")
 y = y + 14 + 12
 S:SetHeight(y)
 
@@ -170,7 +170,7 @@ function LS.ToggleSettings()
   if S:IsShown() then S:Hide() return end
   S:ClearAllPoints()
   if LS.frame:IsShown() then S:SetPoint("TOPLEFT", LS.frame, "TOPRIGHT", 8, 0)
-  else S:SetPoint("CENTER", UIParent, "CENTER", 0, 40) end   -- opened from the minimap: a hidden panel may have no place yet
+  else LS.CloseWindows(S); S:SetPoint("CENTER", UIParent, "CENTER", 0, 40) end   -- opened from the minimap: a hidden panel may have no place yet
   LS.RefreshSettings()
   S:Show()
 end

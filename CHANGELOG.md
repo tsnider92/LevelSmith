@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.23.0
+
+- Fixed: at a skill cap (75, 150 or 225) without the next rank trained, More › Next still said "Do this next" and promised a guaranteed point from a recipe that gives none. It now says TRAIN FIRST, names the rank and a trainer, with Go there, and lists what gives points once you've trained. When your character's level is too low for the rank, it says which level you need.
+- Fixed: for a profession you haven't learned yet, More › Next asked you to open a window you don't have. It now shows the way to the first trainer.
+- Fixed: opening the profession planner, the picker or More while another of them was open drew them through each other. Opening one now puts the others away.
+- Fixed: the last line of the settings window ran out of its frame.
+
 ## 1.22.0
 
 - Nothing new on desktop. DS LevelSmith, the edition for DS Forever, gets a guide window for the Thor's top screen.

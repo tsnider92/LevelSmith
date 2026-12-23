@@ -98,6 +98,15 @@ function LS.RenderSig(st)
   return table.concat(out)
 end
 
+-- The windows in the middle of the screen share one layer, and two of them at once draw through each other: opening one puts the
+-- others away. Settings joins them only when it opened there itself (beside the panel it is out of the way).
+local MIDDLE = { LS.pickerFrame, LS.plannerFrame, LS.optionsFrame, LS.shopFrame }
+function LS.CloseWindows(except)
+  for _, w in ipairs(MIDDLE) do if w ~= except and w:IsShown() then w:Hide() end end
+  if except ~= LS.settings and not f:IsShown() and LS.settings:IsShown() then LS.settings:Hide() end
+end
+for _, w in ipairs(MIDDLE) do w:HookScript("OnShow", function(self) LS.CloseWindows(self) end) end
+
 -- A refresh failed (Core.lua): the panel says so instead of vanishing.
 function LS.OnSnag()
   if f:IsShown() then

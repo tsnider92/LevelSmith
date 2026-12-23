@@ -5,7 +5,7 @@
 ## Version: @project-version@
 ## Category: DS Forever
 ## IconTexture: Interface\Icons\Trade_Blacksmithing
-## OptionalDeps: WowCompanion, LevelSmith
+## OptionalDeps: WowCompanion, WowCompanionProfessions, LevelSmith
 ## X-License: All Rights Reserved
 
 Bridge.lua

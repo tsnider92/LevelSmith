@@ -23,3 +23,4 @@ jobs:
       - run: python tools/check_data.py
       - run: sudo apt-get update && sudo apt-get install -y lua5.1
       - run: for t in tests/*.lua; do lua5.1 "$t" || exit 1; done
+      - run: tools/build_dsforever.sh 0.0.0 /tmp && unzip -l /tmp/LevelSmith-DSForever-0.0.0.zip

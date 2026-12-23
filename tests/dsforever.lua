@@ -1,4 +1,4 @@
--- The DS Forever companion: what LevelSmith_DSForever/Bridge.lua sends. Run from the repository root: lua5.1 tests/dsforever.lua
+-- The DS Forever edition (DSForever/) and what its companion, LevelSmith_DSForever/Bridge.lua, sends. Run from the repository root: lua5.1 tests/dsforever.lua
 -- Uses the stand-in for the game in tests/gathering.lua and one for DS Forever's core; it checks the add-on's logic, not the real
 -- client or the app.
 local src = assert(io.open("tests/gathering.lua")):read("*a")
@@ -18,6 +18,7 @@ end
 
 -- every document sent, in order (WC.encode hands the table on, spelled out so equal documents compare equal)
 local function Bridge(who, core)
+  who.edition = "DSForever"
   local S = Login(who)
   S.sent = {}
   local docs = {}
@@ -75,7 +76,7 @@ Test("with the window closed, materials and training keep up, and nothing is sen
   local S = Bridge({ items = {}, live = { [197] = { 75, 75 } } })
   local st = S.Open(197)
   local id = st.step.mats[1].id
-  S.Open(nil); S.LS.frame:Hide(); S.Refresh()
+  S.Open(nil)
   local n = #S.sent
   S.Refresh()
   Eq(#S.sent, n, "nothing changed")
@@ -88,7 +89,7 @@ end)
 Test("without a companion watching, a closed window still costs nothing", function()
   local S = Login({ items = {}, live = { [197] = { 60, 75 } } })
   local st = S.Open(197)
-  S.Open(nil); S.LS.frame:Hide()
+  S.Open(nil); 
   local calls = 0
   S.LS.RegisterCallback(function() calls = calls + 1 end)
   S.who.items[st.step.mats[1].id] = 3; S.Refresh()
@@ -109,7 +110,7 @@ end)
 Test("a gathering profession is not sent as something to craft", function()
   local S = Bridge({ live = { [186] = { 60, 75 } } })
   local n = #S.sent
-  S.Slash("prof mining")
+  S.LS.SetTrack("mining"); S.Refresh()                      -- however it came to be followed
   assert(S.LS.state.gather, "mining is followed")
   Eq(#S.sent, n)
 end)
@@ -184,7 +185,7 @@ Test("buttons: another trainer stays chosen, and comes with its place on the map
   assert(other ~= t.who, "the same trainer: " .. tostring(other))
   S.Refresh(); S.Refresh()
   Eq(S.LS.state.training.trainer.name, other, "after a refresh")
-  S.Open(nil); S.LS.frame:Hide(); S.Refresh()
+  S.Open(nil)
   S.Press("trainer")
   assert(S.Last().p.train.who ~= other, "with the window closed too")
 end)
@@ -212,22 +213,83 @@ Test("buttons: following LevelSmith's advice, on and off", function()
   S.Press("adv:0"); Eq(S.Last().p.adv, false)
 end)
 
-Test("Polestar: DS Forever's own hook is used, and the player's switch left alone", function()
-  local asks, switched = {}, 0
-  local S = Bridge({ live = { [197] = { 60, 75 } } }, {
-    guideStepAside = function(who, on) asks[#asks + 1] = who .. "=" .. tostring(on) end,
-    hub = { ps = {}, psSet = function() switched = switched + 1 end } })
-  S.G.PolestarGuideFrame = { GetLeft = function() return 1 end }
-  S.Open(197); S.Open(nil)
-  Eq(table.concat(asks, " "), "LevelSmith=true LevelSmith=false"); Eq(switched, 0)
+local function Files(toc)
+  local out = {}
+  for line in io.lines(toc) do local n = line:match("^([%w_]+)%.lua%s*$"); if n then out[n] = true; out[#out + 1] = n end end
+  return out
+end
+
+Test("the DS Forever edition has the guide's files and none of the desktop's screens", function()
+  local desktop, ds = Files("LevelSmith.toc"), Files("DSForever/LevelSmith.toc")
+  local screens = { UI = true, Settings = true, Shop = true, Options = true, More = true, Welcome = true, Main = true }
+  for _, n in ipairs(desktop) do Eq(ds[n] or false, not screens[n], n .. ".lua in the DS Forever edition") end
+  for _, n in ipairs(ds) do assert(desktop[n] or n == "DSForever", n .. ".lua is in the DS Forever edition only") end
 end)
 
-Test("Polestar: an older DS Forever still gets its switch put back", function()
-  local calls = {}
-  local S = Bridge({ live = { [197] = { 60, 75 } } }, { hub = { ps = {}, psSet = function(on) calls[#calls + 1] = tostring(on) end } })
+Test("no desktop panel, and Polestar is left alone", function()
+  local touched
+  local S = Bridge({ live = { [197] = { 60, 75 } } }, { guideStepAside = function() touched = true end,
+    hub = { ps = {}, psSet = function() touched = true end } })
   S.G.PolestarGuideFrame = { GetLeft = function() return 1 end }
   S.Open(197); S.Open(nil)
-  Eq(table.concat(calls, " "), "true false")
+  for _, n in ipairs({ "LevelSmithFrame", "LevelSmithWelcome", "LevelSmithShopFrame", "LevelSmithOptionsFrame" }) do Eq(S.G[n], nil, n) end
+  Eq(touched, nil)
+end)
+
+Test("every /ls command and key binding works without the desktop's windows", function()
+  local S = Bridge({ live = { [197] = { 60, 75 } } })
+  for _, open in ipairs({ 197, false }) do
+    S.Open(open or nil)
+    for name in pairs(S.LS.Cmd) do
+      local out = S.Slash(name)
+      assert(not out:find("snag", 1, true), "/ls " .. name .. ": " .. out)
+    end
+    for _, what in ipairs({ "craft", "open", "go", "toggle", "shop" }) do S.G.LevelSmith_Binding(what) end
+  end
+  assert(S.Slash("what is this"):find("/ls shop", 1, true), "help")
+end)
+
+Test("a profession chosen in the picker, before it is learned", function()
+  local S = Bridge({ live = {}, level = 5 })
+  S.Slash("")
+  Eq(S.LS.pickerFrame:IsShown(), true)
+  S.LS.Choose("alchemy")
+  local p = S.Last().p
+  Eq(p.prof, "Alchemy"); Eq(p.step.grey, true); Eq(p.step.alt, "Learn Alchemy from a trainer first"); Eq(p.step.n, nil)
+  Eq(p.train.rank, "Apprentice"); assert(p.train.who)
+  S.who.live = { [171] = { 1, 75 } }; S.Refresh()
+  p = S.Last().p
+  Eq(p.step.grey, nil, "learned"); assert(p.step.n > 0)
+end)
+
+Test("buttons: choose a profession opens the picker, and never closes it", function()
+  local S = Buttons({ live = { [197] = { 60, 75 } } })
+  S.Open(197)
+  Eq(S.LS.pickerFrame:IsShown(), false)
+  Eq(S.Press("picker"), true); Eq(S.LS.pickerFrame:IsShown(), true)
+  Eq(S.Press("picker"), true); Eq(S.LS.pickerFrame:IsShown(), true)
+end)
+
+Test("a gathering profession in the picker: said in chat, and the bottom screen keeps its guide", function()
+  for _, live in ipairs({ { [197] = { 60, 75 } }, { [197] = { 60, 75 }, [186] = { 80, 150 } } }) do
+    local S = Bridge({ live = live })
+    S.Open(197); S.Open(nil)
+    local said = {}
+    S.LS.Say = function(t) said[#said + 1] = t end
+    S.LS.Cmd.picker(); S.LS.Choose("mining"); S.Refresh()
+    Eq(S.LS.TrackKey(), nil)
+    assert(S.Slash("prof mining"):find("no page for gathering", 1, true)); Eq(S.LS.TrackKey(), nil)
+    Eq(S.LS.state.key, "tailoring"); Eq(S.LS.prof, "tailoring"); Eq(S.Last().p.prof, "Tailoring")
+  end
+end)
+
+Test("saved progress carries over from the edition with the panel", function()
+  local S = Bridge({ live = { [197] = { 60, 75 } } })
+  local desktop = Login({ live = { [197] = { 60, 75 } } })
+  desktop.Open(197); desktop.LS.PDB().trainer = { Expert = 2 }; desktop.LS.SetTrack("mining")
+  S.G.LevelSmithDB = desktop.G.LevelSmithDB
+  S.Open(197)
+  Eq(S.LS.PDB().trainer.Expert, 2); Eq(S.LS.PDB().skill, 60); Eq(S.Last().p.skill, 60)
 end)
 
 print(("%d tests, %d failed"):format(count, failed))

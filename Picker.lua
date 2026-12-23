@@ -150,8 +150,8 @@ function LS.PickerUpdate()
   end
 end
 
-function LS.TogglePicker()
-  if F:IsShown() then F:Hide() return end
+function LS.TogglePicker(open)                               -- open = true: only ever opens it
+  if F:IsShown() then if not open then F:Hide() end return end
   F:Show(); LS.PickerUpdate()
 end
 

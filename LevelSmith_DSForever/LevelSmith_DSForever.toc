@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: LevelSmith: DS Forever
+## Title: DS LevelSmith: bottom screen
 ## Notes: Shows LevelSmith's guide in DS Forever's Professions room on the AYN Thor's bottom screen.
 ## Author: Pythagorean
 ## Version: @project-version@

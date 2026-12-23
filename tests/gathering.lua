@@ -27,7 +27,7 @@ local function Eq(got, want, what)
   if got ~= want then error((what or "value") .. ": expected " .. tostring(want) .. ", got " .. tostring(got), 2) end
 end
 
--- who = { side, level, live = { [skill line] = { skill, cap } }, items = { [id] = n }, zone }
+-- who = { edition = "DSForever" (default: the desktop one), side, level, live = { [skill line] = { skill, cap } }, items = { [id] = n }, zone }
 local function Login(who)
   local G = setmetatable({}, { __index = _G })
   G._G = G
@@ -60,10 +60,11 @@ local function Login(who)
   }
   local LS = {}
   S.LS = LS
-  for line in io.lines("LevelSmith.toc") do
+  local own = who.edition and who.edition .. "/" or ""        -- an edition's own files first, as tools/build_dsforever.sh does
+  for line in io.lines(own .. "LevelSmith.toc") do
     local file = line:match("^([%w_]+%.lua)%s*$")
     if file then
-      local chunk = assert(loadfile(file))
+      local chunk = own ~= "" and loadfile(own .. file) or assert(loadfile(file))
       setfenv(chunk, G)
       chunk("LevelSmith", LS)
     end

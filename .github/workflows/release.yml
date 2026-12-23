@@ -4,7 +4,9 @@
 #  - or push / create a version tag (git tag 0.9.5 && git push origin 0.9.5, or Releases > Draft a new release on the website)
 # Either way it builds:
 #  - LevelSmith-<version>.zip  -> CurseForge (needs the CF_API_KEY secret and ## X-Curse-Project-ID in LevelSmith.toc) and GitHub
-#  - LevelSmith-DSForever-<version>.zip (LevelSmith + LevelSmith_DSForever) -> the same GitHub release, for DS Forever's installer
+#  - LevelSmith-DSForever-<version>.zip (the DS Forever edition, tools/build_dsforever.sh) -> the same GitHub release, where DS Forever
+#    finds it and offers players the update. Only when CHANGELOG-DSForever.md has a "## <version>" heading: a version with nothing new
+#    for DS Forever leaves its players on the one they have.
 # A version with "beta" or "alpha" in it goes out as a beta / alpha; a plain number is a release.
 name: Release
 
@@ -72,14 +74,18 @@ jobs:
           set -euo pipefail
           V="$VERSION"
           Z=$(ls .release/LevelSmith-*.zip | head -n 1)
-          rm -rf ds && mkdir ds
-          unzip -q "$Z" -d ds
-          cp -r LevelSmith_DSForever ds/
-          sed -i "s/@project-version@/$V/" ds/LevelSmith_DSForever/LevelSmith_DSForever.toc
-          OUT="LevelSmith-DSForever-$V.zip"
-          (cd ds && zip -r -X "../$OUT" LevelSmith LevelSmith_DSForever)
+          notes() { awk -v v="## $V" '$0 == v { on = 1; next } /^## / { on = 0 } on' "$1"; }
+          { echo "# Desktop"; notes CHANGELOG.md; } > notes.md
+          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" "$Z" --title "LevelSmith $V" --notes-file notes.md
+          if ! grep -qxF "## $V" CHANGELOG-DSForever.md; then
+            echo "No '## $V' in CHANGELOG-DSForever.md: no DS Forever package this time."
+            gh release edit "$V" --notes-file notes.md
+            exit 0
+          fi
+          { echo; echo "# DS Forever"; notes CHANGELOG-DSForever.md; } >> notes.md
+          gh release edit "$V" --notes-file notes.md
+          OUT=$(tools/build_dsforever.sh "$V")
           echo "DS Forever package: $OUT  size $(stat -c %s "$OUT")  sha256 $(sha256sum "$OUT" | cut -d' ' -f1)"
-          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" "$Z" --title "LevelSmith $V" --notes-file CHANGELOG.md
           gh release upload "$V" "$OUT" --clobber
 
       # CurseForge, uploaded directly with its own API (the packager's own upload can't be sure to pick WoW Forever's game version).

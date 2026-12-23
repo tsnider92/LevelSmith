@@ -323,15 +323,3 @@ end
 F:SetScript("OnShow", function() F:SetAlpha(0); T.Tween("shopfade", 0.15, function(p) F:SetAlpha(p) end, function() F:SetAlpha(1) end) end)
 
 -- Plain chat version (/ls shop chat).
-function LS.PrintShop()
-  if LS.NoRecipes() then return end
-  local list, skill, totals = LS.ShopList()
-  LS.Say("shopping list, skill " .. floor(skill) .. " to " .. (totals.untilSkill or LS.TOTAL) .. ", minus what you own:")
-  if #list == 0 then print("  Nothing to buy.") return end
-  for _, e in ipairs(list) do
-    local line = string.format("  %s x %s", T.Commas(e.missing), e.name)
-    if e.cost then line = line .. "  (" .. T.Money(e.cost) .. ")" end
-    print(line)
-  end
-  if totals.priced > 0 then print("  Total: " .. T.Money(totals.cost) .. (totals.unpriced > 0 and (" for the " .. totals.priced .. " priced items") or "")) end
-end

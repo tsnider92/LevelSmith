@@ -167,14 +167,3 @@ end
 F:SetScript("OnShow", function() F:SetAlpha(0); T.Tween("planfade", 0.15, function(p) F:SetAlpha(p) end, function() F:SetAlpha(1) end) end)
 
 -- Chat version (/ls plan chat).
-function LS.PrintPlan()
-  LS.Say("profession planner, cheapest first (rest of each route, minus what you own):")
-  for i, p in ipairs(LS.Plan()) do
-    if p.done then print(string.format("  %s: finished", p.name))
-    else
-      print(string.format("  %d. %s (%s): %s%s", i, p.name, p.known and ("skill " .. floor(p.skill)) or "not learned",
-        p.priced > 0 and ((p.unpriced > 0 and "at least " or "") .. T.Money(p.cost)) or "no prices yet",
-        p.unpriced > 0 and (", " .. p.unpriced .. " unpriced") or ""))
-    end
-  end
-end

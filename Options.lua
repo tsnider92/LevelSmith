@@ -368,24 +368,3 @@ end
 F:SetScript("OnShow", function() F:SetAlpha(0); T.Tween("optfade", 0.15, function(p) F:SetAlpha(p) end, function() F:SetAlpha(1) end) end)
 
 -- Chat version (/ls advice chat).
-function LS.PrintOptions()
-  if LS.NoRecipes() then return end
-  local st = LS.state
-  local adv = LS.Advice and LS.Advice(true, st and st.skill, st and st.step and st.step.guideSpell)
-  if not adv then LS.Say("open your " .. tostring(LS.PROFNAME) .. " window first.") return end
-  local b = adv.next.best
-  LS.Say("what next for " .. tostring(LS.PROFNAME) .. ":")
-  if b then print("  Do this next: " .. b.o.name .. ". " .. b.why) else print("  No sure point right now: follow the guide's recipe.") end
-  for _, c in ipairs(adv.next.others) do
-    local o = c.o
-    local m = o.net and (o.net <= 0 and (", earns " .. T.Money(-o.net)) or (", costs " .. T.Money(o.net))) or (o.value and (", sells " .. T.Money(o.value)) or "")
-    print("  Also: " .. o.name .. " (" .. c.tag .. m .. ")")
-  end
-  for _, s in ipairs(adv.sell) do print("  Sell: " .. s.name .. " x" .. s.have .. (s.value and (" (" .. T.Money(s.value) .. ")") or "")) end
-  if LS.SpecName then print("  Upgrades are judged for your " .. LS.SpecName() .. " (/ls spec to change).") end
-  for _, u in ipairs(adv.gear or {}) do print("  Upgrade: " .. u.name .. ": " .. u.text) end
-  for _, u in ipairs(adv.classItems or {}) do print("  For your spec: " .. u.name .. ": " .. u.text .. (u.ask and (" (ask " .. (u.maker or "a crafter") .. ")") or "")) end
-  for _, e in ipairs(adv.enchants or {}) do print("  Enchant: " .. e.name .. ": " .. e.text .. (e.ask and " (ask an enchanter)" or "")) end
-  for _, w in ipairs(adv.writs or {}) do print("  Writ: " .. w.item .. (w.rid and ((w.can or 0) > 0 and " (you can make it now)" or " (you know it)") or "")) end
-  if adv.favor then print("  Merchant's Favor: " .. adv.favor .. ". Recipes at " .. LS.FavorCamp().name .. ".") end
-end

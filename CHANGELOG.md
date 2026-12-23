@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.20.0
 
 - LevelSmith now comes in two editions made from one guide: this one for desktop, and one for DS Forever on the AYN Thor. Nothing changes on desktop. Recipes, routes and trainers are shared, so a fix reaches both.
 

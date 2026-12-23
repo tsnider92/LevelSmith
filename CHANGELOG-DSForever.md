@@ -4,7 +4,7 @@ What changed for players on the AYN Thor. The desktop edition has its own (CHANG
 without an entry here had nothing new for DS Forever and no DS Forever package. Up to 1.19.0 both editions were one, and CHANGELOG.md
 has their notes.
 
-## Unreleased
+## 1.20.0
 
 - LevelSmith for DS Forever is now its own addon, DS LevelSmith. The desktop panel and its windows, which DS Forever kept hidden or behind commands, are gone, so the Thor has less to load and to work out. The guide is on the bottom screen as before, and your progress and choices are kept.
 - The profession picker is here too. Choose a crafting profession and its guide goes to the bottom screen. If you haven't learned it yet, the guide says so and names a trainer who teaches the first rank, instead of showing a craft you can't make.

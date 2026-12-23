@@ -36,4 +36,5 @@ Disenchant.lua
 Core.lua
 Commands.lua
 StartCard.lua
+Guide.lua
 DSForever.lua

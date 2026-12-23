@@ -94,7 +94,7 @@ local function Say(key)
       return d
     end
     d.label, d.title, d.done = "ON THE BOTTOM SCREEN", name .. " guide", true
-    d.body = "Open Professions on the bottom screen, choose " .. name .. " and tap " .. Paint(C.text, "Guide") .. "." .. train
+    d.body = "Open Professions on the bottom screen, choose " .. name .. " and tap " .. Paint(C.text, "Guide") .. ". Or open it here: recipes, shopping list and trainers." .. train
     return d
   end)
 end
@@ -103,6 +103,17 @@ local function KnowsAny()
   for _, r in pairs(LS.PickerRows()) do if r.skill then return true end end
   return false
 end
+
+-- the learned crafting profession that is furthest along, or nil
+function LS.KnowsCrafting()
+  local best, top
+  for k, r in pairs(LS.PickerRows()) do
+    if r.skill and not LS.IsGather(k) and (not top or r.skill > top or (r.skill == top and k < best)) then best, top = k, r.skill end
+  end
+  return best
+end
+-- a profession whose guide is this card: a gathering one, or one still to learn
+function LS.CardFor(key) return LS.PROFS[key or ""] ~= nil and (LS.IsGather(key) or not With(key, LS.ReadSkill)) end
 
 local function Buttons(list, y)
   local n, gap = #list, 6
@@ -150,7 +161,8 @@ function LS.CardUpdate()
     if k and not LS.IsGather(k) and not With(k, LS.ReadSkill) then c.card = k end
   end
   local key = LS.PROFS[c.card or ""] and c.card or readyKey
-  local leading = LS.nav.target ~= nil
+  local window = LS.guideWindow:IsShown()                    -- Guide.lua: says the same and more
+  local leading = LS.nav.target ~= nil or window
   if key then
     local d = Say(key)
     if d.done and c.card then c.card, readyKey = nil, key end    -- said once: not again at the next login
@@ -158,7 +170,10 @@ function LS.CardUpdate()
       d.buttons = {}
       if d.train then d.buttons[1] = { F.go, "Show the way" } end
       if d.train and d.more then d.buttons[#d.buttons + 1] = { F.other, "Other trainer" } end
-      if d.done and not d.train then d.buttons[1] = { F.go, "Got it" } end
+      if d.done and not d.train then
+        if LS.IsGather(key) then d.buttons[1] = { F.go, "Got it" }
+        else d.guide = true; d.buttons[1] = { F.go, "Open the guide" }; d.buttons[2] = { F.other, "Got it" } end
+      end
       d.buttons[#d.buttons + 1] = { F.change, "Change" }
       d.key = key
       Draw(d)
@@ -175,9 +190,13 @@ end
 -- A profession was chosen: its card, whatever was closed before.
 function LS.ShowCard(key)
   local c = LS.CharDB()
-  c.card, c.cardOff, readyKey = key, nil, nil
+  c.card, c.last, c.cardOff, readyKey = key, key, nil, nil
   loggedIn = true
   if LS.nav.target then LS.NavStop() end                     -- the way to somewhere else
+  if LS.guideWindow:IsShown() then                           -- chosen from the guide window: it goes on there, or here
+    if not LS.CardFor(key) then c.card = nil; return LS.OpenGuide("step") end
+    LS.guideWindow:Hide()
+  end
   LS.CardUpdate()
 end
 
@@ -186,10 +205,12 @@ local function Close()
   c.card, c.cardOff, readyKey = nil, true, nil
   LS.CardUpdate()
 end
+LS.CloseCard = Close
 T.OnClick(F.close, Close)
 T.OnClick(F.change, function() LS.TogglePicker(true) end)
 T.OnClick(F.other, function()
   local d = F.data
+  if d and d.guide then return Close() end                   -- Got it
   if not (d and d.key and d.train) then return end
   With(d.key, function() LS.NextTrainer(d.train) end)
   LS.Refresh()
@@ -197,7 +218,11 @@ end)
 T.OnClick(F.go, function()
   local d = F.data
   if not (d and d.key) then return LS.TogglePicker(true) end
-  if not d.train then return Close() end
+  if not d.train then
+    Close()
+    if d.guide then LS.OpenGuide("step") end
+    return
+  end
   local t, name = With(d.key, function() return LS.PickTrainer(d.train), LS.PROFNAME end)
   if not t then return end
   LS.NavTo({ name = t.name, zone = t.zone, map = t.map, x = t.x, y = t.y, warn = t.warn, title = "Learn " .. d.train .. " " .. name .. ": " .. t.name }, d.train, d.key)

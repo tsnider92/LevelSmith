@@ -4,6 +4,16 @@ What changed for players on the AYN Thor. The desktop edition has its own (CHANG
 without an entry here had nothing new for DS Forever and no DS Forever package. Up to 1.19.0 both editions were one, and CHANGELOG.md
 has their notes.
 
+## 1.22.0
+
+- New: a LevelSmith button on the top screen. Tap it and the guide opens there, made for fingers, with nothing to type.
+- **Step:** what to craft and which materials you have. Open the profession, craft, or get the way to a trainer from there.
+- **Recipes:** every recipe that gives points now. Tap one to use it for the step, and the bottom screen follows. "Auto recipe" lets LevelSmith pick a cheaper or surer one for you.
+- **Shopping:** everything left to buy, up to the next training or to 300, with prices where they are known.
+- **Professions** switches to another guide. A gathering profession, or one you haven't learned, opens its card.
+- Drag the button and the window where you like. "Hide button" or `/ls button` hides the button, and `/ls guide` opens the guide without it.
+- Polestar's windows on the top screen step aside while the guide window is open, and come back after.
+
 ## 1.21.2
 
 - Fixed: the arrow to a trainer stayed up, and Polestar's guide stayed hidden, after you learned the profession from a different trainer.

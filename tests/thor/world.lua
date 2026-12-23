@@ -321,8 +321,10 @@ local function Texts(f, out)
   return out
 end
 function TEXTS(name) local f = _G[name]; if not (f and Visible(f)) then return nil end return table.concat(Texts(f, {}), "\n") end
+-- taps the button that says [text], or the window or button of that name
 function TAPTEXT(text)
-  local hit
+  local hit = _G[text]
+  hit = type(hit) == "table" and hit._ and Visible(hit) and hit or nil
   for _, f in ipairs(MADE) do if f._.scripts.OnClick and Visible(f) and not hit then
     for _, r in ipairs(f._.regs) do if r._.otype == "FontString" and r._.shown and PLAIN(r._.text) == text then hit = f end end
   end end
@@ -495,7 +497,7 @@ C_TradeSkillUI = {
   IsRecipeInSkillLine = function() return true end, IsRecipeTracked = function() return false end, GetRecipeRequirements = function() return {} end, GetRecipeCooldown = function() end,
   GetRecipeDescription = function() return "" end, GetRemainingRecasts = function() return 0 end, OpenRecipe = function() end, GetTradeSkillLine = function() return openLine end,
   GetRecipeLink = function() end, SetRecipeTracked = function() end,
-  CraftRecipe = function(id, n) CRAFT(id, n or 1) end,
+  CraftRecipe = function(id, n) CRAFT(id, n or 1) end, OpenTradeSkill = function(line) return OPEN(line) end,
 }
 LINE = { alchemy = 171, blacksmithing = 164, cooking = 185, enchanting = 333, engineering = 202, firstaid = 129, leatherworking = 165, tailoring = 197 }
 function KNOW(id) ME.known[id] = true end

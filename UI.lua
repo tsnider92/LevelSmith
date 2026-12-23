@@ -188,8 +188,8 @@ local function ShowMatTip(row)
   if GameTooltip.SetItemByID then ok = pcall(GameTooltip.SetItemByID, GameTooltip, row.itemID) end
   if not ok then pcall(GameTooltip.SetHyperlink, GameTooltip, "item:" .. row.itemID) end
   LS.suppressMatTip = nil
-  GameTooltip:AddLine(" ")
-  if row.need then GameTooltip:AddLine("This step needs " .. T.Commas(row.need) .. " and you have " .. T.Commas(row.have) .. " (bags and bank).", 0.8, 0.82, 0.9, true) end
+  LS.Tip():AddLine(" ")
+  if row.need then LS.Tip():AddLine("This step needs " .. T.Commas(row.need) .. " and you have " .. T.Commas(row.have) .. " (bags and bank).", 0.8, 0.82, 0.9, true) end
   if LS.AddFarmTip then LS.AddFarmTip(GameTooltip, row.itemID) end
   GameTooltip:Show()
 end
@@ -456,7 +456,7 @@ local function BuildNotes(st, s)
   -- one extra hint at most, the most useful one (the rest are in More)
   if s.writ then out[#out + 1] = Paint(C.gold, "Writ") .. "   " .. s.writ
   elseif s.cheaper then out[#out + 1] = Paint(C.good, "Cheaper") .. "   " .. s.cheaper
-  elseif s.farm then out[#out + 1] = Paint(C.info, "Farm") .. "   " .. s.farm
+  elseif s.farm then out[#out + 1] = Paint(C.info, "Farm") .. "   " .. s.farm:gsub(" in %.", ".", 1)   -- no zone known: no "in"
   elseif s.upgrade then out[#out + 1] = Paint(C.good, "Upgrade") .. "   " .. s.upgrade
   elseif s.note then out[#out + 1] = Paint(C.faint, "Tip") .. "   " .. s.note
   elseif s.alt then out[#out + 1] = Paint(C.faint, "Alt") .. "   " .. s.alt end

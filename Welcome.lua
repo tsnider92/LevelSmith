@@ -9,7 +9,7 @@ local WW = 300
 local W = T.Box(UIParent, "LevelSmithWelcome")
 LS.welcomeFrame = W
 W:SetWidth(WW)
-W:SetFrameStrata("DIALOG")
+W:SetFrameStrata("FULLSCREEN_DIALOG")                                    -- above our own windows, whichever opens next
 W:SetClampedToScreen(true)
 W:EnableMouse(true)
 T.Skin(W, C.bg, C.border, true)
@@ -37,13 +37,13 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.21.0",
+  version = "1.23.0",
   title = "What's new in LevelSmith",
-  sub = "Start from the minimap:",
+  sub = "LevelSmith in your language:",
   lines = {
-    { "Minimap icon", "click the gold arrow and anvil to choose a profession, right-click it for settings, or drag it where you like. Settings can hide it." },
-    { "Cheaper routes", "Tailoring 215 to 225, Enchanting 270 to 275 and Cooking 225 to 300 cost less at the auction house." },
-    { "Blacksmithing", "the guide says when two cheap auction house plans would save you gold." },
+    { "Languages", "the whole guide now comes in German, French and Spanish, and follows your game's language." },
+    { "At a skill cap", "More says to train first and walks you to the trainer, instead of offering recipes that give no points." },
+    { "Windows", "they no longer open on top of each other." },
   },
 }
 LS.NEWS = NEWS

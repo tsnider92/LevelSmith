@@ -4,7 +4,7 @@
 
 - LevelSmith now comes in two editions made from one guide: this one for desktop, and one for DS Forever on the AYN Thor. Nothing changes on desktop. Recipes, routes and trainers are shared, so a fix reaches both.
 
-## 1.19.0
+## 1.19.0-beta1
 
 - New: `/ls` opens a profession picker. Every profession has a tile with what it makes and your skill in it; click one and its guide opens and stays on screen, with no profession window needed. The four squares at the top of the panel, its profession icon and the minimap's add-on menu open the picker too. `/ls show` and `/ls hide` do what `/ls` did.
 - New: guides start before you learn the profession. The card says START HERE, names a trainer who teaches the first rank, with Go there, and lists what to bring for the first crafts. Trainers for the first rank are other people than the Journeyman ones listed so far.

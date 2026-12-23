@@ -4,6 +4,10 @@ What changed for players on the AYN Thor. The desktop edition has its own (CHANG
 without an entry here had nothing new for DS Forever and no DS Forever package. Up to 1.19.0 both editions were one, and CHANGELOG.md
 has their notes.
 
+## Unreleased
+
+- Fixed: with the game's profession book (K) open, LevelSmith thought a profession was open. Choosing one you hadn't learned said CRAFT NOW instead of START HERE and the way to a trainer, and after looking at one profession you couldn't choose another until you closed the book.
+
 ## 1.21.0
 
 - New LevelSmith icon in the add-on list: a gold arrow rising from an anvil.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: with the game's profession book (K) open, LevelSmith thought a profession was open. Choosing one you hadn't learned said CRAFT NOW instead of START HERE and the way to a trainer, and after looking at one profession you couldn't choose another until you closed the book.
+
 ## 1.21.0
 
 - New: a LevelSmith icon on the minimap. Click it to choose a profession, right-click it for settings, and drag it around the map's edge; it stays where you put it. It glows until you click it for the first time. Settings has a switch to hide it. Nothing needs a typed command to start any more.

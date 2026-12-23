@@ -8,10 +8,16 @@ local _, LS = ...
 local WINDOWS = { "ProfessionsFrame", "TradeSkillFrame", "CraftFrame" }
 LS.WINDOWS = WINDOWS
 
+-- WoW Forever's profession book (K) is a page of ProfessionsFrame, not a window of its own: with it showing, no profession is open.
+local function Book(fr)
+  local page = fr.BookPage
+  return type(page) == "table" and page.IsShown and page or nil
+end
+
 function LS.OpenWindowFrame()
   for _, n in ipairs(WINDOWS) do
     local fr = _G[n]
-    if fr and fr.IsShown and fr:IsShown() then return fr end
+    if fr and fr.IsShown and fr:IsShown() and not (Book(fr) and Book(fr):IsShown()) then return fr end
   end
 end
 
@@ -92,6 +98,11 @@ local function HookWindows()
       hooked[n] = true
       pcall(fr.HookScript, fr, "OnShow", function() Queue() end)
       pcall(fr.HookScript, fr, "OnHide", function() if not LS.OpenWindowFrame() then LS.windowOpen = false end Queue() end)
+      local book = Book(fr)
+      if book and book.HookScript then
+        pcall(book.HookScript, book, "OnShow", function() LS.windowOpen = false; Queue() end)
+        pcall(book.HookScript, book, "OnHide", function() Queue() end)
+      end
     end
   end
 end

@@ -11,6 +11,8 @@ Click the minimap icon, pick a profession, and LevelSmith tells you what to do n
 
 **New to professions?** You don't need to have learned one yet. The guide starts with the nearest trainer and what to bring for your first crafts.
 
+**In your language:** English, German (Deutsch), French (Français) and Spanish (Español).
+
 **Built for WoW Forever:** every crafting route is checked against WoW Forever's own game data, and again against your recipe list in game. Prices come from Auctionator and the vendors you visit, never from guesses.
 
 **Use Polestar or another guide?** LevelSmith works alongside it and adds the gold side: what each recipe costs and earns at your prices, what leveling really costs after you sell what you make, and whether to sell or disenchant your gear.
@@ -84,7 +86,7 @@ A one-line view for handhelds and busy screens, and key bindings for controller 
 
 **Is it heavy on performance?** No. It only redraws when something on screen changes. It was tuned on the AYN Thor handheld.
 
-**Which game languages work?** Recipes match by their game ID, so the routes work on any client language. LevelSmith's own text is in English.
+**Which game languages work?** The guide is in English, German, French and Spanish and follows your game's language, with a switch back to English in Settings. The translations are machine-made, so please tell us if something reads wrong. Recipes match by their game ID, so the routes work on any client language.
 
 **Where do I report a problem?** In the comments here or on [GitHub Issues](https://github.com/tsnider92/LevelSmith/issues). Include the output of `/ls check` or `/ls debug`.
 

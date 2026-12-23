@@ -4,6 +4,11 @@ What changed for players on the AYN Thor. The desktop edition has its own (CHANG
 without an entry here had nothing new for DS Forever and no DS Forever package. Up to 1.19.0 both editions were one, and CHANGELOG.md
 has their notes.
 
+## 1.21.2
+
+- Fixed: the arrow to a trainer stayed up, and Polestar's guide stayed hidden, after you learned the profession from a different trainer.
+- At a skill cap, the Guide tab names the trainer to go to right under the step. Before, you had to scroll down past the materials to find it.
+
 ## 1.21.1
 
 - Fixed: choosing a profession you haven't learned showed nothing. DS Forever's Guide tab only exists for professions you know. Now a START HERE card comes up on the top screen: who teaches it and where, a "Show the way" button with an arrow, other trainers, and what to bring for your first crafts. Once you've learned it, the card points you to the guide on the bottom screen.

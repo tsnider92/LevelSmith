@@ -7,7 +7,7 @@
 -- installed; without DS Forever (a PC) it does nothing and shows no "missing dependency" in the AddOns list.
 --
 -- SAFETY (DS Forever's rule, Safety.lua): every value sent is a plain Lua value checked with WC.isPlain, and nothing is ever
--- concatenated here except LevelSmith's own words (CapLine) and a name already checked with it; WC.encode guards the document again. A value that is not plain is left out, never sent as text.
+-- concatenated here except LevelSmith's own words (CapLine: its ranks, trainers and zones) and a name already checked with it; WC.encode guards the document again. A value that is not plain is left out, never sent as text.
 --
 -- WHAT IT SENDS, only when it changed (the encoded document is the dedupe key):
 --   {"type":"lsguide","v":"lsds1","who":"Name-Realm","p":{
@@ -66,12 +66,16 @@ local function GameName(line)
   end
 end
 
--- at a rank's skill cap: what to do before crafting (short: the card has one line for it)
+-- at a rank's skill cap: what to do before crafting, with the trainer last (the card has one line for it and cuts the rest; the Guide
+-- tab shows it all, where its Training part is below the fold)
 local function CapLine(t)
   local rank = type(t) == "table" and PS(t.rank)
   if not rank then return nil end
   local lvl = t.status == "level" and PN(t.minLevel)
-  return "At the skill cap: train " .. rank .. " first" .. (lvl and (" (level " .. lvl .. ")") or "")
+  local tr = t.status == "ready" and type(t.trainer) == "table" and t.trainer or {}
+  local who, zone = PS(tr.name), PS(tr.zone)
+  return "At the skill cap: train " .. rank .. " first" .. (lvl and (" (level " .. lvl .. ")") or "") ..
+    (who and (": " .. who .. (zone and (", " .. zone) or "")) or "")
 end
 
 -- a trainer's spot for the app's map: the zone map's 0..1, and world yards on its continent (nil when the game can't say)

@@ -3,3 +3,4 @@ ds/
 .packager/
 *.zip
 __pycache__/
+.thor/

@@ -37,14 +37,14 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.18.0",
+  version = "1.19.0",
   title = "What's new in LevelSmith",
-  sub = "Mining, Herbalism, Skinning and Fishing, 1 to 300:",
+  sub = "Choose a profession and go:",
   lines = {
-    { "The card", "what to gather at your skill, in the game's colors, and the zones to do it in." },
-    { "On screen", "/ls prof mining (or herbalism, skinning, fishing) keeps the panel up while you gather. Its X puts it away. The profession planner has a button for each." },
-    { "Your spots", "gather in a zone a few times and a click on it takes you back to where it went best." },
-    { "Training", "the next rank and the way to its trainer, book or quest." },    { "Fixed", "at a skill cap the card now says to train first. Each character keeps its own skills: open each profession window once so LevelSmith can read them." },
+    { "Pick a guide", "type /ls for a tile of every profession and click one. Its guide stays on screen until you close it. The four squares at the top of the panel bring the tiles back." },
+    { "From zero", "you don't need to know the profession yet: the guide starts with a trainer who teaches it, the way there, and what to bring." },
+    { "Trainers", "the nearest one on your continent is shown first." },
+    { "Open", "the panel's first button opens your profession window." },
   },
 }
 LS.NEWS = NEWS

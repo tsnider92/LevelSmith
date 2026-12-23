@@ -73,6 +73,12 @@ end)
 S.mattips:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
 S.mattips.tipTitle = "Farming help"
 S.mattips.tipText = "Hover any material your professions use (in your bags, the auction house or a link) to see how many you still need, how to get it, the best place, and what else you can farm on the same trip. Hold Shift for every spot."
+y = y + 22 + 4
+
+S.mapicon = T.Check(S, SW - 28, "Icon on the minimap", function(v) LS.ShowMapIcon(v) end)
+S.mapicon:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
+S.mapicon.tipTitle = "Minimap icon"
+S.mapicon.tipText = "Click it to choose a profession, right-click it for these settings, or drag it around the minimap. Without it, the add-on menu by the minimap's calendar button still has LevelSmith."
 y = y + 22 + 12
 
 local NAVS = { "auto", "tomtom", "blizzard", "arrow" }
@@ -120,7 +126,8 @@ T.OnClick(S.reset, function()
   local db = LS.DB()
   db.left, db.top, db.dockX, db.scale, db.alpha = nil, nil, nil, nil, nil
   db.mode, db.hidden, db.compact, db.locked = "dock", false, false, false
-  LS.Refresh(); LS.RefreshSettings()
+  if db.mapIcon then db.mapIcon.angle = nil end
+  LS.MapIconUpdate(); LS.Refresh(); LS.RefreshSettings()
   LS.Say("layout reset.")
 end)
 y = y + 24 + 12
@@ -132,7 +139,7 @@ y = y + 14 + 12
 S:SetHeight(y)
 
 T.OnAccent(function()
-  S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle(); S.overtime:Restyle(); S.detips:Restyle(); S.mattips:Restyle(); S.plan:Restyle()
+  S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle(); S.overtime:Restyle(); S.detips:Restyle(); S.mattips:Restyle(); S.mapicon:Restyle(); S.plan:Restyle()
 end)
 
 local function Pct(v) return floor(v * 100 + 0.5) .. "%" end
@@ -144,6 +151,7 @@ function LS.RefreshSettings()
   S.overtime:SetChecked(db.overtime and true or false)
   S.detips:SetChecked(db.deTips ~= false)
   S.mattips:SetChecked(db.matTips ~= false)
+  S.mapicon:SetChecked(LS.MapIconShown())
   local nav = db.nav or "auto"
   local idx = 1
   for i, n in ipairs(NAVS) do if n == nav then idx = i end end
@@ -161,7 +169,8 @@ end
 function LS.ToggleSettings()
   if S:IsShown() then S:Hide() return end
   S:ClearAllPoints()
-  S:SetPoint("TOPLEFT", LS.frame, "TOPRIGHT", 8, 0)
+  if LS.frame:IsShown() then S:SetPoint("TOPLEFT", LS.frame, "TOPRIGHT", 8, 0)
+  else S:SetPoint("CENTER", UIParent, "CENTER", 0, 40) end   -- opened from the minimap: a hidden panel may have no place yet
   LS.RefreshSettings()
   S:Show()
 end

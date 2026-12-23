@@ -119,7 +119,7 @@ function LS.OnLogin()
   local db = LS.DB()
   if db.seenVersion == LS.version then return end
   db.seenVersion = LS.version
-  LS.Say("v" .. LS.version .. " loaded. Type /ls to choose a profession and start its guide.")
+  LS.Say("v" .. LS.version .. " loaded. Click its icon on the minimap, or type /ls, to choose a profession and start its guide.")
 end
 
 -- The desktop panel's part of the public API (version 3): a frame whose top-left corner the docked panel takes while a window is open
@@ -202,7 +202,8 @@ function Cmd.reset()
   local db = LS.DB()
   db.left, db.top, db.dockX, db.scale, db.alpha = nil, nil, nil, nil, nil
   db.mode, db.hidden, db.compact, db.locked = "dock", false, false, false
-  say("layout reset."); LS.Refresh()
+  if db.mapIcon then db.mapIcon.angle = nil end
+  LS.MapIconUpdate(); say("layout reset."); LS.Refresh()
 end
 function Cmd.dockx(arg)
   local db = LS.DB()

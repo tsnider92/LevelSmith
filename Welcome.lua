@@ -37,14 +37,13 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.19.0",
+  version = "1.21.0",
   title = "What's new in LevelSmith",
-  sub = "Choose a profession and go:",
+  sub = "Start from the minimap:",
   lines = {
-    { "Pick a guide", "type /ls for a tile of every profession and click one. Its guide stays on screen until you close it. The four squares at the top of the panel bring the tiles back." },
-    { "From zero", "you don't need to know the profession yet: the guide starts with a trainer who teaches it, the way there, and what to bring." },
-    { "Trainers", "the nearest one on your continent is shown first." },
-    { "Open", "the panel's first button opens your profession window." },
+    { "Minimap icon", "click the gold arrow and anvil to choose a profession, right-click it for settings, or drag it where you like. Settings can hide it." },
+    { "Cheaper routes", "Tailoring 215 to 225, Enchanting 270 to 275 and Cooking 225 to 300 cost less at the auction house." },
+    { "Blacksmithing", "the guide says when two cheap auction house plans would save you gold." },
   },
 }
 LS.NEWS = NEWS

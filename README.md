@@ -29,7 +29,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 - **Send to Auctionator.** One button turns the shopping list into an Auctionator shopping list with the amounts, ready to buy at the auction house.
 - **Shopping list.** Everything the route still needs to your next training or to 300 (pick with the To 150 / To 300 switch), minus what you already hold. Materials you will craft yourself along the way are counted as crafted, not as things to buy.
 - **Click a recipe to show it.** Click the recipe on the card, or any step in the route list, and your profession window switches to it.
-- **Add-on menu button.** Where the game has the minimap add-on menu, LevelSmith's entry opens the profession planner (right-click: settings).
+- **Minimap icon.** Click it to choose a profession, right-click it for settings, drag it around the minimap, or switch it off in Settings. LevelSmith is also in the game's add-on menu by the minimap's calendar button.
 - **Your layout.** Dock it beside the profession window or let it float, resize it from 70% to 150%, set the background opacity, or switch to the compact view (right-click the panel).
 
 ## Install
@@ -40,9 +40,9 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 
 ## Getting started
 
-1. Type `/ls` and click a profession, learned or not. Its guide opens and stays on screen; it also appears beside the profession window (K).
+1. Click the LevelSmith icon on the minimap (or type `/ls`) and click a profession, learned or not. Its guide opens and stays on screen; it also appears beside the profession window (K).
 2. Follow the CRAFT NOW card. When the TRAINING card says READY NOW, press Go there.
-3. Type `/ls settings` to change the layout, navigation, size and opacity.
+3. Right-click the icon (or type `/ls settings`) to change the layout, navigation, size and opacity.
 
 ## Commands
 

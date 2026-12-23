@@ -139,14 +139,37 @@ Test("buttons: another recipe for the step, and back to the guide's own", functi
   local o = S.Last().p.opts
   Eq(#o, 3); Eq(o[1].guide, true); Eq(o[1].cur, true); assert(o[2].tag, "says why")
   local at
-  for i, x in ipairs(o) do if x.id == 902 then at = i end end
+  for _, x in ipairs(o) do if x.id == 902 then at = x.k end end
   Eq(S.Press("opt:" .. at), true)
   Eq(S.Last().p.step.rid, 902); Eq(S.Last().p.step.name, "Yellow One")
   o = S.Last().p.opts
   Eq(o[1].id, guide, "the guide's own stays first"); Eq(o[1].cur, nil); Eq(o[2].id, 902); Eq(o[2].cur, true)
-  Eq(S.Press("opt:1"), true)
+  Eq(o[2].k, at, "it keeps its key when it moves up the list")
+  Eq(S.Press("opt:" .. o[1].k), true)
   Eq(S.Last().p.step.rid, guide)
-  Eq((S.Press("opt:6")), false, "an empty place")
+  Eq((S.Press("opt:10")), false, "a key never used")
+end)
+
+Test("buttons: a press on an older list never picks another recipe", function()
+  local S = Buttons({ live = { [197] = { 60, 75 } } })
+  local guide = S.Open(197).step.spell
+  S.G.Enum = { TradeskillRelativeDifficulty = { Optimal = 0, Medium = 1, Easy = 2, Trivial = 3 } }
+  local T, known = S.G.C_TradeSkillUI, { guide, 901, 902 }
+  T.GetAllRecipeIDs = function() return known end
+  T.GetRecipeInfo = function(id) return { name = "Recipe " .. id, learned = true, relativeDifficulty = 0 } end
+  local function List() S.LS.AdviceReset(); S.Refresh(); return S.Last().p.opts end
+  local key, seen = {}, {}
+  for _, x in ipairs(List()) do key[x.id] = x.k end
+  known = { guide, 903, 902 }
+  for _, x in ipairs(List()) do
+    if key[x.id] then Eq(x.k, key[x.id], "the same key") end
+    assert(not seen[x.k], "one key each"); seen[x.k] = true
+    assert(x.k ~= key[901], "the lost recipe's key is not handed on")
+  end
+  local ok, why = S.Press("opt:" .. key[901])
+  Eq(ok, false); Eq(why, "that recipe is gone")
+  Eq(S.LS.state.step.spell, guide, "nothing changed")
+  for i = 1, 30 do known = { guide, 1000 + i, 2000 + i, 3000 + i }; Eq(#List(), 4) end
 end)
 
 Test("buttons: another trainer stays chosen, and comes with its place on the map", function()

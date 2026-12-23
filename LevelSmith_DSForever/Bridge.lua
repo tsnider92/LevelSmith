@@ -15,7 +15,7 @@
 --      "step":{"name","rid","n","from","to","diff","learned","get","gold","grey","alt"},
 --      "mats":[{"id","name","need","have"}, ...]   (at most 6),
 --      "train":{"rank","st","at","cap","lvl","level","how","who","zone","more","pos":{"c","wx","wy","m","x","y"}},
---      "opts":[{"id","name","tag","diff","can","cur","guide"}, ...], "adv"}}
+--      "opts":[{"k","id","name","tag","diff","can","cur","guide"}, ...], "adv"}}   (k: its key is "opt:k")
 --   {"type":"lsshop","v":"lsds1","who","p":{"prof","scope","until","cost","unp","more","rows":[{"id","name","n","vendor","cost"}]}}
 --     only while the app has the shopping list open ("off":true when it closes)
 -- "prof" is the profession's name as the game says it (the room matches its page by that name, in any client language). At a rank's
@@ -85,16 +85,29 @@ local function Spot(tr)
   return { c = cont, wx = wx, wy = wy, m = m, x = x / 100, y = y / 100 }
 end
 
--- the recipes the step can be done with: the guide's own first, then LevelSmith's others that give points. Kept in [optIds] in the
--- order sent, which is what a press names.
-local optIds = {}
+-- the recipes the step can be done with: the guide's own first, then LevelSmith's others that give points. Each goes out with the
+-- number of its key and KEEPS it while the list changes around it: the app shows a list a moment older than ours, so a number that
+-- moved would pick another recipe. More keys than recipes shown, and the longest unseen is reused first; a press on a recipe that
+-- left the list since is refused, never passed to the one that took its place.
+local OPT_KEYS = 10
+local optKeys, optSeen, optNow, optRound = {}, {}, {}, 0       -- key -> recipe; key -> the round it was last sent; recipe -> what a press picks
+local function OptKey(id)
+  local free
+  for k = 1, OPT_KEYS do
+    if optKeys[k] == id then optSeen[k] = optRound return k end
+    if (optSeen[k] or 0) < optRound and (not free or (optSeen[k] or 0) < (optSeen[free] or 0)) then free = k end
+  end
+  optKeys[free], optSeen[free] = id, optRound
+  return free
+end
 local function Options(s)
-  local out, ids = {}, {}
+  local out, now = {}, {}
+  optRound = optRound + 1
   local function Add(id, name, tag, diff, can, guide)
     id, name = PN(id), PS(name)
-    if not id or not name or #out >= MAX_OPTS then return end
-    ids[#ids + 1] = guide and "guide" or id
-    out[#out + 1] = { id = id, name = name, tag = PS(tag), diff = PS(diff), can = PN(can), guide = guide or nil,
+    if not id or not name or now[id] or #out >= MAX_OPTS then return end
+    now[id] = guide and "guide" or id
+    out[#out + 1] = { k = OptKey(id), id = id, name = name, tag = PS(tag), diff = PS(diff), can = PN(can), guide = guide or nil,
                       cur = (id == s.spell) or nil }
   end
   Add(s.guideSpell, s.guideName, nil, s.guideSpell == s.spell and s.difficulty or nil, s.guideSpell == s.spell and s.can or nil, true)
@@ -104,7 +117,7 @@ local function Options(s)
     if type(c.o) == "table" and c.o.id ~= s.spell then Other(c.o.id, c.o.name, c.tag, c.o.diff, c.o.can) end
   end
   if #out < 2 then return nil, {} end
-  return out, ids
+  return out, now
 end
 
 -- LevelSmith's state -> the document (nil when there is nothing to say)
@@ -127,7 +140,7 @@ local function Doc(st)
       if need then mats[#mats + 1] = { id = PN(m.id), name = PS(m.name), need = need, have = PN(m.have) or 0 } end
     end
     p.mats = mats
-    p.opts, optIds = Options(s)
+    p.opts, optNow = Options(s)
     if type(API.AdviceOn) == "function" then p.adv = API.AdviceOn() and true or false end
   end
   local t = st.training
@@ -201,11 +214,12 @@ end
 -- BUTTONS ON THE BOTTOM SCREEN. The Guide tab's presses arrive here through DS Forever's Professions add-on
 -- (WC.professionKeys(owner, keys, fn), Professions.lua p32): each key gets a cell of its own, a press runs fn(key) and its answer goes
 -- back to the app. None of them does anything in the game: they change what LevelSmith shows.
-local KEYS = { "opt:1", "opt:2", "opt:3", "opt:4", "opt:5", "opt:6", "adv:1", "adv:0", "trainer", "shop:1", "shop:0", "scope:rank", "scope:all" }
+local KEYS = { "adv:1", "adv:0", "trainer", "shop:1", "shop:0", "scope:rank", "scope:all" }
+for k = 1, OPT_KEYS do KEYS[#KEYS + 1] = "opt:" .. k end
 local function Press(key)
-  local n = tonumber(key:match("^opt:(%d)$"))
+  local n = tonumber(key:match("^opt:(%d+)$"))
   if n then
-    local id = optIds[n]
+    local id = optKeys[n] and optNow[optKeys[n]]
     if not id or type(API.PickRecipe) ~= "function" then return false, "that recipe is gone" end
     API.PickRecipe(id ~= "guide" and id or nil)
     return true

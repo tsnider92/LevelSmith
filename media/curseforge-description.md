@@ -23,6 +23,8 @@ Click the minimap icon, pick a profession, and LevelSmith tells you what to do n
 
 The CRAFT NOW card shows the recipe for your skill, the crafts left, and only the materials you're still missing. When a step is done, the card says so and moves on. When your next rank is ready, TRAINING lights up and **Go there** walks you to the trainer.
 
+**Know which recipes to learn.** If your next recipe isn't one you know, the card says LEARN THIS FIRST, names a trainer or where to get the recipe, and shows the way. It also lists the recipes your next steps need, so one visit to the trainer covers them.
+
 ### Easy decisions for your next point
 
 ![Easy decisions for your next point](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/02-crafting-options.png)
@@ -33,7 +35,7 @@ The CRAFT NOW card shows the recipe for your skill, the crafts left, and only th
 
 ![Know exactly what to buy](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/03-shopping-list.png)
 
-One list to your next training or to 300, minus what you own, never double-counting what you craft along the way. Under the total: what selling your crafts brings back, and the **net cost** of leveling after that. One click turns the list into an Auctionator shopping list.
+Your shopping list is split into 1–75, 75–150, 150–225 and 225–300, and each part starts with the recipes to learn. It leaves out what you own and never double-counts what you craft along the way. Under the total: what selling your crafts brings back, and the **net cost** of leveling after that. One click sends the part you're looking at to Auctionator.
 
 When a route step has an alternative recipe, LevelSmith prices both at your prices, counting what's already in your bags, and the craft card tells you when the alternative is clearly cheaper and by how much.
 

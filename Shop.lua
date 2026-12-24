@@ -1,13 +1,13 @@
--- Shopping list window: everything still to buy from your current skill to 300, minus bags and bank,
--- with real auction prices when Auctionator has them. Scroll with the mouse wheel; Esc closes it.
+-- Shopping list window: what to learn and buy for one skill range (1-75, 75-150, 150-225, 225-300) or for the whole route,
+-- minus bags and bank, with real auction prices when Auctionator has them. Scroll with the mouse wheel; Esc closes it.
 local _, LS = ...
 local T = LS.T
 local C = T.C
 local floor, max, min = math.floor, math.max, math.min
 
-local ROWH, VIS, MINROWS = 26, 12, 4
+local ROWH, VIS, MINROWS = 26, 14, 4
 local SW = 440
-local HEAD = 62
+local HEAD = 92
 
 local F = T.Box(UIParent, "LevelSmithShopFrame")
 LS.shopFrame = F
@@ -35,22 +35,39 @@ F.sub:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -33); F.sub:SetWidth(SW - 32)
 F.close = T.IconButton(hdr, 20, "close", "Close")
 F.close:SetPoint("TOPRIGHT", hdr, "TOPRIGHT", -10, -12)
 T.OnClick(F.close, function() F:Hide() end)
-F.scope = T.Segmented(hdr, { "To 150", "To 300" }, 128, 20, function(i)
-  LS.DB().shopScope = (i == 1) and "rank" or "all"
+-- F.range: the range shown, 5 = all of them; nil = the one your skill is in, which moves on with you
+local ALL = 5
+F.scope = T.Segmented(hdr, { "1-75", "75-150", "150-225", "225-300", "All" }, SW - 32, 22, function(i)
+  F.range = i
+  LS.DB().shopScope = (i == ALL) and "all" or "rank"              -- material tooltips and farming follow it (Farm.lua)
   F.offset = 0
   LS.ShopUpdate()
 end)
-F.scope:SetPoint("TOPRIGHT", hdr, "TOPRIGHT", -40, -12)
+F.scope:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -56)
+local function Range() return F.range or LS.RangeOf(LS.ReadSkill() or 1) end
+-- list, from, to, totals of the range shown; no list when your skill is past it
+local function RangeList()
+  local i = Range()
+  if i < ALL then return LS.ShopRange(i) end
+  local list, skill, totals = LS.ShopList(nil, nil, LS.TOTAL)
+  return list, skill, LS.TOTAL, totals
+end
 for _, b in ipairs(F.scope.items) do
-  b.tipTitle = "How far ahead"
-  b.tipText = "What you need up to your next training (75, 150, 225), or everything to 300. Smaller batches waste less if you "
-    .. "get lucky with skill-ups. Send to Auctionator follows this choice."
+  b.tipTitle = "Skill range"
+  b.tipText = "The recipes to learn and the materials to buy for this range of your route. What's in your bags goes to the first ranges "
+    .. "first. Send to Auctionator follows this choice."
 end
 F.rule = T.Hairline(F)
 F.rule:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -HEAD); F.rule:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -HEAD)
 
 -- rows
 local function ShowTip(row)
+  if row.recipe then
+    local e = row.recipe
+    T.ShowTip(row, "ANCHOR_RIGHT", e.name, (e.now and "Your route needs it now. " or ("Your route needs it by skill " .. e.by .. ". ")) .. LS.LearnText(e)
+      .. (e.trainer and " Click for the way there." or ""))
+    return
+  end
   if not (GameTooltip and row.itemID) then return end
   GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
   local ok = false
@@ -91,10 +108,14 @@ for i = 1, VIS do
   r.name:SetPoint("LEFT", r, "LEFT", 32, 0); r.name:SetWidth(176)
   r.qty = T.Text(r, 12, C.text); r.qty:SetJustifyH("RIGHT"); r.qty:SetJustifyV("MIDDLE")
   r.qty:SetPoint("LEFT", r, "LEFT", 212, 0); r.qty:SetWidth(54)
+  r.head = T.Text(r, 10, C.faint); r.head:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", 6, 5); r.head:SetWidth(SW - 60)
   r.cost = T.Text(r, 12, C.dim); r.cost:SetJustifyH("RIGHT"); r.cost:SetJustifyV("MIDDLE")
   r.cost:SetPoint("RIGHT", r, "RIGHT", -8, 0); r.cost:SetWidth(96)
-  r:SetScript("OnEnter", function(self) self.hl:Show(); ShowTip(self) end)
-  r:SetScript("OnMouseUp", function(self, button) if button == "LeftButton" and self.itemID and LS.GoFarm then LS.GoFarm(self.itemID) end end)
+  r:SetScript("OnEnter", function(self) if self.header then return end; self.hl:Show(); ShowTip(self) end)
+  r:SetScript("OnMouseUp", function(self, button)
+    if self.recipe then if button == "LeftButton" and self.recipe.trainer then LS.GoLearn(self.recipe) end return end
+    if button == "LeftButton" and self.itemID and LS.GoFarm then LS.GoFarm(self.itemID) end
+  end)
   r:SetScript("OnLeave", function(self) self.hl:Hide(); T.HideTip() end)
   r:Hide()
   F.rows[i] = r
@@ -107,7 +128,6 @@ F.thumb = F:CreateTexture(nil, "OVERLAY"); F.thumb:SetWidth(3)
 -- empty state
 F.empty = T.Text(F, 12, C.dim); F.empty:SetJustifyH("CENTER")
 F.empty:SetWidth(SW - 60)
-F.empty:SetText("Nothing to buy.\nYou already own every material for the rest of this route.")
 
 -- footer
 F.rule2 = T.Hairline(F)
@@ -148,7 +168,7 @@ F.auc.tipText = "Makes an Auctionator shopping list of everything here you'd buy
 T.OnClick(F.auc, function() LS.SendToAuctionator() end)
 F.done = T.Button(F, 90, 24, "Close")
 T.OnClick(F.done, function() F:Hide() end)
-T.OnAccent(function() F.auc:Restyle() end)
+T.OnAccent(function() F.auc:Restyle(); F.scope:Restyle() end)
 
 local function Layout()
   local n = #F.list
@@ -206,11 +226,21 @@ local function Paint()
     if e then
       r:ClearAllPoints(); r:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -(HEAD + (i - 1) * ROWH))
       r.itemID, r.need, r.have, r.price, r.src, r.vendor = e.id, e.need, e.have, e.price, e.src, e.vendor
-      r.gross, r.made, r.extras = e.gross, e.made, e.extras
-      r.icon:SetIcon(T.ItemIcon(e.id))
-      r.name:SetText(e.name .. (e.vendor and T.Paint(C.faint, "  vendor") or ((F.farmOK or {})[e.id] and T.Paint(C.good, "  farm") or "")))
-      r.qty:SetText("x" .. T.Commas(e.missing))
-      r.cost:SetText(e.cost and T.Money(e.cost) or T.Paint(C.faint, "no price"))
+      r.gross, r.made, r.extras, r.recipe, r.header = e.gross, e.made, e.extras, e.recipe, e.header
+      r.head:SetText(e.header or ""); r.icon:SetShown(not e.header)
+      r.name:SetWidth(e.recipe and 230 or 176); r.cost:SetWidth(e.recipe and 150 or 96)
+      if e.header then
+        r.name:SetText(""); r.qty:SetText(""); r.cost:SetText("")
+      elseif e.recipe then
+        r.icon:SetIcon((e.recipe.makes and T.ItemIcon(e.recipe.makes)) or LS.P.icon)
+        r.name:SetText(e.recipe.name); r.qty:SetText("")
+        r.cost:SetText(T.Paint(C.gold, e.recipe.now and "now" or ("by skill " .. e.recipe.by)) .. T.Paint(C.faint, e.recipe.get and "  recipe item" or "  trainer"))
+      else
+        r.icon:SetIcon(T.ItemIcon(e.id))
+        r.name:SetText(e.name .. (e.vendor and T.Paint(C.faint, "  vendor") or ((F.farmOK or {})[e.id] and T.Paint(C.good, "  farm") or "")))
+        r.qty:SetText("x" .. T.Commas(e.missing))
+        r.cost:SetText(e.cost and T.Money(e.cost) or T.Paint(C.faint, "no price"))
+      end
       r:Show()
     else
       r:Hide()
@@ -231,14 +261,29 @@ F:SetScript("OnMouseWheel", function(_, delta) Scroll(delta) end)
 -- Recompute from bags and the current route position.
 function LS.ShopUpdate()
   if not F:IsShown() then return end
-  local list, skill, totals = LS.ShopList()
+  local list, from, to, totals = RangeList()
+  local past = not list
+  list = list or {}
+  totals = totals or { cost = 0, priced = 0, unpriced = 0 }
+  -- the recipes to learn lead the list: without them the materials are no use
+  local learn, sooner = {}, {}
+  local skill = LS.ReadSkill() or 1
+  for _, e in ipairs(from > skill and LS.RouteRecipes(skill, from) or {}) do sooner[e.key] = true end      -- listed under an earlier range
+  for _, e in ipairs(past and {} or LS.RouteRecipes(from, to)) do
+    if not e.known and not sooner[e.key] then learn[#learn + 1] = e; e.now = e.by <= skill end
+  end
   F.list = list
+  if #learn > 0 then
+    F.list = { { header = "RECIPES TO LEARN" } }
+    for _, e in ipairs(learn) do F.list[#F.list + 1] = { recipe = e } end
+    if #list > 0 then F.list[#F.list + 1] = { header = "MATERIALS" } end
+    for _, e in ipairs(list) do F.list[#F.list + 1] = e end
+  end
   F.farmOK = {}                                                    -- materials you can farm yourself get a "farm" tag
   for _, m in ipairs(LS.FarmPlan and LS.FarmPlan(nil, list) or {}) do if m.ok then F.farmOK[m.id] = true end end
-  F.sub:SetText((LS.PROFNAME or "") .. "   ·   skill " .. floor(skill) .. " to " .. (totals.untilSkill or LS.TOTAL) .. "   ·   minus bags and bank")
-  F.scope.items[1]:SetLabel("To " .. LS.NextBracket(skill)); F.scope.items[2]:SetLabel("To " .. LS.TOTAL)
-  F.scope:Select(LS.ShopScope() == "rank" and 1 or 2)
-  F.scope:SetShown(LS.NextBracket(skill) < LS.TOTAL)
+  F.sub:SetText((LS.PROFNAME or "") .. "   ·   skill " .. floor(from) .. " to " .. to .. "   ·   minus bags and bank")
+  F.scope:Select(Range())
+  F.empty:SetText(past and "You're past this range already." or "Nothing to buy.\nYou already own every material for this range.")
   local api = Auctionator and Auctionator.API and Auctionator.API.v1
   F.auc:SetOff(not (api and api.CreateShoppingList) or #list == 0)
   local b = totals.back
@@ -283,7 +328,7 @@ function LS.SendToAuctionator()
   if not (api and api.CreateShoppingList) then
     LS.Say("install Auctionator to send this list to the auction house.") return false
   end
-  local list = LS.ShopList()
+  local list = RangeList() or {}
   local terms, vendor = {}, 0
   for _, e in ipairs(list) do
     if e.src == "vendor" then vendor = vendor + 1
@@ -297,7 +342,7 @@ function LS.SendToAuctionator()
     end
   end
   if #terms == 0 then
-    LS.Say(vendor > 0 and "nothing to buy at auction: the rest is cheaper from vendors." or "nothing to buy: you own everything for this route.")
+    LS.Say(vendor > 0 and "nothing to buy at auction: the rest is cheaper from vendors." or "nothing to buy: you own everything for this range.")
     return false
   end
   local name = LS.AuctionatorListName()
@@ -314,7 +359,7 @@ end
 function LS.ToggleShop()
   if LS.NoRecipes() then return end
   if F:IsShown() then F:Hide() else
-    F.offset = 0
+    F.offset, F.range = 0, nil
     F:Show()
     LS.ShopUpdate()
   end

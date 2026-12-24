@@ -55,7 +55,8 @@ B.why:SetPoint("TOPLEFT", B, "TOPLEFT", 58, -48)
 B.use = T.Button(B, 190, 22, "Put it on the craft card", "primary")
 B.use:SetPoint("BOTTOMLEFT", B, "BOTTOMLEFT", 58, 10)
 T.OnClick(B.use, function()
-  if B.train then if LS.navTarget then LS.NavStop() else LS.GoTrainer() end
+  if B.learn then LS.GoLearn(B.learn)
+  elseif B.train then if LS.navTarget then LS.NavStop() else LS.GoTrainer() end
   elseif B.rid then LS.PickOption(B.rid) end
 end)
 T.OnAccent(function() B.use:Restyle() end)
@@ -140,6 +141,21 @@ local function TrainBox(st)
   B.use:SetShown(tr ~= nil)
 end
 
+-- The route's recipe for now isn't learned: go and get it, rather than spend materials on something you already know.
+local function LearnBox(st)
+  local e = st.learn
+  B.head:SetText("LEARN THIS FIRST")
+  B.icon:SetIcon(st.step.icon or st.icon)
+  B.name:SetText(e.name)
+  B.why:SetText("The best recipe from here to skill " .. st.step.to .. ", and you don't know it yet. "
+    .. LS.LearnText(e))
+  B.bar:SetColorTexture(C.gold[1], C.gold[2], C.gold[3], 1)
+  B.use:SetLabel(LS.navTarget and "Stop navigation" or "Go learn it")
+  B.use:SetStyle(LS.navTarget and "danger" or "primary")
+  B.use.tipTitle, B.use.tipText = nil, nil
+  B.use:SetShown(e.trainer ~= nil)
+end
+
 function LS.OptionsUpdate()
   if not F:IsShown() then return end
   local st = LS.state
@@ -168,17 +184,20 @@ function LS.OptionsUpdate()
   end
 
   local train = st and (st.capped or st.unlearned) and st.training and not gearTab
-  B.train = train and true or nil
-  if train then
+  local learn = st and not train and not gearTab and st.learn or nil
+  B.train, B.learn = train and true or nil, learn
+  if train or learn then
     B.rid = nil
-    TrainBox(st)
+    if learn then LearnBox(st) else TrainBox(st) end
     B:ClearAllPoints(); B:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y)
-    B:SetHeight(52 + (B.why:GetStringHeight() or 14) + (st.training.trainer and 36 or 6))
+    B:SetHeight(52 + (B.why:GetStringHeight() or 14) + ((learn or st.training).trainer and 36 or 6))
     B:Show()
     y = y + B:GetHeight() + 10
   end
 
-  if not adv and train then
+  if not adv and learn then
+    F.note:SetText("Open your profession window to see which recipes you know give points until then.")
+  elseif not adv and train then
     F.note:SetText(st.unlearned and "Once you've learned it, open its window to see every recipe that gives you points here."
       or "Open your profession window to see which recipes give you points after that.")
   elseif not adv then
@@ -188,7 +207,7 @@ function LS.OptionsUpdate()
   else
     local np = adv.next
     local best = np.best
-    if gearTab then B:Hide() elseif not train then
+    if gearTab then B:Hide() elseif not (train or learn) then
     B:ClearAllPoints(); B:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y)
     local onCard
     B.head:SetText("DO THIS NEXT")
@@ -233,9 +252,9 @@ function LS.OptionsUpdate()
 
     -- at a cap the best one isn't in the box, so it leads the list
     local others = np.others
-    if train and best then others = { best }; for _, c in ipairs(np.others) do others[#others + 1] = c end end
+    if (train or learn) and best then others = { best }; for _, c in ipairs(np.others) do others[#others + 1] = c end end
     if not gearTab and #others > 0 then
-      heading(train and "THESE GIVE POINTS ONCE YOU'VE TRAINED" or "OTHER RECIPES THAT GIVE POINTS")
+      heading(train and "THESE GIVE POINTS ONCE YOU'VE TRAINED" or learn and "UNTIL THEN: RECIPES YOU KNOW THAT GIVE POINTS" or "OTHER RECIPES THAT GIVE POINTS")
       local SHOWN = 5
       for i = 1, (F.showAll and #others or math.min(SHOWN, #others)) do
         local c = others[i]

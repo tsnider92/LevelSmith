@@ -407,6 +407,7 @@ f.btnOpen:SetScript("OnClick", function(self)
     if LS.navTarget then LS.NavStop() else LS.GoTrainer() end
     return
   end
+  if self.learn then LS.GoLearn(LS.state and LS.state.learn) return end
   if self.craft then LS.CraftCurrent() return end      -- "Craft N": the whole step in one press (handy on a controller)
   local st = LS.state
   if st and st.step and not st.complete then OpenFrom(self, st.step.spell, st.step.name) else LS.OpenCurrent() end
@@ -443,7 +444,13 @@ local function Paint(c, s) return T.Paint(c, s) end
 
 local function BuildNotes(st, s)
   local out = {}
-  if not s.learned then out[#out + 1] = Paint(C.bad, "Not learned") .. "   " .. "Learn or buy this recipe first." end
+  local e = st.learn
+  if e and not (e.get and s.formula) then out[#out + 1] = Paint(C.gold, "Learn") .. "   " .. Paint(C.text, LS.LearnText(e))
+  elseif not e and not s.learned then out[#out + 1] = Paint(C.bad, "Not learned") .. "   " .. "Learn or buy this recipe first." end
+  -- the recipes the next steps need, so one visit to the trainer covers them
+  local soon = {}
+  for _, n in ipairs(st.learnNext or {}) do soon[#soon + 1] = n.name .. " (by " .. n.by .. ")" end
+  if #soon > 0 then out[#out + 1] = Paint(C.gold, "Learn next") .. "   " .. Paint(C.text, table.concat(soon, ", ")) .. "." end
   if s.difficulty == "trivial" then out[#out + 1] = Paint(C.bad, "Grey") .. "   " .. "No skill-ups here. Skip ahead; the route may be off for this realm." end
   if s.train and st.training then out[#out + 1] = Paint(C.gold, "Train") .. "   " .. Paint(C.text, s.train) end
   if s.formula then out[#out + 1] = Paint(C.info, "Get") .. "   " .. Paint(C.text, s.formula) end
@@ -546,13 +553,14 @@ local function LayoutCraft(st, y)
   card.bar:SetColorTexture(D[1], D[2], D[3], 1)
   card:SetBackdropBorderColor(C.line[1], C.line[2], C.line[3], 1)
 
-  if f.doneUntil and GetTime() < f.doneUntil then
+  if not st.learn and f.doneUntil and GetTime() < f.doneUntil then
     card.label:SetText(Paint(C.good, "STEP DONE") .. Paint(C.faint, "   ·   next up"))
   else
-    card.label:SetText(s.estimated and "CRAFT NOW  " .. Paint(C.faint, "(colour estimated)") or "CRAFT NOW")
+    card.label:SetText(st.learn and "LEARN THIS FIRST" or s.estimated and "CRAFT NOW  " .. Paint(C.faint, "(colour estimated)") or "CRAFT NOW")
   end
   T.Place(card.label, card, TX, cy, 170)
-  card.chip:Set(D.name:upper(), D); card.chip.diff = D
+  if st.learn then card.chip:Set("NOT LEARNED", C.gold); card.chip.diff = nil
+  else card.chip:Set(D.name:upper(), D); card.chip.diff = D end
   card.chip:ClearAllPoints(); card.chip:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -8); card.chip:Show()
   cy = cy + 18
 
@@ -560,7 +568,8 @@ local function LayoutCraft(st, y)
   card.icon:SetIcon(s.icon or (s.makes and T.ItemIcon(s.makes)) or st.icon); card.icon:SetBorder(D); card.icon:Show()
   card.name:SetText(s.name); card.name:SetTextColor(D[1], D[2], D[3], 1)
   local nh = T.Place(card.name, card, TX + 45, cy + 1, TW - 45)
-  local sub = Paint(C.text, s.craftsLeft .. (s.craftsLeft == 1 and " craft" or " crafts") .. " left") .. Paint(C.dim, "   ·   until skill " .. s.to)
+  local sub = st.learn and (Paint(C.text, "Then craft " .. s.craftsLeft) .. Paint(C.dim, "   ·   until skill " .. s.to))
+    or Paint(C.text, s.craftsLeft .. (s.craftsLeft == 1 and " craft" or " crafts") .. " left") .. Paint(C.dim, "   ·   until skill " .. s.to)
   card.sub:SetText(sub)
   local sh = T.Place(card.sub, card, TX + 45, cy + 1 + nh + 3, TW - 45)
   -- the icon and name together are one click target: it shows this recipe in the profession window
@@ -812,9 +821,9 @@ local function LayoutRoute(st, y)
         .. (e.spell and "Click to show this recipe in your profession window." or "Open your profession window so I can match this recipe by name.")
       r.range:SetText(e.range)
       r.name:SetText(e.name)
-      local tagW = e.train and 40 or 0
+      local tagW = (e.train or e.learn) and 40 or 0
       r.name:SetWidth(CW - 80 - 6 - tagW)
-      r.tag:SetText(e.train and "TRAIN" or "")
+      r.tag:SetText(e.learn and "LEARN" or e.train and "TRAIN" or "")
       r.dot:ClearAllPoints()
       if e.status == "done" then
         r.dot:SetSize(5, 5); r.dot:SetPoint("LEFT", r, "LEFT", 9, 0); r.dot:SetRotation(math.pi / 4)
@@ -904,7 +913,7 @@ local function LayoutCompact(st, y)
     for _, m in ipairs(s.mats) do
       if m.missing > 0 then parts[#parts + 1] = T.Commas(m.missing) .. " " .. m.name end
     end
-    cp.mats:SetText(#parts > 0 and ("Need " .. table.concat(parts, ", ")) or Paint(C.good, "Materials in bags"))
+    cp.mats:SetText(st.learn and Paint(C.gold, "Learn this recipe first: ") .. LS.LearnFrom(st.learn) or #parts > 0 and ("Need " .. table.concat(parts, ", ")) or Paint(C.good, "Materials in bags"))
   end
   cy = 26
   cy = cy + T.Place(cp.mats, cp, 0, cy, CW) + 8
@@ -1102,7 +1111,7 @@ local function Layout(st, mode)
 end
 
 local function UpdateButtons(st)
-  f.btnOpen.train, f.btnOpen.shop, f.btnOpen.window = st.capped, nil, nil
+  f.btnOpen.train, f.btnOpen.shop, f.btnOpen.window, f.btnOpen.learn = st.capped, nil, nil, nil
   if st.unlearned then
     f.btnOpen.craft, f.btnOpen.shop = nil, true
     f.btnOpen:SetLabel("Shopping list"); f.btnOpen:SetStyle(nil); f.btnOpen:SetOff(false)
@@ -1119,6 +1128,14 @@ local function UpdateButtons(st)
     f.btnOpen.tipTitle = "Train " .. t.rank .. " first"
     f.btnOpen.tipText = CappedText(t) .. (t.status == "level" and (" It needs character level " .. t.minLevel .. ".") or "")
       .. (t.trainer and (" Click for the way to " .. t.trainer.name .. ", " .. t.trainer.zone .. ".") or "")
+    return
+  end
+  if st.learn and st.learn.trainer then
+    f.btnOpen.craft, f.btnOpen.learn = nil, true
+    f.btnOpen:SetLabel(LS.navTarget and "Stop navigation" or "Go learn it")
+    f.btnOpen:SetStyle(LS.navTarget and "danger" or "primary"); f.btnOpen:SetOff(false)
+    f.btnOpen.tipTitle = "Go learn it"
+    f.btnOpen.tipText = "Shows the way to " .. LS.LearnFrom(st.learn) .. ", who teaches " .. st.learn.name .. "."
     return
   end
   local win = (LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen

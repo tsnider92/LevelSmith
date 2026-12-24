@@ -37,13 +37,13 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.23.0",
+  version = "1.24.0",
   title = "What's new in LevelSmith",
-  sub = "LevelSmith in your language:",
+  sub = "The guide now tells you what to learn:",
   lines = {
-    { "Languages", "the whole guide now comes in German, French and Spanish, and follows your game's language." },
-    { "At a skill cap", "More says to train first and walks you to the trainer, instead of offering recipes that give no points." },
-    { "Windows", "they no longer open on top of each other." },
+    { "Recipes to learn", "when your route needs a recipe you don't know, the card says LEARN THIS FIRST and shows the way to a trainer." },
+    { "Learn next", "the recipes coming up, so one visit to the trainer covers them." },
+    { "Shopping list", "split into 1-75, 75-150, 150-225 and 225-300, with the recipes to learn in each." },
   },
 }
 LS.NEWS = NEWS

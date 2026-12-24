@@ -27,7 +27,8 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 - **Cheaper alternatives.** Where a route step has an alternative recipe, LevelSmith prices both at your prices and the craft card says when the alternative is clearly cheaper.
 - **Your bags.** At a vendor, one line says what to sell at auction, disenchant or vendor; `/ls bags` lists each item.
 - **Send to Auctionator.** One button turns the shopping list into an Auctionator shopping list with the amounts, ready to buy at the auction house.
-- **Shopping list.** Everything the route still needs to your next training or to 300 (pick with the To 150 / To 300 switch), minus what you already hold. Materials you will craft yourself along the way are counted as crafted, not as things to buy.
+- **Learn this first.** When your route's next recipe isn't one you know, the card tells you to learn it before you craft, from whom, and shows the way. It also names the recipes the next steps need, with the skill you need them by.
+- **Shopping list.** The recipes to learn and the materials to buy for 1-75, 75-150, 150-225 or 225-300, or for the whole route, minus what you already hold. Materials you will craft yourself along the way are counted as crafted, not as things to buy.
 - **Click a recipe to show it.** Click the recipe on the card, or any step in the route list, and your profession window switches to it.
 - **Minimap icon.** Click it to choose a profession, right-click it for settings, drag it around the minimap, or switch it off in Settings. LevelSmith is also in the game's add-on menu by the minimap's calendar button.
 - **Your layout.** Dock it beside the profession window or let it float, resize it from 70% to 150%, set the background opacity, or switch to the compact view (right-click the panel).

@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 from desktop import ROOT, Desktop, measure
 
 LANGS = ["deDE", "frFR", "esES"]
-SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.23.0" }'
+SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.24.0" }'
 LINE = re.compile(r'^\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",$')
 CRAFTS = {"alchemy": 171, "blacksmithing": 164, "cooking": 185, "enchanting": 333, "engineering": 202, "firstaid": 129,
           "leatherworking": 165, "tailoring": 197}

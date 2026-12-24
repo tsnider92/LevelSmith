@@ -33,6 +33,7 @@ Locales/frFR.lua
 Locales/esES.lua
 Locale.lua
 Nav.lua
+Learn.lua
 Open.lua
 Update.lua
 UI.lua

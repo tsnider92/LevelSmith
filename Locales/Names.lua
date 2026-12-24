@@ -487,7 +487,6 @@ Journeyman Tailoring|Gesellenschneiderei|Couture de compagnon|Sastrería de ofic
 Khadgar's Whisker|Khadgars Schnurrbart|Moustache de Khadgar|Mostacho de Khadgar
 Kingsblood|Königsblut|Sang-royal|Sangrerregia
 Lakeshire|Seenhain|Comté-du-Lac|Villa del Lago
-Languages|Sprachen|Langues|Idiomas
 Large Brilliant Shard|Großer glänzender Splitter|Grand éclat brillant|Fragmento luminoso grande
 Large Glimmering Shard|Großer gleißender Splitter|Gros éclat scintillant|Fragmento con luz trémula grande
 Large Glowing Shard|Großer leuchtender Splitter|Gros éclat luminescent|Fragmento resplandeciente grande

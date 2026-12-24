@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.24.0
+
+- The guide now tells you which recipes to learn. When your route's next recipe isn't one you know, the card says LEARN THIS FIRST instead of CRAFT NOW, names a trainer (or the recipe item and who sells it) and shows the way with Go learn it. More › Next says the same, and lists what you know that still gives points until then.
+- The card also names the recipes the next steps need, with the skill you need them by, so one visit to the trainer covers them. The route marks them LEARN.
+- The shopping list is split into 1-75, 75-150, 150-225 and 225-300, and leads with the recipes to learn in that range. What's in your bags counts once, for the first range that needs it. All still shows the whole route, and Send to Auctionator sends the range you're looking at.
+
 ## 1.23.0
 
 - LevelSmith now speaks German, French and Spanish. It follows your game's language, with the game's own names for recipes, materials and zones. Settings › Show LevelSmith in English switches back. The translations are machine-made: if a line reads oddly, tell us and we'll correct it.

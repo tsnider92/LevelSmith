@@ -79,6 +79,61 @@ class Journey(unittest.TestCase):
         self.go((1446, 52, 28))
         self.assertEqual(self.legs(), [("walk", None), ("fly", "Gadgetzan, Tanaris"), ("walk", None)])
 
+    MAP = """C_TaxiMap = { GetTaxiNodesForMap = function(map)
+          if map ~= 1414 then return {} end
+          return { { nodeID = 23, name = "Orgrimmar, Durotar" }, { nodeID = 25, name = "Crossroads" }, { nodeID = 40, name = "Gadgetzan" },
+                   { nodeID = 22, name = "Thunder Bluff", isUndiscovered = %s }, { nodeID = 39, name = "Alliance", isUndiscovered = true } } end }"""
+
+    def test_flights_the_game_knows(self):
+        """No flight master's map opened: the game's own map tells which flights were discovered."""
+        d = self.login(side="Horde", map=1454, x=0.55, y=0.40)
+        d.lua.execute(self.MAP % "true")
+        d.g.FIRE("PLAYER_ENTERING_WORLD")
+        d.wait(3)
+        self.go((1446, 52, 28))
+        self.assertEqual(self.legs(), [("walk", None), ("fly", "Gadgetzan, Tanaris"), ("walk", None)])
+        self.assertEqual(sorted(list(d.LS.DB().flights.values())[0].keys()), [23, 25, 40])
+        self.assertNotIn("Flying", " ".join(d.g.CHAT.values()))
+
+    def test_a_map_that_marks_nothing_is_not_believed(self):
+        d = self.login(side="Horde", map=1454, x=0.55, y=0.40)
+        d.lua.execute(self.MAP % "false")
+        d.g.FIRE("PLAYER_ENTERING_WORLD")
+        d.wait(3)
+        self.go((1446, 52, 28))
+        self.assertNotIn("fly", [k for k, _ in self.legs()])
+        self.assertRegex(" ".join(d.g.CHAT.values()), r"Flying could save about \d+ min. Open the flight map at Orgrimmar, Durotar once")
+        hints = set()
+        for _ in range(12):
+            d.wait(1)
+            hints.add(d.see("LevelSmithArrow").split("\n")[-1])
+        self.assertIn("Open a flight map once, so flights count", hints)
+        self.assertGreater(len(hints), 1)
+        d.lua.execute(self.MAP % "true")                                              # and now they are known: the way changes at once
+        d.g.FIRE("TAXI_NODE_STATUS_CHANGED")
+        d.wait(1)
+        self.assertEqual(self.legs()[1], ("fly", "Gadgetzan, Tanaris"))
+
+    def test_flights_not_discovered(self):
+        d = self.login(side="Horde", map=1454, x=0.55, y=0.40)
+        d.lua.execute("""C_TaxiMap = { GetTaxiNodesForMap = function(map) return map == 1414 and { { nodeID = 23, name = "Orgrimmar" },
+          { nodeID = 40, name = "Gadgetzan", isUndiscovered = true } } or {} end }""")
+        d.g.FIRE("PLAYER_ENTERING_WORLD")
+        d.wait(3)
+        self.go((1446, 52, 28))
+        self.assertEqual([k for k, _ in self.legs()], ["walk"])                       # past the flight master, not two walks in a row
+        self.assertIn("you haven't discovered those flights yet", " ".join(d.g.CHAT.values()))
+
+    def test_the_older_flight_window(self):
+        """It gives names and no numbers, and may not say which map it shows."""
+        d = self.login(side="Horde", map=1454, x=0.55, y=0.40)
+        d.lua.execute("""C_TaxiMap = { GetAllTaxiNodes = function(map) assert(map, "bad argument") return {} end }
+          local N = { { "Orgrimmar, Durotar", "CURRENT" }, { "Gadgetzan, Tanaris", "REACHABLE" }, { "Thunder Bluff, Mulgore", "DISTANT" } }
+          function NumTaxiNodes() return #N end function TaxiNodeName(i) return N[i][1] end function TaxiNodeGetType(i) return N[i][2] end""")
+        d.g.FIRE("TAXIMAP_OPENED")
+        d.wait(1)
+        self.assertEqual(sorted(list(d.LS.DB().flights.values())[0].keys()), [23, 40])
+
     def test_the_whole_way(self):
         """Walks, waits, crosses and arrives: each step follows the last, and the end puts everything away."""
         d = self.login()

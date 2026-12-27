@@ -49,6 +49,7 @@ Pair.lua
 MapIcon.lua
 Disenchant.lua
 Alts.lua
+Moves.lua
 More.lua
 Welcome.lua
 Core.lua

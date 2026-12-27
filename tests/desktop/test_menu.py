@@ -3,7 +3,7 @@ import unittest
 
 from test_desktop import MIDDLE, Desktop, login
 
-PAGES = {"Professions": "LevelSmithPickerFrame", "Next": "LevelSmithOptionsFrame", "Shopping": "LevelSmithShopFrame",
+PAGES = {"Professions": "LevelSmithPickerFrame", "Best move": "LevelSmithMovesFrame", "Next": "LevelSmithOptionsFrame", "Shopping": "LevelSmithShopFrame",
          "Pair": "LevelSmithPairFrame", "Alts": "LevelSmithAltsFrame", "Gear": "LevelSmithOptionsFrame", "Costs": "LevelSmithPlannerFrame", "Settings": "LevelSmithSettings"}
 
 

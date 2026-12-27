@@ -460,6 +460,8 @@ local function BuildNotes(st, s)
     out[#out + 1] = Paint(C.info, "Also") .. "   " .. Paint(C.text, "Make " .. T.Commas(a.crafts) .. " " .. a.name)
       .. " in the same stretch" .. (#needs > 0 and (": " .. table.concat(needs, ", ")) or "") .. "."
   end
+  local move = LS.MoveNote(st)
+  if move then out[#out + 1] = Paint(C.gold, "Better now") .. "   " .. Paint(C.text, move) end
   local alt = LS.AltNote(s.spell)
   if alt then out[#out + 1] = Paint(C.good, "Send") .. "   " .. alt end
   -- one extra hint at most, the most useful one (the rest are in More)
@@ -504,7 +506,11 @@ local function LayoutCraft(st, y)
     cy = cy + max(36, nh + sh + 3) + 12
     card.rule1:Hide(); card.rule2:Hide(); card.mlabel:Hide(); card.price:Hide(); card.more:Hide(); card.hit:Hide()
     for _, r in ipairs(card.rows) do r:Hide() end
-    for _, n in ipairs(card.notes) do n:SetText(""); n:Hide() end
+    local move = LS.MoveNote(st)
+    for i, n in ipairs(card.notes) do
+      n:SetText(i == 1 and move and (Paint(C.gold, "Better now") .. "   " .. Paint(C.text, move)) or ""); n:SetShown(i == 1 and move ~= nil)
+      if i == 1 then cy = cy + T.Place(n, card, TX, cy, TW) + (move and 8 or 0) end
+    end
     HideOptions()
     card:SetBackdropBorderColor(C.good[1], C.good[2], C.good[3], 0.6)
     card:SetHeight(cy)
@@ -541,6 +547,9 @@ local function LayoutCraft(st, y)
         local list = {}
         for _, m in ipairs(s.mats) do list[#list + 1] = T.Commas(m.need) .. " " .. m.name .. (m.missing == 0 and Paint(C.good, " (have)") or "") end
         n:SetText(Paint(C.info, "Bring") .. "   " .. Paint(C.text, table.concat(list, ", ")) .. ".")
+        n:Show(); cy = cy + T.Place(n, card, TX, cy, TW) + 5
+      elseif i == 3 and LS.MoveNote(st) then
+        n:SetText(Paint(C.gold, "Better now") .. "   " .. Paint(C.text, LS.MoveNote(st)))
         n:Show(); cy = cy + T.Place(n, card, TX, cy, TW) + 5
       else
         n:SetText(""); n:Hide()

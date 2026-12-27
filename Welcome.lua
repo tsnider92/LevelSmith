@@ -37,13 +37,12 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.27.0",
+  version = "1.28.0",
   title = "What's new in LevelSmith",
-  sub = "Your other characters can now help each other:",
+  sub = "The guide now looks at what you have:",
   lines = {
-    { "Make and send", "gear you can craft that is an upgrade for one of your alts, with who to mail it to." },
-    { "Made for you", "upgrades your alts can craft for the character you're on." },
-    { "Get started", "log in on each character once and open its profession windows, so LevelSmith can see its gear and recipes." },
+    { "Best move", "the one thing to do now: craft from your materials, train, sell, send, or switch character, with the points or gold it brings." },
+    { "Craft card", "it picks a sure point from materials you already have. To go back to the fixed route, turn off \"follow this advice\" on the Next page." },
   },
 }
 LS.NEWS = NEWS

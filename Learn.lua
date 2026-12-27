@@ -21,6 +21,7 @@ local SOURCE = { ["imperial plate belt"] = QUEST, ["imperial plate bracers"] = Q
 local ARTISAN = { ["black mageweave shoulders"] = true, ["heavy mithril axe"] = true, ["mithril coif"] = true }
 
 local function Key(s) return tostring(s.name or (s[3] and s[3] > 0 and s[3]) or s.spell or "?"):lower() end
+LS.StepKey = Key
 
 -- The open window's learned recipes, read at most every 2 seconds: by ID and by lower-case name
 local seen

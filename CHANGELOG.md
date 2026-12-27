@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.28.0
+
+- Best move, a new page in the menu: what to do now, worked out from your materials, skills, prices and other characters. Craft what you already have the materials for, train or learn first, sell materials nobody needs, sell them and make something cheaper instead, send them to an alt who can level with them, switch to an alt who has more to do, start a profession your spare materials would level, or buy for the profession that costs least right now. Each says how many points or how much gold it brings.
+- When the best move is somewhere else, the craft card says so.
+- The craft card now follows the advice by itself: it picks a sure point from materials you already have over buying new ones, unless yours would sell for more than the guide's recipe costs. If you had turned this off, it stays off; the button on the Next page switches it.
+- LevelSmith now also remembers each character's crafting materials and professions, on your computer only.
+
 ## 1.27.0
 
 - Alts, a new page in the menu: gear your characters can make for each other. It lists what you can craft here that is an upgrade for one of your other characters, and who to send it to, and which of your characters can craft an upgrade for the one you're on.

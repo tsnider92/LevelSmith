@@ -16,7 +16,7 @@
 <p>&nbsp;</p>
 <h3>"Go there" leads the way</h3>
 <p><img alt="Go there leads the way" src="https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/15-walking-paths.png" /></p>
-<p>Press <strong>Go there</strong> and LevelSmith leads you to the trainer or farming spot. Its own walking paths go around cliffs, walls and water, over bridges and into the cities, and prefer roads. The path is drawn on the game's world map and the minimap, and the arrow points to the next bend.</p>
+<p>Press <strong>Go there</strong> and LevelSmith leads you to the trainer or farming spot. Its own walking paths go around cliffs, walls and water, over bridges and into the cities, and prefer roads. The path is drawn on the game's world map and the minimap, also with OpenMap, and the arrow points to the next bend.</p>
 <p>When it's far, the way includes flights, boats, zeppelins, skyships and the Deeprun Tram, with a rough time. LevelSmith tells you what to board, and finds a new way if you wander off. You don't need another addon for any of it.</p>
 <p>&nbsp;</p>
 <h3>Pick a profession and go</h3>
@@ -33,7 +33,7 @@
 <p>&nbsp;</p>
 <h3>Learn the right recipe first</h3>
 <p><img alt="Learn the right recipe first" src="https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/09-recipes-to-learn.png" /></p>
-<p>If your next recipe isn't one you know, the card says LEARN THIS FIRST, names a trainer or where to get the recipe, and shows the way. It also lists the recipes your next steps need, so one visit to the trainer covers them.</p>
+<p>If your next recipe isn't one you know, the card says LEARN THIS FIRST, names a trainer or where to get the recipe, and shows the way. It also lists the recipes your next steps need, so one visit to the trainer covers them. The route uses recipes your trainer teaches and sends you to a vendor only when no trainer recipe covers those points. Prefer fewer or cheaper crafts? Settings can bring the vendor recipes back.</p>
 <p>&nbsp;</p>
 <h3>Easy decisions for your next point</h3>
 <p><img alt="Easy decisions for your next point" src="https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/02-crafting-options.png" /></p>
@@ -41,7 +41,7 @@
 <p>&nbsp;</p>
 <h3>Know exactly what to buy</h3>
 <p><img alt="Know exactly what to buy" src="https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/03-shopping-list.png" /></p>
-<p>Your shopping list is split into 1–75, 75–150, 150–225 and 225–300, and each part starts with the recipes to learn. It leaves out what you own and never double-counts what you craft along the way. Under the total: what selling your crafts brings back, and the <strong>net cost</strong> of leveling after that. One click sends the part you're looking at to Auctionator.</p>
+<p>Your shopping list is split into 1–75, 75–150, 150–225 and 225–300, and each part starts with the recipes to learn. It leaves out what you own and never double-counts what you craft along the way. Under the total: what selling your crafts brings back, and the <strong>net cost</strong> of leveling after that. One click sends the part you're looking at to Auctionator. Click a material and LevelSmith leads you to the nearest vendor who sells it, or else to the nearest auction house. Right-click for your best farming spot.</p>
 <p>When a route step has an alternative recipe, LevelSmith prices both at your prices, counting what's already in your bags, and the craft card tells you when the alternative is clearly cheaper and by how much. For the later parts of Blacksmithing, Leatherworking, Tailoring and Engineering it can also name cheaper recipes you would have to buy first, with the recipe's price already counted.</p>
 <p>&nbsp;</p>
 <h3>Level two professions together</h3>
@@ -100,7 +100,7 @@
 <p><strong>Does it work without Auctionator?</strong> Yes. You get the full route, materials and training, and vendor-sold materials are priced. Install Auctionator and scan the auction house to price everything else.</p>
 <p><strong>Does the upgrade advice fit my class?</strong> Yes. LevelSmith reads your talents (or set it with <code>/ls spec</code>) and only suggests what that spec wants: no healing enchants for a Mage, no weapon-damage enchants for a Feral Druid.</p>
 <p><strong>Why does a step say it differs from my game?</strong> WoW Forever changes some recipes, and LevelSmith always follows what your game says. Type <code>/ls check</code> and post the lines in a comment so the route gets fixed for everyone.</p>
-<p><strong>Does it need TomTom?</strong> No. LevelSmith has its own paths and arrow. If you prefer TomTom or the map pin, choose it in Settings. Two limits: flights count once you've opened a flight master's map on that character, and in Valanaar the walking parts are still straight lines.</p>
+<p><strong>Does it need TomTom?</strong> No. LevelSmith has its own paths and arrow. If you prefer TomTom or the map pin, choose it in Settings. One limit: in Valanaar the walking parts are still straight lines.</p>
 <p><strong>Is it heavy on performance?</strong> No. It only redraws when something on screen changes. It was tuned on the AYN Thor handheld.</p>
 <p><strong>Which game languages work?</strong> The guide is in the nine languages listed at the top and follows your game's language, with a switch back to English in Settings. The translations are machine-made, so please tell us if something reads wrong. Trainer names stay in English in some languages. Recipes match by their game ID, so the routes work on any client language.</p>
 <p><strong>Where do I report a problem?</strong> In the comments here or on <a href="https://github.com/tsnider92/LevelSmith/issues">GitHub Issues</a>. Include the output of <code>/ls check</code> or <code>/ls debug</code>.</p>
@@ -108,4 +108,5 @@
 <h3>Commands</h3>
 <p><code>/ls</code> choose a profession · <code>/ls settings</code> · <code>/ls bags</code> · <code>/ls mat</code> · <code>/ls help all</code> for everything else.</p>
 <p><a href="https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/tsnider92/LevelSmith">Source and issues</a></p>
+<p><strong>Sources:</strong> vendor facts from <a href="https://metabot.gg/en/wow-forever/vendors/trade-goods">MetaBot.GG</a>. Trainer recipes from <a href="https://talentsforever.com/professions">Talents Forever</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p><em>LevelSmith is a fan-made add-on, not affiliated with or endorsed by Blizzard Entertainment. Pictures are drawn from LevelSmith's own windows with stand-in icons; prices and item stats in them are examples.</em></p>

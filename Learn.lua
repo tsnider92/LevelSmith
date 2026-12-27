@@ -210,15 +210,23 @@ end
 -- What to buy for one range. The materials in your bags go to the ranges in order, and what an earlier range crafts for a later one
 -- (Fire Oil, bolts) isn't bought again: so it's what you need up to the range's end, minus what you need up to its start.
 -- Returns list, from, to, totals like LS.ShopList; nil when your skill is already past the range.
-function LS.ShopRange(i)
-  LS.Detect()
+function LS.ShopRange(i, key, set)
+  if key then                                                      -- another profession than the one on screen (Pair.lua)
+    local keep = LS.prof
+    LS.SetProfession(key)
+    local ok, list, from, to, totals = pcall(LS.ShopRange, i, nil, true)
+    LS.SetProfession(keep)
+    if not ok then error(list, 0) end
+    return list, from, to, totals
+  end
+  if not set then LS.Detect() end
   local lo, hi = LS.RANGES[i][1], LS.RANGES[i][2]
   local skill = LS.ReadSkill() or 1
   if skill >= hi then return nil, lo, hi end
-  local list, _, totals = LS.ShopList(nil, skill, hi == LS.TOTAL and LS.TOTAL or hi)
+  local list, _, totals = LS.ShopList(LS.prof, skill, hi == LS.TOTAL and LS.TOTAL or hi)
   if skill >= lo then return list, skill, hi, totals end
   local before = {}
-  for _, e in ipairs(LS.ShopList(nil, skill, lo)) do before[e.id] = e end
+  for _, e in ipairs(LS.ShopList(LS.prof, skill, lo)) do before[e.id] = e end
   local out = {}
   local sum = { cost = 0, priced = 0, unpriced = 0, source = totals.source, untilSkill = hi, back = LS.SellBack(lo, hi < LS.TOTAL and hi or nil) }
   for _, e in ipairs(list) do

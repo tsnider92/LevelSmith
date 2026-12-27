@@ -131,7 +131,7 @@ function LS.GetState()
   s.cheaper, s.cheaperSave, s.cheaperName, s.cheaperKnown = nil, nil, nil, nil
   if s.picked or s.smart or s.grey then return st end
   local c = LS.CheaperRecipes(skill)[1]
-  if c and c.saves >= math.max(500, math.abs(c.guide) * 0.1) then
+  if c and c.guide > 0 and c.saves >= math.max(500, c.guide * 0.1) then       -- nothing to save when the guide's recipe already pays for itself
     local M = LS.T.Money
     s.cheaper = c.name .. ": about " .. M(math.max(0, c.cost)) .. " for " .. c.crafts .. " crafts instead of " .. M(math.max(0, c.guide))
       .. ", counting its recipe and what vendors pay."

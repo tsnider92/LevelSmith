@@ -74,6 +74,11 @@ class Choices(RouteTest):
         self.g.BAGS[THORIUM], self.g.BAGS[STAR_RUBY] = 1000, 100    # enough for the guide's bracers
         self.assertIsNone(self.at("blacksmithing", 245).step.cheaper)
 
+    def test_silent_when_the_guide_costs_nothing(self):
+        for item in (THORIUM, STAR_RUBY, MITHRIL, 1206, 1705, 4338, 7909, 7966):       # enough for both
+            self.g.BAGS[item] = 1000
+        self.assertIsNone(self.at("blacksmithing", 245).step.cheaper)
+
     def test_one_side_only(self):
         for item in (4234, 4461, 4236, 2321):
             self.g.AH[item] = 100

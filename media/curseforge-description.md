@@ -4,7 +4,7 @@
 
 **LevelSmith is a step-by-step profession guide that plays right in the game: 12 professions, 1 to 300, in 9 languages.**
 
-Click the minimap icon, pick a profession, and LevelSmith tells you what to do next: what to craft or gather, how many, what you still need to buy, and which trainer to visit. It counts what's in your bags and bank and uses your realm's prices, so the advice fits your character.
+Click the minimap icon, pick a profession, and LevelSmith tells you what to do next: what to craft or gather, how many, what you still need to buy, and which trainer to visit. Then it leads you there, around cliffs, walls and water. It counts what's in your bags and bank and uses your realm's prices, so the advice fits your character.
 
 [**Watch LevelSmith in 20 seconds on YouTube**](https://www.youtube.com/shorts/GEyrv9IZt6s)
 
@@ -20,6 +20,14 @@ Click the minimap icon, pick a profession, and LevelSmith tells you what to do n
 **Built for WoW Forever:** every crafting route is checked against WoW Forever's own game data, and again against your recipe list in game. Prices come from Auctionator and the vendors you visit, never from guesses.
 
 **Use Polestar or another guide?** LevelSmith works alongside it and adds the gold side: what each recipe costs and earns at your prices, what leveling really costs after you sell what you make, and whether to sell or disenchant your gear.
+
+### "Go there" leads the way
+
+![Go there leads the way](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/15-walking-paths.png)
+
+Press **Go there** and LevelSmith leads you to the trainer or farming spot. Its own walking paths go around cliffs, walls and water, over bridges and into the cities, and prefer roads. The path is drawn on the game's world map and the minimap, and the arrow points to the next bend.
+
+When it's far, the way includes flights, boats, zeppelins, skyships and the Deeprun Tram, with a rough time. LevelSmith tells you what to board, and finds a new way if you wander off. You don't need another addon for any of it.
 
 ### Pick a profession and go
 
@@ -77,9 +85,11 @@ Hover any material your professions use, in your bags, the auction house or a li
 
 Every green, blue and purple item shows what it's worth as dust and whether to sell, disenchant or vendor it. Hold Shift for the likely results and the reasons. At a vendor, one line sums up the gear in your bags: how many to auction, disenchant or vendor, and what that earns over vendoring it all (`/ls bags` lists them).
 
-### Gear you can make, for your spec
+### Gear you can actually make
 
-LevelSmith reads your talents and shows the crafted gear and enchants your spec wants, for all nine classes and 27 specs. It only calls something a big upgrade when the stats say so.
+![Gear you can actually make](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/17-gear.png)
+
+Gear shows upgrades from the recipes this character knows, across all its professions, and enchants you know for pieces that have none. It reads your talents, so it fits your spec, and puts what you have the materials for first. The same page lists what to make for your alts and what they can make for you. Open each profession's window once on every character to start.
 
 ### Craft for your alts
 
@@ -92,6 +102,12 @@ Alts lists what you can craft that's an upgrade for one of your other characters
 ![Know the cost before you start](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/11-costs.png)
 
 The Costs page prices every crafting profession from your skill to 300 at today's prices, and takes off what selling your crafts brings back.
+
+### Pick your arrow
+
+![Pick your arrow](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/16-arrows.png)
+
+Forged is a 3D arrow in steel and gold. Compass has a needle, Chevrons glow in your accent color, and Slim is a small strip whose ring fills as you get closer. Choose one by its picture in Settings, or right-click the arrow.
 
 ### Make it yours
 
@@ -115,7 +131,7 @@ A one-line view for handhelds and busy screens, and key bindings for controller 
 
 ### Getting started
 
-1. Install LevelSmith. Auctionator and TomTom are optional but recommended.
+1. Install LevelSmith. Auctionator is optional but recommended.
 2. Click the LevelSmith icon on the minimap and choose a profession. Its guide opens and stays on screen until you close it. It also appears beside your profession window (K).
 3. Follow the CRAFT NOW card. Press **More** for other recipes, shopping and gear.
 
@@ -123,9 +139,11 @@ A one-line view for handhelds and busy screens, and key bindings for controller 
 
 **Does it work without Auctionator?** Yes. You get the full route, materials and training, and vendor-sold materials are priced. Install Auctionator and scan the auction house to price everything else.
 
-**Does the upgrade advice fit my class?** Yes. LevelSmith reads your talents (or set it with `/ls spec`) and only suggests what that spec wants: no healing enchants for a Mage, no weapon-damage enchants for a Feral Druid. Its level-60 enchant picks match the WoW Forever class guides from Method, Timesaver and Rankedboost.
+**Does the upgrade advice fit my class?** Yes. LevelSmith reads your talents (or set it with `/ls spec`) and only suggests what that spec wants: no healing enchants for a Mage, no weapon-damage enchants for a Feral Druid.
 
 **Why does a step say it differs from my game?** WoW Forever changes some recipes, and LevelSmith always follows what your game says. Type `/ls check` and post the lines in a comment so the route gets fixed for everyone.
+
+**Does it need TomTom?** No. LevelSmith has its own paths and arrow. If you prefer TomTom or the map pin, choose it in Settings. Two limits: flights count once you've opened a flight master's map on that character, and in Valanaar the walking parts are still straight lines.
 
 **Is it heavy on performance?** No. It only redraws when something on screen changes. It was tuned on the AYN Thor handheld.
 

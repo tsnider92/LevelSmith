@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.26.0
+
+- Pair, a new page in the menu: two professions side by side. For Mining with Blacksmithing or Engineering, Herbalism with Alchemy, Skinning with Leatherworking and Fishing with Cooking, it lists what to gather for 1-75, 75-150, 150-225 and 225-300, with amounts minus what's in your bags.
+- It says which of the two to level first: when your gathering skill is too low for the crafting range, how far to bring it and what is still out of reach. Hover a material for where to find it, and open either guide from there.
+
 ## 1.25.0
 
 - One menu for everything. Every LevelSmith window has a menu at its left with Professions, Next, Shopping, Gear, Costs and Settings, and the next page opens where the last one was. More on the panel opens it, and so does the minimap icon.

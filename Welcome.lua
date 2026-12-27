@@ -37,12 +37,13 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.25.0",
+  version = "1.26.0",
   title = "What's new in LevelSmith",
-  sub = "One place for everything, in your colors:",
+  sub = "Two professions that feed each other, side by side:",
   lines = {
+    { "Pair", "what to gather for the profession you craft with, by skill range: ore, herbs, leather or fish, with amounts." },
+    { "Which first", "it says when your gathering skill is too low for the next recipes, and how far to level it." },
     { "Menu", "professions, next, shopping, gear, costs and settings are one click apart, at the left of every window." },
-    { "Looks", "eight colors for the windows, one of them your class color. Choose in Settings." },
   },
 }
 LS.NEWS = NEWS

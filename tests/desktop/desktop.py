@@ -26,6 +26,20 @@ end
 """
 
 
+# the gathering professions, which world.lua doesn't know
+GATHERING = """
+do
+  local NAMES = { [186] = "Mining", [182] = "Herbalism", [393] = "Skinning", [356] = "Fishing" }
+  local real = C_TradeSkillUI.GetProfessionInfoBySkillLineID
+  C_TradeSkillUI.GetProfessionInfoBySkillLineID = function(line)
+    if not NAMES[line] then return real(line) end
+    local s = ME.skills[line] or { 0, 0 }
+    return { professionID = line, professionName = NAMES[line], skillLevel = s[1], maxSkillLevel = s[2] }
+  end
+end
+"""
+
+
 # what the windows' looks use and world.lua leaves out: class colours, and a gradient (drawn as one flat colour, half as strong)
 LOOKS = """
 RAID_CLASS_COLORS = { ROGUE = { r = 1, g = 0.96, b = 0.41 }, MAGE = { r = 0.25, g = 0.78, b = 0.92 }, WARLOCK = { r = 0.53, g = 0.53, b = 0.93 } }
@@ -69,7 +83,7 @@ class Desktop(Thor):
                                     "makesN": (r.get("makes") or [None, 1])[1]})
                         for k, r in data["recipes"].items() if r.get("yellow") is not None and r.get("grey") is not None})
         self.lua.execute((ROOT / "tests" / "thor" / "world.lua").read_text(encoding="utf-8"))
-        self.lua.execute(LOOKS)
+        self.lua.execute(GATHERING + LOOKS)
         for k, v in me.items():
             g.ME[k] = v
         if prices:

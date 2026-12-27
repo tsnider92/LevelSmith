@@ -4,11 +4,12 @@ local _, LS = ...
 local T = LS.T
 local C = T.C
 
-local RW, BH, TOP = 78, 50, 58
+local RW, BH, TOP = 78, 48, 56
 local ITEMS = {
   { key = "picker",   label = "Professions", icon = "INV_Misc_Book_09",      frame = LS.pickerFrame,  tip = "Choose the profession you want to level." },
   { key = "next",     label = "Next",        icon = "INV_Hammer_20",         frame = LS.optionsFrame, recipes = true, tip = "What to craft, farm and sell for your next points." },
   { key = "shop",     label = "Shopping",    icon = "INV_Misc_Bag_08",       frame = LS.shopFrame,    recipes = true, tip = "The recipes to learn and the materials to buy, by skill range." },
+  { key = "pair",     label = "Pair",        icon = "Trade_Mining",          frame = LS.pairFrame,    tip = "Two professions side by side: what to gather for the one you craft with." },
   { key = "gear",     label = "Gear",        icon = "INV_Chest_Chain_05",    frame = LS.optionsFrame, recipes = true, tip = "Upgrades and enchants you can make." },
   { key = "planner",  label = "Costs",       icon = "INV_Misc_Coin_02",      frame = LS.plannerFrame, tip = "What leveling each profession to 300 would cost you at today's prices." },
   { key = "settings", label = "Settings",    icon = "INV_Misc_Gear_01",      frame = LS.settings,     tip = "Look, layout, size and navigation." },
@@ -74,6 +75,7 @@ function LS.OpenPage(key)
   local to
   if key == "picker" then to = LS.pickerFrame; LS.TogglePicker(true)
   elseif key == "planner" then to = LS.plannerFrame; if not to:IsShown() then LS.TogglePlanner() end
+  elseif key == "pair" then to = LS.pairFrame; LS.TogglePair(true)
   elseif key == "settings" then to = LS.settings; LS.CloseWindows(to); LS.ToggleSettings(true)
   else to = key == "shop" and LS.shopFrame or LS.optionsFrame; LS.ShowMore(key) end
   if l and t then to:ClearAllPoints(); to:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l, t) end

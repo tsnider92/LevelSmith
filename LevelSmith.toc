@@ -45,6 +45,7 @@ Options.lua
 Farm.lua
 Planner.lua
 Picker.lua
+Pair.lua
 MapIcon.lua
 Disenchant.lua
 More.lua

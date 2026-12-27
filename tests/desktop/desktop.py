@@ -2,8 +2,10 @@
 clicked, drawn and measured. It isn't the real client: see the note at the top of world.lua.
 """
 import json
+import re
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 
 from lupa.lua51 import LuaRuntime
@@ -54,10 +56,10 @@ end
 
 def game_names(locale):
     """English name -> the game's own in another language (Locales/Names.lua). The few it lacks stay English."""
-    col = {"deDE": 1, "frFR": 2, "esES": 3, "esMX": 3, "ptBR": 4, "ruRU": 5}.get(locale)
+    col = {"deDE": 1, "frFR": 2, "esES": 3, "esMX": 3, "ptBR": 4, "ruRU": 5, "koKR": 6, "zhCN": 7, "zhTW": 8}.get(locale)
     if not col:
         return {}
-    rows = (r.split("|") for r in (ROOT / "Locales" / "Names.lua").read_text(encoding="utf-8").splitlines() if r.count("|") == 5)
+    rows = (r.split("|") for r in (ROOT / "Locales" / "Names.lua").read_text(encoding="utf-8").splitlines() if r.count("|") == 8)
     return {r[0]: r[col] for r in rows if r[col]}
 
 
@@ -65,7 +67,34 @@ def game_names(locale):
 WIDE = {"ruRU": 1.15}
 
 
+# Korean and Chinese letters are as wide as the font is high. Chinese has no spaces: a line can end after any letter
+EAST = {"koKR": False, "zhCN": True, "zhTW": True}
+
+
+def east_width(text, size):
+    big = sum(unicodedata.east_asian_width(c) in "WF" for c in text)
+    rest = "".join(c for c in text if unicodedata.east_asian_width(c) not in "WF")
+    return big * size + (measure(rest, size, None, False)[0] * 1.15 if rest else 0)
+
+
+def measure_east(anywhere):
+    def wide(text, size, w, wrap):
+        rows = []
+        for para in re.sub(r"\|c[0-9a-fA-F]{8}|\|r", "", text).replace("|n", "\n").split("\n"):
+            cur = ""
+            for bit in re.findall(r"[^\x00-\x7f] ?|[\x21-\x7e]+ ?| +" if anywhere else r"[^ ]+ ?| +", para) if w and wrap else [para]:
+                if cur and east_width((cur + bit).rstrip(), size) > w:
+                    rows.append(cur)
+                    cur = ""
+                cur += bit
+            rows.append(cur)
+        return max(east_width(r.rstrip(), size) for r in rows), len(rows) * size * 1.2
+    return wide
+
+
 def measure_in(locale):
+    if locale in EAST:
+        return measure_east(EAST[locale])
     k = WIDE.get(locale, 1)
 
     def wide(text, size, w, wrap):

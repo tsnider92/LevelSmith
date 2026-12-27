@@ -35,6 +35,9 @@ Locales/frFR.lua
 Locales/esES.lua
 Locales/ptBR.lua
 Locales/ruRU.lua
+Locales/koKR.lua
+Locales/zhCN.lua
+Locales/zhTW.lua
 Locale.lua
 Nav.lua
 Learn.lua

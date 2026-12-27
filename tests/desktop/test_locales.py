@@ -5,8 +5,8 @@ from concurrent.futures import ProcessPoolExecutor
 
 from desktop import ROOT, Desktop, game_names
 
-LANGS = ["deDE", "frFR", "esES", "ptBR", "ruRU"]
-SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.30.0" }'
+LANGS = ["deDE", "frFR", "esES", "ptBR", "ruRU", "koKR", "zhCN", "zhTW"]
+SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.31.0" }'
 LINE = re.compile(r'^\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",$')
 CRAFTS = {"alchemy": 171, "blacksmithing": 164, "cooking": 185, "enchanting": 333, "engineering": 202, "firstaid": 129,
           "leatherworking": 165, "tailoring": 197}
@@ -78,11 +78,33 @@ class Locales(unittest.TestCase):
 
     def test_key_texts(self):
         for lang, title in (("deDE", "Wähle einen Beruf"), ("frFR", "Choisissez un métier"), ("esES", "Elige una profesión"),
-                            ("esMX", "Elige una profesión"), ("ptBR", "Escolha uma profissão"), ("ruRU", "Выберите профессию"), ("itIT", "Choose a profession"), (None, "Choose a profession")):
+                            ("esMX", "Elige una profesión"), ("ptBR", "Escolha uma profissão"), ("ruRU", "Выберите профессию"), ("koKR", "전문 기술 선택"),
+                            ("zhCN", "选择专业"), ("zhTW", "選擇專業"), ("itIT", "Choose a profession"), (None, "Choose a profession")):
             d = Desktop(saved=SEEN, locale=lang)
             d.type("/ls")
             self.assertIn(title, d.see("LevelSmithPickerFrame"))
             self.assertEqual(d.errors, [])
+
+    def test_korean_endings_and_chinese_stops(self):
+        d = Desktop(saved=SEEN, locale="koKR")
+        say = d.LS.L10N.Tr
+        self.assertIn("150을 넘겨", say("Learn it before crafting past 150."))
+        self.assertIn("225를 넘겨", say("Learn it before crafting past 225."))
+        for prof, skill, cap in (("cooking", 150, 150), ("tailoring", 40, 75)):
+            d = Desktop(saved=SEEN, locale="koKR", level=30)
+            d.know(prof, skill)
+            d.learn(CRAFTS[prof], skill, cap)
+            d.open(CRAFTS[prof])
+            self.assertNotRegex(d.see("LevelSmithFrame"), r"[가-힣0-9](\|r)?(을\(를|이\(가|은\(는|과\(와|\(으\)로)")
+        d = Desktop(saved=SEEN, locale="zhCN")
+        self.assertNotIn("。 ", d.LS.L10N.Tr("You don't need them. Wait."))
+        self.assertNotIn("：:", d.LS.L10N.Tr("Prices: Auctionator (your latest scan)."))
+        d.know("alchemy", 60)
+        d.learn(171, 60, 75)
+        d.open(171)
+        for page, frame in (("next", "LevelSmithOptionsFrame"), ("shop", "LevelSmithShopFrame")):
+            d.LS.ShowMore(page)
+            self.assertNotRegex(d.see(frame), "：:|。 |：：")
 
     def test_switch_to_english(self):
         d = Desktop(saved=SEEN, locale="deDE")

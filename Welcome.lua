@@ -37,11 +37,11 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.30.0",
+  version = "1.31.0",
   title = "What's new in LevelSmith",
   sub = "LevelSmith in your language:",
   lines = {
-    { "Languages", "the whole guide now also comes in Brazilian Portuguese and Russian, and follows your game's language." },
+    { "Languages", "the whole guide now also comes in Korean and in Simplified and Traditional Chinese, and follows your game's language." },
     { "Help improve it", "the translations are machine-made. If a text reads wrong, tell us on the CurseForge page. Settings has a switch to English." },
   },
 }

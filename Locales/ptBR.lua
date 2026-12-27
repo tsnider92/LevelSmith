@@ -1703,7 +1703,7 @@ LS.LOCALES.ptBR = {
 ["Switch to {1} (Druid {#2})"] = "Troque para {1} (Druida {2})",
 
 -- 1.30.0
-["the whole guide now also comes in Brazilian Portuguese and Russian, and follows your game's language."] = "o guia inteiro agora também está em português do Brasil e em russo, e segue o idioma do seu jogo.",
+["the whole guide now also comes in Korean and in Simplified and Traditional Chinese, and follows your game's language."] = "todo o guia agora também está em coreano e em chinês simplificado e tradicional, e segue o idioma do seu jogo.",
 ["Help improve it"] = "Ajude a melhorar",
 ["the translations are machine-made. If a text reads wrong, tell us on the CurseForge page. Settings has a switch to English."] = "as traduções são automáticas. Se um texto soar errado, avise na página do CurseForge. Em Ajustes dá para mudar para inglês.",
 }

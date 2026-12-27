@@ -1,880 +1,880 @@
--- Made by tools/build_names.py from the game's data, build 1.60.1.71619: don't edit. English|deDE|frFR|esES|ptBR|ruRU; empty = the same.
+-- Made by tools/build_names.py from the game's data, build 1.60.1.71619: don't edit. English|deDE|frFR|esES|ptBR|ruRU|koKR|zhCN|zhTW; empty = the same.
 local _, LS = ...
 LS.NAMES = [==[
-Absorption|||Absorción|Absorção|Поглощение
-Accurate Scope|Genaues Zielfernrohr|Lunette de précision|Mira de precisión|Mira de Precisão|Точный прицел
-Advanced Herbalism|Hochentwickelte Kräuterkunde|Herboristerie avancée|Herboristería avanzada|Herborismo Avançado|Улучшенное травничество
-Advanced Mining|Hochentwickelter Bergbau|Minage avancé|Minería avanzada|Mineração Avançada|Улучшенное горное дело
-Aerie Peak||Nid-de-l'Aigle|Pico Nidal|Ninho da Águia|Заоблачный Пик
-Affliction|Gebrechen||Aflicción|Suplício|Колдовство
-Agility|Beweglichkeit|Agilité|Agilidad|Agilidade|Ловкость
-Alchemy|Alchimie|Alchimie|Alquimia|Alquimia|Алхимия
-Alliance|Allianz||Alianza|Aliança|Альянс
-Alterac Mountains|Alteracgebirge|Montagnes d'Alterac|Montañas de Alterac|Montanhas de Alterac|Альтеракские горы
-Alterac Swiss|Alteraclochkäse|Emmental d'Alterac|Queso suizo de Alterac|Queijo Furado de Alterac|Альтеракский сыр
-Ambermill||Moulin-de-l'Ambre|Molino Ámbar|Lenhâmbar|Янтарная мельница
-Aquamarine|Aquamarin|Aigue-marine|Aguamarina|Água-marinha|Аквамарин
-Arathi Highlands|Arathihochland|Hautes-terres Arathies|Tierras Altas de Arathi|Planalto Arathi|Нагорье Арати
-Arcane|Arkan||Arcano|Arcano|Тайная магия
-Arcane Crystal|Arkankristall|Cristal des arcanes|Cristal Arcano|Cristal Arcano|Чародейный кристалл
-Arcane Elixir|Arkanes Elixier|Elixir des arcanes|Elixir Arcano|Elixir Arcano|Чародейский эликсир
-Arcane Power|Arkane Macht|Pouvoir des arcanes|Poder Arcano|Poder Arcano|Мощь тайной магии
-Arcanite Bar|Arkanitbarren|Barre d'arcanite|Lingote de arcanita|Barra de Arcanita|Арканитовый слиток
-Arcanite Rod|Arkanitrute|Bâtonnet en arcanite|Vara de arcanita|Bastão de Arcanita|Арканитовый жезл
-Arclight Spanner|Bogenlichtschraubenschlüssel|Clé plate|Llave inglesa Arcoluz|Chave de Arco Voltaico|Тангенциальный вращатель
-Armor|Rüstung|Armure|Armadura|Armadura|Броня
-Armorsmith|Rüstungsschmied|Fabricant d'armures|Forjador de armaduras|Ferreiro de Armaduras|Бронник
-Arms|Waffen|Armes|Armas|Armas|Оружие
-Artisan Enchanting|Verzauberkunstfachmann|Artisan enchanteur|Encantador artesano|Encantador Artífice|Профессионал наложения чар
-Artisan First Aid|Fachmann für Erste Hilfe|Artisan secouriste|Primeros auxilios artesano|Socorrista Artífice|Первая помощь (искусник)
-Artisan Fishing|Fachmännisches Angeln|Artisan pêcheur|Pescador artesano|Pescador Artífice|Рыбная ловля (искусник)
-Artisan Herbalism|Fachmännische Kräuterkunde|Herboristerie d’artisan|Herboristería de artesano|Herborismo Artífice|Травничество (искусник)
-Artisan Leatherworking|Lederverarbeitungsfachmann|Artisan du cuir (artisan)|Peletería artesanal|Coureiro Artífice|Кожевничество (искусник)
-Artisan Mining|Fachmännischer Bergbau|Minage d’artisan|Minería de artesano|Mineração Artífice|Горное дело (искусник)
-Artisan Skinning|Kürschnereifachmann|Artisan dépeceur|Desuello artesanal|Esfolamento de Artífice|Снятие шкур (искусник)
-Artisan Tailoring|Fachmännische Schneiderei|Couture d’artisan|Sastrería de artesano|Alfaiataria Artífice|Портняжное дело (искусник)
-Ashenvale||Orneval|Vallefresno|Vale Gris|Ясеневый лес
-Assassination|Meucheln|Assassinat|Asesinato|Assassinato|Ликвидация
-Auberdine|||||Аубердин
-Azshara|||||Азшара
-Azure Silk Hood|Azurblaue Seidenkapuze|Chaperon azur en soie|Caperuza de seda azur|Capuz de Seda Lazúli|Лазурный шелковый капюшон
-Badlands|Ödland|Terres ingrates (Badlands)|Tierras Inhóspitas|Ermos|Бесплодные земли
-Balance|Gleichgewicht|Équilibre|Equilibrio|Equilíbrio|Баланс
-Bandarion Keep|Die Bandarionfestung|Forteresse de Bandarion|Castillo Bandarion|Bastilha de Bandarion|Крепость Бандариона
-Barbaric Harness|Barbarischer Harnisch|Harnais barbare|Arnés barbárico|Arnês Barbaresco|Варварская портупея
-Barbaric Leggings|Barbarische Gamaschen|Jambières barbares|Leotardos barbáricos|Perneiras Barbarescas|Варварские поножи
-Barbaric Shoulders|Barbarische Schultern|Epaulières barbares|Hombreras barbáricas|Omoplatas Barbarescas|Варварские наплечники
-Basic Campfire|Einfaches Lagerfeuer|Feu de camp basique|Hoguera básica|Fogueira Básica|Обычный костер
-Basic Campfire Kit|Einfaches Lagerfeuerset|Kit de feu de camp basique|Equipo de hoguera básica|Kit de Fogueira Básica|Набор для разведения костра
-Beast Mastery|Tierherrschaft|Maîtrise des bêtes|Maestría en bestias|Domínio das Feras|Повелитель зверей
-Big-mouth Clam|Großmaulmuschel|Palourde à large bouche|Almeja de boca grande|Marisco Boca-grande|Моллюск-болтун
-Black Dye|Schwarzer Farbstoff|Teinture noire|Tinte negro|Pigmento Preto|Черная краска
-Black Mageweave Leggings|Schwarze Magiestoffgamaschen|Pantalon noir en tisse-mage|Leotardos de tejido mágico negros|Perneiras de Magitrama Preta|Черные поножи из магической ткани
-Black Mageweave Shoulders|Schwarze Magiestoffschultern|Epaulières noires en tisse-mage|Sobrehombros de tejido mágico negros|Omoplatas de Magitrama Pretas|Черные наплечники из магической ткани
-Black Pearl|Schwarze Perle|Perle noire|Perla negra|Pérola Negra|Черная жемчужина
-Black Vitriol|Schwarzes Vitriol|Vitriol noir|Vitriolo negro|Vitríolo Preto|Черный купорос
-Blackfathom Deeps|Blackfathom-Tiefe|Profondeurs de Brassenoire|Cavernas de Brazanegra|Profundezas Negras|Непроглядная Пучина
-Blackrock Depths|Blackrocktiefen|Profondeurs de Rochenoire|Profundidades de Roca Negra|Abismo Rocha Negra|Глубины Черной горы
-Blacksmith|Schmiede|Forge|Herrería|Ferraria|Кузница
-Blacksmith Hammer|Schmiedehammer|Marteau de forgeron|Martillo de herrero|Martelo de Ferreiro|Кузнечный молот
-Blacksmithing|Schmiedekunst|Forge|Herrería|Ferraria|Кузнечное дело
-Blasted Lands|Verwüstete Lande|Terres foudroyées|Las Tierras Devastadas|Barreira do Inferno|Выжженные земли
-Blindweed|Blindkraut|Aveuglette|Carolina|Ervacega|Пастушья сумка
-Blizzard|||Ventisca|Nevasca|Снежная буря
-Bloodhoof Village|Dorf der Bluthufe|Sabot-de-Sang|Poblado Pezuña de Sangre|Aldeia Casco Sangrento|Деревня Кровавого Копыта
-Blue Dye|Blauer Farbstoff|Teinture bleue|Tinte azul|Pigmento Azul|Синяя краска
-Blue Light|Blaues Licht|Lumière bleue|Luz azul|Luz Azul|Синий свет
-Blue Power Crystal|Blauer Machtkristall|Cristal de puissance bleu|Cristal de poder azul|Cristal de Poder Azul|Синий кристалл силы
-Blue Suede Shoes|Blaue Wildlederschuhe|Chaussures en suédine bleue|Zapatos de gamuza azul|Sapatos de Camurça Azul|Синие замшевые ботинки
-Bolt of Linen Cloth|Leinenstoffballen|Rouleau d'étoffe en lin|Madeja de paño de lino|Peça de Linho|Рулон льняной ткани
-Bolt of Mageweave|Magiestoffballen|Rouleau de tisse-mage|Madeja de tejido mágico|Peça de Magitrama|Рулон магической ткани
-Bolt of Runecloth|Runenstoffballen|Rouleau d'étoffe runique|Madeja de paño rúnico|Peça de Runatrama|Рулон рунной ткани
-Bolt of Silk Cloth|Seidenstoffballen|Rouleau d'étoffe de soie|Madeja de paño de seda|Peça de Seda|Рулон шелка
-Bolt of Woolen Cloth|Wollstoffballen|Rouleau d'étoffe de laine|Madeja de paño de lana|Peça de Lã|Рулон шерсти
-Booty Bay||Baie-du-Butin|Bahía del Botín|Angra do Butim|Пиратская бухта
-Brackenwall Village|Brackenwall|Mur-de-Fougères|Poblado Murohelecho|Aldeia Muralha Verde|Деревня Гиблотопь
-Briarthorn|Wilddornrose|Eglantine|Brezospina|Cravespinho|Остротерн
-Bright Baubles|Helle Schmuckstücke|Verroterie|Adornos brillante|Iscas Brilhantes|Яркая побрякушка
-Brightcloth Cloak|Hellstoffumhang|Cape en étoffe lumineuse|Capa de paño brillante|Manto de Lumetrama|Плащ из яркой ткани
-Brightwater Lake|Blendwassersee|Lac Etincelant|Lago Aguasclaras|Lago Águas Claras|Озеро Ясноводное
-Brill|||Rémol|Montalvo|Брилл
-Brilliant Smallfish|Glänzender Kleinfisch|Goujon brillant|Pececito luminoso|Peixinho Brilhante|Блестящая рыбка
-Bristle Whisker Catfish|Stoppelfühlerwels|Poisson-chat moustachu|Siluro mostacherizo|Bagre de Bigode Cerdoso|Зубатка ощетиненная
-Bronze Bar|Bronzebarren|Barre de bronze|Lingote de bronce|Barra de Bronze|Бронзовый слиток
-Bronze Framework|Bronzegerüst|Structure en bronze|Marco de bronce|Estrutura de Bronze|Бронзовый каркас
-Bronze Tube|Bronzeröhre|Tube en bronze|Tubo de bronce|Tubo de Bronze|Бронзовая трубка
-Bronze Warhammer|Bronzener Kriegshammer|Marteau de guerre en bronze|Martillo de guerra de bronce|Martelo de Guerra de Bronze|Бронзовый боевой молот
-Bruiseweed|Beulengras|Doulourante|Hierba cardenal|Ervamossa|Синячник
-Burning Steppes|Brennende Steppe|Steppes ardentes|Las Estepas Ardientes|Estepes Ardentes|Пылающие степи
-Camp Mojache|||Campamento Mojache|Aldeia Mojache|Лагерь Мохаче
-Camp Taurajo|||Campamento Taurajo|Acampamento Taurajo|Лагерь Таурахо
-Chimeric Boots|Schimärenstiefel|Bottes chimériques|Botas quiméricas|Botas Quiméricas|Химерические сапоги
-Chimeric Vest|Schimärenweste|Gilet chimérique|Jubón quimérico|Colete Quimérico|Химерический жилет
-Chunk of Boar Meat|Brocken Eberfleisch|Morceau de viande de sanglier|Trozo de carne de jabalí|Naco de Carne de Javali|Кусок кабанины
-Citrine|Citrin||Citrino|Citrino|Цитрин
-Clam Meat|Muschelfleisch|Chair de palourde|Carne de almeja|Carne de Marisco|Мясо моллюска
-Clamlette Surprise|Muschelette Surprise|Surprise de palourdes|Sorpresa de almejate|Escondidinho Marisquete|Мидии с сюпризом
-Coal|Kohle|Charbon|Carbón|Carvão|Уголь
-Coarse Blasting Powder|Grobes Sprengpulver|Poudre d'explosion grossière|Pólvora burda|Pó Explosivo Granuloso|Низкосортное взрывчатое вещество
-Coarse Dynamite|Grobes Dynamit|Dynamite grossière|Dinamita burda|Dinamite Granulosa|Низкосортный динамит
-Coarse Grinding Stone|Grober Schleifstein|Silex à aiguiser grossier|Piedra de pulir burda|Pedra de Amolar Grosseira|Зернистый шлифовальный камень
-Coarse Stone|Grober Stein|Pierre grossière|Piedra burda|Pedra Bruta|Необработанный камень
-Coarse Thread|Grober Faden|Bobine de fil grossier|Hilo burdo|Fio Grosso|Грубая нить
-Cold Hearth Manor|Coldhearth-Anwesen|Manoir du Foyer froid|Mansión Friogar|Casarão Lar Glacial|Поместье "Остывший Очаг"
-Coldridge Valley|Das Coldridgetal|Vallée des Frigères|Valle de Crestanevada|Vale Cristálgida|Холодная долина
-Combat|Kampf||Combate|Combate|Бой
-Cooking|Kochkunst|Cuisine|Cocina|Culinária|Кулинария
-Copper Bar|Kupferbarren|Barre de cuivre|Lingote de cobre|Barra de Cobre|Медный слиток
-Copper Ore|Kupfererz|Minerai de cuivre|Mineral de cobre|Minério de Cobre|Медная руда
-Copper Rod|Kupferrute|Bâtonnet en cuivre|Vara de cobre|Bastão de Cobre|Медный жезл
-Coyote Steak|Kojotensteak|Steak de coyote|Filete de coyote|Bife de Coiote|Стейк из койота
-Craftsmen's Terrace|Die Terrasse der Handwerker|Terrasse des Artisans|Bancal del Artesano|Terraço dos Artesãos|Терраса Ремесленников
-Crimson Silk Pantaloons|Purpurrote Seidenpantalons|Culotte cramoisie en soie|Pantalones bombacho de seda carmesí|Pantalonas de Seda Carmesim|Багровые шелковые кюлоты
-Crimson Silk Vest|Purpurrote Seidenweste|Gilet cramoisi en soie|Jubón de seda carmesí|Colete de Seda Carmesim|Багровый шелковый жилет
-Critical Strike|Kritischer Treffer|Coup critique|Golpe crítico|Acerto Crítico|Критический удар
-Crude Scope|Kunstloses Zielfernrohr|Lunette basique|Mira rudimentaria|Mira Rudimentar|Кустарный прицел
-Crusader|Kreuzfahrer|Croisé|Cruzado|Cruzado|Рыцарь
-Crystal Lake|Kristallsee|Lac de Cristal|Lago de Cristal|Lago de Cristal|Озеро Хрустальное
-Crystal Vial|Kristallphiole|Fiole de cristal|Vial de cristal|Ampola de Cristal|Хрустальная колба
-Cured Heavy Hide|Geschmeidiger schwerer Balg|Peau lourde traitée|Pellejo pesado curado|Pelego Pesado Curado|Обработанная тяжелая шкура
-Cured Light Hide|Geschmeidiger leichter Balg|Peau légère traitée|Pellejo ligero curado|Pelego Leve Curado|Обработанная легкая шкура
-Cured Medium Hide|Geschmeidiger mittlerer Balg|Peau moyenne traitée|Pellejo medio curado|Pelego Médio Curado|Обработанная средняя шкура
-Curiously Tasty Omelet|Seltsam schmeckendes Omelett|Omelette au goût étrange|Tortilla con un sabor curioso|Omelete Curiosamente Saboroso|Невероятно вкусный омлет
-Dalaran|||||Даларан
-Dark Leather Belt|Dunkler Ledergürtel|Ceinture noire en cuir|Cinturón de cuero oscuro|Cinto de Couro Escuro|Темный кожаный пояс
-Dark Leather Pants|Dunkle Lederhose|Pantalon noir en cuir|Pantalones de cuero oscuro|Calças de Couro Escuro|Темные кожаные штаны
-Darkshire|Dunkelhain|Sombre-Comté|Villa Oscura|Vila Sombria|Темнолесье
-Darkshore|Dunkelküste|Sombrivage (Darkshore)|Costa Oscura|Costa Negra|Темные берега
-Darnassus|||||Дарнасс
-Dazzling Mithril Rapier|Funkelndes Mithrilrapier|Rapière éblouissante en mithril|Estoque de mitril deslumbrante|Florete Ofuscante de Mithril|Ослепительная мифриловая рапира
-Deadly Scope|Tödliches Zielfernrohr|Lunette mortelle|Mira mortal|Mira Letal|Смертоносный прицел
-Deathknell||Le Glas|Camposanto|Plangemortis|Могильник
-Defense|Verteidigung|Défense|Defensa|Defesa|Защита
-Deflection|Abwehr|Déviation|Desvío|Deflexão|Отражение
-Demonology|Dämonologie|Démonologie|Demonología|Demonologia|Демонология
-Dense Blasting Powder|Dichtes Sprengpulver|Poudre d'explosion dense|Pólvora densa|Pó Explosivo Denso|Концентрированное взрывчатое вещество
-Dense Sharpening Stone|Verdichteter Wetzstein|Pierre à aiguiser dense|Piedra de afilar densa|Pedra de Afiar Densa|Массивное точило
-Dense Stone|Verdichteter Stein|Pierre dense|Piedra densa|Pedra Densa|Массивный камень
-Desolace||Désolace||Desolação|Пустоши
-Destruction|Zerstörung||Destrucción|Destruição|Разрушение
-Dire Maul|Düsterbruch|Hache-tripes|La Masacre|Gládio Cruel|Забытый Город
-Discipline|Disziplin||Disciplina|Disciplina|Послушание
-Dismantle|Zerlegen|Démantèlement|Desmantelar|Desmantelar|Демонтаж
-Dodge|Ausweichen|Esquiver|Esquivar|Esquivar|Уклонение
-Dolanaar|||||Доланаар
-Dormant Heart of the Mountain|Schlafendes Herz des Berges|Cœur dormant de la montagne|Corazón de la montaña durmiente|Coração Dormente da Montanha|Дымящееся сердце горы
-Double-stitched Woolen Shoulders|Doppeltgenähte Wollschultern|Epaulières à double couture en laine|Hombreras de lana de costura doble|Omoplatas de Lã em Ponto Duplo|Шерстяные наплечники с двойным швом
-Dragonscale Leatherworking|Drachenlederverarbeitung|Travail du cuir d'écailles de dragon|Peletería dragontina|Couraria Dragônica|Кожевничество: чешуя драконов
-Dream Dust|Traumstaub|Poussière de rêve|Polvo onírico|Pó Onírico|Сонная пыль
-Dreamfoil|Traumblatt|Feuillerêve|Hojasueño|Folha-de-sonho|Снолист
-Dry Pork Ribs|Trockene Schweinerippchen|Côtes de porc séchées|Costillas de cerdo secas|Costelinhas Suínas Ressecadas|Сушеные свиные ребрышки
-Dun Morogh|||||Дун Морог
-Dungeons: Blackrock Depths, Dire Maul, Stratholme, Scholomance.|Runenstoff|Etoffe runique|Paño rúnico|Runatrama|Рунная ткань
-Durnholde Keep|Burg Durnholde|Donjon de Fort-de-Durn|Castillo de Durnholde|Forte do Desterro|Крепость Дарнхольд
-Durotar|||||Дуротар
-Duskwood|Dämmerwald|Bois de la Pénombre (Duskwood)|Bosque del Ocaso|Floresta do Crepúsculo|Сумеречный лес
-Dustwallow Marsh|Marschen von Dustwallow|Marécage d'Âprefange|Marjal Revolcafango|Pântano Vadeoso|Пылевые топи
-Earthroot|Erdwurzel|Terrestrine|Raíz de tierra|Raiz-telúrica|Землекорень
-Eastern Plaguelands|Östliche Pestländer|Maleterres de l'est (Eastern Plaguelands)|Tierras de la Peste del Este|Terras Pestilentas Orientais|Восточные Чумные земли
-Eastvale Logging Camp|Holzfällerlager des Osttals|Camp de bûcherons du Val d'est|Aserradero de la Vega del Este|Madeireira Vale do Leste|Лесопилка Восточной долины
-Elemental Leatherworking|Elementarlederverarbeitung|Travail du cuir élémentaire|Peletería elemental|Couraria Elemental|Кожевничество: сила стихий
-Elemental Slayer|Elementartöter|Tueur d’élémentaires|Mataelementales|Matador de Elementais|Убийца элементалей
-Elixir of Agility|Elixier der Beweglichkeit|Elixir d'Agilité|Elixir de agilidad|Elixir de Agilidade|Эликсир Ловкости
-Elixir of Fire Power|Elixier der Feuermacht|Élixir de puissance du feu|Elixir de poder de Fuego|Elixir de Poder do Fogo|Эликсир силы огня
-Elixir of Greater Defense|Elixier der großen Verteidigung|Élixir de défense supérieure|Elixir de defensa superior|Elixir de Defesa Maior|Сильный эликсир защиты
-Elixir of Greater Intellect|Elixier der großen Intelligenz|Elixir d'Intelligence supérieure|Elixir de intelecto superior|Elixir de Intelecto Maior|Сильный эликсир интеллекта
-Elixir of Minor Defense|Elixier der schwachen Verteidigung|Elixir de défense mineure|Elixir de defensa menor|Elixir de Defesa Menor|Слабый эликсир защиты
-Elixir of Minor Force|Elixier der schwachen Gewalt|Élixir de Force mineure|Elixir de fuerza menor|Elixir de Potência Menor|Малый эликсир мощи
-Elixir of Minor Fortitude|Elixier der schwachen Seelenstärke|Elixir de Robustesse mineure|Elixir de entereza menor|Elixir de Fortitude Menor|Слабый эликсир стойкости
-Elixir of Wisdom|Elixier der Weisheit|Elixir de Sagesse|Elixir de sabiduría|Elixir de Sabedoria|Эликсир мудрости
-Elwynn Forest|Wald von Elwynn|Forêt d'Elwynn|Bosque de Elwynn|Floresta de Elwynn|Элвиннский лес
-Embossed Leather Gloves|Geprägte Lederhandschuhe|Gants en cuir estampé|Guantes de cuero estampado|Luvas de Couro com Relevo|Тисненые кожаные перчатки
-Embossed Leather Pants|Geprägte Lederhose|Pantalon en cuir estampé|Pantalones de cuero estampado|Calças de Couro com Relevo|Тисненые кожаные штаны
-Emerald Sanctuary|Das Smaragdrefugium|Sanctuaire d'émeraude|Santuario Esmeralda|Santuário Esmeralda|Изумрудное святилище
-Empty Vial|Leere Phiole|Fiole vide|Vial vacío|Ampola Vazia|Пустая колба
-Enchant 2H Weapon - Agility|Zweihandwaffen - Beweglichkeit|Ench. d'arme 2M (Agilité)|Encantar arma 2M: agilidad|Encantamento de Agilidade - Arma de 2M|Чары для двуручного оружия: ловкость
-Enchant 2H Weapon - Grand Arcanist|Zweihandwaffe - Oberster Arkanist|Enchantement d’arme à deux mains (Grand arcaniste)|Encantar arma 2M: gran arcanista|Encantamento de Grande Feiticeiro - Arma de 2M|Чары для двуручного оружия: верховный чародей
-Enchant 2H Weapon - Grand Inquisitor|Zweihandwaffe verzaubern - Großinquisitor|Enchantement d’arme à deux mains (Grand Inquisiteur)|Encantar arma 2M: gran inquisidor|Encantamento de Grande Inquisidor - Arma de 2M|Чары для двуручного оружия: великий инквизитор
-Enchant 2H Weapon - Greater Impact|Zweihandwaffe - Großer Einschlag|Ench. d'arme 2M (Impact supérieur)|Encantar arma 2M: impacto superior|Encantamento Maior de Impacto - Arma de 2M|Чары для двуручного оружия: импульс IV
-Enchant 2H Weapon - Impact|Zweihandwaffe - Einschlag|Ench. d'arme 2M (Impact)|Encantar arma 2M: impacto|Encantamento de Impacto - Arma de 2M|Чары для двуручного оружия: импульс III
-Enchant 2H Weapon - Lesser Impact|Zweihandwaffe - Geringer Einschlag|Ench. d'arme 2M (Impact inférieur)|Encantar arma 2M: impacto inferior|Encantamento Inferior de Impacto - Arma de 2M|Чары для двуручного оружия: малый импульс
-Enchant 2H Weapon - Lesser Intellect|Zweihandwaffe - Geringe Intelligenz|Ench. d'arme 2M (Intelligence inférieure)|Encantar arma 2M: intelecto inferior|Encantamento Inferior de Intelecto - Arma de 2M|Чары для двуручного оружия: малый интеллект
-Enchant 2H Weapon - Lesser Spirit|Zweihandwaffe - Geringe Willenskraft|Ench. d'arme 2M (Esprit inférieur)|Encantar arma 2M: espíritu inferior|Encantamento Inferior de Espírito - Arma de 2M|Чары для двуручного оружия: малый дух
-Enchant 2H Weapon - Major Intellect|Zweihandwaffen - Erhebliche Intelligenz|Ench. d'arme 2M (Intelligence majeure)|Encantar arma 2M: intelecto sublime|Encantamento Elevado de Intelecto - Arma de 2M|Чары для двуручного оружия: интеллект IV
-Enchant 2H Weapon - Major Spirit|Zweihandwaffe - Erhebliche Willenskraft|Ench. d'arme 2M (Esprit majeur)|Encantar arma 2M: espíritu sublime|Encantamento Elevado de Espírito – Arma de 2M|Чары для двуручного оружия: дух IV
-Enchant 2H Weapon - Minor Impact|Zweihandwaffe - Schwacher Einschlag|Ench. d'arme 2M (impact mineur)|Encantar arma 2M: impacto menor|Encantamento Menor de Impacto - Arma de 2M|Чары для двуручного оружия: малый импульс
-Enchant 2H Weapon - Spellblasting|Zweihandwaffe - Zauberschlag|Enchantement d’arme 2M (Explosion de sort)|Encantar arma 2M: explosión de hechizos|Encantamento de Impacto Mágico - Arma de 2M|Чары для двуручного оружия - взрыв чар
-Enchant 2H Weapon - Superior Impact|Zweihandwaffe - Überragender Einschlag|Ench. d'arme 2M (Impact excellent)|Encantar arma 2M: impacto excelente|Encantamento Superior de Impacto - Arma de 2M|Чары для двуручного оружия: высший импульс
-Enchant Boots - Agility|Stiefel - Beweglichkeit|Enchantement de bottes (Agilité)|Encantar botas: agilidad|Encantamento de Agilidade - Botas|Чары для обуви: ловкость
-Enchant Boots - Greater Agility|Stiefel - Große Beweglichkeit|Ench. de bottes (Agilité supérieure)|Encantar botas: agilidad superior|Encantamento Maior de Agilidade - Botas|Чары для обуви: ловкость IV
-Enchant Boots - Greater Stamina|Stiefel - Große Ausdauer|Ench. de bottes (Endurance supérieure)|Encantar botas: aguante superior|Encantamento Maior de Vigor - Botas|Чары для обуви: выносливость IV
-Enchant Boots - Lesser Agility|Stiefel - Geringe Beweglichkeit|Enchantement de bottes (Agilité inférieure)|Encantar botas: agilidad inferior|Encantamento Inferior de Agilidade - Botas|Чары для обуви: малая ловкость
-Enchant Boots - Lesser Spirit|Stiefel - Geringe Willenskraft|Ench. de bottes (Esprit inférieur)|Encantar botas: espíritu inferior|Encantamento Inferior de Espírito - Botas|Чары для обуви: малый дух
-Enchant Boots - Lesser Stamina|Stiefel - Geringe Ausdauer|Ench. de bottes (Endurance inférieure)|Encantar botas: aguante inferior|Encantamento Inferior de Vigor - Botas|Чары для обуви: малая выносливость
-Enchant Boots - Minor Agility|Stiefel - Schwache Beweglichkeit|Ench. de bottes (Agilité mineure)|Encantar botas: agilidad menor|Encantamento Menor de Agilidade - Botas|Чары для обуви: малая ловкость
-Enchant Boots - Minor Speed|Stiefel - Schwaches Tempo|Ench. de bottes (Vitesse mineure)|Encantar botas: velocidad menor|Encantamento Menor de Velocidade - Botas|Чары для обуви: слабая скорость
-Enchant Boots - Minor Stamina|Stiefel - Schwache Ausdauer|Ench. de bottes (Endurance mineure)|Encantar botas: aguante menor|Encantamento Menor de Vigor - Botas|Чары для обуви: малая выносливость
-Enchant Boots - Speed|Stiefel - Geschwindigkeit|Enchantement de bottes – Vitesse|Encantar botas: velocidad|Encantamento de Velocidade - Botas|Чары для обуви: скорость передвижения
-Enchant Boots - Spirit|Stiefel - Willenskraft|Ench. de bottes (Esprit)|Encantar botas: espíritu|Encantamento de Espírito - Botas|Чары для обуви: дух III
-Enchant Boots - Stamina|Stiefel - Ausdauer|Ench. de bottes (Endurance)|Encantar botas: aguante|Encantamento de Vigor - Botas|Чары для обуви: выносливость III
-Enchant Bracer - Agility|Armschiene - Beweglichkeit|Enchantement de brassards (Agilité)|Encantar brazales: agilidad|Encantamento de Agilidade - Braçadeiras|Чары для наручей: ловкость
-Enchant Bracer - Deflection|Armschiene - Abwehr|Ench. de bracelets (Déviation)|Encantar brazal: desvío|Encantamento de Deflexão - Braçadeiras|Чары для браслетов: отражение III
-Enchant Bracer - Greater Agility|Armschiene - Große Beweglichkeit|Enchantement de brassards (Agilité supérieure)|Encantar brazales: agilidad superior|Encantamento Maior de Agilidade - Braçadeiras|Чары для наручей: большая ловкость
-Enchant Bracer - Greater Intellect|Armschiene - Große Intelligenz|Ench. de bracelets (Intelligence supérieure)|Encantar brazal: intelecto superior|Encantamento Maior de Intelecto - Braçadeiras|Чары для браслетов: сильный интеллект
-Enchant Bracer - Greater Spellpower|Armschiene - Große Zaubermacht|Enchantement de brassards (Puissance des sorts supérieure)|Encantar brazales: poder con hechizos superior|Encantamento Maior de Poder Mágico - Braçadeiras|Чары для наручей - сила заклинаний II
-Enchant Bracer - Greater Spirit|Armschiene - Große Willenskraft|Ench. de bracelets (Esprit supérieur)|Encantar brazal: espíritu superior|Encantamento Maior de Espírito - Braçadeiras|Чары для браслетов: дух IV
-Enchant Bracer - Greater Stamina|Armschiene - Große Ausdauer|Ench. de bracelets (Endurance supérieure)|Encantar brazal: aguante superior|Encantamento Maior de Vigor - Braçadeiras|Чары для браслетов: выносливость IV
-Enchant Bracer - Greater Strength|Armschiene - Große Stärke|Enchantement de brassards (Force supérieure)|Encantar brazales: fuerza superior|Encantamento Maior de Força - Braçadeiras|Чары для наручей: большая сила
-Enchant Bracer - Healing Power|Armschiene - Heilkraft|Ench. de bracelets (Pouvoir de guérison)|Encantar brazal: poder de curación|Encantamento de Poder de Cura – Braçadeiras|Чары для браслетов: мощь исцеления
-Enchant Bracer - Inferior Stamina|Armschiene - Minderwertige Ausdauer|Enchantement de brassards (Endurance médiocre)|Encantar brazales: aguante menor|Encantamento Reduzido de Vigor - Braçadeiras|Чары для наручей: низшая выносливость
-Enchant Bracer - Intellect|Armschiene - Intelligenz|Ench. de bracelets (Intelligence)|Encantar brazal: intelecto|Encantamento de Intelecto – Braçadeiras|Чары для браслетов: интеллект III
-Enchant Bracer - Lesser Agility|Armschiene - Geringe Beweglichkeit|Enchantement de brassards (Agilité inférieure)|Encantar brazal: agilidad inferior|Encantamento Inferior de Agilidade - Braçadeiras|Чары для наручей: малая ловкость
-Enchant Bracer - Lesser Deflection|Armschiene - Geringe Abwehr|Ench. de bracelets (Déviation inférieure)|Encantar brazal: desvío inferior|Encantamento Inferior de Deflexão - Braçadeiras|Чары для браслетов: малое отражение
-Enchant Bracer - Lesser Healing Power|Armschiene - Geringere Heilkraft|Enchantement de brassards (Pouvoir de guérison inférieur)|Encantar brazal: poder de sanación inferior|Encantamento Inferior de Poder de Cura - Braçadeiras|Чары для наручей: малая целительная сила
-Enchant Bracer - Lesser Intellect|Armschiene - Geringe Intelligenz|Ench. de bracelets (Intelligence inférieure)|Encantar brazal: intelecto inferior|Encantamento Inferior de Intelecto - Braçadeiras|Чары для браслетов: малый интеллект
-Enchant Bracer - Lesser Spirit|Armschiene - Geringe Willenskraft|Ench. de bracelets (Esprit inférieur)|Encantar brazal: espíritu inferior|Encantamento Inferior de Espírito - Braçadeiras|Чары для браслета: малый дух
-Enchant Bracer - Lesser Stamina|Armschiene - Geringe Ausdauer|Enchantement de brassards (Endurance inférieure)|Encantar brazales: aguante inferior|Encantamento Inferior de Vigor - Braçadeiras|Чары для наручей: малая выносливость
-Enchant Bracer - Lesser Strength|Armschiene - Geringe Stärke|Ench. de bracelets (Force inférieure)|Encantar brazal: fuerza inferior|Encantamento Inferior de Força - Braçadeiras|Чары для браслетов: малая сила
-Enchant Bracer - Mana Regeneration|Armschiene - Manaregeneration|Ench. de bracelets (Régénération de mana)|Encantar brazal: regeneración de maná|Encantamento de Regeneração de Mana - Braçadeiras|Чары для браслетов: восполнение маны
-Enchant Bracer - Minor Agility|Armschiene - Schwache Beweglichkeit|Ench. de bracelets (Agilité mineure)|Encantar brazal: agilidad menor|Encantamento Menor de Agilidade - Braçadeiras|Чары для браслетов: малая ловкость
-Enchant Bracer - Minor Deflect|Armschiene - Schwache Abwehr|Enchantement de brassards (Déviation mineure)|Encantar brazal: desvío menor|Encantamento Menor de Desviar - Braçadeiras|Чары для наручей: слабое отражение
-Enchant Bracer - Minor Healing Power|Armschiene - Schwache Heilkraft|Enchantement de brassards (Pouvoir de guérison mineur)|Encantar brazal: poder de sanación menor|Encantamento Menor de Poder de Cura - Braçadeiras|Чары для наручей: слабая целительная сила
-Enchant Bracer - Minor Intellect|Armschiene - Schwache Intelligenz|Enchantement de brassards (Intelligence mineure)|Encantar brazal: intelecto menor|Encantamento Menor de Intelecto - Braçadeiras|Чары для наручей: слабый интеллект
-Enchant Bracer - Minor Spirit|Armschiene - Schwache Willenskraft|Ench. de bracelets (Esprit mineur)|Encantar brazal: espíritu menor|Encantamento Menor de Espírito - Braçadeiras|Чары для браслетов: малый дух
-Enchant Bracer - Minor Stamina|Armschiene - Schwache Ausdauer|Ench. de bracelets (Endurance mineure)|Encantar brazal: aguante menor|Encantamento Menor de Vigor - Braçadeiras|Чары для браслетов: малая выносливость
-Enchant Bracer - Minor Strength|Armschiene - Schwache Stärke|Ench. de bracelets (Force mineure)|Encantar brazal: fuerza menor|Encantamento Menor de Força - Braçadeiras|Чары для браслетов: малая сила
-Enchant Bracer - Spell Power|Armschiene - Zaubermacht|Enchantement de brassards (Puissance des sorts)|Encantar brazales: poder con hechizos|Encantamento de Poder Mágico - Braçadeiras|Чары для наручей: сила заклинаний
-Enchant Bracer - Spirit|Armschiene - Willenskraft|Ench. de bracelets (Esprit)|Encantar brazal: espíritu|Encantamento de Espírito - Braçadeiras|Чары для браслетов: дух III
-Enchant Bracer - Stamina|Armschiene - Ausdauer|Ench. de bracelets (Endurance)|Encantar brazal: aguante|Encantamento de Vigor - Braçadeiras|Чары для браслетов: выносливость III
-Enchant Bracer - Strength|Armschiene - Stärke|Enchantement de brassards (Force)|Encantar brazales: fuerza|Encantamento de Força - Braçadeiras|Чары для наручей: сила
-Enchant Bracer - Superior Agility|Armschiene - Überragende Beweglichkeit|Enchantement de brassards (Agilité excellente)|Encantar brazal: agilidad excelente|Encantamento Superior de Agilidade - Braçadeiras|Чары для наручей: высшая ловкость
-Enchant Bracer - Superior Deflection|Armschiene - Überragende Abwehr|Enchantement de brassards (Déviation excellente)|Encantar brazal: desvío excelente|Encantamento Superior de Deflexão - Braçadeiras|Чары для наручей: высшее отражение
-Enchant Bracer - Superior Intellect|Armschiene - Überragende Intelligenz|Enchantement de brassards (Intelligence excellente)|Encantar brazal: intelecto excelente|Encantamento Superior de Intelecto - Braçadeiras|Чары для наручей: высшая интеллект
-Enchant Bracer - Superior Spirit|Armschiene - Überragende Willenskraft|Ench. de bracelets (Esprit excellent)|Encantar brazal: espíritu excelente|Encantamento Superior de Espírito - Braçadeiras|Чары для браслетов: высший дух
-Enchant Bracer - Superior Stamina|Armschiene - Überragende Ausdauer|Ench. de bracelets (Endurance excellente)|Encantar brazal: aguante excelente|Encantamento Superior de Vigor - Braçadeiras|Чары для браслетов: высшая выносливость
-Enchant Bracer - Superior Strength|Armschiene - Überragende Stärke|Ench. de bracelets (Force excellente)|Encantar brazal: fuerza excelente|Encantamento Superior de Força - Braçadeiras|Чары для браслетов: высшая сила
-Enchant Chest - Absorption|Brust - Absorption|Enchantement de plastron (Absorption)|Encantar torso: absorción|Encantamento de Absorção - Torso|Чары для нагрудника: поглощение
-Enchant Chest - Greater Intellect|Brust - Große Intelligenz|Enchantement de plastron (Intelligence supérieure)|Encantar torso: intelecto superior|Encantamento Maior de Intelecto - Torso|Чары для нагрудника: сильный интеллект
-Enchant Chest - Greater Stamina|Brust - Große Ausdauer|Enchantement de plastron (Endurance supérieure)|Encantar torso: aguante superior|Encantamento Maior de Vigor - Torso|Чары для нагрудника: большая выносливость
-Enchant Chest - Greater Stats|Brust - Große Werte|Ench. de plastron (Caract. supérieures)|Encantar pechera: estadísticas superiores|Encantamento Maior de Atributos – Torso|Чары для нагрудника: все характеристики IV
-Enchant Chest - Inferior Stamina|Brust - Minderwertige Ausdauer|Enchantement de plastron (Endurance médiocre)|Encantar torso: aguante menor|Encantamento Reduzido de Vigor - Torso|Чары для нагрудника: низшая выносливость
-Enchant Chest - Intellect|Brust - Intelligenz|Enchantement de plastron (Intelligence)|Encantar torso: intelecto|Encantamento de Intelecto - Torso|Чары для нагрудника: интеллект
-Enchant Chest - Lesser Absorption|Brust - Geringe Absorption|Ench. de plastron (Absorption inférieure)|Encantar pechera: absorción inferior|Encantamento Inferior de Absorção – Torso|Чары для нагрудника: малое поглощение
-Enchant Chest - Lesser Intellect|Brust - Geringe Intelligenz|Enchantement de plastron (Intelligence inférieure)|Encantar torso: intelecto inferior|Encantamento Inferior de Intelecto - Torso|Чары для нагрудника: малый интеллект
-Enchant Chest - Lesser Stamina|Brust - Geringe Ausdauer|Enchantement de plastron (Endurance inférieure)|Encantar torso: aguante inferior|Encantamento Inferior de Vigor - Torso|Чары для нагрудника: малая выносливость
-Enchant Chest - Lesser Stats|Brust - Geringe Werte|Ench. de plastron (Caract. inférieures)|Encantar pechera: estadísticas inferiores|Encantamento Inferior de Atributos – Torso|Чары для нагрудника: малые характеристики
-Enchant Chest - Living Stats|Brust - Lebendige Werte|Enchantement de plastron (Caractéristiques vivantes)|Encantar pechera: estadísticas vivientes|Encantamento de Atributos Vivos - Torso|Чары для нагрудника: характеристики живых
-Enchant Chest - Major Intellect|Brust - Erhebliche Intelligenz|Enchantement de plastron (Intelligence majeure)|Encantar torso: intelecto sublime|Encantamento Elevado de Intelecto - Torso|Чары для нагрудника: великий интеллект
-Enchant Chest - Major Stamina|Brust - Erhebliche Ausdauer|Enchantement de plastron (Endurance majeure)|Encantar torso: aguante sublime|Encantamento Elevado de Vigor - Torso|Чары для нагрудника: великая выносливость
-Enchant Chest - Minor Absorption|Brust - Schwache Absorption|Ench. de plastron (Absorption mineure)|Encantar pechera: absorción menor|Encantamento Menor de Absorção - Torso|Чары для нагрудника: малое поглощение
-Enchant Chest - Minor Intellect|Brust - Schwache Intelligenz|Enchantement de plastron (Intelligence mineure)|Encantar torso: intelecto menor|Encantamento Menor de Intelecto - Torso|Чары для нагрудника: слабый интеллект
-Enchant Chest - Minor Stats|Brust - Schwache Werte|Ench. de plastron (Caract. mineures)|Encantar pechera: estadísticas menores|Encantamento Menor de Atributos - Torso|Чары для нагрудника: слабое повышение характеристик
-Enchant Chest - Retricutioner|Brust - Vergelter|Enchantement de plastron (Électrocution vengeresse)|Encantar pechera: Retribucionismo|Encantamento de Re-talhação - Torso|Чары для нагрудника: электровоздаяние
-Enchant Chest - Stamina|Brust - Ausdauer|Enchantement de plastron (Endurance)|Encantar torso: aguante|Encantamento de Vigor - Torso|Чары для нагрудника: выносливость
-Enchant Chest - Stats|Brust - Werte|Ench. de plastron (Caractéristiques)|Encantar pechera: estadísticas|Encantamento de Atributos - Torso|Чары для нагрудника: все характеристики III
-Enchant Chest - Superior Intellect|Brust - Überragende Intelligenz|Enchantement de plastron (Intelligence excellente)|Encantar torso: intelecto excelente|Encantamento Superior de Intelecto - Torso|Чары для нагрудника: высший интеллект
-Enchant Chest - Superior Stamina|Brust - Überragende Ausdauer|Enchantement de plastron (Endurance excellente)|Encantar torso: aguante excelente|Encantamento Superior de Vigor – Torso|Чары для нагрудника: высшая выносливость
-Enchant Cloak - Agility|Umhang - Beweglichkeit|Enchantement de cape (Agilité)|Encantar capa: agilidad|Encantamento de Agilidade - Manto|Чары для плаща - ловкость
-Enchant Cloak - Defense|Umhang - Verteidigung|Ench. de cape (Défense)|Encantar capa: defensa|Encantamento de Defesa - Manto|Чары для плаща: защита III
-Enchant Cloak - Dodge|Umhang - Ausweichen|Enchantement de cape (Esquive)|Encantar capa: esquivar|Encantamento de Esquiva – Manto|Чары для плаща: уклонение
-Enchant Cloak - Fire Resistance|Umhang - Feuerwiderstand|Ench. de cape (Résistance au Feu)|Encantar capa: resistencia al Fuego|Encantamento de Resistência ao Fogo – Manto|Чары для плаща: сопротивление огню
-Enchant Cloak - Greater Defense|Umhang - Große Verteidigung|Ench. de cape (Défense supérieure)|Encantar capa: defensa superior|Encantamento Maior de Defesa - Manto|Чары для плаща: защита IV
-Enchant Cloak - Greater Fire Resistance|Umhang - Großer Feuerwiderstand|Ench. de cape (Résistance au Feu supérieure)|Encantar capa: resistencia al Fuego superior|Encantamento Maior de Resistência ao Fogo – Manto|Чары для плаща: сопротивление огню III
-Enchant Cloak - Greater Nature Resistance|Umhang - Großer Naturwiderstand|Ench. de cape (Résistance à la Nature supérieure)|Encantar capa: resistencia a la naturaleza superior|Encantamento Maior de Resistência à Natureza – Manto|Чары для плаща: сопротивление силам природы III
-Enchant Cloak - Greater Resistance|Umhang - Großer Widerstand|Ench. de cape (Résistance supérieure)|Encantar capa: resistencia superior|Encantamento Maior de Resistência - Manto|Чары для плаща: сопротивление III
-Enchant Cloak - Lesser Agility|Umhang - Geringe Beweglichkeit|Ench. de cape (Agilité inférieure)|Encantar capa: agilidad inferior|Encantamento Inferior de Agilidade - Manto|Чары для плаща: малая ловкость
-Enchant Cloak - Lesser Fire Resistance|Umhang - Geringer Feuerwiderstand|Ench. de cape (Résistance au Feu inf.)|Encantar capa: resistencia al Fuego inferior|Encantamento Inferior de Resistência ao Fogo - Manto|Чары для плаща: малое сопротивление огню
-Enchant Cloak - Lesser Protection|Umhang - Geringer Schutz|Ench. de cape (Protection inférieure)|Encantar capa: protección inferior|Encantamento Inferior de Proteção – Manto|Чары для плаща: малая защита
-Enchant Cloak - Lesser Shadow Resistance|Umhang - Geringer Schattenwiderstand|Ench. de cape (Résistance à l'Ombre inf.)|Encantar capa: resistencia a las sombras inferior|Encantamento Inferior de Resistência à Sombra - Manto|Чары для плаща: малое сопротивление темной магии
-Enchant Cloak - Minor Agility|Umhang - Schwache Beweglichkeit|Ench. de cape (Agilité mineure)|Encantar capa: agilidad menor|Encantamento Menor de Agilidade - Manto|Чары для плаща: малая ловкость
-Enchant Cloak - Minor Protection|Umhang - Schwacher Schutz|Ench. de cape (Protection mineure)|Encantar capa: protección menor|Encantamento Menor de Proteção – Manto|Чары для плаща: слабая броня
-Enchant Cloak - Minor Resistance|Umhang - Schwacher Widerstand|Ench. de cape (Résistance mineure)|Encantar capa: resistencia menor|Encantamento Menor de Resistência - Manto|Чары для плаща: малое сопротивление магии
-Enchant Cloak - Resistance|Umhang - Widerstand|Ench. de cape (Résistance)|Encantar capa: resistencia|Encantamento de Resistência – Manto|Чары для плаща: сопротивление
-Enchant Cloak - Stealth|Umhang - Verstohlenheit|Enchantement de cape (Camouflage)|Encantar capa: sigilo|Encantamento de Furtividade – Manto|Чары для плаща: незаметность
-Enchant Cloak - Subtlety|Umhang - Feingefühl|Enchantement de cape (Discrétion)|Encantar capa: sutileza|Encantamento de Sutileza – Manto|Чары для плаща: скрытность
-Enchant Cloak - Superior Defense|Umhang - Überragende Verteidigung|Ench. de cape (Défense excellente)|Encantar capa: defensa excelente|Encantamento Superior de Defesa - Manto|Чары для плаща: высшая защита
-Enchant Gloves - Advanced Herbalism|Handschuhe - Hochentwickelte Kräuterkunde|Ench. de gants (Herboristerie avancée)|Encantar guantes: herboristería avanzada|Encantamento de Herborismo Avançado - Luvas|Чары для перчаток: улучшенное травничество
-Enchant Gloves - Advanced Mining|Handschuhe - Hochentwickelter Bergbau|Ench. de gants (Minage avancé)|Encantar guantes: minería avanzada|Encantamento de Mineração Avançada - Luvas|Чары для перчаток: улучшенное горное дело
-Enchant Gloves - Advanced Skinning|Handschuhe - Hochentwickelte Kürschnerei|Enchantement de gants (Dépeçage avancé)|Encantar guantes: desuello avanzado|Encantamento Avançado de Esfolamento – Luvas|Чары для перчаток: улучшенное снятие шкур
-Enchant Gloves - Agility|Handschuhe - Beweglichkeit|Enchantement de gants (Agilité)|Encantar guantes: agilidad|Encantamento de Agilidade - Luvas|Чары для перчаток: ловкость
-Enchant Gloves - Arcane Power|Handschuhe - Arkane Macht|Enchantement de gants (Pouvoir des arcanes)|Encantar guantes: poder Arcano|Encantamento de Poder Arcano - Luvas|Чары для перчаток: мощь тайной магии
-Enchant Gloves - Fire Power|Handschuhe - Feuermacht|Enchantement de gants (Puissance du feu)|Encantar guantes: poder de Fuego|Encantamento de Poder Ígneo – Luvas|Чары для перчаток: сила огня
-Enchant Gloves - Fishing|Handschuhe - Angeln|Ench. de gants (Pêche)|Encantar guantes: pesca|Encantamento de Pescaria - Luvas|Чары для перчаток: рыбная ловля
-Enchant Gloves - Frost Power|Handschuhe - Frostmacht|Enchantement de gants (Puissance du givre)|Encantar guantes: poder de Escarcha|Encantamento de Poder Gélido – Luvas|Чары для перчаток: мощь льда
-Enchant Gloves - Greater Agility|Handschuhe - Große Beweglichkeit|Ench. de gants (Agilité supérieure)|Encantar guantes: agilidad superior|Encantamento Maior de Agilidade - Luvas|Чары для перчаток: ловкость III
-Enchant Gloves - Greater Strength|Handschuhe - Große Stärke|Ench. de gants (Force supérieure)|Encantar guantes: fuerza superior|Encantamento Maior de Força - Luvas|Чары для перчаток: сила III
-Enchant Gloves - Healing Power|Handschuhe - Heilkraft|Enchantement de gants (Pouvoir de guérison)|Encantar guantes: poder de curación|Encantamento de Poder de Cura – Luvas|Чары для перчаток: мощь исцеления
-Enchant Gloves - Herbalism|Handschuhe - Kräuterkunde|Ench. de gants (Herboristerie)|Encantar guantes: herboristería|Encantamento de Herborismo - Luvas|Чары для перчаток: травничество
-Enchant Gloves - Holy Power|Handschuhe - Heilige Kraft|Enchantement de gants (Puissance sacrée)|Encantar guantes: poder sagrado|Encantamento de Poder Sagrado - Luvas|Чары для перчаток: священная сила
-Enchant Gloves - Lotus Claw|Handschuhe - Lotusklaue|Enchantement de gants (Griffe du lotus)|Encantar guantes: garra de loto|Encantamento de Garra de Lótus - Luvas|Чары для перчаток: лотосовый коготь
-Enchant Gloves - Mining|Handschuhe - Bergbau|Ench. de gants (Minage)|Encantar guantes: minería|Encantamento de Mineração - Luvas|Чары для перчаток: горное дело
-Enchant Gloves - Minor Haste|Handschuhe - Schwaches Tempo|Ench. de gants (Hâte mineure)|Encantar guantes: velocidad menor|Encantamento Menor de Aceleração - Luvas|Чары для перчаток: малое ускорение
-Enchant Gloves - Natural Power|Handschuhe - Natürliche Macht|Enchantement de gants (Puissance naturelle)|Encantar guantes: poder de la Naturaleza|Encantamento de Poder Natural - Luvas|Чары для перчаток: сила природы
-Enchant Gloves - Riding Skill|Handschuhe - Reitfertigkeit|Ench. de gants (Equitation)|Encantar guantes: equitación|Encantamento de Perícia de Montaria - Luvas|Чары для перчаток: верховая езда
-Enchant Gloves - Shadow Power|Handschuhe - Schattenmacht|Enchantement de gants (Puissance de l'ombre)|Encantar guantes: poder de las Sombras|Encantamento de Poder Sombrio – Luvas|Чары для перчаток: мощь темной магии
-Enchant Gloves - Skinning|Handschuhe - Kürschnerei|Ench. de gants (Dépeçage)|Encantar guantes: desuello|Encantamento de Esfolamento - Luvas|Чары для перчаток: снятие шкур
-Enchant Gloves - Strength|Handschuhe - Stärke|Ench. de gants (Force)|Encantar guantes: fuerza|Encantamento de Força - Luvas|Чары для перчаток: сила
-Enchant Gloves - Superior Agility|Handschuhe - Überragende Beweglichkeit|Enchantement de gants (Agilité excellente)|Encantar guantes: agilidad excelente|Encantamento Superior de Agilidade – Luvas|Чары для перчаток: высшая ловкость
-Enchant Gloves - Superior Strength|Handschuhe - Überragende Stärke|Enchantement de gants (Force excellente)|Encantar guantes: fuerza excelente|Encantamento Superior de Força - Luvas|Чары для перчаток: высшая сила
-Enchant Gloves - Threat|Handschuhe - Bedrohung|Enchantement de gants (Menace)|Encantar guantes: amenaza|Encantamento de Ameaça – Luvas|Чары для перчаток: угроза
-Enchant Necklace - Agility|Halskette - Beweglichkeit|Enchantement de collier (Agilité)|Encantar collar: agilidad|Encantamento de Agilidade - Colar|Чары для ожерелья: ловкость
-Enchant Necklace - Deflection|Halskette - Abwehr|Enchantement de collier (Déviation)|Encantar collar: desvío|Encantamento de Deflexão - Colar|Чары для ожерелья: отражение
-Enchant Necklace - Healing Power|Halskette - Heilkraft|Enchantement de collier (Pouvoir de guérison)|Encantar collar: poder de sanación|Encantamento de Poder de Cura - Colar|Чары для ожерелья: целительная сила
-Enchant Necklace - Spell Power|Halskette - Zaubermacht|Enchantement de collier (Puissance des sorts)|Encantar collar: poder con hechizos|Encantamento de Poder Mágico - Colar|Чары для ожерелья: сила заклинаний
-Enchant Necklace - Strength|Halskette - Stärke|Enchantement de collier (Force)|Encantar collar: fuerza|Encantamento de Força - Colar|Чары для ожерелья: сила
-Enchant Off-Hand - Excellent Spirit|Schildhand - Ausgezeichnete Willenskraft|Enchantement d’objet en main gauche (Esprit remarquable)|Encantar mano izq.: espíritu excelente|Encantamento Excelente de Espírito - Mão Secundária|Чары для предмета в левой руке - превосходный дух
-Enchant Off-Hand - Superior Intellect|Schildhand - Überragende Intelligenz|Enchantement d’objet en main gauche (Intelligence excellente)|Encantar mano izq.: intelecto excelente|Encantamento de Intelecto Superior - Mão Secundária|Чары для предмета в левой руке - высший интеллект
-Enchant Off-Hand - Wisdom|Schildhand - Weisheit|Enchantement d’objet en main gauche (Sagesse)|Encantar mano izq.: sabiduría|Encantamento de Sabedoria - Mão Secundária|Чары для предмета в левой руке - мудрость
-Enchant Shield - Critical Strike|Schild - Kritische Trefferchance|Enchantement de bouclier (Coup critique)|Encantar escudo: golpe crítico|Encantamento de Acerto Crítico - Escudo|Чары для щита - критический удар
-Enchant Shield - Excellent Stamina|Schild - Ausgezeichnete Ausdauer|Enchantement de bouclier (Endurance excellente)|Encantar escudo: aguante excelente|Encantamento Excelente de Vigor - Escudo|Чары для щита - превосходная выносливость
-Enchant Shield - Frost Resistance|Schild - Frostwiderstand|Ench. de bouclier (Résistance au Givre)|Encantar escudo: resistencia a la Escarcha|Encantamento de Resistência ao Gelo - Escudo|Чары для щита: сопротивление льду
-Enchant Shield - Greater Spirit|Schild - Große Willenskraft|Ench. de bouclier (Esprit supérieur)|Encantar escudo: espíritu superior|Encantamento Maior de Espírito - Escudo|Чары для щита: дух IV
-Enchant Shield - Greater Stamina|Schild - Große Ausdauer|Enchantement de bouclier (Endurance supérieure)|Encantar escudo: aguante superior|Encantamento Maior de Vigor - Escudo|Чары для щита: большая выносливость
-Enchant Shield - Law of Nature|Schild - Naturgesetz|Enchantement de bouclier (Loi de la nature)|Encantar escudo: ley de la naturaleza|Encantamento de Lei da Natureza - Escudo|Чары для щита – закон природы
-Enchant Shield - Lesser Block|Schild - Geringes Blocken|Ench. de bouclier (Blocage inférieur)|Encantar escudo: bloqueo inferior|Encantamento Inferior de Bloqueio - Escudo|Формула: зачаровывание щита: малый блок
-Enchant Shield - Lesser Protection|Schild - Geringer Schutz|Ench. de bouclier (Protection inférieure)|Encantar escudo: protección inferior|Encantamento Inferior de Proteção - Escudo|Чары для плаща: малая защита
-Enchant Shield - Lesser Spirit|Schild - Geringe Willenskraft|Ench. de bouclier (Esprit inférieur)|Encantar escudo: espíritu inferior|Encantamento Inferior de Espírito - Escudo|Чары для щита: малый дух
-Enchant Shield - Lesser Stamina|Schild - Geringe Ausdauer|Ench. de bouclier (Endurance inférieure)|Encantar escudo: aguante inferior|Encantamento Inferior de Vigor - Escudo|Чары для щита: малая выносливость
-Enchant Shield - Minor Stamina|Schild - Schwache Ausdauer|Ench. de bouclier (Endurance mineure)|Encantar escudo: aguante menor|Encantamento Menor de Vigor - Escudo|Чары для щита: малая выносливость
-Enchant Shield - Spirit|Schild - Willenskraft|Ench. de bouclier (Esprit)|Encantar escudo: espíritu|Encantamento de Espírito - Escudo|Чары для щита: дух
-Enchant Shield - Stamina|Schild - Ausdauer|Ench. de bouclier (Endurance)|Encantar escudo: aguante|Encantamento de Vigor - Escudo|Чары для щита: выносливость
-Enchant Shield - Superior Spirit|Schild - Erhebliche Willenskraft|Ench. de bouclier (Esprit excellent)|Encantar escudo: espíritu excelente|Encantamento Superior de Espírito - Escudo|Чары для щита: высший дух
-Enchant Weapon - Agility|Waffe - Beweglichkeit|Ench. d'arme (Agilité)|Encantar arma: agilidad|Encantamento de Agilidade - Arma|Чары для оружия: ловкость
-Enchant Weapon - Crusader|Waffe - Kreuzfahrer|Ench. d'arme (Croisé)|Encantar arma: cruzado|Encantamento do Cruzado – Arma|Чары для оружия: рыцарь
-Enchant Weapon - Demonslaying|Waffe - Dämonentöten|Ench. d'arme (Tueur de démons)|Encantar arma: matanza de demonios|Encantamento de Demonicídio - Arma|Чары для оружия - убийство демонов
-Enchant Weapon - Dismantle|Waffe - Zerlegen|Enchantement d’arme (Démantèlement)|Encantar arma: desmantelar|Encantamento de Desmanche - Arma|Чары для оружия: демонтаж
-Enchant Weapon - Fiery Weapon|Waffe - Feurige Waffe|Ench. d'arme (Arme flamboyante)|Encantar arma: arma abrasadora|Encantamento de Arma Ígnea - Arma|Чары для оружия - огненное оружие
-Enchant Weapon - Grand Crusader|Waffe - Oberster Kreuzzügler|Enchantement d’arme (Grand croisé)|Encantar arma: gran cruzado|Encantamento do Grande Cruzado - Arma|Чары для оружия: верховный рыцарь
-Enchant Weapon - Grand Sorcerer|Waffe - Oberster Zauberer|Enchantement d’arme (Grand sorcier)|Encantar arma: gran hechicero|Encantamento de Grande Feiticeiro - Arma|Чары для оружия: верховный колдун
-Enchant Weapon - Greater Striking|Waffe - Großes Schlagen|Ench. d'arme (Frappe supérieure)|Encantar arma: golpear superior|Encantamento Maior de Ataque - Arma|Чары для оружия: удар IV
-Enchant Weapon - Healing Power|Waffe - Heilkraft|Ench. d'arme (Pouvoir de guérison)|Encantar arma: poder de sanación|Encantamento de Poder de Cura - Arma|Чары для оружия - целительная сила
-Enchant Weapon - Icy Chill|Waffe - Eisiger Hauch|Ench. d'arme (Frisson glacial)|Encantar arma: escalofrío gélido|Encantamento de Arrepio Gélido - Arma|Чары для оружия: ледяная стужа
-Enchant Weapon - Insight|Waffe - Einsicht|Enchantement d’arme (Clairvoyance)|Encantar arma: perspicacia|Encantamento de Percepção - Arma|Чары для оружия: озарение
-Enchant Weapon - Lesser Beastslayer|Waffe - Geringer Wildtiertöter|Ench. d'arme (Tueur de bête inférieur)|Encantar arma: bestiacida inferior|Encantamento Inferior de Matador de Feras - Arma|Чары для оружия: малый зверобой
-Enchant Weapon - Lesser Elemental Slayer|Waffe - Geringer Elementartöter|Ench. d'arme (Tueur d'élémentaire inférieur)|Encantar arma: mataelementales inferior|Encantamento Inferior de Matador de Elementais - Arma|Чары для оружия: малый убийца элементалей
-Enchant Weapon - Lesser Striking|Waffe - Geringes Schlagen|Ench. d'arme (Frappe inférieure)|Encantar arma: golpear inferior|Encantamento Inferior de Ataque - Arma|Чары для оружия: малый разящий удар
-Enchant Weapon - Lifestealing|Waffe - Lebensdiebstahl|Ench. d'arme (Vol de vie)|Encantar arma: robo de vida|Encantamento de Roubo de Vida – Arma|Чары для оружия: похищение жизни
-Enchant Weapon - Mighty Intellect|Waffe - Mächtige Intelligenz|Ench. d'arme (Intelligence renforcée)|Encantar arma: intelecto poderoso|Encantamento Potente de Intelecto – Arma|Зачарование оружия - могучий интеллект
-Enchant Weapon - Mighty Spirit|Waffe - Mächtige Willenskraft|Ench. d'arme (Esprit renforcé)|Encantar arma: espíritu poderoso|Encantamento Potente de Espírito – Arma|Зачарование оружия - могучий дух
-Enchant Weapon - Minor Beastslayer|Waffe - Schwacher Wildtiertöter|Ench. d'arme (Tueur de bête mineur)|Encantar arma: bestiacida menor|Encantamento Menor de Matador de Feras - Arma|Чары для оружия: малый зверобой
-Enchant Weapon - Minor Striking|Waffe - Schwaches Schlagen|Ench. d'arme (Frappe mineure)|Encantar arma: golpear menor|Encantamento Menor de Ataque - Arma|Чары для оружия: малый разящий удар
-Enchant Weapon - Recovery|Waffe - Erholung|Enchantement d’arme (Récupération)|Encantar arma: recuperación|Encantamento de Recuperação - Arma|Чары для оружия: восстановление
-Enchant Weapon - Revelation|Waffe - Offenbarung|Enchantement d’arme (Révélation)|Encantar arma: revelación|Encantamento de Revelação - Arma|Чары для оружия: откровение
-Enchant Weapon - Spell Power|Waffe - Zauberkraft|Ench. d'arme (Puissance des sorts)|Encantar arma: poder con hechizos|Encantamento de Poder Mágico - Arma|Чары для оружия: сила заклинаний I
-Enchant Weapon - Strength|Waffe - Stärke|Ench. d'arme (Force)|Encantar arma: fuerza|Encantamento de Força - Arma|Чары для оружия: сила
-Enchant Weapon - Striking|Waffe - Schlagen|Ench. d'arme (Frappe)|Encantar arma: golpear|Encantamento de Ataque – Arma|Чары для оружия: удар III
-Enchant Weapon - Superior Striking|Waffe - Überragendes Schlagen|Ench. d'arme (Frappe excellente)|Encantar arma: golpear excelente|Encantamento Superior de Ataque - Arma|Чары для оружия: высший удар
-Enchant Weapon - Unholy Weapon|Waffe - Unheilige Waffe|Ench. d'arme (Arme impie)|Encantar arma: arma profana|Encantamento de Arma Profana - Arma|Чары для оружия - проклятое оружие
-Enchant Weapon - Winter's Might|Waffe - Wintermacht|Ench. d'arme (Puissance de l'hiver)|Encantar arma: poderío del invierno|Encantamento de Poder do Inverno - Arma|Чары для оружия: могущество зимы
-Enchanting|Verzauberkunst|Enchantement|Encantamiento|Encantamento|Наложение чар
-Engineering|Ingenieurskunst|Ingénieur|Ingeniería|Engenharia|Инженерное дело
-Enhancement|Verstärkung|Amélioration|Mejora|Aperfeiçoamento|Совершенствование
-Everlook||Long-Guet|Vista Eterna|Visteterna|Круговзор
-Expert Cookbook|Expertenkochbuch|Livre de cuisine pour expert|Libro de cocina para expertos|Livro de Receitas de Perito|Поваренная книга умельца
-Expert Enchanting|Verzauberkunstexperte|Enchanteur (expert)|Experto encantador|Encantamento de Perito|Умелец наложения чар
-Expert First Aid|Experte für Erste Hilfe|Premiers soins (expert)|Experto en primeros auxilios|Socorrista Perito|Умелец первой помощи
-Expert First Aid - Under Wraps|Erste Hilfe für Experten - Verbinden, aber richtig|Expert en premiers soins - Sous les pansements|Primeros auxilios para expertos: Entre vendas|Socorrista Perito – Enfaixado|Умелец первой помощи: снимая покровы
-Expert Fishing|Expertenangeln|Pêche (expert)|Experto pescador|Pescador Perito|Рыболов-умелец
-Expert Fishing - The Bass and You|Expertenangeln - Der Barsch und du|Expert pêcheur - Vous et la perche|Pesca para expertos: La lubina y tú|Pescador Perito – O Bagre e Você|Рыболов-умелец: ты и окунь
-Expert Herbalism|Expertenkräuterkunde|Herboristerie d’expert|Herboristería de experto|Herborismo Perito|Травничество (умелец)
-Expert Leatherworking|Lederverarbeitungsexperte|Travail du cuir (expert)|Experto peletero|Couraria de Perito|Кожевничество (умелец)
-Expert Mining|Expertenbergbau|Minage d’expert|Minería de experto|Mineração Perita|Горное дело (умелец)
-Expert Skinning|Kürschnerexperte|Dépeçage (expert)|Experto desollador|Esfolamento de Perito|Снятие шкур (эксперт)
-Expert Tailoring|Expertenschneiderei|Couture d’expert|Sastrería de experto|Alfaiataria Perita|Портняжное дело (умелец)
-Explosive Sheep|Explodierendes Schaf|Mouton explosif|Oveja explosiva|Ovelha Explosiva|Взрывоопасная овца
-Fadeleaf|Blassblatt|Pâlerette|Pálida|Some-folha|Бледнолист
-Farm|Hof|Ferme|Granja|Fazenda|Ферма
-Feathermoon Stronghold|Festung Feathermoon|Bastion de Pennelune|Bastión Plumaluna|Domínio de Plumaluna|Крепость Оперенной Луны
-Felwood|Teufelswald|Gangrebois (Felwood)|Frondavil|Selva Maleva|Оскверненный лес
-Feral Scar Vale|Wildschrammtal|Val des Griffes farouches|Vega Cicatriz Feral|Vale dos Abomináveis|Долина Свирепого Утеса
-Feralas|||||Фералас
-Feralas Ahi||Ahi de Feralas|Ahi de Feralas|Atum-amarelo-de-feralas|Фералас-ахи
-Fiery Weapon|Feurige Waffe|Arme flamboyante|Arma abrasadora|Arma Ígnea|Огненное оружие
-Filet of Redgill|Rotkiemenfilet|Filet de rouget|Filete de branquirrojo|Filé de Vermelhão|Филе красноперки
-Find Herbs|Kräutersuche|Découverte d'herbes|Buscar hierbas|Localizar Plantas|Поиск трав
-Find Minerals|Mineraliensuche|Découverte de gisements|Buscar minerales|Localizar Minérios|Поиск минералов
-Fine Leather Belt|Feiner Ledergürtel|Ceinture élégante en cuir|Cinturón de cuero refinado|Cinto de Couro de Qualidade|Тонкий кожаный пояс
-Fine Thread|Feiner Faden|Bobine de fil raffiné|Hilo refinado|Fio Delicado|Тонкая нить
-Fire|Feuer|Feu|Fuego|Fogo|Огонь
-Fire Oil|Feueröl|Huile de feu|Aceite de fuego|Óleo Ígneo|Зажигательное масло
-Fire Power|Feuermacht|Puissance du feu|Poder de Fuego|Poder Ígneo|Сила огня
-Fire Resistance|Feuerwiderstand|Résistance au Feu|Resistir Fuego|Resistência ao Fogo|Сопротивление огню
-Firebloom|Feuerblüte|Fleur de feu|Flor de Fuego|Ignídea|Огнецвет
-Firefin Snapper|Feuerflossenschnapper|Lutjan de nagefeu|Pargo de Fuego|Pargo Pinafogo|Огнеперый снеппер
-First Aid|Erste Hilfe|Premiers soins|Primeros auxilios|Primeiros Socorros|Первая помощь
-Fishing|Angeln|Pêche|Pesca|Pesca|Рыбная ловля
-Fishing Pole|Angel|Canne à pêche|Caña de pescar|Vara de Pescar|Удочка
-Flint and Tinder|Feuerstein und Zunder|Silex et amadou|Sílex y Yesca|Pederneira e Lenha|Кремень и трут
-Flying Tiger Goggles|Fliegerbrille|Lunettes de tigre volant|Gafas de tigre volador|Óculos de Tigre Voador|Очки летающего тигра
-Formula: Lesser Wizard Oil|Formel: Geringes Zauberöl|Formule : Huile de sorcier inférieure|Fórmula: aceite de zahorí inferior|Fórmula: Óleo Inferior de Teurgo|Формула: малое волшебное масло
-Formula: Minor Mana Oil|Formel: Schwaches Manaöl|Formule : Huile de mana mineure|Fórmula: aceite de maná menor|Fórmula: Óleo Menor de Mana|Формула: слабое масло маны
-Freewind Post|Freiwindposten|Poste de Librevent|Poblado Viento Libre|Aldeia Vento Livre|Застава Вольного Ветра
-Frost||Givre|Escarcha|Gélido|Лед
-Frost Power|Frostmacht|Puissance du givre|Poder de Escarcha|Poder Gélido|Сила льда
-Frost Resistance|Frostwiderstand|Résistance au Givre|Resistencia a la Escarcha|Resistência ao Gelo|Сопротивление магии льда
-Frostsaber Boots|Frostsäblerstiefel|Bottes de sabre-de-givre|Botas Sable de Hielo|Botas Sabre-de-gelo|Сапоги из кожи ледопарда
-Frostsaber Leggings|Frostsäblergamaschen|Jambières de sabre-de-givre|Leotardos Sable de Hielo|Perneiras Sabre-de-gelo|Поножи из кожи ледопарда
-Frozen Heart of the Mountain|Gefrorenes Herz des Berges|Cœur gelé de la montagne|Corazón de la montaña congelado|Coração Congelado da Montanha|Замерзшее сердце горы
-Fury|Furor|Fureur|Furia|Fúria|Неистовство
-Gadgetzan||||Geringontzan|Прибамбасск
-Ghost Mushroom|Geisterpilz|Champignon fantôme|Champiñón fantasma|Cogumelo-fantasma|Призрачная поганка
-Giant Egg|Riesenei|Oeuf géant|Huevo gigante|Ovo Gigantesco|Гигантское яйцо
-Girdle of the Dawn|Gurt der Dämmerung|Ceinturon de l'Aube|Faja del Alba|Cinturão da Aurora|Ремень Рассвета
-Glowing Shard|Leuchtender Splitter|Eclat luminescent|Fragmento resplandeciente|Estilhaço Chamejante|Светящийся осколок
-Goblin Deviled Clams|Scharfe Muscheln nach Goblin-Art|Palourdes gobelines|Almejas picantes a la goblin|Marisco à la Goblin|Мидии по-гоблински
-Goblin Engineer|Goblin-Ingenieur|Ingénieur gobelin|Ingeniero goblin|Engenheiro Goblin|Гоблинский механик
-Goblin Engineering|Goblin-Ingenieurskunst|Ingénierie gobeline|Ingeniería goblin|Engenharia Goblínica|Гоблинское инженерное дело
-Gol'Bolar Quarry|Steinbruch Gol'Bolar|Carrière de Gol'Bolar|Cantera de Gol'Bolar|Pedreira Gol'Bolar|Карьер Гол'Болар
-Gold Bar|Goldbarren|Barre d'or|Lingote de oro|Barra de Ouro|Золотой слиток
-Gold Ore|Golderz|Minerai d'or|Mineral de oro|Minério de Ouro|Золотая руда
-Golden Pearl|Goldene Perle|Perle dorée|Perla de oro|Pérola Dourada|Золотая жемчужина
-Golden Rod|Goldrute|Bâtonnet doré|Vara de oro|Bastão Dourado|Золотой жезл
-Golden Sansam|Goldener Sansam|Sansam doré|Sansam dorado|Sonsona-dourada|Золотой сансам
-Golden Scale Bracers|Goldene Schuppenarmschienen|Brassards en écailles dorées|Brazales de escamas de oro|Braçadeiras de Escama Dourada|Золотые чешуйчатые наручи
-Goldshire|Goldhain|Comté-de-l’Or|Villadorada|Vila d'Ouro|Златоземье
-Goldthorn|Golddorn|Dorépine|Espina de oro|Espinheira-dourada|Златошип
-Grand Arcanist|Oberster Arkanist|Grand arcaniste|Gran arcanista|Grande Arcanista|Верховный чародей
-Grand Crusader|Oberster Kreuzzügler|Grand croisé|Gran cruzado|Grande Cruzado|Верховный рыцарь
-Grand Inquisitor|Großinquisitor|Grand Inquisiteur|Gran inquisidor|Grande Inquisidor|Великий инквизитор
-Grand Sorcerer|Oberster Zauberer|Grand sorcier|Gran hechicero|Grande Feiticeiro|Верховный колдун
-Gray Dye|Grauer Farbstoff|Teinture grise|Tinte gris|Pigmento Cinza|Серая краска
-Greater Agility|Große Beweglichkeit|Agilité supérieure|Agilidad superior|Agilidade Maior|Большая ловкость
-Greater Astral Essence|Große Astralessenz|Essence astrale supérieure|Esencia astral superior|Essência Astral Maior|Великая астральная субстанция
-Greater Eternal Essence|Große ewige Essenz|Essence éternelle supérieure|Esencia eterna superior|Essência Eterna Maior|Великая Вечная субстанция
-Greater Intellect|Große Intelligenz|Intelligence supérieure|Intelecto superior|Intelecto Maior|Сильный интеллект
-Greater Magic Essence|Große Magieessenz|Essence de magie supérieure|Esencia mágica superior|Essência Mágica Maior|Большая магическая субстанция
-Greater Mana Potion|Großer Manatrank|Potion de mana supérieure|Poción de maná superior|Poção Maior de Mana|Сильное зелье маны
-Greater Mystic Essence|Große Mystikeressenz|Essence mystique supérieure|Esencia mística superior|Essência Mística Maior|Великая таинственная субстанция
-Greater Nether Essence|Große Netheressenz|Essence du néant supérieure|Esencia abisal superior|Essência Etérea Maior|Великая субстанция Пустоты
-Greater Resistance|Großer Widerstand|Résistance supérieure|Resistencia superior|Resistência Maior|Большее сопротивление
-Greater Spirit|Große Willenskraft|Esprit supérieur|Espíritu superior|Espírito Maior|Больший дух
-Greater Stamina|Große Ausdauer|Endurance supérieure|Aguante superior|Vigor Maior|Большая выносливость
-Greater Stats|Große Werte|Caractéristiques supérieures|Estadísticas superiores|Atributos Maiores|Большие характеристики
-Greater Strength|Große Stärke|Force supérieure|Fuerza superior|Força Maior|Большая сила
-Green Dye|Grüner Farbstoff|Teinture verte|Tinte verde|Pigmento Verde|Зеленая краска
-Green Iron Bracers|Grüne Eisenarmschienen|Brassards en fer émeraude|Brazales de hierro verde|Braçadeiras Verdes de Ferro|Зеленые железные наручи
-Grom'gol Base Camp|Das Basislager von Grom'gol|Campement Grom'gol|Campamento Grom'gol|Acampamento Grom'gol|Лагерь Гром'гол
-Gromsblood|Gromsblut|Gromsang|Gromsanguina|Sangue-de-grom|Кровь Грома
-Grounding Totem|Totem der Erdung|Totem de Glèbe|Tótem derribador|Totem de Aterramento|Тотем заземления
-Guardian Gloves|Wächterhandschuhe|Gants de gardien|Guantes de guardián|Luvas do Guardião|Перчатки стража
-Gyromatic Micro-Adjustor|Gyromatischer Mikroregler|Micro-ajusteur gyromatique|Microajustador giromático|Micro-ajustador Giromático|Шлицевой гироинструмент
-Hammerfall||Trépas-d'Orgrim|Sentencia|Ruína do Martelo|Павший Молот
-Handful of Copper Bolts|Eine Hand voll Kupferbolzen|Poignée de boulons en cuivre|Un puñado de tornillos de cobre|Punhado de Parafusos de Cobre|Горсть медных винтов
-Healing Potion|Heiltrank|Potion de soins|Poción de curación|Poção de Cura|Лечебное зелье
-Healing Wave|Welle der Heilung|Vague de soins|Onda de curación|Onda Curativa|Волна исцеления
-Heart of Fire|Herz des Feuers|Coeur de feu|Corazón de fuego|Coração de Fogo|Сердце огня
-Heart of the Mountain|Herz des Berges|Cœur de la montagne|El corazón de la montaña|Coração da Montanha|Сердце Горы
-Heavy Blasting Powder|Schweres Sprengpulver|Poudre d'explosion majeure|Pólvora pesada|Pó Explosivo Pesado|Тяжелое взрывчатое вещество
-Heavy Grinding Stone|Schwerer Schleifstein|Silex à aiguiser lourd|Piedra de pulir pesada|Pedra de Amolar Pesada|Тяжелый шлифовальный камень
-Heavy Hide|Schwerer Balg|Peau lourde|Pellejo pesado|Pelego Pesado|Тяжелая шкура
-Heavy Leather|Schweres Leder|Cuir lourd|Cuero pesado|Couro Pesado|Толстая кожа
-Heavy Linen Bandage|Schwerer Leinenverband|Bandage épais en lin|Venda de lino pesado|Bandagem de Linho Grossa|Плотные льняные бинты
-Heavy Mageweave Bandage|Schwerer Magiestoffverband|Bandage épais en tisse-mage|Venda de tejido mágico gruesa|Bandagem Grossa de Magitrama|Плотные бинты из магической ткани
-Heavy Mithril Axe|Schwere Mithrilaxt|Hache lourde en mithril|Hacha de mitril pesado|Machado Pesado de Mithril|Тяжелый мифриловый топор
-Heavy Mithril Boots|Schwere Mithrilstiefel|Bottes lourdes en mithril|Botas de mitril pesado|Botas Pesadas de Mithril|Тяжелые мифриловые сапоги
-Heavy Mithril Gauntlet|Schwere Mithrilstulpen|Gantelets lourds en mithril|Guanteletes de mitril pesado|Manoplas Pesadas de Mithril|Тяжелые мифриловые латные рукавицы
-Heavy Runecloth Bandage|Schwerer Runenstoffverband|Bandage épais en étoffe runique|Venda de paño rúnico pesada|Bandagem Grossa de Runatrama|Плотные бинты из рунной ткани
-Heavy Scorpid Vest|Schwere Skorpidweste|Broigne en écailles de scorpide épaisses|Jubón de escórpido pesado|Colete Escorpídeo Pesado|Жилет из толстой чешуи скорпида
-Heavy Silk Bandage|Schwerer Seidenverband|Bandage épais en soie|Venda de seda pesada|Bandagem Grossa de Seda|Плотные шелковые бинты
-Heavy Silken Thread|Schwerer Seidenfaden|Bobine de soie lourde|Hilo de seda pesada|Fio Grosso de Seda|Толстая шелковая нить
-Heavy Stone|Schwerer Stein|Pierre lourde|Piedra pesada|Pedra Pesada|Тяжелый камень
-Heavy Wool Bandage|Schwerer Wollverband|Bandage épais en laine|Venda de lana pesada|Bandagem Grossa de Lã|Плотные шерстяные бинты
-Herbalism|Kräuterkunde|Herboristerie|Herboristería|Herborismo|Травничество
-Hi-Explosive Bomb|Hochexplosive Bombe|Bombe explosive|Bomba de gran carga|Bomba de Alto-explosivo|Фугасная бомба
-Hide|Verbergen|Se cacher|Ocultar|Esconder-se|Укрытие
-Highperch|Der Steilhang|Haut-perchoir|Nido Alto|Alcândora|Скальное гнездовье
-Hillman's Leather Gloves|Lederhandschuhe des Hügelwächters|Gants d'homme des collines en cuir|Guantes de cuero de montañero|Luvas de Couro do Montanhista|Кожаные перчатки жителя холмов
-Hillsbrad Foothills|Vorgebirge von Hillsbrad|Contreforts de Hautebrande|Laderas de Trabalomas|Contraforte de Eira dos Montes|Предгорья Хилсбрада
-Holy|Heilig|Sacré|Sagrado|Sagrado|Свет
-Holy Light|Heiliges Licht|Lumière sacrée|Luz Sagrada|Luz Sagrada|Свет небес
-Holy Power|Heilige Kraft|Puissance sacrée|Poder Sagrado|Poder Sagrado|Священная сила
-Holy Shield|Heiliger Schild|Bouclier sacré|Escudo Sagrado|Escudo Sagrado|Щит небес
-Holy Shock|Heiliger Schock|Horion sacré|Choque Sagrado|Choque Sagrado|Шок небес
-Horde|||Horda|Horda|Орда
-Hot Spices|Scharfe Gewürze|Epices fortes|Especias picantes|Temperos Picantes|Острые специи
-Iceflow Lake|Iceflowsee|Lac glacial|Lago Glacial|Lago Nevado|Заледеневшее озеро
-Idol of Swiftness|Götze der Schnelligkeit|Idole de rapidité|Ídolo de presteza|Ídolo de Rapidez|Идол стремительности
-Idol of the Dream|Götze des Traums|Idole du Rêve|Ídolo del Sueño|Ídolo do Sonho|Идол Сна
-Idol of the Ursine Twins|Götze der Bärenzwillinge|Idole des ours jumeaux|Ídolo de los gemelos osunos|Ídolo dos Gêmeos Ursinos|Идол медведей-близнецов
-Illusion Dust|Illusionsstaub|Poudre d'illusion|Polvo de ilusión|Pó da Ilusão|Пыль иллюзий
-Impact|Einschlag||Impacto|Impacto|Сотрясение
-Imperial Plate Belt|Imperialer Plattengürtel|Ceinture impériale en plaques|Cinturón de placas imperiales|Cinto de Placa Imperial|Императорский латный пояс
-Imperial Plate Boots|Imperiale Plattenstiefel|Bottes impériales en plaques|Botas de placas imperiales|Botas de Placa Imperial|Императорские латные сапоги
-Imperial Plate Bracers|Imperiale Plattenarmschienen|Brassards impériaux en plaques|Brazales de placas imperiales|Braçadeiras de Placa Imperial|Императорские латные наручи
-Imperial Plate Leggings|Imperiale Plattengamaschen|Jambières impériales en plaques|Leotardos de placas imperiales|Perneiras de Placa Imperial|Императорские латные поножи
-Inferior Stamina|Minderwertige Ausdauer|Endurance médiocre|Aguante menor|Vigor Reduzido|Низшая выносливость
-Insight|Einsicht|Clairvoyance|Perspicacia|Percepção|Проницательность
-Intellect|Intelligenz|Intelligence|Intelecto|Intelecto|Интеллект
-Iridescent Pearl|Schillernde Perle|Perle iridescente|Perla iridiscente|Pérola Iridescente|Радужная жемчужина
-Iron Bar|Eisenbarren|Barre de fer|Lingote de hierro|Barra de Ferro|Железный слиток
-Iron Buckle|Eiserne Gürtelschnalle|Boucle en fer|Hebilla de hierro|Fivela de Ferro|Железная скоба
-Iron Grenade|Eisengranate|Grenade en fer|Granada de hierro|Granada de Ferro|Железная граната
-Iron Ore|Eisenerz|Minerai de fer|Hierro|Minério de Ferro|Железная руда
-Ironforge||Forgefer|Forjaz|Altaforja|Стальгорн
-Ironweb Spider Silk|Eisenweberseide|Soie d'araignée toilacier|Seda de araña Tejehierro|Seda de Aranha Ferroteia|Железношелковая паутина
-Jangolode Mine|Der Jangoschacht|Mine Veine-de-Jango|Mina de Jango|Mina Veiojango|Рудник Янго
-Jintha'Alor|||||Джинта'Алор
-Journeyman|Ausgediente Taurenlehrlingshose|[PÉRIMÉ] Pantalon d'apprenti tauren|Deprecated Tauren Apprentice Pants|Deprecated Tauren Apprentice Pants|Испорченные штаны ученика таурена
-Journeyman Campfire|Lagerfeuer des Gesellen|Feu de camp de compagnon|Hoguera de oficial|Fogueira Profissional|Костер подмастерья
-Journeyman Campfire Kit|Lagerfeuerset des Gesellen|Kit de feu de camp de compagnon|Equipo de hoguera de oficial|Kit de Fogueira Profissional|Набор подмастерья для разведения костра
-Journeyman Enchanting|Verzauberkunstgeselle|Enchanteur (compagnon)|Oficial encantador|Encantamento Profissional|Подмастерье зачаровывателя
-Journeyman First Aid|Geselle für Erste Hilfe|Premiers soins (compagnon)|Oficial primeros auxilios|Socorrista Profissional|Подмастерье лекаря
-Journeyman Fishing|Anglergeselle|Pêche (compagnon)|Oficial pescador|Pescador Profissional|Подмастерье рыбака
-Journeyman Herbalism|Gesellenkräuterkunde|Herboristerie de compagnon|Herboristería de oficial|Herborismo Profissional|Травничество (подмастерье)
-Journeyman Leatherworking|Lederverarbeitungsgeselle|Travail du cuir (compagnon)|Oficial peletero|Couraria Profissional|Подмастерье кожевника
-Journeyman Mining|Gesellenbergbau|Minage de compagnon|Minería de oficial|Mineração Profissional|Горное дело (подмастерье)
-Journeyman Skinning|Kürschnergeselle|Dépeçage (compagnon)|Oficial desollador|Esfolamento Profissional|Снятие шкур (подмастерье)
-Journeyman Tailoring|Gesellenschneiderei|Couture de compagnon|Sastrería de oficial|Alfaiataria Profissional|Портняжное дело (подмастерье)
-Khadgar's Whisker|Khadgars Schnurrbart|Moustache de Khadgar|Mostacho de Khadgar|Bigode-de-hadggar|Кадгаров ус
-Kharanos|||||Каранос
-Kingsblood|Königsblut|Sang-royal|Sangrerregia|Sangue-real|Королевская кровь
-Lacerate|Aufschlitzen|Lacérer|Lacerar|Lacerar|Растерзать
-Lakeshire|Seenhain|Comté-du-Lac|Villa del Lago|Vila Plácida|Приозерье
-Languages|Sprachen|Langues|Idiomas|Línguas|Языки
-Large Brilliant Shard|Großer glänzender Splitter|Grand éclat brillant|Fragmento luminoso grande|Estilhaço Brilhante Grande|Большой сверкающий осколок
-Large Glimmering Shard|Großer gleißender Splitter|Gros éclat scintillant|Fragmento con luz trémula grande|Estilhaço Luminoso Grande|Большой мерцающий осколок
-Large Glowing Shard|Großer leuchtender Splitter|Gros éclat luminescent|Fragmento resplandeciente grande|Estilhaço Faiscante Grande|Большой светящийся осколок
-Large Radiant Shard|Großer strahlender Splitter|Gros éclat irradiant|Fragmento radiante grande|Estilhaço Radiante Grande|Большой светозарный осколок
-Large Raw Mightfish|Großer roher Machtfisch|Grand barracuda cru|Vigorpez crudo grande|Grande Parrudo Cru|Сырая мощь-рыба
-Law of Nature|Naturgesetz|Loi de la nature|Ley de la naturaleza|Lei da Natureza|Закон природы
-Leaded Vial|Verbleite Phiole|Fiole plombée|Vial con plomo|Ampola Chumbada|Освинцованная колба
-Leather|Leder|Cuir|Cuero|Couro|Кожа
-Leatherworking|Lederverarbeitung|Travail du cuir|Peletería|Couraria|Кожевничество
-Lesser Absorption|Geringe Absorption|Absorption inférieure|Absorción inferior|Absorção Inferior|Малое поглощение
-Lesser Agility|Geringe Beweglichkeit|Agilité inférieure|Agilidad inferior|Agilidade Menor|Малая ловкость
-Lesser Astral Essence|Geringe Astralessenz|Essence astrale inférieure|Esencia astral inferior|Essência Astral Inferior|Малая астральная субстанция
-Lesser Deflection|Geringe Abwehr|Déviation inférieure|Desvío inferior|Deflexão Inferior|Малое отражение
-Lesser Elemental Slayer|Geringer Elementartöter|Tueur d'élémentaire inférieur|Mataelementales inferior|Matador Inferior de Elementais|Малый убийца элементалей
-Lesser Eternal Essence|Geringe ewige Essenz|Essence éternelle inférieure|Esencia eterna inferior|Essência Eterna Inferior|Малая вечная субстанция
-Lesser Healing Potion|Geringer Heiltrank|Potion de soins inférieure|Poción de Curación inferior|Poção Inferior de Cura|Простое лечебное зелье
-Lesser Healing Wave|Geringe Welle der Heilung|Vague de soins inférieurs|Onda inferior de curación|Onda Curativa Menor|Малая волна исцеления
-Lesser Intellect|Geringe Intelligenz|Intelligence inférieure|Intelecto inferior|Inferior de Intelecto|Малый интеллект
-Lesser Magic Essence|Geringe Magieessenz|Essence de magie inférieure|Esencia mágica inferior|Essência Mágica Inferior|Малая магическая субстанция
-Lesser Mana Oil|Geringes Manaöl|Huile de mana inférieure|Aceite de maná inferior|Óleo Inferior de Mana|Малое масло маны
-Lesser Mana Potion|Geringer Manatrank|Potion de mana inférieure|Poción de maná inferior|Poção Inferior de Mana|Малое зелье маны
-Lesser Mystic Essence|Geringe Mystikeressenz|Essence mystique inférieure|Esencia mística inferior|Essência Mística Inferior|Малая таинственная субстанция
-Lesser Nether Essence|Geringe Netheressenz|Essence du néant inférieure|Esencia abisal inferior|Essência Etérea Inferior|Малая субстанция Пустоты
-Lesser Spirit|Geringe Willenskraft|Esprit inférieur|Espíritu inferior|Espírito Inferior|Малый дух
-Lesser Stamina|Geringe Ausdauer|Endurance inférieure|Aguante inferior|Vigor Inferior|Малая выносливость
-Lesser Stats|Geringe Werte|Caractéristiques inférieures|Estadísticas menores|Atributos Inferiores|Малые характеристики
-Lesser Strength|Geringe Stärke|Force inférieure|Fuerza inferior|Força Inferior|Малая сила
-Lesser Wizard Oil|Geringes Zauberöl|Huile de sorcier inférieure|Aceite de zahorí inferior|Óleo Inferior de Teurgo|Малое волшебное масло
-Libram of Holy Alacrity|Buchband des heiligen Eifers|Libram de la sainte rapidité|Tratado sobre prontitud sagrada|Incunábulo da Diligência Sagrada|Манускрипт священного рвения
-Libram of Infusion|Buchband der Infusion|Libram d’imprégnation|Tratado sobre infusión|Incunábulo de Infusão|Манускрипт вливания
-Libram of Invocation|Buchband der Anrufung|Libram d’invocation|Tratado sobre invocación|Incunábulo de Invocação|Манускрипт воззвания
-Liferoot|Lebenswurz|Vietérule|Vidarraíz|Raiz-da-vida|Жизнекорень
-Light|Licht|Lumière|Luz|Luz|Свет
-Light Armor Kit|Leichtes Rüstungsset|Renfort d'armure léger|Complemento para armadura ligera|Kit de Armadura Leve|Накладки из тонкой кожи
-Light Hide|Leichter Balg|Peau légère|Pellejo ligero|Pelego Leve|Легкая шкура
-Light Leather|Leichtes Leder|Cuir léger|Cuero ligero|Couro Leve|Тонкая кожа
-Light's Hope|Hoffnung des Lichts|Espoir de Lumière|Esperanza de la Luz|Esperança da Luz|Последняя надежда
-Light's Hope Chapel|Kapelle des Hoffnungsvollen Lichts|Chapelle de l'Espoir de Lumière|Capilla de la Esperanza de la Luz|Capela Esperança da Luz|Часовня Последней Надежды
-Lightning Bolt|Blitzschlag|Eclair|Descarga de relámpagos|Raio|Молния
-Linen Bandage|Leinenverband|Bandage en lin|Venda de lino|Bandagem de Linho|Льняные бинты
-Linen Belt|Leinengürtel|Ceinture en lin|Cinturón de lino|Cinto de Linho|Льняной пояс
-Linen Cloth|Leinenstoff|Etoffe de lin|Paño de lino|Linho|Льняной материал
-Living Stats|Lebendige Werte|Caractéristiques vivantes|Estadísticas vivientes|Atributos Vivos|Характеристики живых
-Loch Modan|||||Лок Модан
-Longjaw Mud Snapper|Langzahniger Matschschnapper|Lutjan à longue mâchoire|Pargo de lodo boquilargo|Pargo-da-lama Bocalonga|Илистый луциан
-Lost Rigger Cove|Lost-Rigger-Bucht|Crique des Gréements|Cala del Aparejo Perdido|Enseada do Armador Perdido|Бухта Сорванных Парусов
-Lotus Claw|Lotusklaue|Griffe du lotus|Garra de loto|Garra de Lótus|Лотосовый коготь
-Mageroyal|Maguskönigskraut|Mage royal|Marregal|Magi-real|Магороза
-Mageweave Bag|Magiestofftasche|Sac en tisse-mage|Bolsa de tejido mágico|Bolsa de Magitrama|Сумка из магической ткани
-Mageweave Bandage|Magiestoffverband|Bandage en tisse-mage|Venda de tejido mágico|Bandagem de Magitrama|Бинты из магической ткани
-Mageweave Cloth|Magiestoff|Etoffe de tisse-mage|Tela de paño mágico|Magitrama|Магическая ткань
-Major Healing Potion|Erheblicher Heiltrank|Potion de soins majeure|Poción de curación sublime|Poção Elevada de Cura|Сильнейшее лечебное зелье
-Major Intellect|Erhebliche Intelligenz|Intelligence majeure|Intelecto sublime|Intelecto Elevado|Великий интеллект
-Major Stamina|Erhebliche Ausdauer|Endurance majeure|Aguante sublime|Vigor Elevado|Великая выносливость
-Mana Potion|Manatrank|Potion de mana|Poción de maná|Poção de Mana|Зелье маны
-Mana Regeneration|Manaregeneration|Régénération de mana|Regeneración de maná|Regeneração de Mana|Восполнение маны
-Mangle|Zerfleischen|Mutilation|Destrozar|Destroçar|Нанесение увечья
-Maple Seed|Ahornsamenkorn|Graine d'érable|Semillas de arce|Semente de Bordo|Семена клена
-Marksmanship|Treffsicherheit|Précision|Puntería|Precisão|Стрельба
-Medium Hide|Mittlerer Balg|Peau moyenne|Pellejo fino|Pelego Médio|Средняя шкура
-Medium Leather|Mittleres Leder|Cuir moyen|Cuero medio|Couro Médio|Жесткая кожа
-Mightfish Steak|Machtfischsteak|Steak de barracuda|Filete de vigorpez|Filé de Parrudo|Стейк из мощь-рыбы
-Mighty Intellect|Mächtige Intelligenz|Intelligence renforcée|Intelecto poderoso|Potente de Intelecto|Могучий интеллект
-Mild Spices|Milde Gewürze|Epices douces|Especias suaves|Temperos Suaves|Пряные травы
-Mining|Bergbau|Minage|Minería|Mineração|Горное дело
-Mining Pick|Spitzhacke|Pioche de mineur|Pico de minero|Picareta de Mineração|Шахтерская кирка
-Minor Absorption|Schwache Absorption|Absorption mineure|Absorción menor|Absorção Menor|Слабое зелье поглощения
-Minor Agility|Schwache Beweglichkeit|Agilité mineure|Agilidad menor|Agilidade Menor|Слабое зелье ловкости
-Minor Arcane Elixir|Schwaches Arkanelixier|Élixir des arcanes mineur|Elixir Arcano menor|Elixir Arcano Menor|Малый чародейский эликсир
-Minor Haste|Schwache Hast|Hâte mineure|Velocidad menor|Aceleração Menor|Слабое зелье ускорения
-Minor Healing Potion|Schwacher Heiltrank|Potion de soins mineure|Poción de curación menor|Poção Menor de Cura|Слабое лечебное зелье
-Minor Intellect|Schwache Intelligenz|Intelligence mineure|Intelecto menor|Intelecto Menor|Слабый интеллект
-Minor Mana Oil|Schwaches Manaöl|Huile de mana mineure|Aceite de maná menor|Óleo Menor de Mana|Слабое масло маны
-Minor Mana Potion|Schwacher Manatrank|Potion de mana mineure|Poción de maná menor|Poção Menor de Mana|Слабое зелье маны
-Minor Resistance|Schwacher Widerstand|Résistance mineure|Resistencia menor|Resistência Menor|Слабое зелье сопротивления
-Minor Speed|Schwaches Tempo|Vitesse mineure|Velocidad menor|Velocidade Menor|Слабое зелье скорости
-Minor Spirit|Schwache Willenskraft|Esprit mineur|Espíritu menor|Espírito Menor|Слабое зелье духа
-Minor Stamina|Schwache Ausdauer|Endurance mineur|Aguante menor|Vigor Menor|Слабое зелье выносливости
-Minor Stats|Schwache Werte|Caractéristiques mineures|Estadísticas menores|Atributos Menores|Малые характеристики
-Minor Strength|Schwache Stärke|Force mineure|Fuerza menor|Força Menor|Слабое зелье силы
-Misty Reed Mahi Mahi|Nebelschilf-Mahi-Mahi|Mahi Mahi de Brumejonc|Mahi mahi de Juncobruma|Graçapé-brumalga|Махи-махи с берега Туманных Тростников
-Misty Reed Strand|Nebelschilfstrand|Grève de Brumejonc|Playa Juncobruma|Praia Brumalga|Тростниковый берег
-Mithril Bar|Mithrilbarren|Barre de mithril|Lingote de mitril|Barra de Mithril|Мифриловый слиток
-Mithril Casing|Mithrilgehäuse|Caisse en mithril|Envoltura de mitril|Carcaça de Mithril|Мифриловая обшивка
-Mithril Coif|Mithrilhelmkappe|Camail en mithril|Almófar de mitril|Coifa de Mithril|Мифриловый капюшон
-Mithril Head Trout|Mithrilkopfforelle|Truite tête-mithril|Trucha de cabeza de mitril|Truta Cabeça-de-mithril|Мифрилоголовая форель
-Mithril Headed Trout|Mithrilkopfforelle|Truite tête-mithril|Trucha cabeza de mitril|Truta Cabeça-de-mithril|Рецепт мифрилоголовой форели
-Mithril Ore|Mithrilerz|Minerai de mithril|Mineral de mitril|Minério de Mithril|Мифриловая руда
-Mithril Plate Pants|Mithrilplattenhose|Jambières en plaques de mithril|Pantalones de placas de mitril|Calças de Placa de Mithril|Мифриловые латные штаны
-Mithril Spurs|Mithrilsporen|Eperons en mithril|Aguijones de mitril|Esporas de Mithril|Мифриловые шпоры
-Mithril Tube|Mithrilrohr|Tube en mithril|Tubo de mitril|Tubo de Mithril|Мифриловая труба
-Molten Heart of the Mountain|Geschmolzenes Herz des Berges|Cœur brûlant de la montagne|Corazón de la montaña fundido|Coração Derretido da Montanha|Раскаленное сердце горы
-Moonbrook||Ruisselune|Arroyo de la Luna|Arroio da Lua|Луноречье
-Moonglade||Reflet-de-Lune|Claro de la Luna|Clareira da Lua|Лунная поляна
-Moss Agate|Moosachat|Agate mousse|Ágata musgosa|Ágata Musgosa|Моховой агат
-Mote of Magic|Magiepartikel|Granule de magie|Mota de magia|Partícula de Magia|Частица магии
-Mount Hyjal|Hyjal|Mont Hyjal|Monte Hyjal|Monte Hyjal|Гора Хиджал
-Mountain Silversage|Bergsilberweisling|Sauge-argent des montagnes|Salviargenta de montaña|Sálvia-prata-da-montanha|Горный серебряный шалфей
-Mulgore|||||Мулгор
-Mystic Mushroom|Mystischer Pilz|Champignon mystique|Champiñón místico|Cogumelo Místico|Мистический гриб
-Mystral Lake|Mystralsee|Lac Mystral|Lago Mystral|Lago Mistral|Озеро Мистраль
-Nature Protection|Naturschutz|Protection contre la Nature|Protección contra la Naturaleza|Proteção Natural|Защита от сил природы
-Nature Protection Potion|Naturschutztrank|Potion de protection contre la Nature|Poción de protección de Naturaleza|Poção de Proteção contra a Natureza|Зелье защиты от сил природы
-Nature Resistance|Naturwiderstand|Résistance à la Nature|Resistencia a la naturaleza|Resistência à Natureza|Сопротивление силам природы
-Nexus Crystal|Nexuskristall|Cristal de nexus|Cristal Nexus|Cristal do Nexus|Кристалл-источник
-Nightcrawlers|Nachtkriecher|Asticots|Reptadores nocturnos|Reptantes|Выползки
-Nightfin Soup|Nachtflossensuppe|Soupe de lutjan nagenuit|Sopa de pargo nocturno|Sopa de Pinoturno|Суп из ночницы
-Nightscape Headband|Stirnband des Nachtschleichers|Bandeau de la nuit|Cinta Nochefugaz|Bandana da Escapada Noturna|Ночная головная повязка
-Nightscape Pants|Hose des Nachtschleichers|Pantalon de la nuit|Pantalones Nochefugaz|Calças da Escapada Noturna|Ночные штаны
-Northshire Valley|Nordhaintal|Vallée de Comté-du-Nord|Valle de Villanorte|Vale de Vila Norte|Долина Североземья
-Northwatch Hold|Die Feste Northwatch|Fort de Guet-du-Nord|Fuerte del Norte|Fortaleza da Guardanorte|Крепость Северной Стражи
-Orange Dye|Oranger Farbstoff|Teinture orange|Tinte naranja|Pigmento Laranja|Оранжевая краска
-Orgrimmar|||||Оргриммар
-Patterned Bronze Bracers|Gemusterte bronzene Armschienen|Brassards guillochés en bronze|Brazales de bronce estampados|Braçadeiras Decoradas de Bronze|Украшенные узором бронзовые наручи
-Peacebloom|Friedensblume|Pacifique|Flor de paz|Botão-da-paz|Мироцвет
-Philosopher's Stone|Stein der Weisen|Pierre philosophale|Piedra de filósofo|Pedra Filosofal|Философский камень
-Plaguebloom|Pestblüte|Fleur de peste|Flor de peste|Pragônia|Чумоцвет
-Polished Driftwood Icon|Ikone aus poliertem Treibholz|Icône en bois flotté poli|Icono de madera a la deriva pulido|Ícone de Madeira Flutuante Polida|Полированная икона из сплавного леса
-Powderfuse Port|Hafen von Powderfuse|Port de Poudremèche|Puerto Polvofusil|Porto Detonapavio|Пороховой порт
-Protection|Schutz||Protección|Proteção|Защита
-Purple Lotus|Lila Lotus|Lotus pourpre|Loto morado|Lótus Roxo|Лиловый лотос
-Radiant Boots|Strahlende Stiefel|Bottes radieuses|Botas radiantes|Botas Radiantes|Светозарные сапоги
-Radiant Leggings|Strahlende Gamaschen|Jambières radieuses|Leotardos radiantes|Perneiras Radiantes|Светозарные поножи
-Rage Potion|Wuttrank|Potion de Rage|Poción de ira|Poção de Raiva|Зелье ярости
-Ragefire Chasm|Ragefireabgrund|Gouffre de Ragefeu|Sima Ígnea|Cavernas Ígneas|Огненная пропасть
-Rainbow Fin Albacore|Regenbogenflossenthunfisch|Thon arc-en-ciel|Atún blanco arco iris|Albacora Arco-íris|Радужный тунец
-Raptor Egg|Raptorei|Oeuf de raptor|Huevo de raptor|Ovo de Raptor|Яйцо ящера
-Raptor Flesh|Raptorfleisch|Chair de raptor|Carne de raptor|Carne de Raptor|Плоть ящера
-Raptor Hide|Raptorbalg|Peau de raptor|Pellejo de raptor|Pelego de Raptor|Шкура ящера
-Raptor Hide Harness|Raptorbalgharnisch|Harnais en peau de raptor|Arnés de pellejo de raptor|Arnês de Pelego de Raptor|Портупея из шкуры ящера
-Ratchet||Cabestan|Trinquete|Vila Catraca|Кабестан
-Raw Brilliant Smallfish|Roher glänzender Kleinfisch|Goujon brillant cru|Pececito luminoso crudo|Peixinho Brilhante Cru|Сырая блестящая рыбка
-Raw Bristle Whisker Catfish|Roher Stoppelfühlerwels|Poisson-chat moustachu cru|Siluro mostacherizo crudo|Bagre de Bigode Cerdoso Cru|Сырая зубатка ощетиненная
-Raw Longjaw Mud Snapper|Roher Langzahniger Matschschnapper|Lutjan à longue mâchoire cru|Pargo de loco boquilargo crudo|Pargo-da-lama Bocalonga Cru|Сырой илистый луциан
-Raw Mithril Head Trout|Rohe Mithrilkopfforelle|Truite tête-mithril crue|Trucha cabeza de mitril cruda|Truta Cabeça-de-mithril Crua|Сырая мифрилоголовая форель
-Raw Nightfin Snapper|Roher Nachtflossenschnapper|Lutjan nagenuit cru|Pargo nocturno crudo|Pargo Pinoturno Cru|Сырой черноперый луциан
-Raw Rainbow Fin Albacore|Roher Regenbogenflossenthunfisch|Thon arc-en-ciel cru|Atún blanco arco iris crudo|Albacora Arco-íris Crua|Сырой радужный тунец
-Raw Redgill|Roher Rotkiemen|Rouget cru|Branquirrojo crudo|Vermelhão Cru|Сырая краснобородка
-Raw Slitherskin Mackerel|Rohe Glitschhautmakrele|Maquereau ombré cru|Caballa suave cruda|Cavala Deslizapele Crua|Сырая скользкая скумбрия
-Raw Spotted Yellowtail|Roher Tüpfelgelbschwanz|Jaune-queue tacheté cru|Serviola moteada cruda|Rabo-amarelo Mosqueado Cru|Сырой пятнистый желтохвост
-Razor Hill|Klingenhügel|Tranchecolline|Cerrotajo|Monte Navalha|Колючий Холм
-Razorfen Kraul|Der Kral von Razorfen|Kraal de Tranchebauge|Horado Rajacieno|Urzal dos Tuscos|Лабиринты Иглошкурых
-Recipe: Nature Protection Potion|Rezept: Naturschutztrank|Recette : Potion de protection contre la Nature|Receta: poción de protección de Naturaleza|Receita: Poção de Proteção contra a Natureza|Рецепт: зелье защиты от сил природы
-Recipe: Philosopher's Stone|Rezept: Stein der Weisen|Recette : Pierre philosophale|Receta: piedra de filósofo|Receita: Pedra Filosofal|Рецепт: философский камень
-Recovery|Genesung|Récupération|Recuperación|Recuperação|Восстановление
-Red Cloud Mesa||Mesa de Nuage rouge|Mesa de la Nube Roja|Chapada Nuvem Vermelha|Плато Красного Облака
-Red Dye|Roter Farbstoff|Teinture rouge|Tinte rojo|Pigmento Vermelho|Красная краска
-Red Mageweave Bag|Rote Magiestofftasche|Sac rouge en tisse-mage|Bolsa de tejido mágico roja|Bolsa de Magitrama Vermelha|Красная сумка из магической ткани
-Red Power Crystal|Roter Machtkristall|Cristal de puissance rouge|Cristal de poder rojo|Cristal de Poder Vermelho|Красный кристалл силы
-Redridge Mountains|Rotkammgebirge|Les Carmines|Montañas Crestagrana|Montanhas Cristarrubra|Красногорье
-Refreshing Spring Water|Erfrischendes Quellwasser|Eau de source|Agua de manantial refrescante|Água Refrescante da Fonte|Освежающая ключевая вода
-Refuge Pointe|Die Zuflucht|Refuge de l'Ornière|Refugio de la Zaga|Ponta do Refúgio|Опорный пункт
-Render's Valley|Renders Tal|Vallée des Etripeurs|Valle de Render|Vale dos Laceradores|Долина Ренда
-Resistance|Widerstand|Résistance|Resistencia|Resistência|Сопротивление
-Restoration|Wiederherstellung|Restauration|Restauración|Restauração|Восстановление
-Retribution|Vergeltung|Vindicte|Reprensión|Retribuição|Воздаяние
-Retricutioner|Vergelter|Électrocution vengeresse|Retribucionismo|Re-talhação|Электровоздаяние
-Revelation|Offenbarung|Révélation|Revelación|Revelação|Откровение
-Rip|Zerfetzen|Déchirure|Destripar|Rasgar|Разорвать
-Riverglades|Flusslande|Rives Claires|Clarofluvial|Sendas do Rio|Лесоречье
-Roast Raptor|Gerösteter Raptor|Rôti de raptor|Raptor asado|Raptor Assado|Жареный ящер
-Roasted Boar Meat|Geröstetes Eberfleisch|Viande de sanglier rôtie|Carne de jabalí asado|Carne Assada de Porco|Жареная кабанина
-Rough Blasting Powder|Raues Sprengpulver|Poudre d'explosion basique|Pólvora férrea|Pó Explosivo Grosseiro|Грубое взрывчатое вещество
-Rough Bronze Leggings|Raue bronzene Gamaschen|Jambières grossières en bronze|Leotardos de bronce férreos|Perneiras Rústicas de Bronze|Грубые бронзовые поножи
-Rough Copper Bomb|Raue Kupferbombe|Bombe grossière en cuivre|Bomba de cobre férrea|Bomba Grosseira de Cobre|Грубая медная бомба
-Rough Grinding Stone|Rauer Schleifstein|Silex à aiguiser brut|Piedra de pulir férrea|Pedra de Amolar Rústica|Грубый шлифовальный камень
-Rough Sharpening Stone|Rauer Wetzstein|Pierre à aiguiser brute|Piedra de afilar férrea|Pedra de Afiar Rústica|Грубое точило
-Rough Stone|Rauer Stein|Pierre brute|Piedra basta|Pedra Rústica|Грубый камень
-Rugged Leather|Unverwüstliches Leder|Cuir robuste|Cuero basto|Couro Rústico|Грубая кожа
-Ruined Leather Scraps|Verdorbene Lederfetzen|Lanières de cuir déchirées|Restos de cuero estropeado|Pedaços Arruinados de Couro|Обрывки кожи
-Rune Thread|Runenfaden|Fil runique|Hilo rúnico|Fio Rúnico|Руническая нить
-Runecloth|Runenstoff|Etoffe runique|Paño rúnico|Runatrama|Рунная ткань
-Runecloth Bandage|Runenstoffverband|Bandage en étoffe runique|Venda de paño rúnico|Bandagem de Runatrama|Бинты из рунной ткани
-Runecloth Belt|Runenstoffgürtel|Ceinture en étoffe runique|Cinturón de paño rúnico|Cinto de Runatrama|Пояс из рунной ткани
-Runecloth Cuffs|Runenstoffmanschetten|Crispins en étoffe runique|Puños de paño rúnico|Manilhas de Runatrama|Манжеты из рунной ткани
-Runecloth Gloves|Runenstoffhandschuhe|Gants en étoffe runique|Guantes de paño rúnico|Luvas de Runatrama|Перчатки из рунной ткани
-Runecloth Shoulders|Runenstoffschultern|Epaulières en étoffe runique|Hombreras de paño rúnico|Omoplatas de Runatrama|Наплечники из рунной ткани
-Runed Arcanite Rod|Runenverzierte Arkanitrute|Bâtonnet runique en arcanite|Vara arcanita con runas|Bastão Rúnico de Arcanita|Рунный арканитовый жезл
-Runed Copper Rod|Runenverzierte Kupferrute|Bâtonnet runique en cuivre|Vara de cobre con runas|Bastão Rúnico de Cobre|Рунический медный жезл
-Runed Golden Rod|Runenverzierte Goldrute|Bâtonnet runique en or|Vara de oro rúnica|Bastão Rúnico Dourado|Рунический золотой жезл
-Runed Silver Rod|Runenverzierte Silberrute|Bâtonnet runique en argent|Vara de plata con runas|Bastão Rúnico de Prata|Рунный серебряный жезл
-Runed Truesilver Rod|Runenverzierte Echtsilberrute|Bâtonnet runique en vrai-argent|Vara de veraplata con runas|Bastão Rúnico de Veraprata|Рунический жезл из истинного серебра
-Runic Leather Headband|Runenverziertes Lederstirnband|Bandeau runique en cuir|Cinta de cuero rúnico|Bandana de Couro Rúnico|Руническая кожаная головная повязка
-Rut'theran Village|Rut'theran|Rut'theran|Aldea Rut'theran|Vila de Rut'theran|Деревня Рут'теран
-SAF-T Ultra Precision Scope|SAF-T-Ultrapräzisionsfernrohr|Lunettes d’ultra-précision SUR-T|SECUR-mira de ultraprecisión|Mira de Ultraprecisão SGR-O|Сверхточный прицел "Б-ЗОП"
-Salt|Salz|Sel|Sal|Sal|Соль
-Sar'theris Strand|Sar'theris-Strand|Grève de Sar'theris|Playa de Sar'theris|Praia de Sar'theris|Побережье Сар'Терис
-Sar'theris Striker|Sar'theris-Barsch|Frappeur Sar'theris|Golpeador Sar'theris|Piranha-de-sar'theris|Ударник Сартериса
-Savage Coast Blue Sailfin|Blauwimpel von der ungezähmten Küste|Sailfin bleu de la Côte sauvage|Latipinia azul de La Costa Salvaje|Molinésia-azul-da-costa-selvagem|Синий плавник Гибельного берега
-Scarlet Monastery|Das Scharlachrote Kloster|Monastère écarlate|Monasterio Escarlata|Monastério Escarlate|Монастырь Алого ордена
-Searing Gorge|Sengende Schlucht|Gorge des Vents brûlants|La Garganta de Fuego|Garganta Abrasadora|Тлеющее ущелье
-Sen'jin Village|Sen'jin|Village de Sen'jin|Poblado Sen'jin|Aldeia Sen'jin|Деревня Сен'джин
-Shadow|Schatten|Ombre|Sombras|Sombra|Тень
-Shadow Power|Schattenmacht|Puissance de l'ombre|Poder de las Sombras|Poder Sombrio|Мощь темной магии
-Shadow Resistance|Schattenwiderstand|Résistance à l'Ombre|Resistencia a las Sombras|Resistência à Sombra|Сопротивление темной магии
-Shadowfang Keep|Burg Shadowfang|Donjon d'Ombrecroc|Castillo de Colmillo Oscuro|Bastilha da Presa Negra|Крепость Темного Клыка
-Shadowgale Forest|Schattenwindwald|Forêt de Trombenoire|Bosque Ventosombra|Floresta Umbréola|Теневейный лес
-Shadowgem|Schattenedelstein|Oeil ténébreux|Gema de las Sombras|Tenebrita|Камень теней
-Shadowglen||Sombrevallon|Cañada Umbría|Umbravale|Тенистая долина
-Shadowprey Village|Shadowprey|Proie-de-l'Ombre|Aldea Cazasombras|Aldeia Pescassombra|Деревня Ночных Охотников
-Sharp Claw|Scharfe Klaue|Griffe aiguisée|Garra afilada|Garra Afiada|Острый коготь
-Shen'dar Village|Shen'dar|Shen’dar|Aldea Shen'dar|Aldeia de Shen'dar|Деревня Шен'дар
-Shield|Schild|Bouclier|Escudo|Escudo|Щит
-Shiny Bauble|Glänzendes Schmuckstück|Verroterie brillante|Adorno lustroso|Miçanga Brilhosa|Блесна
-Silithus|||||Силитус
-Silk Bandage|Seidenverband|Bandage en soie|Venda de seda|Bandagem de Seda|Шелковые бинты
-Silk Cloth|Seidenstoff|Etoffe de soie|Paño de seda|Seda|Шелковый материал
-Silken Thread|Seidenfaden|Bobine de soie|Hilo de seda|Fio de Seda|Шелковая нить
-Silver Bar|Silberbarren|Barre d'argent|Lingote de plata|Barra de Prata|Серебряный слиток
-Silver Contact|Silberkontakt|Contact en argent|Contacto de plata|Contato de Prata|Серебряный контакт
-Silver Ore|Silbererz|Minerai d'argent|Mineral de plata|Minério de Prata|Серебряная руда
-Silver Rod|Silberrute|Bâtonnet en argent|Vara de plata|Bastão de Prata|Серебряный жезл
-Silvered Bronze Gauntlets|Bronzene Stulpen mit Versilberung|Gantelets en bronze argenté|Guanteletes de bronce bañados en plata|Manoplas de Bronze Prateado|Посеребренные бронзовые рукавицы
-Silverleaf|Silberblatt|Feuillargent|Hojaplata|Folha-prata|Сребролист
-Silverpine Forest|Silberwald|Forêt des Pins argentés (Silverpine Forest)|Bosque de Argénteos|Floresta de Pinhaprata|Серебряный бор
-Silverwind Refuge|Silberwindzuflucht|Refuge de Vent-argent|Refugio Brisa de Plata|Refúgio Brisaprata|Приют Серебряного Ветра
-Simple Wood|Einfaches Holz|Bois simple|Madera simple|Madeira Simples|Простая древесина
-Skinning|Kürschnerei|Dépeçage|Desollar|Esfolamento|Снятие шкур
-Skinning Knife|Kürschnermesser|Couteau à dépecer|Cuchillo para desollar|Faca de Esfolamento|Нож для снятия шкур
-Slitherskin Mackerel|Glitschhautmakrele|Maquereau ombré|Caballa de piel escurridiza|Cavala Deslizapele|Скользкая скумбрия
-Small Brilliant Shard|Kleiner glänzender Splitter|Petit éclat brillant|Fragmento luminoso pequeño|Estilhaço Brilhante Pequeno|Малый сверкающий осколок
-Small Glimmering Shard|Kleiner gleißender Splitter|Petit éclat scintillant|Fragmento de luz trémula pequeño|Estilhaço Luminoso Pequeno|Малый мерцающий осколок
-Small Glowing Shard|Kleiner leuchtender Splitter|Petit éclat luminescent|Fragmento resplandeciente pequeño|Estilhaço Faiscante Pequeno|Малый светящийся осколок
-Small Radiant Shard|Kleiner strahlender Splitter|Petit éclat irradiant|Fragmento radiante pequeño|Estilhaço Radiante Pequeno|Малый светозарный осколок
-Small Silk Pack|Kleines Seidenpack|Petit sac en soie|Talega de seda pequeña|Mochila Pequena de Seda|Маленькая шелковая сумка
-Smelt Copper|Kupfer verhütten|Fonte du cuivre|Cobre fundido|Fundir Cobre|Выплавка меди
-Smelt Iron|Eisen verhütten|Fonte du fer|Hierro fundido|Fundir Ferro|Выплавка железа
-Smelt Mithril|Mithril verhütten|Fonte du mithril|Mitril fundido|Fundir Mithril|Выплавка мифрила
-Smelt Silver|Silber verhütten|Fonte de l'argent|Palata fundida|Fundir Prata|Выплавка серебра
-Smelt Thorium|Thorium verhütten|Fonte du thorium|Torio fundido|Fundir Tório|Выплавка тория
-Sniper Scope|Heckenschützen-Zielfernrohr|Lunette de sniper|Mira de francotirador|Mira de Francoatirador|Снайперский прицел
-Solid Blasting Powder|Robustes Sprengpulver|Poudre noire solide|Pólvora|Pó Explosivo Maciço|Твердое взрывчатое вещество
-Solid Grinding Stone|Robuster Schleifstein|Silex à aiguiser solide|Piedra de pulir sólida|Pedra de Amolar Maciça|Твердый шлифовальный камень
-Solid Sharpening Stone|Robuster Wetzstein|Pierre à aiguiser solide|Piedra de afilar sólida|Pedra de Afiar Maciça|Твердое точило
-Solid Stone|Robuster Stein|Pierre solide|Piedra sólida|Pedra Maciça|Твердый камень
-Soothing Spices|Feine Gewürze|Epices apaisantes|Especias calmantes|Temperos Reconfortantes|Ароматные специи
-Soul Dust|Seelenstaub|Poussière d'âme|Polvo de alma|Pó d'Alma|Пыль духа
-Southshore||Austrivage|Costasur|Costa Sul|Южнобережье
-Speed|Tempo|Vitesse|Velocidad|Velocidade|Скорость
-Spell Power|Zaubermacht|Puissance des sorts|Poder con hechizos|Poder Mágico|Сила заклинаний
-Spirit|Willenskraft|Esprit|Espíritu|Espírito|Дух
-Spirit Rise|Die Anhöhe der Geister|Cime des Esprits|Alto de los Espíritus|Platô dos Espíritos|Вершина Духов
-Spotted Yellowtail|Tüpfelgelbschwanz|Jaune-queue tacheté|Serviola moteada|Rabo-amarelo Mosqueado|Пятнистый желтохвост
-Stamina|Ausdauer|Endurance|Aguante|Vigor|Выносливость
-Standard Scope|Standardzielfernrohr|Lunette standard|Mira estándar|Mira Padrão|Обычный прицел
-Star Ruby|Sternrubin|Rubis étoilé|Rubí estrella|Rubi-estrela|Звездный рубин
-Stats|Werte|Caractéristiques|Estadísticas|Atributos|Характеристики персонажа
-Steadfast Libram|Standhafter Buchband|Libram inébranlable|Tratado sobre firmeza|Incunábulo Inabalável|Манускрипт непреклонности
-Stealth|Verstohlenheit|Camouflage|Sigilo|Furtividade|Незаметность
-Steamwheedle Port|Steamwheedle|Port Gentepression|Puerto Bonvapor|Porto de Bondebico|Порт Картеля
-Steel Bar|Stahlbarren|Barre d'acier|Lingote de acero|Barra de Aço|Стальной слиток
-Steelgrill's Depot|Steelgrills Depot|Dépôt de Steelgrill|Almacén de Brasacerada|Garagem do Gradaço|Поселок Сталежара
-Stonard||Pierrêche|Rocal|Pedregal|Каменор
-Stonebull Lake|Stonebullsee|Lac Taureau-de-pierre|Lago Toro de Piedra|Lago da Ferradura|Озеро Каменного Быка
-Stonescale Eel|Steinschuppenaal|Anguille pierre-écaille|Anguila Escama Tormentosa|Enguia Petrescama|Каменный угорь
-Stonescale Oil|Steinschuppenöl|Huile de pierre-écaille|Aceite de Escama Tormentosa|Óleo de Petrescama|Масло каменного угря
-Stonetalon Mountains|Steinkrallengebirge|Les Serres-Rocheuses|Sierra Espolón|Cordilheira das Torres de Pedra|Когтистые горы
-Stonewrought Dam|Der Stonewroughtdamm|Barrage de Formepierre|Presa de las Tres Cabezas|Dique Lapidado|Каменная Плотина
-Stormwind City|Sturmwind|Hurlevent|Ciudad de Ventormenta|Ventobravo|Штормград
-Strange Dust|Seltsamer Staub|Poussière étrange|Polvo extraño|Pó Estranho|Странная пыль
-Stranglekelp|Würgetang|Etouffante|Alga estranguladora|Estrangulalga|Удавник
-Stranglethorn Seed|Schlingendornsamenkorn|Graine de strangleronce|Semilla Tuercespina|Semente-do-espinhaço|Семя из Тернистой долины
-Stranglethorn Vale|Schlingendorntal|Vallée de Strangleronce|Vega de Tuercespina|Selva do Espinhaço|Тернистая долина
-Stratholme|||||Стратхольм
-Strength|Stärke|Force|Fuerza|Força|Сила
-Striking|Schlag|Frappe|Golpear|Ataque|Удар
-Stromgarde Keep|Burg Stromgarde|Donjon de Stromgarde|Castillo de Stromgarde|Bastilha de Stromgarde|Крепость Стромгард
-Strong Flux|Starker Fluxus|Catalyseur puissant|Flujo fuerte|Catalisador Forte|Сильный плавень
-Subtlety|Feingefühl|Discrétion|Sutileza|Subterfúgio|Скрытность
-Sun Rock Retreat|Sonnenfels|Retraite de Roche-Soleil|Refugio Roca del Sol|Retiro Rocha do Sol|Приют у Солнечного Камня
-Sungrass|Sonnengras|Soleillette|Solea|Ervassol|Солнечник
-Superior Agility|Überragende Beweglichkeit|Agilité excellente|Agilidad superior|Agilidade Superior|Высшая ловкость
-Superior Intellect|Überragende Intelligenz|Intelligence excellente|Intelecto excelente|Intelecto Superior|Высший интеллект
-Superior Mana Potion|Überragender Manatrank|Potion de mana excellente|Poción de maná excelente|Poção Superior de Mana|Высшее зелье маны
-Superior Spirit|Überragende Willenskraft|Esprit excellent|Espíritu excelente|Espírito Superior|Высший дух
-Superior Stamina|Überragende Ausdauer|Endurance excellente|Aguante excelente|Vigor Superior|Высшая выносливость
-Superior Strength|Überragende Stärke|Force excellente|Fuerza excelente|Força Superior|Высшая сила
-Survival|Überleben|Survie|Supervivencia|Sobrevivência|Выживание
-Swamp of Sorrows|Sümpfe des Elends|Marais des Chagrins|Pantano de las Penas|Pântano das Mágoas|Болото Печали
-Swiftmend|Rasche Heilung|Prompte guérison|Arreglo rápido|Recomposição Rápida|Быстрое восстановление
-Tailoring|Schneiderei|Couture|Sastrería|Alfaiataria|Портняжное дело
-Talons of Wrath|Klauen des Zorns|Serres de la colère|Garfas de Cólera|Garras da Ira|Когти гнева
-Tanaris|||||Танарис
-Tangy Clam Meat|Würziges Muschelfleisch|Chair de palourde relevée|Carne de almeja ácida|Carne de Marisco Pungente|Пикантное мясо моллюска
-Tarren Mill|Tarrens Mühle|Moulin-de-Tarren|Molino Tarren|Serraria Tarren|Мельница Таррен
-Teldrassil|||||Тельдрассил
-Tender Wolf Meat|Zartes Wolfsfleisch|Viande de loup tendre|Carne de lobo tierna|Carne Tenra de Lobo|Нежная волчатина
-Tender Wolf Steak|Zartes Wolfsteak|Steak de loup tendre|Chuleta de lobo tierno|Filé Macio de Lobo|Сочный стейк из волчатины
-Tenets of the Silver Hand|Grundsätze der Silbernen Hand|Doctrines de la Main d’argent|Principios de la Mano de Plata|Preceitos do Punho de Prata|Догматы Серебряной Длани
-The Barrens|Brachland|Les Tarides|Los Baldíos|Sertões|Степи
-The Crossroads|Crossroads|La Croisée|El Cruce|A Encruzilhada|Перекресток
-The Deadmines|Die Todesminen|Les Mortemines|Las Minas de la Muerte|Minas Mortas|Мертвые копи
-The Hinterlands|Hinterland|Les Hinterlands|Tierras del Interior|Terras Agrestes|Внутренние земли
-The Loch|Der Loch|Le Loch|Loch Modan|Loch|Озеро Лок
-The Sepulcher|Das Grabmal|Le Sépulcre|El Sepulcro|O Sepulcro|Гробница
-The Shimmering Flats|Die Schimmernde Ebene|Les Salines|El Desierto de Sal|Chapada Cintilante|Мерцающая равнина
-The Stockade|Das Verlies|La Prison|Las Mazmorras|O Cárcere|Тюрьма
-The Temple Gardens|Die Tempelgärten|Les Jardins du temple|Los Jardines del Templo|Jardins do Templo|Храмовые сады
-Thelsamar|||||Телсамар
-Theramore Isle|Die Insel Theramore|Ile de Theramore|Isla de Theramore|Ilha Theramore|Остров Терамор
-Thick Armor Kit|Dickes Rüstungsset|Renfort d'armure épais|Complemento grueso para armadura|Kit de Armadura Grossa|Накладки из плотной кожи
-Thick Leather|Dickes Leder|Cuir épais|Cuero grueso|Couro Grosso|Плотная кожа
-Thick-shelled Clam|Dickschalige Muschel|Palourde à coque épaisse|Almeja de concha espesa|Marisco de Casca Grossa|Тонкостенный моллюск
-Thorium Bar|Thoriumbarren|Barre de thorium|Lingote de torio|Barra de Tório|Ториевый слиток
-Thorium Belt|Thoriumgürtel|Ceinture en thorium|Cinturón de torio|Cinto de Tório|Ториевый пояс
-Thorium Bracers|Thoriumarmschienen|Brassards en thorium|Brazales de torio|Braçadeiras de Tório|Ториевые наручи
-Thorium Grenade|Thoriumgranate|Grenade en thorium|Granada de torio|Granada de Tório|Ториевая граната
-Thorium Leggings|Thoriumgamaschen|Jambières en thorium|Leotardos de torio|Perneiras de Tório|Ториевые поножи
-Thorium Ore|Thoriumerz|Minerai de thorium|Torio|Minério de Tório|Ториевая руда
-Thorium Shells|Thoriumpatronen|Obus en thorium|Proyectiles de torio|Cartuchos de Tório|Ториевые патроны
-Thorium Tube|Thoriumröhre|Tube en thorium|Tubo de torio|Tubo de Tório|Ториевая труба
-Thorium Widget|Thoriumapparat|Rouage en thorium|Trastos wow de torio|Treco de Tório|Ториевое устройство
-Thousand Needles|Tausend Nadeln|Mille pointes|Las Mil Agujas|Mil Agulhas|Тысяча Игл
-Threat|Bedrohung|Menace|Amenaza|Ameaça|Угроза
-Three Corners|Drei Ecken|Trois chemins|Tres Caminos|Três Caminhos|Три Угла
-Thunder Bluff|||Cima del Trueno|Penhasco do Trovão|Громовой Утес
-Tigerseye|Tigerauge|Oeil de tigre|Ojo de tigre|Olho-de-tigre|Тигровый глаз
-Tin Bar|Zinnbarren|Barre d'étain|Lingote de estaño|Barra de Estanho|Оловянный слиток
-Tin Ore|Zinnerz|Minerai d'étain|Mineral de estaño|Minério de Estanho|Оловянная руда
-Tirisfal Glades|Tirisfal|Clairières de Tirisfal|Claros de Tirisfal|Clareiras de Tirisfal|Тирисфальские леса
-Tooled Leather Bracers|Kunstvoll gefertigte Lederarmschienen|Brassards ouvragés en cuir|Brazales de cuero trabajado|Braçadeiras de Couro Trabalhado|Гибельные кожаные наручи
-Totem of Ancestral Protection|Totem des Schutzes der Ahnen|Totem de protection ancestrale|Tótem de protección ancestral|Totem da Proteção Ancestral|Тотем защиты предков
-Totem of Thunder|Totem des Donners|Totem du tonnerre|Tótem de trueno|Totem do Trovão|Тотем грома
-Totem of Urgency|Totem der Dringlichkeit|Totem d’urgence|Tótem de urgencia|Totem da Urgência|Тотем безотлагательности
-Tower of Azora|Turm von Azora|Tour d'Azora|Torre de Azora|Torre de Azora|Башня Азоры
-Tracking|Verfolgung|Pistage|Rastreando|Rastreando|Выслеживание
-Transmute: Iron to Gold|Transmutieren: Eisen in Gold|Transmutation : Fer en Or|Transmutar: hierro a oro|Transmutar: Ferro em Ouro|Трансмутация железа в золото
-Transmute: Mithril to Truesilver|Transmutieren: Mithril in Echtsilber|Transmutation de mithril en vrai-argent|Transmutar: mitril a veraplata|Transmutar: Mithril em Veraprata|Трансмутация мифрила в истинное серебро
-Triage|||Ayuda|Triagem|Очередь на медобслуживание
-Triage Bandage|Triagenverband|Bandage de Triage|Venda de selección|Bandagem de Triagem|Очередные перевязочные бинты
-Tribal Leatherworking|Stammeslederverarbeitung|Travail du cuir tribal|Peletería tribal|Couraria Tribal|Кожевничество: традиции предков
-Truesilver Ore|Echtsilbererz|Minerai de vrai-argent|Veraplata|Minério de Veraprata|Руда истинного серебра
-Truesilver Rod|Echtsilberrute|Bâtonnet en vrai-argent|Vara de veraplata|Bastão de Veraprata|Жезл из истинного серебра
-Tyr's Hand|Tyrs Hand|Main de Tyr|Mano de Tyr|Manopla de Tyr|Длань Тира
-Uldaman|||||Ульдаман
-Un'Goro Crater|Un'Goro-Krater|Cratère d'Un'Goro|Cráter de Un'Goro|Cratera Un'Goro|Кратер Ун'Горо
-Undercity||Fossoyeuse|Entrañas|Cidade Baixa|Подгород
-Unstable Trigger|Instabiler Auslöser|Déclencheur instable|Disparador inestable|Gatilho Instável|Нестабильное пусковое устройство
-Valanaar|||||Валанаар
-Valley of Trials|Das Tal der Prüfungen|Vallée des épreuves|Valle de los Retos|Vale das Provações|Долина Испытаний
-Verdantis River|Verdantis|La Verdantis|Río Verdantis|Rio Verdantis|Река Вердантис
-Vision Dust|Visionenstaub|Poussière de vision|Polvo de visión|Pó Visionário|Пыль провидения
-Wailing Caverns|Die Höhlen des Wehklagens|Cavernes des lamentations|Cuevas de los Lamentos|Caverna Ululante|Пещеры Стенаний
-Waylaid Crate|Abgefangene Kiste|Caisse détournée|Cajón saqueado|Caixote Extraviado|Перехваченный ящик
-Weak Flux|Schwacher Fluxus|Catalyseur léger|Flujo débil|Catalisador Fraco|Слабый плавень
-Weaponsmith|Waffenschmied|Fabricant d'armes|Forjador de armas|Forja de Armas|Оружейник
-Western Plaguelands|Westliche Pestländer|Maleterres de l’ouest|Tierras de la Peste del Oeste|Terras Pestilentas Ocidentais|Западные Чумные земли
-Westfall||Marche de l'Ouest (Westfall)|Páramos de Poniente|Cerro Oeste|Западный Край
-Wetlands|Sumpfland|Les Paluns|Los Humedales|Pantanal|Болотина
-Whelgar's Excavation Site|Whelgars Ausgrabungsstätte|Excavations de Whelgar|Excavación de Whelgar|Sítio de Escavação de Whelgar|Раскопки Вельгара
-Whirring Bronze Gizmo|Surrendes bronzenes Dingsda|Bidule bourdonnant en bronze|Cacharros zumbones de bronce|Tranqueira Zumbidora de Bronze|Трещащий бронзовый механизм
-Wicked Leather Gauntlets|Tückische Lederstulpen|Gantelets corrompus en cuir|Guanteletes de cuero maligno|Manoplas de Couro Maléfico|Гибельные кожаные рукавицы
-Wild Steelbloom|Wildstahlblume|Aciérite sauvage|Acérita salvaje|Ácera-agreste|Дикий сталецвет
-Windshear Crag|Die Scherwindklippe|Combe des Cisailles|Risco Cortaviento|Rochedo Cortavento|Утес Ветрорезов
-Winter's Might|Wintermacht|Puissance de l'hiver|Poderío del invierno|Poder do Inverno|Мощь Зимы
-Winterspring||Berceau-de-l’Hiver|Cuna del Invierno|Hibérnia|Зимние Ключи
-Wizard Oil|Zauberöl|Huile de sorcier|Aceite de zahorí|Óleo de Teurgo|Волшебное масло
-Wizardweave Robe|Hexerzwirnrobe|Robe en tisse-sorcier|Toga de tejido zahorí|Veste de Bruxatrama|Одеяние из чародейской ткани
-Wizardweave Turban|Hexerzwirnturban|Turban en tisse-sorcier|Turbante de tejido zahorí|Turbante de Bruxatrama|Тюрбан из чародейской ткани
-Wool Bandage|Wollverband|Bandage en laine|Venda de lana|Bandagem de Lã|Шерстяные бинты
-Wool Cloth|Wollstoff|Etoffe de laine|Paño de lana|Lã|Шерсть
-Woolen Cape|Wollcape|Cape en laine|Manteo de lana|Capa de Lã|Шерстяная накидка
-Working Overtime|Überstunden machen|Heures supplémentaires|Horas extra|Hora Extra|Сверхурочные
-Wrath|Zorn|Colère|Cólera|Ira|Гнев
-Zephras Isle|Insel Zephras|Île de Zéphras|Isla de Zephras|Ilha de Zefras|Остров Зефрис
-Zesty Clam Meat|Scharfes Muschelfleisch|Chair de palourde piquante|Carne de almeja sabrosa|Carne de Marisco Condimentada|Острое мясо моллюска
+Absorption|||Absorción|Absorção|Поглощение|흡수|吸收|吸收
+Accurate Scope|Genaues Zielfernrohr|Lunette de précision|Mira de precisión|Mira de Precisão|Точный прицел|정밀한 조준경|精确瞄准镜|精確瞄準鏡
+Advanced Herbalism|Hochentwickelte Kräuterkunde|Herboristerie avancée|Herboristería avanzada|Herborismo Avançado|Улучшенное травничество|약초채집 숙련|高级草药学|高級草藥學
+Advanced Mining|Hochentwickelter Bergbau|Minage avancé|Minería avanzada|Mineração Avançada|Улучшенное горное дело|채광 숙련|高级采矿|高級採礦
+Aerie Peak||Nid-de-l'Aigle|Pico Nidal|Ninho da Águia|Заоблачный Пик|맹금의 봉우리|鹰巢山|鷹巢山
+Affliction|Gebrechen||Aflicción|Suplício|Колдовство|고통|痛苦|痛苦
+Agility|Beweglichkeit|Agilité|Agilidad|Agilidade|Ловкость|민첩|敏捷|敏捷
+Alchemy|Alchimie|Alchimie|Alquimia|Alquimia|Алхимия|연금술|炼金术|鍊金術
+Alliance|Allianz||Alianza|Aliança|Альянс|얼라이언스|联盟|聯盟
+Alterac Mountains|Alteracgebirge|Montagnes d'Alterac|Montañas de Alterac|Montanhas de Alterac|Альтеракские горы|알터랙 산맥|奥特兰克山脉|奧特蘭克山脈
+Alterac Swiss|Alteraclochkäse|Emmental d'Alterac|Queso suizo de Alterac|Queijo Furado de Alterac|Альтеракский сыр|알터랙 스위스 치즈|奥特兰克冷酪|奧特蘭克冷酪
+Ambermill||Moulin-de-l'Ambre|Molino Ámbar|Lenhâmbar|Янтарная мельница|앰버밀|安伯米尔|安伯米爾
+Aquamarine|Aquamarin|Aigue-marine|Aguamarina|Água-marinha|Аквамарин|남옥|海蓝宝石|青綠石
+Arathi Highlands|Arathihochland|Hautes-terres Arathies|Tierras Altas de Arathi|Planalto Arathi|Нагорье Арати|아라시 고원|阿拉希高地|阿拉希高地
+Arcane|Arkan||Arcano|Arcano|Тайная магия|비전|奥术|秘法
+Arcane Crystal|Arkankristall|Cristal des arcanes|Cristal Arcano|Cristal Arcano|Чародейный кристалл|신비한 수정|奥术水晶|秘法水晶
+Arcane Elixir|Arkanes Elixier|Elixir des arcanes|Elixir Arcano|Elixir Arcano|Чародейский эликсир|신비의 비약|奥法药剂|秘法藥劑
+Arcane Power|Arkane Macht|Pouvoir des arcanes|Poder Arcano|Poder Arcano|Мощь тайной магии|신비의 마법 강화|奥术强化|秘法強化
+Arcanite Bar|Arkanitbarren|Barre d'arcanite|Lingote de arcanita|Barra de Arcanita|Арканитовый слиток|아케이나이트 주괴|奥金锭|奧金錠
+Arcanite Rod|Arkanitrute|Bâtonnet en arcanite|Vara de arcanita|Bastão de Arcanita|Арканитовый жезл|아케이나이트 마법막대|奥金棒|奧金棒
+Arclight Spanner|Bogenlichtschraubenschlüssel|Clé plate|Llave inglesa Arcoluz|Chave de Arco Voltaico|Тангенциальный вращатель|만능 스패너|弧光扳手|扳手
+Armor|Rüstung|Armure|Armadura|Armadura|Броня|방어|护甲|護甲
+Armorsmith|Rüstungsschmied|Fabricant d'armures|Forjador de armaduras|Ferreiro de Armaduras|Бронник|방어구제작|护甲锻造师|護甲鍛造師
+Arms|Waffen|Armes|Armas|Armas|Оружие|무기|武器|武器
+Artisan Enchanting|Verzauberkunstfachmann|Artisan enchanteur|Encantador artesano|Encantador Artífice|Профессионал наложения чар|전문 마법부여|大师级附魔|專家級附魔
+Artisan First Aid|Fachmann für Erste Hilfe|Artisan secouriste|Primeros auxilios artesano|Socorrista Artífice|Первая помощь (искусник)|전문 응급치료|大师级急救|專家級急救
+Artisan Fishing|Fachmännisches Angeln|Artisan pêcheur|Pescador artesano|Pescador Artífice|Рыбная ловля (искусник)|전문 낚시|大师级钓鱼|專家級釣魚
+Artisan Herbalism|Fachmännische Kräuterkunde|Herboristerie d’artisan|Herboristería de artesano|Herborismo Artífice|Травничество (искусник)|전문 약초채집|大师级草药学|專家級草藥學
+Artisan Leatherworking|Lederverarbeitungsfachmann|Artisan du cuir (artisan)|Peletería artesanal|Coureiro Artífice|Кожевничество (искусник)|전문 가죽세공|大师级制皮|專家級製皮
+Artisan Mining|Fachmännischer Bergbau|Minage d’artisan|Minería de artesano|Mineração Artífice|Горное дело (искусник)|전문 채광|大师级采矿|專家級採礦
+Artisan Skinning|Kürschnereifachmann|Artisan dépeceur|Desuello artesanal|Esfolamento de Artífice|Снятие шкур (искусник)|전문 무두질|大师级剥皮|專家級剝皮
+Artisan Tailoring|Fachmännische Schneiderei|Couture d’artisan|Sastrería de artesano|Alfaiataria Artífice|Портняжное дело (искусник)|전문 재봉술|大师级裁缝|專家級裁縫
+Ashenvale||Orneval|Vallefresno|Vale Gris|Ясеневый лес|잿빛 골짜기|灰谷|梣谷
+Assassination|Meucheln|Assassinat|Asesinato|Assassinato|Ликвидация|암살|奇袭|刺殺
+Auberdine|||||Аубердин|아우버다인|奥伯丁|奧伯丁
+Azshara|||||Азшара|아즈샤라|艾萨拉|艾薩拉
+Azure Silk Hood|Azurblaue Seidenkapuze|Chaperon azur en soie|Caperuza de seda azur|Capuz de Seda Lazúli|Лазурный шелковый капюшон|감청색 비단 두건|碧蓝丝质头巾|碧藍絲質頭巾
+Badlands|Ödland|Terres ingrates (Badlands)|Tierras Inhóspitas|Ermos|Бесплодные земли|황야의 땅|荒芜之地|荒蕪之地
+Balance|Gleichgewicht|Équilibre|Equilibrio|Equilíbrio|Баланс|조화|平衡|平衡
+Bandarion Keep|Die Bandarionfestung|Forteresse de Bandarion|Castillo Bandarion|Bastilha de Bandarion|Крепость Бандариона|반다리온 성채|班达里安堡|班達利昂要塞
+Barbaric Harness|Barbarischer Harnisch|Harnais barbare|Arnés barbárico|Arnês Barbaresco|Варварская портупея|야만전사의 멜빵|野人背心|野人背心
+Barbaric Leggings|Barbarische Gamaschen|Jambières barbares|Leotardos barbáricos|Perneiras Barbarescas|Варварские поножи|야만전사의 다리보호구|野人护腿|野人護腿
+Barbaric Shoulders|Barbarische Schultern|Epaulières barbares|Hombreras barbáricas|Omoplatas Barbarescas|Варварские наплечники|야만전사의 어깨보호구|野人护肩|野人護肩
+Basic Campfire|Einfaches Lagerfeuer|Feu de camp basique|Hoguera básica|Fogueira Básica|Обычный костер|작은 모닥불|基础营火|基礎營火
+Basic Campfire Kit|Einfaches Lagerfeuerset|Kit de feu de camp basique|Equipo de hoguera básica|Kit de Fogueira Básica|Набор для разведения костра|작은 모닥불 도구|基础营火工具包|基礎營火組
+Beast Mastery|Tierherrschaft|Maîtrise des bêtes|Maestría en bestias|Domínio das Feras|Повелитель зверей|야수 숙련|野兽控制|野獸控制
+Big-mouth Clam|Großmaulmuschel|Palourde à large bouche|Almeja de boca grande|Marisco Boca-grande|Моллюск-болтун|큰입조개|巨型蚌壳|巨型蚌殼
+Black Dye|Schwarzer Farbstoff|Teinture noire|Tinte negro|Pigmento Preto|Черная краска|흑색 염료|黑色染料|黑色染料
+Black Mageweave Leggings|Schwarze Magiestoffgamaschen|Pantalon noir en tisse-mage|Leotardos de tejido mágico negros|Perneiras de Magitrama Preta|Черные поножи из магической ткани|검은 마법매듭 다리보호구|黑色魔纹短裤|黑色魔紋護腿
+Black Mageweave Shoulders|Schwarze Magiestoffschultern|Epaulières noires en tisse-mage|Sobrehombros de tejido mágico negros|Omoplatas de Magitrama Pretas|Черные наплечники из магической ткани|검은 마법매듭 어깨보호구|黑色魔纹护肩|黑色魔紋護肩
+Black Pearl|Schwarze Perle|Perle noire|Perla negra|Pérola Negra|Черная жемчужина|검은 진주|黑珍珠|黑珍珠
+Black Vitriol|Schwarzes Vitriol|Vitriol noir|Vitriolo negro|Vitríolo Preto|Черный купорос|검은 황산|黑色硫酸盐|黑色硫酸鹽
+Blackfathom Deeps|Blackfathom-Tiefe|Profondeurs de Brassenoire|Cavernas de Brazanegra|Profundezas Negras|Непроглядная Пучина|검은심연 나락|黑暗深渊|黑澗深淵
+Blackrock Depths|Blackrocktiefen|Profondeurs de Rochenoire|Profundidades de Roca Negra|Abismo Rocha Negra|Глубины Черной горы|검은바위 나락|黑石深渊|黑石深淵
+Blacksmith|Schmiede|Forge|Herrería|Ferraria|Кузница|대장간|铁匠铺|鐵匠舖
+Blacksmith Hammer|Schmiedehammer|Marteau de forgeron|Martillo de herrero|Martelo de Ferreiro|Кузнечный молот|대장장이 망치|铁匠之锤|鐵匠之錘
+Blacksmithing|Schmiedekunst|Forge|Herrería|Ferraria|Кузнечное дело|대장기술|锻造|鍛造
+Blasted Lands|Verwüstete Lande|Terres foudroyées|Las Tierras Devastadas|Barreira do Inferno|Выжженные земли|저주받은 땅|诅咒之地|詛咒之地
+Blindweed|Blindkraut|Aveuglette|Carolina|Ervacega|Пастушья сумка|실명초|盲目草|盲目草
+Blizzard|||Ventisca|Nevasca|Снежная буря|눈보라|暴风雪|暴風雪
+Bloodhoof Village|Dorf der Bluthufe|Sabot-de-Sang|Poblado Pezuña de Sangre|Aldeia Casco Sangrento|Деревня Кровавого Копыта|블러드후프 마을|血蹄村|血蹄村
+Blue Dye|Blauer Farbstoff|Teinture bleue|Tinte azul|Pigmento Azul|Синяя краска|청색 염료|蓝色染料|藍色染料
+Blue Light|Blaues Licht|Lumière bleue|Luz azul|Luz Azul|Синий свет|푸른색 빛|蓝光|藍光
+Blue Power Crystal|Blauer Machtkristall|Cristal de puissance bleu|Cristal de poder azul|Cristal de Poder Azul|Синий кристалл силы|푸른 마력의 수정|蓝色能量水晶|藍色能量水晶
+Blue Suede Shoes|Blaue Wildlederschuhe|Chaussures en suédine bleue|Zapatos de gamuza azul|Sapatos de Camurça Azul|Синие замшевые ботинки|푸른 고급가죽 신발|蓝色山羊皮软靴|藍色麂皮輕鞋
+Bolt of Linen Cloth|Leinenstoffballen|Rouleau d'étoffe en lin|Madeja de paño de lino|Peça de Linho|Рулон льняной ткани|리넨 두루마리|亚麻布卷|亞麻布卷
+Bolt of Mageweave|Magiestoffballen|Rouleau de tisse-mage|Madeja de tejido mágico|Peça de Magitrama|Рулон магической ткани|마법 두루마리|魔纹布卷|魔紋布卷
+Bolt of Runecloth|Runenstoffballen|Rouleau d'étoffe runique|Madeja de paño rúnico|Peça de Runatrama|Рулон рунной ткани|룬무늬 두루마리|符文布卷|符文布卷
+Bolt of Silk Cloth|Seidenstoffballen|Rouleau d'étoffe de soie|Madeja de paño de seda|Peça de Seda|Рулон шелка|비단 두루마리|丝绸卷|絲綢卷
+Bolt of Woolen Cloth|Wollstoffballen|Rouleau d'étoffe de laine|Madeja de paño de lana|Peça de Lã|Рулон шерсти|양모 두루마리|毛布卷|毛布卷
+Booty Bay||Baie-du-Butin|Bahía del Botín|Angra do Butim|Пиратская бухта|무법항|藏宝海湾|藏寶海灣
+Brackenwall Village|Brackenwall|Mur-de-Fougères|Poblado Murohelecho|Aldeia Muralha Verde|Деревня Гиблотопь|담쟁이 마을|蕨墙村|蕨牆村
+Briarthorn|Wilddornrose|Eglantine|Brezospina|Cravespinho|Остротерн|찔레가시|石南草|石南草
+Bright Baubles|Helle Schmuckstücke|Verroterie|Adornos brillante|Iscas Brilhantes|Яркая побрякушка|화려한 미끼|明亮的小珠|明亮的小珠
+Brightcloth Cloak|Hellstoffumhang|Cape en étoffe lumineuse|Capa de paño brillante|Manto de Lumetrama|Плащ из яркой ткани|빛매듭 망토|亮布披风|亮布披風
+Brightwater Lake|Blendwassersee|Lac Etincelant|Lago Aguasclaras|Lago Águas Claras|Озеро Ясноводное|청명 호수|澈水湖|澈水湖
+Brill|||Rémol|Montalvo|Брилл|브릴|布瑞尔|布瑞爾
+Brilliant Smallfish|Glänzender Kleinfisch|Goujon brillant|Pececito luminoso|Peixinho Brilhante|Блестящая рыбка|비단잉어 구이|闪亮小鱼|美味小魚
+Bristle Whisker Catfish|Stoppelfühlerwels|Poisson-chat moustachu|Siluro mostacherizo|Bagre de Bigode Cerdoso|Зубатка ощетиненная|표범메기 구이|刺须鲶鱼|刺鬚鯰魚
+Bronze Bar|Bronzebarren|Barre de bronze|Lingote de bronce|Barra de Bronze|Бронзовый слиток|청동 주괴|青铜锭|青銅錠
+Bronze Framework|Bronzegerüst|Structure en bronze|Marco de bronce|Estrutura de Bronze|Бронзовый каркас|청동 골격|青铜框架|青銅框架
+Bronze Tube|Bronzeröhre|Tube en bronze|Tubo de bronce|Tubo de Bronze|Бронзовая трубка|청동관|青铜管|青銅管
+Bronze Warhammer|Bronzener Kriegshammer|Marteau de guerre en bronze|Martillo de guerra de bronce|Martelo de Guerra de Bronze|Бронзовый боевой молот|청동 전투해머|青铜战锤|青銅戰錘
+Bruiseweed|Beulengras|Doulourante|Hierba cardenal|Ervamossa|Синячник|생채기풀|跌打草|跌打草
+Burning Steppes|Brennende Steppe|Steppes ardentes|Las Estepas Ardientes|Estepes Ardentes|Пылающие степи|불타는 평원|燃烧平原|燃燒平原
+Camp Mojache|||Campamento Mojache|Aldeia Mojache|Лагерь Мохаче|모자케 야영지|莫沙彻营地|莫沙徹營地
+Camp Taurajo|||Campamento Taurajo|Acampamento Taurajo|Лагерь Таурахо|타우라조 야영지|陶拉祖营地|陶拉祖營地
+Chimeric Boots|Schimärenstiefel|Bottes chimériques|Botas quiméricas|Botas Quiméricas|Химерические сапоги|키메라 장화|奇美拉长靴|奇美拉長靴
+Chimeric Vest|Schimärenweste|Gilet chimérique|Jubón quimérico|Colete Quimérico|Химерический жилет|키메라 조끼|奇美拉外衣|奇美拉外衣
+Chunk of Boar Meat|Brocken Eberfleisch|Morceau de viande de sanglier|Trozo de carne de jabalí|Naco de Carne de Javali|Кусок кабанины|멧돼지 고기|大块野猪肉|大塊野豬肉
+Citrine|Citrin||Citrino|Citrino|Цитрин|황수정|黄水晶|黃水晶
+Clam Meat|Muschelfleisch|Chair de palourde|Carne de almeja|Carne de Marisco|Мясо моллюска|조갯살|蚌肉|蚌肉
+Clamlette Surprise|Muschelette Surprise|Surprise de palourdes|Sorpresa de almejate|Escondidinho Marisquete|Мидии с сюпризом|조개 별미|蚌肉大餐|蚌肉大餐
+Coal|Kohle|Charbon|Carbón|Carvão|Уголь|석탄|煤块|煤塊
+Coarse Blasting Powder|Grobes Sprengpulver|Poudre d'explosion grossière|Pólvora burda|Pó Explosivo Granuloso|Низкосортное взрывчатое вещество|굵은 화약|粗制火药粉|粗製火藥粉
+Coarse Dynamite|Grobes Dynamit|Dynamite grossière|Dinamita burda|Dinamite Granulosa|Низкосортный динамит|일반 다이너마이트|劣质炸药|粗製火藥
+Coarse Grinding Stone|Grober Schleifstein|Silex à aiguiser grossier|Piedra de pulir burda|Pedra de Amolar Grosseira|Зернистый шлифовальный камень|일반 연마석|粗制砂轮|粗製砂輪
+Coarse Stone|Grober Stein|Pierre grossière|Piedra burda|Pedra Bruta|Необработанный камень|일반 암석|粗糙的石头|粗糙的石頭
+Coarse Thread|Grober Faden|Bobine de fil grossier|Hilo burdo|Fio Grosso|Грубая нить|굵은 실타래|粗线|粗線
+Cold Hearth Manor|Coldhearth-Anwesen|Manoir du Foyer froid|Mansión Friogar|Casarão Lar Glacial|Поместье "Остывший Очаг"|버려진 장원|炉灰庄园|爐灰莊園
+Coldridge Valley|Das Coldridgetal|Vallée des Frigères|Valle de Crestanevada|Vale Cristálgida|Холодная долина|눈마루 골짜기|寒脊山谷|寒脊山谷
+Combat|Kampf||Combate|Combate|Бой|전투|战斗|戰鬥
+Cooking|Kochkunst|Cuisine|Cocina|Culinária|Кулинария|요리|烹饪|烹飪
+Copper Bar|Kupferbarren|Barre de cuivre|Lingote de cobre|Barra de Cobre|Медный слиток|구리 주괴|铜锭|銅錠
+Copper Ore|Kupfererz|Minerai de cuivre|Mineral de cobre|Minério de Cobre|Медная руда|구리 광석|铜矿石|銅礦石
+Copper Rod|Kupferrute|Bâtonnet en cuivre|Vara de cobre|Bastão de Cobre|Медный жезл|구리마법막대|铜棒|銅棒
+Coyote Steak|Kojotensteak|Steak de coyote|Filete de coyote|Bife de Coiote|Стейк из койота|코요테 스테이크|山狗肉排|山狗肉排
+Craftsmen's Terrace|Die Terrasse der Handwerker|Terrasse des Artisans|Bancal del Artesano|Terraço dos Artesãos|Терраса Ремесленников|장인의 정원|工匠区|工匠區
+Crimson Silk Pantaloons|Purpurrote Seidenpantalons|Culotte cramoisie en soie|Pantalones bombacho de seda carmesí|Pantalonas de Seda Carmesim|Багровые шелковые кюлоты|심홍색 비단 바지|深红丝质马裤|深紅絲質馬褲
+Crimson Silk Vest|Purpurrote Seidenweste|Gilet cramoisi en soie|Jubón de seda carmesí|Colete de Seda Carmesim|Багровый шелковый жилет|심홍색 비단 조끼|深红丝质外衣|深紅絲質外衣
+Critical Strike|Kritischer Treffer|Coup critique|Golpe crítico|Acerto Crítico|Критический удар|치명타|爆击|致命一擊
+Crude Scope|Kunstloses Zielfernrohr|Lunette basique|Mira rudimentaria|Mira Rudimentar|Кустарный прицел|조잡한 조준경|粗制瞄准镜|粗製瞄準鏡
+Crusader|Kreuzfahrer|Croisé|Cruzado|Cruzado|Рыцарь|성전사|十字军|十字軍
+Crystal Lake|Kristallsee|Lac de Cristal|Lago de Cristal|Lago de Cristal|Озеро Хрустальное|수정 호수|水晶湖|水晶湖
+Crystal Vial|Kristallphiole|Fiole de cristal|Vial de cristal|Ampola de Cristal|Хрустальная колба|수정 약병|水晶瓶|水晶瓶
+Cured Heavy Hide|Geschmeidiger schwerer Balg|Peau lourde traitée|Pellejo pesado curado|Pelego Pesado Curado|Обработанная тяжелая шкура|질긴 경화 가죽|熟化重毛皮|熟化重毛皮
+Cured Light Hide|Geschmeidiger leichter Balg|Peau légère traitée|Pellejo ligero curado|Pelego Leve Curado|Обработанная легкая шкура|얇은 경화 가죽|熟化轻毛皮|熟化輕毛皮
+Cured Medium Hide|Geschmeidiger mittlerer Balg|Peau moyenne traitée|Pellejo medio curado|Pelego Médio Curado|Обработанная средняя шкура|일반 경화 가죽|熟化中毛皮|熟化中毛皮
+Curiously Tasty Omelet|Seltsam schmeckendes Omelett|Omelette au goût étrange|Tortilla con un sabor curioso|Omelete Curiosamente Saboroso|Невероятно вкусный омлет|진기한 맛의 오믈렛|美味煎蛋卷|美味煎蛋捲
+Dalaran|||||Даларан|달라란|达拉然|達拉然
+Dark Leather Belt|Dunkler Ledergürtel|Ceinture noire en cuir|Cinturón de cuero oscuro|Cinto de Couro Escuro|Темный кожаный пояс|암색 가죽 허리띠|黑皮腰带|黑皮腰帶
+Dark Leather Pants|Dunkle Lederhose|Pantalon noir en cuir|Pantalones de cuero oscuro|Calças de Couro Escuro|Темные кожаные штаны|암색 가죽 바지|黑皮短裤|黑皮短褲
+Darkshire|Dunkelhain|Sombre-Comté|Villa Oscura|Vila Sombria|Темнолесье|다크샤이어|夜色镇|夜色鎮
+Darkshore|Dunkelküste|Sombrivage (Darkshore)|Costa Oscura|Costa Negra|Темные берега|어둠의 해안|黑海岸|黑海岸
+Darnassus|||||Дарнасс|다르나서스|达纳苏斯|達納蘇斯
+Dazzling Mithril Rapier|Funkelndes Mithrilrapier|Rapière éblouissante en mithril|Estoque de mitril deslumbrante|Florete Ofuscante de Mithril|Ослепительная мифриловая рапира|눈부신 미스릴 레이피어|秘银细剑|秘銀細劍
+Deadly Scope|Tödliches Zielfernrohr|Lunette mortelle|Mira mortal|Mira Letal|Смертоносный прицел|초정밀 조준경|致命瞄准镜|致命瞄準鏡
+Deathknell||Le Glas|Camposanto|Plangemortis|Могильник|데스넬|丧钟镇|喪鐘鎮
+Defense|Verteidigung|Défense|Defensa|Defesa|Защита|방어|防御|防禦
+Deflection|Abwehr|Déviation|Desvío|Deflexão|Отражение|재빠른 손놀림|偏斜|偏斜
+Demonology|Dämonologie|Démonologie|Demonología|Demonologia|Демонология|악마|恶魔学识|惡魔學識
+Dense Blasting Powder|Dichtes Sprengpulver|Poudre d'explosion dense|Pólvora densa|Pó Explosivo Denso|Концентрированное взрывчатое вещество|강도 높은 화약|致密炸药粉|緻密炸藥粉
+Dense Sharpening Stone|Verdichteter Wetzstein|Pierre à aiguiser dense|Piedra de afilar densa|Pedra de Afiar Densa|Массивное точило|강도 높은 숫돌|致密磨刀石|緻密磨刀石
+Dense Stone|Verdichteter Stein|Pierre dense|Piedra densa|Pedra Densa|Массивный камень|강도 높은 암석|厚重的石头|厚重的石頭
+Desolace||Désolace||Desolação|Пустоши|잊혀진 땅|凄凉之地|淒涼之地
+Destruction|Zerstörung||Destrucción|Destruição|Разрушение|파괴|毁灭|毀滅
+Dire Maul|Düsterbruch|Hache-tripes|La Masacre|Gládio Cruel|Забытый Город|혈투의 전장|厄运之槌|厄運之槌
+Discipline|Disziplin||Disciplina|Disciplina|Послушание|수양|戒律|戒律
+Dismantle|Zerlegen|Démantèlement|Desmantelar|Desmantelar|Демонтаж|분해|拆卸|卸除武裝
+Dodge|Ausweichen|Esquiver|Esquivar|Esquivar|Уклонение|회피|躲闪|閃躲
+Dolanaar|||||Доланаар|돌라나르|多兰纳尔|多蘭納爾
+Dormant Heart of the Mountain|Schlafendes Herz des Berges|Cœur dormant de la montagne|Corazón de la montaña durmiente|Coração Dormente da Montanha|Дымящееся сердце горы|휴면 중인 산의 정수|休眠山脉之心|休眠山脈之心
+Double-stitched Woolen Shoulders|Doppeltgenähte Wollschultern|Epaulières à double couture en laine|Hombreras de lana de costura doble|Omoplatas de Lã em Ponto Duplo|Шерстяные наплечники с двойным швом|이중 양모 어깨보호구|双线毛纺护肩|雙線毛紡護肩
+Dragonscale Leatherworking|Drachenlederverarbeitung|Travail du cuir d'écailles de dragon|Peletería dragontina|Couraria Dragônica|Кожевничество: чешуя драконов|용비늘 가죽세공|龙鳞制皮|龍鱗製皮
+Dream Dust|Traumstaub|Poussière de rêve|Polvo onírico|Pó Onírico|Сонная пыль|꿈가루|梦境之尘|夢境之塵
+Dreamfoil|Traumblatt|Feuillerêve|Hojasueño|Folha-de-sonho|Снолист|꿈풀|梦叶草|夢葉草
+Dry Pork Ribs|Trockene Schweinerippchen|Côtes de porc séchées|Costillas de cerdo secas|Costelinhas Suínas Ressecadas|Сушеные свиные ребрышки|말린 돼지 갈비|猪肉干|豬肉乾
+Dun Morogh|||||Дун Морог|던 모로|丹莫罗|丹莫洛
+Dungeons: Blackrock Depths, Dire Maul, Stratholme, Scholomance.|Runenstoff|Etoffe runique|Paño rúnico|Runatrama|Рунная ткань|룬무늬 옷감|符文布|符文布
+Durnholde Keep|Burg Durnholde|Donjon de Fort-de-Durn|Castillo de Durnholde|Forte do Desterro|Крепость Дарнхольд|던홀드 요새|敦霍尔德城堡|敦霍爾德城堡
+Durotar|||||Дуротар|듀로타|杜隆塔尔|杜洛塔
+Duskwood|Dämmerwald|Bois de la Pénombre (Duskwood)|Bosque del Ocaso|Floresta do Crepúsculo|Сумеречный лес|그늘숲|暮色森林|暮色森林
+Dustwallow Marsh|Marschen von Dustwallow|Marécage d'Âprefange|Marjal Revolcafango|Pântano Vadeoso|Пылевые топи|먼지진흙 습지대|尘泥沼泽|塵泥沼澤
+Earthroot|Erdwurzel|Terrestrine|Raíz de tierra|Raiz-telúrica|Землекорень|뱀뿌리|地根草|地根草
+Eastern Plaguelands|Östliche Pestländer|Maleterres de l'est (Eastern Plaguelands)|Tierras de la Peste del Este|Terras Pestilentas Orientais|Восточные Чумные земли|동부 역병지대|东瘟疫之地|東瘟疫之地
+Eastvale Logging Camp|Holzfällerlager des Osttals|Camp de bûcherons du Val d'est|Aserradero de la Vega del Este|Madeireira Vale do Leste|Лесопилка Восточной долины|동부 벌목지|东谷伐木场|東谷伐木場
+Elemental Leatherworking|Elementarlederverarbeitung|Travail du cuir élémentaire|Peletería elemental|Couraria Elemental|Кожевничество: сила стихий|원소 가죽세공|元素制皮|元素製皮
+Elemental Slayer|Elementartöter|Tueur d’élémentaires|Mataelementales|Matador de Elementais|Убийца элементалей|정령 사냥 전문화|元素杀手|元素殺手
+Elixir of Agility|Elixier der Beweglichkeit|Elixir d'Agilité|Elixir de agilidad|Elixir de Agilidade|Эликсир Ловкости|민첩의 비약|敏捷药剂|敏捷藥劑
+Elixir of Fire Power|Elixier der Feuermacht|Élixir de puissance du feu|Elixir de poder de Fuego|Elixir de Poder do Fogo|Эликсир силы огня|화염 강화의 비약|火力药剂|火焰之力藥劑
+Elixir of Greater Defense|Elixier der großen Verteidigung|Élixir de défense supérieure|Elixir de defensa superior|Elixir de Defesa Maior|Сильный эликсир защиты|상급 방어의 비약|强效防御药剂|強效防禦藥劑
+Elixir of Greater Intellect|Elixier der großen Intelligenz|Elixir d'Intelligence supérieure|Elixir de intelecto superior|Elixir de Intelecto Maior|Сильный эликсир интеллекта|상급 지능의 비약|强效聪颖药剂|強效聰穎藥劑
+Elixir of Minor Defense|Elixier der schwachen Verteidigung|Elixir de défense mineure|Elixir de defensa menor|Elixir de Defesa Menor|Слабый эликсир защиты|최하급 방어의 비약|初级防御药剂|初級防禦藥劑
+Elixir of Minor Force|Elixier der schwachen Gewalt|Élixir de Force mineure|Elixir de fuerza menor|Elixir de Potência Menor|Малый эликсир мощи|최하급 완력의 비약|初级威力药剂|初級原力藥劑
+Elixir of Minor Fortitude|Elixier der schwachen Seelenstärke|Elixir de Robustesse mineure|Elixir de entereza menor|Elixir de Fortitude Menor|Слабый эликсир стойкости|최하급 인내의 비약|初级坚韧药剂|初級堅韌藥劑
+Elixir of Wisdom|Elixier der Weisheit|Elixir de Sagesse|Elixir de sabiduría|Elixir de Sabedoria|Эликсир мудрости|지혜의 비약|智慧药剂|智慧藥劑
+Elwynn Forest|Wald von Elwynn|Forêt d'Elwynn|Bosque de Elwynn|Floresta de Elwynn|Элвиннский лес|엘윈 숲|艾尔文森林|艾爾文森林
+Embossed Leather Gloves|Geprägte Lederhandschuhe|Gants en cuir estampé|Guantes de cuero estampado|Luvas de Couro com Relevo|Тисненые кожаные перчатки|새김무늬 가죽 장갑|雕花皮手套|雕花皮手套
+Embossed Leather Pants|Geprägte Lederhose|Pantalon en cuir estampé|Pantalones de cuero estampado|Calças de Couro com Relevo|Тисненые кожаные штаны|새김무늬 가죽 바지|雕花皮短裤|雕花皮短褲
+Emerald Sanctuary|Das Smaragdrefugium|Sanctuaire d'émeraude|Santuario Esmeralda|Santuário Esmeralda|Изумрудное святилище|에메랄드 성소|翡翠圣地|翡翠聖地
+Empty Vial|Leere Phiole|Fiole vide|Vial vacío|Ampola Vazia|Пустая колба|유리 약병|空瓶|空瓶
+Enchant 2H Weapon - Agility|Zweihandwaffen - Beweglichkeit|Ench. d'arme 2M (Agilité)|Encantar arma 2M: agilidad|Encantamento de Agilidade - Arma de 2M|Чары для двуручного оружия: ловкость|양손 무기 마법부여 - 민첩성|附魔双手武器 - 敏捷|附魔雙手武器 - 敏捷
+Enchant 2H Weapon - Grand Arcanist|Zweihandwaffe - Oberster Arkanist|Enchantement d’arme à deux mains (Grand arcaniste)|Encantar arma 2M: gran arcanista|Encantamento de Grande Feiticeiro - Arma de 2M|Чары для двуручного оружия: верховный чародей|양손 무기 마법부여 - 대비전술사|附魔双手武器 - 大奥术师|附魔雙手武器 - 大秘法師
+Enchant 2H Weapon - Grand Inquisitor|Zweihandwaffe verzaubern - Großinquisitor|Enchantement d’arme à deux mains (Grand Inquisiteur)|Encantar arma 2M: gran inquisidor|Encantamento de Grande Inquisidor - Arma de 2M|Чары для двуручного оружия: великий инквизитор|양손 무기 마법부여 - 대심문관|附魔双手武器 - 大审判官|附魔雙手武器 - 大審判官
+Enchant 2H Weapon - Greater Impact|Zweihandwaffe - Großer Einschlag|Ench. d'arme 2M (Impact supérieur)|Encantar arma 2M: impacto superior|Encantamento Maior de Impacto - Arma de 2M|Чары для двуручного оружия: импульс IV|양손 무기 마법부여 - 상급 충격|附魔双手武器 - 强效冲击|附魔雙手武器 - 強效衝擊
+Enchant 2H Weapon - Impact|Zweihandwaffe - Einschlag|Ench. d'arme 2M (Impact)|Encantar arma 2M: impacto|Encantamento de Impacto - Arma de 2M|Чары для двуручного оружия: импульс III|양손 무기 마법부여 - 충격|附魔双手武器 - 冲击|附魔雙手武器 - 衝擊
+Enchant 2H Weapon - Lesser Impact|Zweihandwaffe - Geringer Einschlag|Ench. d'arme 2M (Impact inférieur)|Encantar arma 2M: impacto inferior|Encantamento Inferior de Impacto - Arma de 2M|Чары для двуручного оружия: малый импульс|양손 무기 마법부여 - 하급 충격|附魔双手武器 - 次级冲击|附魔雙手武器 - 次級衝擊
+Enchant 2H Weapon - Lesser Intellect|Zweihandwaffe - Geringe Intelligenz|Ench. d'arme 2M (Intelligence inférieure)|Encantar arma 2M: intelecto inferior|Encantamento Inferior de Intelecto - Arma de 2M|Чары для двуручного оружия: малый интеллект|양손 무기 마법부여 - 하급 지능|附魔双手武器 - 次级智力|附魔雙手武器 - 次級智力
+Enchant 2H Weapon - Lesser Spirit|Zweihandwaffe - Geringe Willenskraft|Ench. d'arme 2M (Esprit inférieur)|Encantar arma 2M: espíritu inferior|Encantamento Inferior de Espírito - Arma de 2M|Чары для двуручного оружия: малый дух|양손 무기 마법부여 - 하급 정신력|附魔双手武器 - 次级精神|附魔雙手武器 - 次級精神
+Enchant 2H Weapon - Major Intellect|Zweihandwaffen - Erhebliche Intelligenz|Ench. d'arme 2M (Intelligence majeure)|Encantar arma 2M: intelecto sublime|Encantamento Elevado de Intelecto - Arma de 2M|Чары для двуручного оружия: интеллект IV|양손 무기 마법부여 - 일급 지능|附魔双手武器 - 极效智力|附魔雙手武器 - 極效智力
+Enchant 2H Weapon - Major Spirit|Zweihandwaffe - Erhebliche Willenskraft|Ench. d'arme 2M (Esprit majeur)|Encantar arma 2M: espíritu sublime|Encantamento Elevado de Espírito – Arma de 2M|Чары для двуручного оружия: дух IV|양손 무기 마법부여 - 일급 정신력|附魔双手武器 - 极效精神|附魔雙手武器 - 極效精神
+Enchant 2H Weapon - Minor Impact|Zweihandwaffe - Schwacher Einschlag|Ench. d'arme 2M (impact mineur)|Encantar arma 2M: impacto menor|Encantamento Menor de Impacto - Arma de 2M|Чары для двуручного оружия: малый импульс|양손 무기 마법부여 - 최하급 충격|附魔双手武器 - 初级冲击|附魔雙手武器 - 初級衝擊
+Enchant 2H Weapon - Spellblasting|Zweihandwaffe - Zauberschlag|Enchantement d’arme 2M (Explosion de sort)|Encantar arma 2M: explosión de hechizos|Encantamento de Impacto Mágico - Arma de 2M|Чары для двуручного оружия - взрыв чар|양손 무기 마법부여 - 주문 작렬|附魔双手武器 - 法术冲击|附魔雙手武器 - 法術衝擊
+Enchant 2H Weapon - Superior Impact|Zweihandwaffe - Überragender Einschlag|Ench. d'arme 2M (Impact excellent)|Encantar arma 2M: impacto excelente|Encantamento Superior de Impacto - Arma de 2M|Чары для двуручного оружия: высший импульс|양손 무기 마법부여 - 최상급 충격|附魔双手武器 - 超强冲击|附魔雙手武器 - 超強衝擊
+Enchant Boots - Agility|Stiefel - Beweglichkeit|Enchantement de bottes (Agilité)|Encantar botas: agilidad|Encantamento de Agilidade - Botas|Чары для обуви: ловкость|장화 마법부여 - 민첩성|附魔靴子 - 敏捷|附魔靴子 - 敏捷
+Enchant Boots - Greater Agility|Stiefel - Große Beweglichkeit|Ench. de bottes (Agilité supérieure)|Encantar botas: agilidad superior|Encantamento Maior de Agilidade - Botas|Чары для обуви: ловкость IV|장화 마법부여 - 상급 민첩성|附魔靴子 - 强效敏捷|附魔靴子 - 強效敏捷
+Enchant Boots - Greater Stamina|Stiefel - Große Ausdauer|Ench. de bottes (Endurance supérieure)|Encantar botas: aguante superior|Encantamento Maior de Vigor - Botas|Чары для обуви: выносливость IV|장화 마법부여 - 상급 체력|附魔靴子 - 强效耐力|附魔靴子 - 強效耐力
+Enchant Boots - Lesser Agility|Stiefel - Geringe Beweglichkeit|Enchantement de bottes (Agilité inférieure)|Encantar botas: agilidad inferior|Encantamento Inferior de Agilidade - Botas|Чары для обуви: малая ловкость|장화 마법부여 - 하급 민첩성|附魔靴子 - 次级敏捷|附魔靴子 - 次級敏捷
+Enchant Boots - Lesser Spirit|Stiefel - Geringe Willenskraft|Ench. de bottes (Esprit inférieur)|Encantar botas: espíritu inferior|Encantamento Inferior de Espírito - Botas|Чары для обуви: малый дух|장화 마법부여 - 하급 정신력|附魔靴子 - 次级精神|附魔靴子 - 次級精神
+Enchant Boots - Lesser Stamina|Stiefel - Geringe Ausdauer|Ench. de bottes (Endurance inférieure)|Encantar botas: aguante inferior|Encantamento Inferior de Vigor - Botas|Чары для обуви: малая выносливость|장화 마법부여 - 하급 체력|附魔靴子 - 次级耐力|附魔靴子 - 次級耐力
+Enchant Boots - Minor Agility|Stiefel - Schwache Beweglichkeit|Ench. de bottes (Agilité mineure)|Encantar botas: agilidad menor|Encantamento Menor de Agilidade - Botas|Чары для обуви: малая ловкость|장화 마법부여 - 최하급 민첩성|附魔靴子 - 初级敏捷|附魔靴子 - 初級敏捷
+Enchant Boots - Minor Speed|Stiefel - Schwaches Tempo|Ench. de bottes (Vitesse mineure)|Encantar botas: velocidad menor|Encantamento Menor de Velocidade - Botas|Чары для обуви: слабая скорость|장화 마법부여 - 최하급 속도|附魔靴子 - 初级速度|附魔靴子 - 初級速度
+Enchant Boots - Minor Stamina|Stiefel - Schwache Ausdauer|Ench. de bottes (Endurance mineure)|Encantar botas: aguante menor|Encantamento Menor de Vigor - Botas|Чары для обуви: малая выносливость|장화 마법부여 - 최하급 체력|附魔靴子 - 初级耐力|附魔靴子 - 初級耐力
+Enchant Boots - Speed|Stiefel - Geschwindigkeit|Enchantement de bottes – Vitesse|Encantar botas: velocidad|Encantamento de Velocidade - Botas|Чары для обуви: скорость передвижения|장화 마법부여 - 이동 속도|附魔靴子 - 速度|附魔靴子 - 加速
+Enchant Boots - Spirit|Stiefel - Willenskraft|Ench. de bottes (Esprit)|Encantar botas: espíritu|Encantamento de Espírito - Botas|Чары для обуви: дух III|장화 마법부여 - 정신력|附魔靴子 - 精神|附魔靴子 - 精神
+Enchant Boots - Stamina|Stiefel - Ausdauer|Ench. de bottes (Endurance)|Encantar botas: aguante|Encantamento de Vigor - Botas|Чары для обуви: выносливость III|장화 마법부여 - 체력|附魔靴子 - 耐力|附魔靴子 - 耐力
+Enchant Bracer - Agility|Armschiene - Beweglichkeit|Enchantement de brassards (Agilité)|Encantar brazales: agilidad|Encantamento de Agilidade - Braçadeiras|Чары для наручей: ловкость|손목보호구 마법부여 - 민첩성|附魔护腕 - 敏捷|附魔護腕 - 敏捷
+Enchant Bracer - Deflection|Armschiene - Abwehr|Ench. de bracelets (Déviation)|Encantar brazal: desvío|Encantamento de Deflexão - Braçadeiras|Чары для браслетов: отражение III|손목보호구 마법부여 - 회피|附魔护腕 - 偏斜|附魔護腕 - 偏斜
+Enchant Bracer - Greater Agility|Armschiene - Große Beweglichkeit|Enchantement de brassards (Agilité supérieure)|Encantar brazales: agilidad superior|Encantamento Maior de Agilidade - Braçadeiras|Чары для наручей: большая ловкость|손목보호구 마법부여 - 상급 민첩성|附魔护腕 - 强效敏捷|附魔護腕 - 強效敏捷
+Enchant Bracer - Greater Intellect|Armschiene - Große Intelligenz|Ench. de bracelets (Intelligence supérieure)|Encantar brazal: intelecto superior|Encantamento Maior de Intelecto - Braçadeiras|Чары для браслетов: сильный интеллект|손목보호구 마법부여 - 상급 지능|附魔护腕 - 强效智力|附魔護腕 - 強效智力
+Enchant Bracer - Greater Spellpower|Armschiene - Große Zaubermacht|Enchantement de brassards (Puissance des sorts supérieure)|Encantar brazales: poder con hechizos superior|Encantamento Maior de Poder Mágico - Braçadeiras|Чары для наручей - сила заклинаний II|손목보호구 마법부여 - 상급 주문력|附魔护腕 - 强效法术能量|附魔護腕 - 強效法術能量
+Enchant Bracer - Greater Spirit|Armschiene - Große Willenskraft|Ench. de bracelets (Esprit supérieur)|Encantar brazal: espíritu superior|Encantamento Maior de Espírito - Braçadeiras|Чары для браслетов: дух IV|손목보호구 마법부여 - 상급 정신력|附魔护腕 - 强效精神|附魔護腕 - 強效精神
+Enchant Bracer - Greater Stamina|Armschiene - Große Ausdauer|Ench. de bracelets (Endurance supérieure)|Encantar brazal: aguante superior|Encantamento Maior de Vigor - Braçadeiras|Чары для браслетов: выносливость IV|손목보호구 마법부여 - 상급 체력|附魔护腕 - 强效耐力|附魔護腕 - 強效耐力
+Enchant Bracer - Greater Strength|Armschiene - Große Stärke|Enchantement de brassards (Force supérieure)|Encantar brazales: fuerza superior|Encantamento Maior de Força - Braçadeiras|Чары для наручей: большая сила|손목보호구 마법부여 - 상급 힘|附魔护腕 - 强效力量|附魔護腕 - 強效力量
+Enchant Bracer - Healing Power|Armschiene - Heilkraft|Ench. de bracelets (Pouvoir de guérison)|Encantar brazal: poder de curación|Encantamento de Poder de Cura – Braçadeiras|Чары для браслетов: мощь исцеления|손목보호구 마법부여 - 치유 마법 강화|附魔护腕 - 治疗能力|附魔護腕 - 治療能力
+Enchant Bracer - Inferior Stamina|Armschiene - Minderwertige Ausdauer|Enchantement de brassards (Endurance médiocre)|Encantar brazales: aguante menor|Encantamento Reduzido de Vigor - Braçadeiras|Чары для наручей: низшая выносливость|손목보호구 마법부여 - 저급 체력|附魔护腕 - 劣质耐力|附魔護腕 - 下級耐力
+Enchant Bracer - Intellect|Armschiene - Intelligenz|Ench. de bracelets (Intelligence)|Encantar brazal: intelecto|Encantamento de Intelecto – Braçadeiras|Чары для браслетов: интеллект III|손목보호구 마법부여 - 지능|附魔护腕 - 智力|附魔護腕 - 智力
+Enchant Bracer - Lesser Agility|Armschiene - Geringe Beweglichkeit|Enchantement de brassards (Agilité inférieure)|Encantar brazal: agilidad inferior|Encantamento Inferior de Agilidade - Braçadeiras|Чары для наручей: малая ловкость|손목보호구 마법부여 - 하급 민첩성|附魔护腕 - 次级敏捷|附魔護腕 - 次級敏捷
+Enchant Bracer - Lesser Deflection|Armschiene - Geringe Abwehr|Ench. de bracelets (Déviation inférieure)|Encantar brazal: desvío inferior|Encantamento Inferior de Deflexão - Braçadeiras|Чары для браслетов: малое отражение|손목보호구 마법부여 - 하급 회피|附魔护腕 - 次级偏斜|附魔護腕 - 次級偏斜
+Enchant Bracer - Lesser Healing Power|Armschiene - Geringere Heilkraft|Enchantement de brassards (Pouvoir de guérison inférieur)|Encantar brazal: poder de sanación inferior|Encantamento Inferior de Poder de Cura - Braçadeiras|Чары для наручей: малая целительная сила|손목보호구 마법부여 - 하급 치유력|附魔护腕 - 次级治疗强度|附魔護腕 - 次級治療能量
+Enchant Bracer - Lesser Intellect|Armschiene - Geringe Intelligenz|Ench. de bracelets (Intelligence inférieure)|Encantar brazal: intelecto inferior|Encantamento Inferior de Intelecto - Braçadeiras|Чары для браслетов: малый интеллект|손목보호구 마법부여 - 하급 지능|附魔护腕 - 次级智力|附魔護腕 - 次級智力
+Enchant Bracer - Lesser Spirit|Armschiene - Geringe Willenskraft|Ench. de bracelets (Esprit inférieur)|Encantar brazal: espíritu inferior|Encantamento Inferior de Espírito - Braçadeiras|Чары для браслета: малый дух|손목보호구 마법부여 - 하급 정신력|附魔护腕 - 次级精神|附魔護腕 - 次級精神
+Enchant Bracer - Lesser Stamina|Armschiene - Geringe Ausdauer|Enchantement de brassards (Endurance inférieure)|Encantar brazales: aguante inferior|Encantamento Inferior de Vigor - Braçadeiras|Чары для наручей: малая выносливость|손목보호구 마법부여 - 하급 체력|附魔护腕 - 次级耐力|附魔護腕 - 次級耐力
+Enchant Bracer - Lesser Strength|Armschiene - Geringe Stärke|Ench. de bracelets (Force inférieure)|Encantar brazal: fuerza inferior|Encantamento Inferior de Força - Braçadeiras|Чары для браслетов: малая сила|손목보호구 마법부여 - 하급 힘|附魔护腕 - 次级力量|附魔護腕 - 次級力量
+Enchant Bracer - Mana Regeneration|Armschiene - Manaregeneration|Ench. de bracelets (Régénération de mana)|Encantar brazal: regeneración de maná|Encantamento de Regeneração de Mana - Braçadeiras|Чары для браслетов: восполнение маны|손목보호구 마법부여 - 마나 재생|附魔护腕 - 法力回复|附魔護腕 - 法力回復
+Enchant Bracer - Minor Agility|Armschiene - Schwache Beweglichkeit|Ench. de bracelets (Agilité mineure)|Encantar brazal: agilidad menor|Encantamento Menor de Agilidade - Braçadeiras|Чары для браслетов: малая ловкость|손목보호구 마법부여 - 최하급 민첩성|附魔护腕 - 初级敏捷|附魔護腕 - 初級敏捷
+Enchant Bracer - Minor Deflect|Armschiene - Schwache Abwehr|Enchantement de brassards (Déviation mineure)|Encantar brazal: desvío menor|Encantamento Menor de Desviar - Braçadeiras|Чары для наручей: слабое отражение|손목보호구 마법부여 - 최하급 회피|附魔护腕 - 初级偏斜|附魔護腕 - 初級偏斜
+Enchant Bracer - Minor Healing Power|Armschiene - Schwache Heilkraft|Enchantement de brassards (Pouvoir de guérison mineur)|Encantar brazal: poder de sanación menor|Encantamento Menor de Poder de Cura - Braçadeiras|Чары для наручей: слабая целительная сила|손목보호구 마법부여 - 최하급 치유력|附魔护腕 - 初级治疗强度|附魔護腕 - 初級治療能量
+Enchant Bracer - Minor Intellect|Armschiene - Schwache Intelligenz|Enchantement de brassards (Intelligence mineure)|Encantar brazal: intelecto menor|Encantamento Menor de Intelecto - Braçadeiras|Чары для наручей: слабый интеллект|손목보호구 마법부여 - 최하급 지능|附魔护腕 - 初级智力|附魔護腕 - 初級智力
+Enchant Bracer - Minor Spirit|Armschiene - Schwache Willenskraft|Ench. de bracelets (Esprit mineur)|Encantar brazal: espíritu menor|Encantamento Menor de Espírito - Braçadeiras|Чары для браслетов: малый дух|손목보호구 마법부여 - 최하급 정신력|附魔护腕 - 初级精神|附魔護腕 - 初級精神
+Enchant Bracer - Minor Stamina|Armschiene - Schwache Ausdauer|Ench. de bracelets (Endurance mineure)|Encantar brazal: aguante menor|Encantamento Menor de Vigor - Braçadeiras|Чары для браслетов: малая выносливость|손목보호구 마법부여 - 최하급 체력|附魔护腕 - 初级耐力|附魔護腕 - 初級耐力
+Enchant Bracer - Minor Strength|Armschiene - Schwache Stärke|Ench. de bracelets (Force mineure)|Encantar brazal: fuerza menor|Encantamento Menor de Força - Braçadeiras|Чары для браслетов: малая сила|손목보호구 마법부여 - 최하급 힘|附魔护腕 - 初级力量|附魔護腕 - 初級力量
+Enchant Bracer - Spell Power|Armschiene - Zaubermacht|Enchantement de brassards (Puissance des sorts)|Encantar brazales: poder con hechizos|Encantamento de Poder Mágico - Braçadeiras|Чары для наручей: сила заклинаний|손목보호구 마법부여 - 주문 강화|附魔护腕 - 法术能量|附魔護腕 - 法術能量
+Enchant Bracer - Spirit|Armschiene - Willenskraft|Ench. de bracelets (Esprit)|Encantar brazal: espíritu|Encantamento de Espírito - Braçadeiras|Чары для браслетов: дух III|손목보호구 마법부여 - 정신력|附魔护腕 - 精神|附魔護腕 - 精神
+Enchant Bracer - Stamina|Armschiene - Ausdauer|Ench. de bracelets (Endurance)|Encantar brazal: aguante|Encantamento de Vigor - Braçadeiras|Чары для браслетов: выносливость III|손목보호구 마법부여 - 체력|附魔护腕 - 耐力|附魔護腕 - 耐力
+Enchant Bracer - Strength|Armschiene - Stärke|Enchantement de brassards (Force)|Encantar brazales: fuerza|Encantamento de Força - Braçadeiras|Чары для наручей: сила|손목보호구 마법부여 - 힘|附魔护腕 - 力量|附魔護腕 - 力量
+Enchant Bracer - Superior Agility|Armschiene - Überragende Beweglichkeit|Enchantement de brassards (Agilité excellente)|Encantar brazal: agilidad excelente|Encantamento Superior de Agilidade - Braçadeiras|Чары для наручей: высшая ловкость|손목보호구 마법부여 - 최상급 민첩성|附魔护腕 - 超强敏捷|附魔護腕 - 超強敏捷
+Enchant Bracer - Superior Deflection|Armschiene - Überragende Abwehr|Enchantement de brassards (Déviation excellente)|Encantar brazal: desvío excelente|Encantamento Superior de Deflexão - Braçadeiras|Чары для наручей: высшее отражение|팔보호구 마법부여 - 최상급 튕겨내기|附魔护腕 - 超强偏斜|附魔護腕 - 超強偏斜
+Enchant Bracer - Superior Intellect|Armschiene - Überragende Intelligenz|Enchantement de brassards (Intelligence excellente)|Encantar brazal: intelecto excelente|Encantamento Superior de Intelecto - Braçadeiras|Чары для наручей: высшая интеллект|손목보호구 마법부여 - 최상급 지능|附魔护腕 - 超强智力|附魔護腕 - 超強智力
+Enchant Bracer - Superior Spirit|Armschiene - Überragende Willenskraft|Ench. de bracelets (Esprit excellent)|Encantar brazal: espíritu excelente|Encantamento Superior de Espírito - Braçadeiras|Чары для браслетов: высший дух|손목보호구 마법부여 - 최상급 정신력|附魔护腕 - 超强精神|附魔護腕 - 超強精神
+Enchant Bracer - Superior Stamina|Armschiene - Überragende Ausdauer|Ench. de bracelets (Endurance excellente)|Encantar brazal: aguante excelente|Encantamento Superior de Vigor - Braçadeiras|Чары для браслетов: высшая выносливость|손목보호구 마법부여 - 최상급 체력|附魔护腕 - 超强耐力|附魔護腕 - 超強耐力
+Enchant Bracer - Superior Strength|Armschiene - Überragende Stärke|Ench. de bracelets (Force excellente)|Encantar brazal: fuerza excelente|Encantamento Superior de Força - Braçadeiras|Чары для браслетов: высшая сила|손목보호구 마법부여 - 최상급 힘|附魔护腕 - 超强力量|附魔護腕 - 超強力量
+Enchant Chest - Absorption|Brust - Absorption|Enchantement de plastron (Absorption)|Encantar torso: absorción|Encantamento de Absorção - Torso|Чары для нагрудника: поглощение|가슴보호구 마법부여 - 흡수|附魔胸甲 - 吸收|附魔胸甲 - 吸收
+Enchant Chest - Greater Intellect|Brust - Große Intelligenz|Enchantement de plastron (Intelligence supérieure)|Encantar torso: intelecto superior|Encantamento Maior de Intelecto - Torso|Чары для нагрудника: сильный интеллект|가슴보호구 마법부여 - 상급 지능|附魔胸甲 - 强效智力|附魔胸甲 - 強效智力
+Enchant Chest - Greater Stamina|Brust - Große Ausdauer|Enchantement de plastron (Endurance supérieure)|Encantar torso: aguante superior|Encantamento Maior de Vigor - Torso|Чары для нагрудника: большая выносливость|가슴보호구 마법부여 - 상급 체력|附魔胸甲 - 强效耐力|附魔胸甲 - 強效耐力
+Enchant Chest - Greater Stats|Brust - Große Werte|Ench. de plastron (Caract. supérieures)|Encantar pechera: estadísticas superiores|Encantamento Maior de Atributos – Torso|Чары для нагрудника: все характеристики IV|가슴보호구 마법부여 - 상급 능력치|附魔胸甲 - 强效属性|附魔胸甲 - 強效屬性
+Enchant Chest - Inferior Stamina|Brust - Minderwertige Ausdauer|Enchantement de plastron (Endurance médiocre)|Encantar torso: aguante menor|Encantamento Reduzido de Vigor - Torso|Чары для нагрудника: низшая выносливость|가슴보호구 마법부여 - 저급 체력|附魔胸甲 - 劣质耐力|附魔胸甲 - 下級耐力
+Enchant Chest - Intellect|Brust - Intelligenz|Enchantement de plastron (Intelligence)|Encantar torso: intelecto|Encantamento de Intelecto - Torso|Чары для нагрудника: интеллект|가슴보호구 마법부여 - 지능|附魔胸甲 - 智力|附魔胸甲 - 智力
+Enchant Chest - Lesser Absorption|Brust - Geringe Absorption|Ench. de plastron (Absorption inférieure)|Encantar pechera: absorción inferior|Encantamento Inferior de Absorção – Torso|Чары для нагрудника: малое поглощение|가슴보호구 마법부여 - 하급 흡수|附魔胸甲 - 次级吸收|附魔胸甲 - 次級吸收
+Enchant Chest - Lesser Intellect|Brust - Geringe Intelligenz|Enchantement de plastron (Intelligence inférieure)|Encantar torso: intelecto inferior|Encantamento Inferior de Intelecto - Torso|Чары для нагрудника: малый интеллект|가슴보호구 마법부여 - 하급 지능|附魔胸甲 - 次级智力|附魔胸甲 - 次級智力
+Enchant Chest - Lesser Stamina|Brust - Geringe Ausdauer|Enchantement de plastron (Endurance inférieure)|Encantar torso: aguante inferior|Encantamento Inferior de Vigor - Torso|Чары для нагрудника: малая выносливость|가슴보호구 마법부여 - 하급 체력|附魔胸甲 - 次级耐力|附魔胸甲 - 次級耐力
+Enchant Chest - Lesser Stats|Brust - Geringe Werte|Ench. de plastron (Caract. inférieures)|Encantar pechera: estadísticas inferiores|Encantamento Inferior de Atributos – Torso|Чары для нагрудника: малые характеристики|가슴보호구 마법부여 - 하급 능력치|附魔胸甲 - 次级状态|附魔胸甲 - 次級狀態
+Enchant Chest - Living Stats|Brust - Lebendige Werte|Enchantement de plastron (Caractéristiques vivantes)|Encantar pechera: estadísticas vivientes|Encantamento de Atributos Vivos - Torso|Чары для нагрудника: характеристики живых|가슴보호구 마법부여 - 살아있는 능력치|附魔胸甲 - 活跃属性|附魔胸甲 - 活化屬性
+Enchant Chest - Major Intellect|Brust - Erhebliche Intelligenz|Enchantement de plastron (Intelligence majeure)|Encantar torso: intelecto sublime|Encantamento Elevado de Intelecto - Torso|Чары для нагрудника: великий интеллект|가슴보호구 마법부여 - 일급 지능|附魔胸甲 - 极效智力|附魔胸甲 - 極效智力
+Enchant Chest - Major Stamina|Brust - Erhebliche Ausdauer|Enchantement de plastron (Endurance majeure)|Encantar torso: aguante sublime|Encantamento Elevado de Vigor - Torso|Чары для нагрудника: великая выносливость|가슴보호구 마법부여 - 일급 체력|附魔胸甲 - 极效耐力|附魔胸甲 - 極效耐力
+Enchant Chest - Minor Absorption|Brust - Schwache Absorption|Ench. de plastron (Absorption mineure)|Encantar pechera: absorción menor|Encantamento Menor de Absorção - Torso|Чары для нагрудника: малое поглощение|가슴보호구 마법부여 - 최하급 흡수|附魔胸甲 - 初级吸收|附魔胸甲 - 初級吸收
+Enchant Chest - Minor Intellect|Brust - Schwache Intelligenz|Enchantement de plastron (Intelligence mineure)|Encantar torso: intelecto menor|Encantamento Menor de Intelecto - Torso|Чары для нагрудника: слабый интеллект|가슴보호구 마법부여 - 최하급 지능|附魔胸甲 - 初级智力|附魔胸甲 - 初級智力
+Enchant Chest - Minor Stats|Brust - Schwache Werte|Ench. de plastron (Caract. mineures)|Encantar pechera: estadísticas menores|Encantamento Menor de Atributos - Torso|Чары для нагрудника: слабое повышение характеристик|가슴보호구 마법부여 - 최하급 능력치|附魔胸甲 - 初级属性|附魔胸甲 - 初級屬性
+Enchant Chest - Retricutioner|Brust - Vergelter|Enchantement de plastron (Électrocution vengeresse)|Encantar pechera: Retribucionismo|Encantamento de Re-talhação - Torso|Чары для нагрудника: электровоздаяние|가슴보호구 마법부여 - 응징의 집행자|附魔胸甲 - 惩刑人|附魔胸甲 - 懲戒者
+Enchant Chest - Stamina|Brust - Ausdauer|Enchantement de plastron (Endurance)|Encantar torso: aguante|Encantamento de Vigor - Torso|Чары для нагрудника: выносливость|가슴보호구 마법부여 - 체력|附魔胸甲 - 耐力|附魔胸甲 - 耐力
+Enchant Chest - Stats|Brust - Werte|Ench. de plastron (Caractéristiques)|Encantar pechera: estadísticas|Encantamento de Atributos - Torso|Чары для нагрудника: все характеристики III|가슴보호구 마법부여 - 능력치|附魔胸甲 - 状态|附魔胸甲 - 狀態
+Enchant Chest - Superior Intellect|Brust - Überragende Intelligenz|Enchantement de plastron (Intelligence excellente)|Encantar torso: intelecto excelente|Encantamento Superior de Intelecto - Torso|Чары для нагрудника: высший интеллект|가슴보호구 마법부여 - 최상급 지능|附魔胸甲 - 超强智力|附魔胸甲 - 超強智力
+Enchant Chest - Superior Stamina|Brust - Überragende Ausdauer|Enchantement de plastron (Endurance excellente)|Encantar torso: aguante excelente|Encantamento Superior de Vigor – Torso|Чары для нагрудника: высшая выносливость|가슴보호구 마법부여 - 최상급 체력|附魔胸甲 - 超强耐力|附魔胸甲 - 超強耐力
+Enchant Cloak - Agility|Umhang - Beweglichkeit|Enchantement de cape (Agilité)|Encantar capa: agilidad|Encantamento de Agilidade - Manto|Чары для плаща - ловкость|망토 마법부여 - 민첩성|附魔披风 - 敏捷|附魔披風 - 敏捷
+Enchant Cloak - Defense|Umhang - Verteidigung|Ench. de cape (Défense)|Encantar capa: defensa|Encantamento de Defesa - Manto|Чары для плаща: защита III|망토 마법부여 - 보호|附魔披风 - 防御|附魔披風 - 防禦
+Enchant Cloak - Dodge|Umhang - Ausweichen|Enchantement de cape (Esquive)|Encantar capa: esquivar|Encantamento de Esquiva – Manto|Чары для плаща: уклонение|망토 마법부여 - 회피|附魔披风 - 躲闪|附魔披風 - 閃躲
+Enchant Cloak - Fire Resistance|Umhang - Feuerwiderstand|Ench. de cape (Résistance au Feu)|Encantar capa: resistencia al Fuego|Encantamento de Resistência ao Fogo – Manto|Чары для плаща: сопротивление огню|망토 마법부여 - 화염 저항력|附魔披风 - 火焰抗性|附魔披風 - 火焰抗性
+Enchant Cloak - Greater Defense|Umhang - Große Verteidigung|Ench. de cape (Défense supérieure)|Encantar capa: defensa superior|Encantamento Maior de Defesa - Manto|Чары для плаща: защита IV|망토 마법부여 - 상급 보호|附魔披风 - 强效防御|附魔披風 - 強效防禦
+Enchant Cloak - Greater Fire Resistance|Umhang - Großer Feuerwiderstand|Ench. de cape (Résistance au Feu supérieure)|Encantar capa: resistencia al Fuego superior|Encantamento Maior de Resistência ao Fogo – Manto|Чары для плаща: сопротивление огню III|망토 마법부여 - 상급 화염 저항력|附魔披风 - 强效火焰抗性|附魔披風 - 強效火焰抗性
+Enchant Cloak - Greater Nature Resistance|Umhang - Großer Naturwiderstand|Ench. de cape (Résistance à la Nature supérieure)|Encantar capa: resistencia a la naturaleza superior|Encantamento Maior de Resistência à Natureza – Manto|Чары для плаща: сопротивление силам природы III|망토 마법부여 - 상급 자연 저항력|附魔披风 - 强效自然抗性|附魔披風 - 強效自然抗性
+Enchant Cloak - Greater Resistance|Umhang - Großer Widerstand|Ench. de cape (Résistance supérieure)|Encantar capa: resistencia superior|Encantamento Maior de Resistência - Manto|Чары для плаща: сопротивление III|망토 마법부여 - 상급 저항|附魔披风 - 强效抗性|附魔披風 - 強效抗性
+Enchant Cloak - Lesser Agility|Umhang - Geringe Beweglichkeit|Ench. de cape (Agilité inférieure)|Encantar capa: agilidad inferior|Encantamento Inferior de Agilidade - Manto|Чары для плаща: малая ловкость|망토 마법부여 - 하급 민첩성|附魔披风 - 次级敏捷|附魔披風 - 次級敏捷
+Enchant Cloak - Lesser Fire Resistance|Umhang - Geringer Feuerwiderstand|Ench. de cape (Résistance au Feu inf.)|Encantar capa: resistencia al Fuego inferior|Encantamento Inferior de Resistência ao Fogo - Manto|Чары для плаща: малое сопротивление огню|망토 마법부여 - 하급 화염 저항력|附魔披风 - 次级火焰抗性|附魔披風 - 次級火焰抗性
+Enchant Cloak - Lesser Protection|Umhang - Geringer Schutz|Ench. de cape (Protection inférieure)|Encantar capa: protección inferior|Encantamento Inferior de Proteção – Manto|Чары для плаща: малая защита|망토 마법부여 - 하급 보호|附魔披风 - 次级防护|附魔披風 - 次級防護
+Enchant Cloak - Lesser Shadow Resistance|Umhang - Geringer Schattenwiderstand|Ench. de cape (Résistance à l'Ombre inf.)|Encantar capa: resistencia a las sombras inferior|Encantamento Inferior de Resistência à Sombra - Manto|Чары для плаща: малое сопротивление темной магии|망토 마법부여 - 하급 암흑 저항력|附魔披风 - 次级暗影抵抗|附魔披風 - 次級暗影抵抗
+Enchant Cloak - Minor Agility|Umhang - Schwache Beweglichkeit|Ench. de cape (Agilité mineure)|Encantar capa: agilidad menor|Encantamento Menor de Agilidade - Manto|Чары для плаща: малая ловкость|망토 마법부여 - 최하급 민첩성|附魔披风 - 初级敏捷|附魔披風 - 初級敏捷
+Enchant Cloak - Minor Protection|Umhang - Schwacher Schutz|Ench. de cape (Protection mineure)|Encantar capa: protección menor|Encantamento Menor de Proteção – Manto|Чары для плаща: слабая броня|망토 마법부여 - 최하급 보호|附魔披风 - 初级防护|附魔披風 - 初級防護
+Enchant Cloak - Minor Resistance|Umhang - Schwacher Widerstand|Ench. de cape (Résistance mineure)|Encantar capa: resistencia menor|Encantamento Menor de Resistência - Manto|Чары для плаща: малое сопротивление магии|망토 마법부여 - 최하급 저항력|附魔披风 - 初级抗性|附魔披風 - 初級抗性
+Enchant Cloak - Resistance|Umhang - Widerstand|Ench. de cape (Résistance)|Encantar capa: resistencia|Encantamento de Resistência – Manto|Чары для плаща: сопротивление|망토 마법부여 - 저항력|附魔披风 - 抗性|附魔披風 - 抗性
+Enchant Cloak - Stealth|Umhang - Verstohlenheit|Enchantement de cape (Camouflage)|Encantar capa: sigilo|Encantamento de Furtividade – Manto|Чары для плаща: незаметность|망토 마법부여 - 은신|附魔披风 - 潜行|附魔披風 - 潛行
+Enchant Cloak - Subtlety|Umhang - Feingefühl|Enchantement de cape (Discrétion)|Encantar capa: sutileza|Encantamento de Sutileza – Manto|Чары для плаща: скрытность|망토 마법부여 - 미묘함|附魔披风 - 狡诈|附魔披風 - 狡詐
+Enchant Cloak - Superior Defense|Umhang - Überragende Verteidigung|Ench. de cape (Défense excellente)|Encantar capa: defensa excelente|Encantamento Superior de Defesa - Manto|Чары для плаща: высшая защита|망토 마법부여 - 최상급 보호|附魔披风 - 超级防御|附魔披風 - 超級防禦
+Enchant Gloves - Advanced Herbalism|Handschuhe - Hochentwickelte Kräuterkunde|Ench. de gants (Herboristerie avancée)|Encantar guantes: herboristería avanzada|Encantamento de Herborismo Avançado - Luvas|Чары для перчаток: улучшенное травничество|장갑 마법부여 - 약초채집 숙련|附魔手套 - 高级草药学|附魔手套 - 高級草藥學
+Enchant Gloves - Advanced Mining|Handschuhe - Hochentwickelter Bergbau|Ench. de gants (Minage avancé)|Encantar guantes: minería avanzada|Encantamento de Mineração Avançada - Luvas|Чары для перчаток: улучшенное горное дело|장갑 마법부여 - 채광 숙련|附魔手套 - 高级采矿|附魔手套 - 高級採礦
+Enchant Gloves - Advanced Skinning|Handschuhe - Hochentwickelte Kürschnerei|Enchantement de gants (Dépeçage avancé)|Encantar guantes: desuello avanzado|Encantamento Avançado de Esfolamento – Luvas|Чары для перчаток: улучшенное снятие шкур|장갑 마법부여 - 무두질 숙련|附魔手套 - 高级剥皮|附魔手套 - 高級剝皮
+Enchant Gloves - Agility|Handschuhe - Beweglichkeit|Enchantement de gants (Agilité)|Encantar guantes: agilidad|Encantamento de Agilidade - Luvas|Чары для перчаток: ловкость|장갑 마법부여 - 민첩성|附魔手套 - 敏捷|附魔手套 - 敏捷
+Enchant Gloves - Arcane Power|Handschuhe - Arkane Macht|Enchantement de gants (Pouvoir des arcanes)|Encantar guantes: poder Arcano|Encantamento de Poder Arcano - Luvas|Чары для перчаток: мощь тайной магии|장갑 마법부여 - 신비의 마법 강화|附魔手套 - 奥术强化|附魔手套 - 秘法能量
+Enchant Gloves - Fire Power|Handschuhe - Feuermacht|Enchantement de gants (Puissance du feu)|Encantar guantes: poder de Fuego|Encantamento de Poder Ígneo – Luvas|Чары для перчаток: сила огня|장갑 마법부여 - 화염 마법 강화|附魔手套 - 火焰能量|附魔手套 - 火焰能量
+Enchant Gloves - Fishing|Handschuhe - Angeln|Ench. de gants (Pêche)|Encantar guantes: pesca|Encantamento de Pescaria - Luvas|Чары для перчаток: рыбная ловля|장갑 마법부여 - 낚시|附魔手套 - 钓鱼|附魔手套 - 釣魚
+Enchant Gloves - Frost Power|Handschuhe - Frostmacht|Enchantement de gants (Puissance du givre)|Encantar guantes: poder de Escarcha|Encantamento de Poder Gélido – Luvas|Чары для перчаток: мощь льда|장갑 마법부여 - 냉기 마법 강화|附魔手套 - 冰霜能量|附魔手套 - 冰霜能量
+Enchant Gloves - Greater Agility|Handschuhe - Große Beweglichkeit|Ench. de gants (Agilité supérieure)|Encantar guantes: agilidad superior|Encantamento Maior de Agilidade - Luvas|Чары для перчаток: ловкость III|장갑 마법부여 - 상급 민첩성|附魔手套 - 强效敏捷|附魔手套 - 強效敏捷
+Enchant Gloves - Greater Strength|Handschuhe - Große Stärke|Ench. de gants (Force supérieure)|Encantar guantes: fuerza superior|Encantamento Maior de Força - Luvas|Чары для перчаток: сила III|장갑 마법부여 - 상급 힘|附魔手套 - 强效力量|附魔手套 - 強效力量
+Enchant Gloves - Healing Power|Handschuhe - Heilkraft|Enchantement de gants (Pouvoir de guérison)|Encantar guantes: poder de curación|Encantamento de Poder de Cura – Luvas|Чары для перчаток: мощь исцеления|장갑 마법부여 - 치유 마법 강화|附魔手套 - 治疗能量|附魔手套 - 治療能量
+Enchant Gloves - Herbalism|Handschuhe - Kräuterkunde|Ench. de gants (Herboristerie)|Encantar guantes: herboristería|Encantamento de Herborismo - Luvas|Чары для перчаток: травничество|장갑 마법부여 - 약초채집|附魔手套 - 草药学|附魔手套 - 草藥學
+Enchant Gloves - Holy Power|Handschuhe - Heilige Kraft|Enchantement de gants (Puissance sacrée)|Encantar guantes: poder sagrado|Encantamento de Poder Sagrado - Luvas|Чары для перчаток: священная сила|장갑 마법부여 - 신성한 힘|附魔手套 - 神圣能量|附魔手套 - 神聖能量
+Enchant Gloves - Lotus Claw|Handschuhe - Lotusklaue|Enchantement de gants (Griffe du lotus)|Encantar guantes: garra de loto|Encantamento de Garra de Lótus - Luvas|Чары для перчаток: лотосовый коготь|장갑 마법부여 - 연꽃 발톱|附魔手套 - 采莲之爪|附魔手套 - 蓮花利爪
+Enchant Gloves - Mining|Handschuhe - Bergbau|Ench. de gants (Minage)|Encantar guantes: minería|Encantamento de Mineração - Luvas|Чары для перчаток: горное дело|장갑 마법부여 - 채광|附魔手套 - 采矿|附魔手套 - 採礦
+Enchant Gloves - Minor Haste|Handschuhe - Schwaches Tempo|Ench. de gants (Hâte mineure)|Encantar guantes: velocidad menor|Encantamento Menor de Aceleração - Luvas|Чары для перчаток: малое ускорение|장갑 마법부여 - 최하급 가속|附魔手套 - 初级加速|附魔手套 - 初級加速
+Enchant Gloves - Natural Power|Handschuhe - Natürliche Macht|Enchantement de gants (Puissance naturelle)|Encantar guantes: poder de la Naturaleza|Encantamento de Poder Natural - Luvas|Чары для перчаток: сила природы|장갑 마법부여 - 자연의 힘|附魔手套 - 自然能量|附魔手套 - 自然能量
+Enchant Gloves - Riding Skill|Handschuhe - Reitfertigkeit|Ench. de gants (Equitation)|Encantar guantes: equitación|Encantamento de Perícia de Montaria - Luvas|Чары для перчаток: верховая езда|장갑 마법부여 - 숙련된 조련술|附魔手套 - 骑乘|附魔手套 - 騎乘
+Enchant Gloves - Shadow Power|Handschuhe - Schattenmacht|Enchantement de gants (Puissance de l'ombre)|Encantar guantes: poder de las Sombras|Encantamento de Poder Sombrio – Luvas|Чары для перчаток: мощь темной магии|장갑 마법부여 - 암흑 마법 강화|附魔手套 - 暗影能量|附魔手套 - 暗影能量
+Enchant Gloves - Skinning|Handschuhe - Kürschnerei|Ench. de gants (Dépeçage)|Encantar guantes: desuello|Encantamento de Esfolamento - Luvas|Чары для перчаток: снятие шкур|장갑 마법부여 - 무두질|附魔手套 - 剥皮|附魔手套 - 剝皮
+Enchant Gloves - Strength|Handschuhe - Stärke|Ench. de gants (Force)|Encantar guantes: fuerza|Encantamento de Força - Luvas|Чары для перчаток: сила|장갑 마법부여 - 힘|附魔手套 - 力量|附魔手套 - 力量
+Enchant Gloves - Superior Agility|Handschuhe - Überragende Beweglichkeit|Enchantement de gants (Agilité excellente)|Encantar guantes: agilidad excelente|Encantamento Superior de Agilidade – Luvas|Чары для перчаток: высшая ловкость|장갑 마법부여 - 최상급 민첩|附魔手套 - 超强敏捷|附魔手套 - 超強敏捷
+Enchant Gloves - Superior Strength|Handschuhe - Überragende Stärke|Enchantement de gants (Force excellente)|Encantar guantes: fuerza excelente|Encantamento Superior de Força - Luvas|Чары для перчаток: высшая сила|장갑 마법부여 - 최상급 힘|附魔手套 - 超强力量|附魔手套 - 超強力量
+Enchant Gloves - Threat|Handschuhe - Bedrohung|Enchantement de gants (Menace)|Encantar guantes: amenaza|Encantamento de Ameaça – Luvas|Чары для перчаток: угроза|장갑 마법부여 - 위협|附魔手套 - 威胁|附魔手套 - 威脅
+Enchant Necklace - Agility|Halskette - Beweglichkeit|Enchantement de collier (Agilité)|Encantar collar: agilidad|Encantamento de Agilidade - Colar|Чары для ожерелья: ловкость|목걸이 마법부여 - 민첩성|附魔项链 - 敏捷|附魔項鍊 - 敏捷
+Enchant Necklace - Deflection|Halskette - Abwehr|Enchantement de collier (Déviation)|Encantar collar: desvío|Encantamento de Deflexão - Colar|Чары для ожерелья: отражение|목걸이 마법부여 - 튕겨내기|附魔项链 - 偏斜|附魔項鍊 - 偏斜
+Enchant Necklace - Healing Power|Halskette - Heilkraft|Enchantement de collier (Pouvoir de guérison)|Encantar collar: poder de sanación|Encantamento de Poder de Cura - Colar|Чары для ожерелья: целительная сила|목걸이 마법부여 - 치유력|附魔项链 - 治疗强度|附魔項鍊 - 治療能量
+Enchant Necklace - Spell Power|Halskette - Zaubermacht|Enchantement de collier (Puissance des sorts)|Encantar collar: poder con hechizos|Encantamento de Poder Mágico - Colar|Чары для ожерелья: сила заклинаний|목걸이 마법부여 - 주문력|附魔项链 - 法术强度|附魔項鍊 - 法術能量
+Enchant Necklace - Strength|Halskette - Stärke|Enchantement de collier (Force)|Encantar collar: fuerza|Encantamento de Força - Colar|Чары для ожерелья: сила|목걸이 마법부여 - 힘|附魔项链 - 力量|附魔項鍊 - 力量
+Enchant Off-Hand - Excellent Spirit|Schildhand - Ausgezeichnete Willenskraft|Enchantement d’objet en main gauche (Esprit remarquable)|Encantar mano izq.: espíritu excelente|Encantamento Excelente de Espírito - Mão Secundária|Чары для предмета в левой руке - превосходный дух|보조장비 마법부여 - 탁월한 정신력|附魔副手 - 卓越精神|附魔副手物品 - 頂級精神
+Enchant Off-Hand - Superior Intellect|Schildhand - Überragende Intelligenz|Enchantement d’objet en main gauche (Intelligence excellente)|Encantar mano izq.: intelecto excelente|Encantamento de Intelecto Superior - Mão Secundária|Чары для предмета в левой руке - высший интеллект|보조장비 마법부여 - 최상급 지능|附魔副手 - 超强智力|附魔副手物品 - 超強智力
+Enchant Off-Hand - Wisdom|Schildhand - Weisheit|Enchantement d’objet en main gauche (Sagesse)|Encantar mano izq.: sabiduría|Encantamento de Sabedoria - Mão Secundária|Чары для предмета в левой руке - мудрость|보조장비 마법부여 - 지혜|附魔副手 - 智慧|附魔副手物品 - 智慧
+Enchant Shield - Critical Strike|Schild - Kritische Trefferchance|Enchantement de bouclier (Coup critique)|Encantar escudo: golpe crítico|Encantamento de Acerto Crítico - Escudo|Чары для щита - критический удар|방패 마법부여 - 치명타 및 극대화|附魔盾牌 - 爆击|附魔盾牌 - 致命一擊
+Enchant Shield - Excellent Stamina|Schild - Ausgezeichnete Ausdauer|Enchantement de bouclier (Endurance excellente)|Encantar escudo: aguante excelente|Encantamento Excelente de Vigor - Escudo|Чары для щита - превосходная выносливость|방패 마법부여 - 탁월한 체력|附魔盾牌 - 卓越耐力|附魔盾牌 - 頂級耐力
+Enchant Shield - Frost Resistance|Schild - Frostwiderstand|Ench. de bouclier (Résistance au Givre)|Encantar escudo: resistencia a la Escarcha|Encantamento de Resistência ao Gelo - Escudo|Чары для щита: сопротивление льду|방패 마법부여 - 냉기 저항|附魔盾牌 - 冰霜抗性|附魔盾牌 - 冰霜抗性
+Enchant Shield - Greater Spirit|Schild - Große Willenskraft|Ench. de bouclier (Esprit supérieur)|Encantar escudo: espíritu superior|Encantamento Maior de Espírito - Escudo|Чары для щита: дух IV|방패 마법부여 - 상급 정신력|附魔盾牌 - 强效精神|附魔盾牌 - 強效精神
+Enchant Shield - Greater Stamina|Schild - Große Ausdauer|Enchantement de bouclier (Endurance supérieure)|Encantar escudo: aguante superior|Encantamento Maior de Vigor - Escudo|Чары для щита: большая выносливость|방패 마법부여 - 상급 체력|附魔盾牌 - 强效耐力|附魔盾牌 - 強效耐力
+Enchant Shield - Law of Nature|Schild - Naturgesetz|Enchantement de bouclier (Loi de la nature)|Encantar escudo: ley de la naturaleza|Encantamento de Lei da Natureza - Escudo|Чары для щита – закон природы|방패 마법부여 - 자연의 법칙|附魔盾牌 - 自然法则|附魔盾牌 - 自然律法
+Enchant Shield - Lesser Block|Schild - Geringes Blocken|Ench. de bouclier (Blocage inférieur)|Encantar escudo: bloqueo inferior|Encantamento Inferior de Bloqueio - Escudo|Формула: зачаровывание щита: малый блок|방패 마법부여 - 하급 방어|附魔盾牌 - 次级格挡|附魔盾牌 - 次級格擋
+Enchant Shield - Lesser Protection|Schild - Geringer Schutz|Ench. de bouclier (Protection inférieure)|Encantar escudo: protección inferior|Encantamento Inferior de Proteção - Escudo|Чары для плаща: малая защита|방패 마법부여 - 하급 보호|附魔盾牌 - 次级防护|附魔盾牌 - 次級防護
+Enchant Shield - Lesser Spirit|Schild - Geringe Willenskraft|Ench. de bouclier (Esprit inférieur)|Encantar escudo: espíritu inferior|Encantamento Inferior de Espírito - Escudo|Чары для щита: малый дух|방패 마법부여 - 하급 정신력|附魔盾牌 - 次级精神|附魔盾牌 - 次級精神
+Enchant Shield - Lesser Stamina|Schild - Geringe Ausdauer|Ench. de bouclier (Endurance inférieure)|Encantar escudo: aguante inferior|Encantamento Inferior de Vigor - Escudo|Чары для щита: малая выносливость|방패 마법부여 - 하급 체력|附魔盾牌 - 次级耐力|附魔盾牌 - 次級耐力
+Enchant Shield - Minor Stamina|Schild - Schwache Ausdauer|Ench. de bouclier (Endurance mineure)|Encantar escudo: aguante menor|Encantamento Menor de Vigor - Escudo|Чары для щита: малая выносливость|방패 마법부여 - 최하급 체력|附魔盾牌 - 初级耐力|附魔盾牌 - 初級耐力
+Enchant Shield - Spirit|Schild - Willenskraft|Ench. de bouclier (Esprit)|Encantar escudo: espíritu|Encantamento de Espírito - Escudo|Чары для щита: дух|방패 마법부여 - 정신력|附魔盾牌 - 精神|附魔盾牌 - 精神
+Enchant Shield - Stamina|Schild - Ausdauer|Ench. de bouclier (Endurance)|Encantar escudo: aguante|Encantamento de Vigor - Escudo|Чары для щита: выносливость|방패 마법부여 - 체력|附魔盾牌 - 耐力|附魔盾牌 - 耐力
+Enchant Shield - Superior Spirit|Schild - Erhebliche Willenskraft|Ench. de bouclier (Esprit excellent)|Encantar escudo: espíritu excelente|Encantamento Superior de Espírito - Escudo|Чары для щита: высший дух|방패 마법부여 - 최상급 정신력|附魔盾牌 - 超强精神|附魔盾牌 - 超強精神
+Enchant Weapon - Agility|Waffe - Beweglichkeit|Ench. d'arme (Agilité)|Encantar arma: agilidad|Encantamento de Agilidade - Arma|Чары для оружия: ловкость|무기 마법부여 - 민첩성|附魔武器 - 敏捷|附魔武器 - 敏捷
+Enchant Weapon - Crusader|Waffe - Kreuzfahrer|Ench. d'arme (Croisé)|Encantar arma: cruzado|Encantamento do Cruzado – Arma|Чары для оружия: рыцарь|무기 마법부여 - 성전사|附魔武器 - 十字军|附魔武器 - 十字軍
+Enchant Weapon - Demonslaying|Waffe - Dämonentöten|Ench. d'arme (Tueur de démons)|Encantar arma: matanza de demonios|Encantamento de Demonicídio - Arma|Чары для оружия - убийство демонов|무기 마법부여 - 악마 사냥 전문화|附魔武器 - 屠魔|附魔武器 - 屠魔
+Enchant Weapon - Dismantle|Waffe - Zerlegen|Enchantement d’arme (Démantèlement)|Encantar arma: desmantelar|Encantamento de Desmanche - Arma|Чары для оружия: демонтаж|무기 마법부여 - 분해|附魔武器 - 拆卸|附魔武器 - 卸除武裝
+Enchant Weapon - Fiery Weapon|Waffe - Feurige Waffe|Ench. d'arme (Arme flamboyante)|Encantar arma: arma abrasadora|Encantamento de Arma Ígnea - Arma|Чары для оружия - огненное оружие|무기 마법부여 - 불타는 무기|附魔武器 - 烈焰|附魔武器 - 灼熱武器
+Enchant Weapon - Grand Crusader|Waffe - Oberster Kreuzzügler|Enchantement d’arme (Grand croisé)|Encantar arma: gran cruzado|Encantamento do Grande Cruzado - Arma|Чары для оружия: верховный рыцарь|무기 마법부여 - 십자군 사령관|附魔武器 - 大十字军|附魔武器 - 大十字軍
+Enchant Weapon - Grand Sorcerer|Waffe - Oberster Zauberer|Enchantement d’arme (Grand sorcier)|Encantar arma: gran hechicero|Encantamento de Grande Feiticeiro - Arma|Чары для оружия: верховный колдун|무기 마법부여 - 대마술사|附魔武器 - 大巫术师|附魔武器 - 大巫師
+Enchant Weapon - Greater Striking|Waffe - Großes Schlagen|Ench. d'arme (Frappe supérieure)|Encantar arma: golpear superior|Encantamento Maior de Ataque - Arma|Чары для оружия: удар IV|무기 마법부여 - 상급 공격력|附魔武器 - 强效攻击|附魔武器 - 強效攻擊
+Enchant Weapon - Healing Power|Waffe - Heilkraft|Ench. d'arme (Pouvoir de guérison)|Encantar arma: poder de sanación|Encantamento de Poder de Cura - Arma|Чары для оружия - целительная сила|무기 마법부여 - 치유 마법 강화|附魔武器 - 治疗能量|附魔武器 - 治療能量
+Enchant Weapon - Icy Chill|Waffe - Eisiger Hauch|Ench. d'arme (Frisson glacial)|Encantar arma: escalofrío gélido|Encantamento de Arrepio Gélido - Arma|Чары для оружия: ледяная стужа|무기 마법부여 - 빙결|附魔武器 - 冰寒|附魔武器 - 冰寒
+Enchant Weapon - Insight|Waffe - Einsicht|Enchantement d’arme (Clairvoyance)|Encantar arma: perspicacia|Encantamento de Percepção - Arma|Чары для оружия: озарение|무기 마법부여 - 통찰|附魔武器 - 洞察|附魔武器 - 洞察
+Enchant Weapon - Lesser Beastslayer|Waffe - Geringer Wildtiertöter|Ench. d'arme (Tueur de bête inférieur)|Encantar arma: bestiacida inferior|Encantamento Inferior de Matador de Feras - Arma|Чары для оружия: малый зверобой|무기 마법부여 - 하급 야수 사냥 전문화|附魔武器 - 次级屠兽|附魔武器 - 次級屠獸
+Enchant Weapon - Lesser Elemental Slayer|Waffe - Geringer Elementartöter|Ench. d'arme (Tueur d'élémentaire inférieur)|Encantar arma: mataelementales inferior|Encantamento Inferior de Matador de Elementais - Arma|Чары для оружия: малый убийца элементалей|무기 마법부여 - 하급 정령 사냥 전문화|附魔武器 - 次级元素杀手|附魔武器 - 次級元素殺手
+Enchant Weapon - Lesser Striking|Waffe - Geringes Schlagen|Ench. d'arme (Frappe inférieure)|Encantar arma: golpear inferior|Encantamento Inferior de Ataque - Arma|Чары для оружия: малый разящий удар|무기 마법부여 - 하급 공격력|附魔武器 - 次级攻击|附魔武器 - 次級攻擊
+Enchant Weapon - Lifestealing|Waffe - Lebensdiebstahl|Ench. d'arme (Vol de vie)|Encantar arma: robo de vida|Encantamento de Roubo de Vida – Arma|Чары для оружия: похищение жизни|무기 마법부여 - 생명력 흡수|附魔武器 - 生命偷取|附魔武器 - 生命偷取
+Enchant Weapon - Mighty Intellect|Waffe - Mächtige Intelligenz|Ench. d'arme (Intelligence renforcée)|Encantar arma: intelecto poderoso|Encantamento Potente de Intelecto – Arma|Зачарование оружия - могучий интеллект|무기 마법부여 - 뛰어난 지능|附魔武器 - 强效智力|附魔武器 - 強效智力
+Enchant Weapon - Mighty Spirit|Waffe - Mächtige Willenskraft|Ench. d'arme (Esprit renforcé)|Encantar arma: espíritu poderoso|Encantamento Potente de Espírito – Arma|Зачарование оружия - могучий дух|무기 마법부여 - 강한 정신력|附魔武器 - 强效精神|附魔武器 - 強效精神
+Enchant Weapon - Minor Beastslayer|Waffe - Schwacher Wildtiertöter|Ench. d'arme (Tueur de bête mineur)|Encantar arma: bestiacida menor|Encantamento Menor de Matador de Feras - Arma|Чары для оружия: малый зверобой|무기 마법부여 - 최하급 야수 사냥 전문화|附魔武器 - 初级屠兽|附魔武器 - 初級屠獸
+Enchant Weapon - Minor Striking|Waffe - Schwaches Schlagen|Ench. d'arme (Frappe mineure)|Encantar arma: golpear menor|Encantamento Menor de Ataque - Arma|Чары для оружия: малый разящий удар|무기 마법부여 - 최하급 공격력|附魔武器 - 初级攻击|附魔武器 - 初級攻擊
+Enchant Weapon - Recovery|Waffe - Erholung|Enchantement d’arme (Récupération)|Encantar arma: recuperación|Encantamento de Recuperação - Arma|Чары для оружия: восстановление|무기 마법부여 - 회복|附魔武器 - 恢复|附魔武器 - 恢復
+Enchant Weapon - Revelation|Waffe - Offenbarung|Enchantement d’arme (Révélation)|Encantar arma: revelación|Encantamento de Revelação - Arma|Чары для оружия: откровение|무기 마법부여 - 계시|附魔武器 - 启示|附魔武器 - 揭露
+Enchant Weapon - Spell Power|Waffe - Zauberkraft|Ench. d'arme (Puissance des sorts)|Encantar arma: poder con hechizos|Encantamento de Poder Mágico - Arma|Чары для оружия: сила заклинаний I|무기 마법부여 - 주문 강화|附魔武器 - 法术能量|附魔武器 - 法術能量
+Enchant Weapon - Strength|Waffe - Stärke|Ench. d'arme (Force)|Encantar arma: fuerza|Encantamento de Força - Arma|Чары для оружия: сила|무기 마법부여 - 힘|附魔武器 - 力量|附魔武器 - 力量
+Enchant Weapon - Striking|Waffe - Schlagen|Ench. d'arme (Frappe)|Encantar arma: golpear|Encantamento de Ataque – Arma|Чары для оружия: удар III|무기 마법부여 - 공격력|附魔武器 - 攻击|附魔武器 - 攻擊
+Enchant Weapon - Superior Striking|Waffe - Überragendes Schlagen|Ench. d'arme (Frappe excellente)|Encantar arma: golpear excelente|Encantamento Superior de Ataque - Arma|Чары для оружия: высший удар|무기 마법부여 - 최상급 공격력|附魔武器 - 超强打击|附魔武器 - 超強打擊
+Enchant Weapon - Unholy Weapon|Waffe - Unheilige Waffe|Ench. d'arme (Arme impie)|Encantar arma: arma profana|Encantamento de Arma Profana - Arma|Чары для оружия - проклятое оружие|무기 마법부여 - 부정의 무기|附魔武器 - 邪恶武器|附魔武器 - 邪能
+Enchant Weapon - Winter's Might|Waffe - Wintermacht|Ench. d'arme (Puissance de l'hiver)|Encantar arma: poderío del invierno|Encantamento de Poder do Inverno - Arma|Чары для оружия: могущество зимы|무기 마법부여 - 한겨울 추위|附魔武器 - 寒冬之力|附魔武器 - 寒冬之力
+Enchanting|Verzauberkunst|Enchantement|Encantamiento|Encantamento|Наложение чар|마법부여|附魔|附魔
+Engineering|Ingenieurskunst|Ingénieur|Ingeniería|Engenharia|Инженерное дело|기계공학|工程学|工程學
+Enhancement|Verstärkung|Amélioration|Mejora|Aperfeiçoamento|Совершенствование|고양|增强|增強
+Everlook||Long-Guet|Vista Eterna|Visteterna|Круговзор|눈망루 마을|永望镇|永望鎮
+Expert Cookbook|Expertenkochbuch|Livre de cuisine pour expert|Libro de cocina para expertos|Livro de Receitas de Perito|Поваренная книга умельца|고급 요리책|中级烹饪教材|高級烹飪教材
+Expert Enchanting|Verzauberkunstexperte|Enchanteur (expert)|Experto encantador|Encantamento de Perito|Умелец наложения чар|숙련 마법부여|高级附魔|高級附魔
+Expert First Aid|Experte für Erste Hilfe|Premiers soins (expert)|Experto en primeros auxilios|Socorrista Perito|Умелец первой помощи|숙련 응급치료|高级急救|高級急救
+Expert First Aid - Under Wraps|Erste Hilfe für Experten - Verbinden, aber richtig|Expert en premiers soins - Sous les pansements|Primeros auxilios para expertos: Entre vendas|Socorrista Perito – Enfaixado|Умелец первой помощи: снимая покровы|고급 응급치료서|中级急救教材 - 绷带缚体|高級急救教材 - 繃帶縛體
+Expert Fishing|Expertenangeln|Pêche (expert)|Experto pescador|Pescador Perito|Рыболов-умелец|숙련 낚시|高级钓鱼|高級釣魚
+Expert Fishing - The Bass and You|Expertenangeln - Der Barsch und du|Expert pêcheur - Vous et la perche|Pesca para expertos: La lubina y tú|Pescador Perito – O Bagre e Você|Рыболов-умелец: ты и окунь|고급 낚시정보|中级钓鱼教材 - 鲈鱼与你|高級釣魚教材 - 鱸魚與你
+Expert Herbalism|Expertenkräuterkunde|Herboristerie d’expert|Herboristería de experto|Herborismo Perito|Травничество (умелец)|숙련 약초채집|高级草药学|高級草藥學
+Expert Leatherworking|Lederverarbeitungsexperte|Travail du cuir (expert)|Experto peletero|Couraria de Perito|Кожевничество (умелец)|숙련 가죽세공|高级制皮|高級製皮
+Expert Mining|Expertenbergbau|Minage d’expert|Minería de experto|Mineração Perita|Горное дело (умелец)|숙련 채광|高级采矿|高級採礦
+Expert Skinning|Kürschnerexperte|Dépeçage (expert)|Experto desollador|Esfolamento de Perito|Снятие шкур (эксперт)|숙련 무두질|高级剥皮|高級剝皮
+Expert Tailoring|Expertenschneiderei|Couture d’expert|Sastrería de experto|Alfaiataria Perita|Портняжное дело (умелец)|숙련 재봉술|高级裁缝|高級裁縫
+Explosive Sheep|Explodierendes Schaf|Mouton explosif|Oveja explosiva|Ovelha Explosiva|Взрывоопасная овца|양 폭탄|自爆绵羊|自爆綿羊
+Fadeleaf|Blassblatt|Pâlerette|Pálida|Some-folha|Бледнолист|미명초|枯叶草|枯葉草
+Farm|Hof|Ferme|Granja|Fazenda|Ферма|농장|农场|農場
+Feathermoon Stronghold|Festung Feathermoon|Bastion de Pennelune|Bastión Plumaluna|Domínio de Plumaluna|Крепость Оперенной Луны|페더문 요새|羽月要塞|羽月要塞
+Felwood|Teufelswald|Gangrebois (Felwood)|Frondavil|Selva Maleva|Оскверненный лес|악령의 숲|费伍德森林|費伍德森林
+Feral Scar Vale|Wildschrammtal|Val des Griffes farouches|Vega Cicatriz Feral|Vale dos Abomináveis|Долина Свирепого Утеса|거친흉터 골짜기|深痕谷|深痕谷
+Feralas|||||Фералас|페랄라스|菲拉斯|菲拉斯
+Feralas Ahi||Ahi de Feralas|Ahi de Feralas|Atum-amarelo-de-feralas|Фералас-ахи|페랄라스 참치|菲拉斯草鱼|菲拉斯草魚
+Fiery Weapon|Feurige Waffe|Arme flamboyante|Arma abrasadora|Arma Ígnea|Огненное оружие|불타는 무기|灼热武器|灼熱武器
+Filet of Redgill|Rotkiemenfilet|Filet de rouget|Filete de branquirrojo|Filé de Vermelhão|Филе красноперки|붉은아가미돔 통구이|油炸红腮鱼|油炸紅腮魚
+Find Herbs|Kräutersuche|Découverte d'herbes|Buscar hierbas|Localizar Plantas|Поиск трав|약초 찾기|寻找草药|尋找草藥
+Find Minerals|Mineraliensuche|Découverte de gisements|Buscar minerales|Localizar Minérios|Поиск минералов|광물 찾기|寻找矿物|尋找礦物
+Fine Leather Belt|Feiner Ledergürtel|Ceinture élégante en cuir|Cinturón de cuero refinado|Cinto de Couro de Qualidade|Тонкий кожаный пояс|고급 가죽 허리띠|优质皮带|優質皮帶
+Fine Thread|Feiner Faden|Bobine de fil raffiné|Hilo refinado|Fio Delicado|Тонкая нить|가는 실타래|细线|細線
+Fire|Feuer|Feu|Fuego|Fogo|Огонь|화염|火焰|火焰
+Fire Oil|Feueröl|Huile de feu|Aceite de fuego|Óleo Ígneo|Зажигательное масло|화염 오일|火焰之油|火焰之油
+Fire Power|Feuermacht|Puissance du feu|Poder de Fuego|Poder Ígneo|Сила огня|화염 마법 강화|火焰强化|火焰強化
+Fire Resistance|Feuerwiderstand|Résistance au Feu|Resistir Fuego|Resistência ao Fogo|Сопротивление огню|화염 마법 저항|火焰抗性|火焰抗性
+Firebloom|Feuerblüte|Fleur de feu|Flor de Fuego|Ignídea|Огнецвет|화염초|火焰花|火焰花
+Firefin Snapper|Feuerflossenschnapper|Lutjan de nagefeu|Pargo de Fuego|Pargo Pinafogo|Огнеперый снеппер|불지느러미퉁돔|火鳍鲷鱼|火鰭鯛
+First Aid|Erste Hilfe|Premiers soins|Primeros auxilios|Primeiros Socorros|Первая помощь|응급치료|急救|急救
+Fishing|Angeln|Pêche|Pesca|Pesca|Рыбная ловля|낚시|钓鱼|釣魚
+Fishing Pole|Angel|Canne à pêche|Caña de pescar|Vara de Pescar|Удочка|낚싯대|鱼竿|魚竿
+Flint and Tinder|Feuerstein und Zunder|Silex et amadou|Sílex y Yesca|Pederneira e Lenha|Кремень и трут|부싯돌과 불쏘시개|燧石和火绒|燧石和火絨
+Flying Tiger Goggles|Fliegerbrille|Lunettes de tigre volant|Gafas de tigre volador|Óculos de Tigre Voador|Очки летающего тигра|비호 고글|飞虎护目镜|飛虎護目鏡
+Formula: Lesser Wizard Oil|Formel: Geringes Zauberöl|Formule : Huile de sorcier inférieure|Fórmula: aceite de zahorí inferior|Fórmula: Óleo Inferior de Teurgo|Формула: малое волшебное масло|주문식: 하급 마술사 오일|公式：次级巫师之油|公式：次級巫師之油
+Formula: Minor Mana Oil|Formel: Schwaches Manaöl|Formule : Huile de mana mineure|Fórmula: aceite de maná menor|Fórmula: Óleo Menor de Mana|Формула: слабое масло маны|주문식: 최하급 마나 오일|公式：初级法力之油|公式：初級法力之油
+Freewind Post|Freiwindposten|Poste de Librevent|Poblado Viento Libre|Aldeia Vento Livre|Застава Вольного Ветра|높새바람 봉우리|乱风岗|亂風崗
+Frost||Givre|Escarcha|Gélido|Лед|냉기|冰霜|冰霜
+Frost Power|Frostmacht|Puissance du givre|Poder de Escarcha|Poder Gélido|Сила льда|냉기 마법 강화|冰霜强化|冰霜強化
+Frost Resistance|Frostwiderstand|Résistance au Givre|Resistencia a la Escarcha|Resistência ao Gelo|Сопротивление магии льда|냉기 마법 저항|冰霜抗性|冰霜抗性
+Frostsaber Boots|Frostsäblerstiefel|Bottes de sabre-de-givre|Botas Sable de Hielo|Botas Sabre-de-gelo|Сапоги из кожи ледопарда|눈호랑이 장화|霜刃长靴|霜刃長靴
+Frostsaber Leggings|Frostsäblergamaschen|Jambières de sabre-de-givre|Leotardos Sable de Hielo|Perneiras Sabre-de-gelo|Поножи из кожи ледопарда|눈호랑이 다리보호구|霜刃护腿|霜刃護腿
+Frozen Heart of the Mountain|Gefrorenes Herz des Berges|Cœur gelé de la montagne|Corazón de la montaña congelado|Coração Congelado da Montanha|Замерзшее сердце горы|얼어붙은 산의 정수|冰冻山脉之心|冰凍山脈之心
+Fury|Furor|Fureur|Furia|Fúria|Неистовство|분노|狂怒|狂怒
+Gadgetzan||||Geringontzan|Прибамбасск|가젯잔|加基森|加基森
+Ghost Mushroom|Geisterpilz|Champignon fantôme|Champiñón fantasma|Cogumelo-fantasma|Призрачная поганка|유령버섯|幽灵菇|幽靈菇
+Giant Egg|Riesenei|Oeuf géant|Huevo gigante|Ovo Gigantesco|Гигантское яйцо|거대한 알|巨蛋|巨蛋
+Girdle of the Dawn|Gurt der Dämmerung|Ceinturon de l'Aube|Faja del Alba|Cinturão da Aurora|Ремень Рассвета|여명의 벨트|黎明束带|黎明束腰
+Glowing Shard|Leuchtender Splitter|Eclat luminescent|Fragmento resplandeciente|Estilhaço Chamejante|Светящийся осколок|빛나는 조각|发光的碎片|發光的碎片
+Goblin Deviled Clams|Scharfe Muscheln nach Goblin-Art|Palourdes gobelines|Almejas picantes a la goblin|Marisco à la Goblin|Мидии по-гоблински|고블린식 매운 조개 요리|地精芥末蘸蚌肉|哥布林芥末蘸蚌肉
+Goblin Engineer|Goblin-Ingenieur|Ingénieur gobelin|Ingeniero goblin|Engenheiro Goblin|Гоблинский механик|고블린 기계공학|地精工程师|哥布林工程師
+Goblin Engineering|Goblin-Ingenieurskunst|Ingénierie gobeline|Ingeniería goblin|Engenharia Goblínica|Гоблинское инженерное дело|고블린 기계공학|地精工程学|哥布林工程學
+Gol'Bolar Quarry|Steinbruch Gol'Bolar|Carrière de Gol'Bolar|Cantera de Gol'Bolar|Pedreira Gol'Bolar|Карьер Гол'Болар|골볼라 채석장|古博拉采掘场|古博拉採掘場
+Gold Bar|Goldbarren|Barre d'or|Lingote de oro|Barra de Ouro|Золотой слиток|금괴|金锭|金錠
+Gold Ore|Golderz|Minerai d'or|Mineral de oro|Minério de Ouro|Золотая руда|금 광석|金矿石|金礦石
+Golden Pearl|Goldene Perle|Perle dorée|Perla de oro|Pérola Dourada|Золотая жемчужина|황금 진주|金珍珠|金珍珠
+Golden Rod|Goldrute|Bâtonnet doré|Vara de oro|Bastão Dourado|Золотой жезл|금마법막대|金棒|金棒
+Golden Sansam|Goldener Sansam|Sansam doré|Sansam dorado|Sonsona-dourada|Золотой сансам|황금 산삼|黄金参|黃金蔘
+Golden Scale Bracers|Goldene Schuppenarmschienen|Brassards en écailles dorées|Brazales de escamas de oro|Braçadeiras de Escama Dourada|Золотые чешуйчатые наручи|황금 미늘 팔보호구|金鳞护腕|金鱗護腕
+Goldshire|Goldhain|Comté-de-l’Or|Villadorada|Vila d'Ouro|Златоземье|골드샤이어|闪金镇|閃金鎮
+Goldthorn|Golddorn|Dorépine|Espina de oro|Espinheira-dourada|Златошип|황금가시|金棘草|金棘草
+Grand Arcanist|Oberster Arkanist|Grand arcaniste|Gran arcanista|Grande Arcanista|Верховный чародей|대비전술사|大奥术师|大秘法師
+Grand Crusader|Oberster Kreuzzügler|Grand croisé|Gran cruzado|Grande Cruzado|Верховный рыцарь|십자군 사령관|大十字军|大十字軍
+Grand Inquisitor|Großinquisitor|Grand Inquisiteur|Gran inquisidor|Grande Inquisidor|Великий инквизитор|대심문관|大审判官|大審判官
+Grand Sorcerer|Oberster Zauberer|Grand sorcier|Gran hechicero|Grande Feiticeiro|Верховный колдун|대마술사|大巫术师|大巫師
+Gray Dye|Grauer Farbstoff|Teinture grise|Tinte gris|Pigmento Cinza|Серая краска|회색 염료|灰色染料|灰色染料
+Greater Agility|Große Beweglichkeit|Agilité supérieure|Agilidad superior|Agilidade Maior|Большая ловкость|상급 민첩|强效敏捷|強效敏捷
+Greater Astral Essence|Große Astralessenz|Essence astrale supérieure|Esencia astral superior|Essência Astral Maior|Великая астральная субстанция|상급 별의 정수|强效星界精华|強效星界精華
+Greater Eternal Essence|Große ewige Essenz|Essence éternelle supérieure|Esencia eterna superior|Essência Eterna Maior|Великая Вечная субстанция|상급 영원의 정수|强效不灭精华|強效不滅精華
+Greater Intellect|Große Intelligenz|Intelligence supérieure|Intelecto superior|Intelecto Maior|Сильный интеллект|상급 지능|强效智力|強效智力
+Greater Magic Essence|Große Magieessenz|Essence de magie supérieure|Esencia mágica superior|Essência Mágica Maior|Большая магическая субстанция|상급 마법의 정수|强效魔法精华|強效魔法精華
+Greater Mana Potion|Großer Manatrank|Potion de mana supérieure|Poción de maná superior|Poção Maior de Mana|Сильное зелье маны|상급 마나 물약|强效法力药水|強效法力藥水
+Greater Mystic Essence|Große Mystikeressenz|Essence mystique supérieure|Esencia mística superior|Essência Mística Maior|Великая таинственная субстанция|상급 신비의 정수|强效秘法精华|強效秘法精華
+Greater Nether Essence|Große Netheressenz|Essence du néant supérieure|Esencia abisal superior|Essência Etérea Maior|Великая субстанция Пустоты|상급 황천의 정수|强效虚空精华|強效虛空精華
+Greater Resistance|Großer Widerstand|Résistance supérieure|Resistencia superior|Resistência Maior|Большее сопротивление|상급 저항|强效抗性|強效抗性
+Greater Spirit|Große Willenskraft|Esprit supérieur|Espíritu superior|Espírito Maior|Больший дух|상급 정신력|强效精神|強效精神
+Greater Stamina|Große Ausdauer|Endurance supérieure|Aguante superior|Vigor Maior|Большая выносливость|상급 체력|强效耐力|強效耐力
+Greater Stats|Große Werte|Caractéristiques supérieures|Estadísticas superiores|Atributos Maiores|Большие характеристики|상급 능력치|强效属性|強效屬性
+Greater Strength|Große Stärke|Force supérieure|Fuerza superior|Força Maior|Большая сила|상급 힘|强效力量|強效力量
+Green Dye|Grüner Farbstoff|Teinture verte|Tinte verde|Pigmento Verde|Зеленая краска|녹색 염료|绿色染料|綠色染料
+Green Iron Bracers|Grüne Eisenarmschienen|Brassards en fer émeraude|Brazales de hierro verde|Braçadeiras Verdes de Ferro|Зеленые железные наручи|녹색 철제 팔보호구|绿铁护腕|綠鐵護腕
+Grom'gol Base Camp|Das Basislager von Grom'gol|Campement Grom'gol|Campamento Grom'gol|Acampamento Grom'gol|Лагерь Гром'гол|그롬골 주둔지|格罗姆高营地|格羅姆高營地
+Gromsblood|Gromsblut|Gromsang|Gromsanguina|Sangue-de-grom|Кровь Грома|그롬의 피|格罗姆之血|格羅姆之血
+Grounding Totem|Totem der Erdung|Totem de Glèbe|Tótem derribador|Totem de Aterramento|Тотем заземления|마법흡수 토템|根基图腾|根基圖騰
+Guardian Gloves|Wächterhandschuhe|Gants de gardien|Guantes de guardián|Luvas do Guardião|Перчатки стража|수호 장갑|守护手套|守護手套
+Gyromatic Micro-Adjustor|Gyromatischer Mikroregler|Micro-ajusteur gyromatique|Microajustador giromático|Micro-ajustador Giromático|Шлицевой гироинструмент|자동회전 초정밀조율기|侏儒微调器|地精微調器
+Hammerfall||Trépas-d'Orgrim|Sentencia|Ruína do Martelo|Павший Молот|해머폴|落锤镇|落錘鎮
+Handful of Copper Bolts|Eine Hand voll Kupferbolzen|Poignée de boulons en cuivre|Un puñado de tornillos de cobre|Punhado de Parafusos de Cobre|Горсть медных винтов|구리 나사 한줌|一把螺栓|一把螺栓
+Healing Potion|Heiltrank|Potion de soins|Poción de curación|Poção de Cura|Лечебное зелье|치유 물약|治疗药水|治療藥水
+Healing Wave|Welle der Heilung|Vague de soins|Onda de curación|Onda Curativa|Волна исцеления|치유의 물결|治疗波|治療波
+Heart of Fire|Herz des Feuers|Coeur de feu|Corazón de fuego|Coração de Fogo|Сердце огня|불의 심장|火焰之心|火焰之心
+Heart of the Mountain|Herz des Berges|Cœur de la montagne|El corazón de la montaña|Coração da Montanha|Сердце Горы|산의 정수|山脉之心|山脈之心
+Heavy Blasting Powder|Schweres Sprengpulver|Poudre d'explosion majeure|Pólvora pesada|Pó Explosivo Pesado|Тяжелое взрывчатое вещество|강한 화약|烈性火药|烈性火藥
+Heavy Grinding Stone|Schwerer Schleifstein|Silex à aiguiser lourd|Piedra de pulir pesada|Pedra de Amolar Pesada|Тяжелый шлифовальный камень|단단한 연마석|重砂轮|重砂輪
+Heavy Hide|Schwerer Balg|Peau lourde|Pellejo pesado|Pelego Pesado|Тяжелая шкура|질긴 통가죽|重毛皮|重毛皮
+Heavy Leather|Schweres Leder|Cuir lourd|Cuero pesado|Couro Pesado|Толстая кожа|질긴 가죽|重皮|重皮
+Heavy Linen Bandage|Schwerer Leinenverband|Bandage épais en lin|Venda de lino pesado|Bandagem de Linho Grossa|Плотные льняные бинты|두꺼운 리넨 붕대|厚亚麻绷带|厚亞麻繃帶
+Heavy Mageweave Bandage|Schwerer Magiestoffverband|Bandage épais en tisse-mage|Venda de tejido mágico gruesa|Bandagem Grossa de Magitrama|Плотные бинты из магической ткани|두꺼운 마법 붕대|厚魔纹绷带|厚魔紋繃帶
+Heavy Mithril Axe|Schwere Mithrilaxt|Hache lourde en mithril|Hacha de mitril pesado|Machado Pesado de Mithril|Тяжелый мифриловый топор|견고한 미스릴 도끼|秘银重斧|秘銀重斧
+Heavy Mithril Boots|Schwere Mithrilstiefel|Bottes lourdes en mithril|Botas de mitril pesado|Botas Pesadas de Mithril|Тяжелые мифриловые сапоги|견고한 미스릴 장화|秘银重靴|秘銀重靴
+Heavy Mithril Gauntlet|Schwere Mithrilstulpen|Gantelets lourds en mithril|Guanteletes de mitril pesado|Manoplas Pesadas de Mithril|Тяжелые мифриловые латные рукавицы|견고한 미스릴 건틀릿|重型秘银手套|重型秘銀手套
+Heavy Runecloth Bandage|Schwerer Runenstoffverband|Bandage épais en étoffe runique|Venda de paño rúnico pesada|Bandagem Grossa de Runatrama|Плотные бинты из рунной ткани|두꺼운 룬매듭 붕대|厚符文布绷带|厚符文布繃帶
+Heavy Scorpid Vest|Schwere Skorpidweste|Broigne en écailles de scorpide épaisses|Jubón de escórpido pesado|Colete Escorpídeo Pesado|Жилет из толстой чешуи скорпида|두꺼운 전갈 조끼|重型蝎壳外衣|重型蠍殼外衣
+Heavy Silk Bandage|Schwerer Seidenverband|Bandage épais en soie|Venda de seda pesada|Bandagem Grossa de Seda|Плотные шелковые бинты|두꺼운 비단 붕대|厚丝质绷带|厚絲質繃帶
+Heavy Silken Thread|Schwerer Seidenfaden|Bobine de soie lourde|Hilo de seda pesada|Fio Grosso de Seda|Толстая шелковая нить|큰 비단 실타래|粗丝线|粗絲線
+Heavy Stone|Schwerer Stein|Pierre lourde|Piedra pesada|Pedra Pesada|Тяжелый камень|큰 암석|沉重的石头|沉重的石頭
+Heavy Wool Bandage|Schwerer Wollverband|Bandage épais en laine|Venda de lana pesada|Bandagem Grossa de Lã|Плотные шерстяные бинты|두꺼운 양모 붕대|厚绒线绷带|厚絨線繃帶
+Herbalism|Kräuterkunde|Herboristerie|Herboristería|Herborismo|Травничество|약초채집|草药学|草藥學
+Hi-Explosive Bomb|Hochexplosive Bombe|Bombe explosive|Bomba de gran carga|Bomba de Alto-explosivo|Фугасная бомба|고폭탄|高爆炸弹|高爆炸彈
+Hide|Verbergen|Se cacher|Ocultar|Esconder-se|Укрытие|은신|隐藏|隱藏
+Highperch|Der Steilhang|Haut-perchoir|Nido Alto|Alcândora|Скальное гнездовье|마루둥지|风巢|風巢
+Hillman's Leather Gloves|Lederhandschuhe des Hügelwächters|Gants d'homme des collines en cuir|Guantes de cuero de montañero|Luvas de Couro do Montanhista|Кожаные перчатки жителя холмов|산악인의 가죽 장갑|山地皮手套|山地皮手套
+Hillsbrad Foothills|Vorgebirge von Hillsbrad|Contreforts de Hautebrande|Laderas de Trabalomas|Contraforte de Eira dos Montes|Предгорья Хилсбрада|힐스브래드 구릉지|希尔斯布莱德丘陵|希爾斯布萊德丘陵
+Holy|Heilig|Sacré|Sagrado|Sagrado|Свет|신성|神圣|神聖
+Holy Light|Heiliges Licht|Lumière sacrée|Luz Sagrada|Luz Sagrada|Свет небес|성스러운 빛|圣光术|聖光術
+Holy Power|Heilige Kraft|Puissance sacrée|Poder Sagrado|Poder Sagrado|Священная сила|신성한 힘|神圣强化|神聖強化
+Holy Shield|Heiliger Schild|Bouclier sacré|Escudo Sagrado|Escudo Sagrado|Щит небес|신성 보호막|神圣之盾|神聖之盾
+Holy Shock|Heiliger Schock|Horion sacré|Choque Sagrado|Choque Sagrado|Шок небес|신성 충격|神圣震击|神聖震擊
+Horde|||Horda|Horda|Орда|호드|部落|部落
+Hot Spices|Scharfe Gewürze|Epices fortes|Especias picantes|Temperos Picantes|Острые специи|매운 양념|辣椒|辣椒
+Iceflow Lake|Iceflowsee|Lac glacial|Lago Glacial|Lago Nevado|Заледеневшее озеро|얼음 호수|涌冰湖|湧冰湖
+Idol of Swiftness|Götze der Schnelligkeit|Idole de rapidité|Ídolo de presteza|Ídolo de Rapidez|Идол стремительности|신속의 우상|迅捷神像|迅捷塑像
+Idol of the Dream|Götze des Traums|Idole du Rêve|Ídolo del Sueño|Ídolo do Sonho|Идол Сна|꿈의 우상|梦境神像|夢境塑像
+Idol of the Ursine Twins|Götze der Bärenzwillinge|Idole des ours jumeaux|Ídolo de los gemelos osunos|Ídolo dos Gêmeos Ursinos|Идол медведей-близнецов|곰 쌍둥이의 우상|熊之双子神像|雙熊塑像
+Illusion Dust|Illusionsstaub|Poudre d'illusion|Polvo de ilusión|Pó da Ilusão|Пыль иллюзий|환영 가루|幻影之尘|幻影之塵
+Impact|Einschlag||Impacto|Impacto|Сотрясение|충돌|冲击|衝擊
+Imperial Plate Belt|Imperialer Plattengürtel|Ceinture impériale en plaques|Cinturón de placas imperiales|Cinto de Placa Imperial|Императорский латный пояс|황제의 판금 허리띠|君王板甲腰带|君王鎧甲腰帶
+Imperial Plate Boots|Imperiale Plattenstiefel|Bottes impériales en plaques|Botas de placas imperiales|Botas de Placa Imperial|Императорские латные сапоги|황제의 판금 장화|君王板甲战靴|君王鎧甲長靴
+Imperial Plate Bracers|Imperiale Plattenarmschienen|Brassards impériaux en plaques|Brazales de placas imperiales|Braçadeiras de Placa Imperial|Императорские латные наручи|황제의 판금 팔보호구|君王板甲护腕|君王鎧甲護腕
+Imperial Plate Leggings|Imperiale Plattengamaschen|Jambières impériales en plaques|Leotardos de placas imperiales|Perneiras de Placa Imperial|Императорские латные поножи|황제의 판금 다리보호구|君王板甲护腿|君王鎧甲護腿
+Inferior Stamina|Minderwertige Ausdauer|Endurance médiocre|Aguante menor|Vigor Reduzido|Низшая выносливость|저급 체력|劣质耐力|下級耐力
+Insight|Einsicht|Clairvoyance|Perspicacia|Percepção|Проницательность|통찰|洞察|洞察
+Intellect|Intelligenz|Intelligence|Intelecto|Intelecto|Интеллект|지능|智力|智力
+Iridescent Pearl|Schillernde Perle|Perle iridescente|Perla iridiscente|Pérola Iridescente|Радужная жемчужина|오색 진주|彩色珍珠|彩色珍珠
+Iron Bar|Eisenbarren|Barre de fer|Lingote de hierro|Barra de Ferro|Железный слиток|철 주괴|铁锭|鐵錠
+Iron Buckle|Eiserne Gürtelschnalle|Boucle en fer|Hebilla de hierro|Fivela de Ferro|Железная скоба|철제 죔쇠|铁扣环|鐵扣環
+Iron Grenade|Eisengranate|Grenade en fer|Granada de hierro|Granada de Ferro|Железная граната|철제 수류탄|铁皮手雷|鐵皮手雷
+Iron Ore|Eisenerz|Minerai de fer|Hierro|Minério de Ferro|Железная руда|철 광석|铁矿石|鐵礦石
+Ironforge||Forgefer|Forjaz|Altaforja|Стальгорн|아이언포지|铁炉堡|鐵爐堡
+Ironweb Spider Silk|Eisenweberseide|Soie d'araignée toilacier|Seda de araña Tejehierro|Seda de Aranha Ferroteia|Железношелковая паутина|강철그물 거미줄|铁网蛛丝|鐵網蛛絲
+Jangolode Mine|Der Jangoschacht|Mine Veine-de-Jango|Mina de Jango|Mina Veiojango|Рудник Янго|장고로드 광산|詹戈洛德矿洞|詹戈洛德礦坑
+Jintha'Alor|||||Джинта'Алор|진타알로|辛萨罗|辛薩羅
+Journeyman|Ausgediente Taurenlehrlingshose|[PÉRIMÉ] Pantalon d'apprenti tauren|Deprecated Tauren Apprentice Pants|Deprecated Tauren Apprentice Pants|Испорченные штаны ученика таурена|미사용 타우렌족 견습생용 바지|Deprecated Tauren Apprentice Pants|Deprecated Tauren Apprentice Pants
+Journeyman Campfire|Lagerfeuer des Gesellen|Feu de camp de compagnon|Hoguera de oficial|Fogueira Profissional|Костер подмастерья|수습 모닥불|中级营火|中級營火
+Journeyman Campfire Kit|Lagerfeuerset des Gesellen|Kit de feu de camp de compagnon|Equipo de hoguera de oficial|Kit de Fogueira Profissional|Набор подмастерья для разведения костра|수습 모닥불 도구|中级营火工具包|中級營火組
+Journeyman Enchanting|Verzauberkunstgeselle|Enchanteur (compagnon)|Oficial encantador|Encantamento Profissional|Подмастерье зачаровывателя|수습 마법부여|中级附魔|中級附魔
+Journeyman First Aid|Geselle für Erste Hilfe|Premiers soins (compagnon)|Oficial primeros auxilios|Socorrista Profissional|Подмастерье лекаря|수습 응급치료|中级急救|中級急救
+Journeyman Fishing|Anglergeselle|Pêche (compagnon)|Oficial pescador|Pescador Profissional|Подмастерье рыбака|수습 낚시|中级钓鱼|中級釣魚
+Journeyman Herbalism|Gesellenkräuterkunde|Herboristerie de compagnon|Herboristería de oficial|Herborismo Profissional|Травничество (подмастерье)|수습 약초채집|中级草药学|中級草藥學
+Journeyman Leatherworking|Lederverarbeitungsgeselle|Travail du cuir (compagnon)|Oficial peletero|Couraria Profissional|Подмастерье кожевника|수습 가죽세공|中级制皮|中級製皮
+Journeyman Mining|Gesellenbergbau|Minage de compagnon|Minería de oficial|Mineração Profissional|Горное дело (подмастерье)|수습 채광|中级采矿|中級採礦
+Journeyman Skinning|Kürschnergeselle|Dépeçage (compagnon)|Oficial desollador|Esfolamento Profissional|Снятие шкур (подмастерье)|수습 무두질|中级剥皮|中級剝皮
+Journeyman Tailoring|Gesellenschneiderei|Couture de compagnon|Sastrería de oficial|Alfaiataria Profissional|Портняжное дело (подмастерье)|수습 재봉술|中级裁缝|中級裁縫
+Khadgar's Whisker|Khadgars Schnurrbart|Moustache de Khadgar|Mostacho de Khadgar|Bigode-de-hadggar|Кадгаров ус|카드가의 수염|卡德加的胡须|卡德加的鬍鬚
+Kharanos|||||Каранос|카라노스|卡拉诺斯|卡拉諾斯
+Kingsblood|Königsblut|Sang-royal|Sangrerregia|Sangue-real|Королевская кровь|왕꽃잎풀|皇血草|皇血草
+Lacerate|Aufschlitzen|Lacérer|Lacerar|Lacerar|Растерзать|가르기|割伤|割傷
+Lakeshire|Seenhain|Comté-du-Lac|Villa del Lago|Vila Plácida|Приозерье|레이크샤이어|湖畔镇|湖畔鎮
+Languages|Sprachen|Langues|Idiomas|Línguas|Языки|언어|语言|語言
+Large Brilliant Shard|Großer glänzender Splitter|Grand éclat brillant|Fragmento luminoso grande|Estilhaço Brilhante Grande|Большой сверкающий осколок|눈부신 큰 결정|大块魔光碎片|大塊魔光碎片
+Large Glimmering Shard|Großer gleißender Splitter|Gros éclat scintillant|Fragmento con luz trémula grande|Estilhaço Luminoso Grande|Большой мерцающий осколок|희미하게 빛나는 큰 결정|大块微光碎片|大塊微光碎片
+Large Glowing Shard|Großer leuchtender Splitter|Gros éclat luminescent|Fragmento resplandeciente grande|Estilhaço Faiscante Grande|Большой светящийся осколок|붉게 빛나는 큰 결정|大块闪光碎片|大塊閃光碎片
+Large Radiant Shard|Großer strahlender Splitter|Gros éclat irradiant|Fragmento radiante grande|Estilhaço Radiante Grande|Большой светозарный осколок|찬란하게 빛나는 큰 결정|大块强光碎片|大塊強光碎片
+Large Raw Mightfish|Großer roher Machtfisch|Grand barracuda cru|Vigorpez crudo grande|Grande Parrudo Cru|Сырая мощь-рыба|큰 망둥어|新鲜的大鱼|新鮮的大魚
+Law of Nature|Naturgesetz|Loi de la nature|Ley de la naturaleza|Lei da Natureza|Закон природы|자연의 법칙|自然法则|自然律法
+Leaded Vial|Verbleite Phiole|Fiole plombée|Vial con plomo|Ampola Chumbada|Освинцованная колба|가연 약병|铅瓶|鉛瓶
+Leather|Leder|Cuir|Cuero|Couro|Кожа|가죽|皮革|皮革
+Leatherworking|Lederverarbeitung|Travail du cuir|Peletería|Couraria|Кожевничество|가죽세공|制皮|製皮
+Lesser Absorption|Geringe Absorption|Absorption inférieure|Absorción inferior|Absorção Inferior|Малое поглощение|하급 흡수|次级吸收|次級吸收
+Lesser Agility|Geringe Beweglichkeit|Agilité inférieure|Agilidad inferior|Agilidade Menor|Малая ловкость|하급 민첩|次级敏捷|次級敏捷
+Lesser Astral Essence|Geringe Astralessenz|Essence astrale inférieure|Esencia astral inferior|Essência Astral Inferior|Малая астральная субстанция|하급 별의 정수|次级星界精华|次級星界精華
+Lesser Deflection|Geringe Abwehr|Déviation inférieure|Desvío inferior|Deflexão Inferior|Малое отражение|하급 회피|次级偏斜|次級偏斜
+Lesser Elemental Slayer|Geringer Elementartöter|Tueur d'élémentaire inférieur|Mataelementales inferior|Matador Inferior de Elementais|Малый убийца элементалей|하급 정령 사냥 전문화|次级元素杀手|次級元素殺手
+Lesser Eternal Essence|Geringe ewige Essenz|Essence éternelle inférieure|Esencia eterna inferior|Essência Eterna Inferior|Малая вечная субстанция|하급 영원의 정수|次级不灭精华|次級不滅精華
+Lesser Healing Potion|Geringer Heiltrank|Potion de soins inférieure|Poción de Curación inferior|Poção Inferior de Cura|Простое лечебное зелье|하급 치유 물약|次级治疗药水|次級治療藥水
+Lesser Healing Wave|Geringe Welle der Heilung|Vague de soins inférieurs|Onda inferior de curación|Onda Curativa Menor|Малая волна исцеления|하급 치유의 물결|次级治疗波|次級治療波
+Lesser Intellect|Geringe Intelligenz|Intelligence inférieure|Intelecto inferior|Inferior de Intelecto|Малый интеллект|하급 지능|次级智力|次級智力
+Lesser Magic Essence|Geringe Magieessenz|Essence de magie inférieure|Esencia mágica inferior|Essência Mágica Inferior|Малая магическая субстанция|하급 마법의 정수|次级魔法精华|次級魔法精華
+Lesser Mana Oil|Geringes Manaöl|Huile de mana inférieure|Aceite de maná inferior|Óleo Inferior de Mana|Малое масло маны|하급 마나 오일|次级法力之油|次級法力之油
+Lesser Mana Potion|Geringer Manatrank|Potion de mana inférieure|Poción de maná inferior|Poção Inferior de Mana|Малое зелье маны|하급 마나 물약|次级法力药水|次級法力藥水
+Lesser Mystic Essence|Geringe Mystikeressenz|Essence mystique inférieure|Esencia mística inferior|Essência Mística Inferior|Малая таинственная субстанция|하급 신비의 정수|次级秘法精华|次級秘法精華
+Lesser Nether Essence|Geringe Netheressenz|Essence du néant inférieure|Esencia abisal inferior|Essência Etérea Inferior|Малая субстанция Пустоты|하급 황천의 정수|次级虚空精华|次級虛空精華
+Lesser Spirit|Geringe Willenskraft|Esprit inférieur|Espíritu inferior|Espírito Inferior|Малый дух|하급 정신력|次级精神|次級精神
+Lesser Stamina|Geringe Ausdauer|Endurance inférieure|Aguante inferior|Vigor Inferior|Малая выносливость|하급 체력|次级耐力|次級耐力
+Lesser Stats|Geringe Werte|Caractéristiques inférieures|Estadísticas menores|Atributos Inferiores|Малые характеристики|하급 능력치|次级属性|次級屬性
+Lesser Strength|Geringe Stärke|Force inférieure|Fuerza inferior|Força Inferior|Малая сила|하급 힘|次级力量|次級力量
+Lesser Wizard Oil|Geringes Zauberöl|Huile de sorcier inférieure|Aceite de zahorí inferior|Óleo Inferior de Teurgo|Малое волшебное масло|하급 마술사 오일|次级巫师之油|次級巫師之油
+Libram of Holy Alacrity|Buchband des heiligen Eifers|Libram de la sainte rapidité|Tratado sobre prontitud sagrada|Incunábulo da Diligência Sagrada|Манускрипт священного рвения|신성한 기민함의 성서|神圣灵动圣契|神聖矯捷聖契
+Libram of Infusion|Buchband der Infusion|Libram d’imprégnation|Tratado sobre infusión|Incunábulo de Infusão|Манускрипт вливания|주입의 성서|灌注圣契|注能聖契
+Libram of Invocation|Buchband der Anrufung|Libram d’invocation|Tratado sobre invocación|Incunábulo de Invocação|Манускрипт воззвания|기원의 성서|祈求圣契|祈願聖契
+Liferoot|Lebenswurz|Vietérule|Vidarraíz|Raiz-da-vida|Жизнекорень|생명의 뿌리|活根草|活根草
+Light|Licht|Lumière|Luz|Luz|Свет|빛|光明|光芒
+Light Armor Kit|Leichtes Rüstungsset|Renfort d'armure léger|Complemento para armadura ligera|Kit de Armadura Leve|Накладки из тонкой кожи|작은 방어구 키트|轻型护甲片|輕型護甲片
+Light Hide|Leichter Balg|Peau légère|Pellejo ligero|Pelego Leve|Легкая шкура|얇은 통가죽|轻毛皮|輕毛皮
+Light Leather|Leichtes Leder|Cuir léger|Cuero ligero|Couro Leve|Тонкая кожа|얇은 가죽|轻皮|輕皮
+Light's Hope|Hoffnung des Lichts|Espoir de Lumière|Esperanza de la Luz|Esperança da Luz|Последняя надежда|빛의 희망|圣光之愿|聖光希望
+Light's Hope Chapel|Kapelle des Hoffnungsvollen Lichts|Chapelle de l'Espoir de Lumière|Capilla de la Esperanza de la Luz|Capela Esperança da Luz|Часовня Последней Надежды|희망의 빛 예배당|圣光之愿礼拜堂|聖光之願禮拜堂
+Lightning Bolt|Blitzschlag|Eclair|Descarga de relámpagos|Raio|Молния|번개 화살|闪电箭|閃電箭
+Linen Bandage|Leinenverband|Bandage en lin|Venda de lino|Bandagem de Linho|Льняные бинты|리넨 붕대|亚麻绷带|亞麻繃帶
+Linen Belt|Leinengürtel|Ceinture en lin|Cinturón de lino|Cinto de Linho|Льняной пояс|리넨 허리띠|亚麻腰带|亞麻腰帶
+Linen Cloth|Leinenstoff|Etoffe de lin|Paño de lino|Linho|Льняной материал|리넨 옷감|亚麻布|亞麻布
+Living Stats|Lebendige Werte|Caractéristiques vivantes|Estadísticas vivientes|Atributos Vivos|Характеристики живых|살아있는 능력치|活跃属性|活化屬性
+Loch Modan|||||Лок Модан|모단 호수|洛克莫丹|洛克莫丹
+Longjaw Mud Snapper|Langzahniger Matschschnapper|Lutjan à longue mâchoire|Pargo de lodo boquilargo|Pargo-da-lama Bocalonga|Илистый луциан|긴주둥이진흙퉁돔 구이|长颌泥鲷|長嘴泥鰍
+Lost Rigger Cove|Lost-Rigger-Bucht|Crique des Gréements|Cala del Aparejo Perdido|Enseada do Armador Perdido|Бухта Сорванных Парусов|해적단 소굴|落帆海湾|落帆海灣
+Lotus Claw|Lotusklaue|Griffe du lotus|Garra de loto|Garra de Lótus|Лотосовый коготь|연꽃 발톱|采莲之爪|蓮花利爪
+Mageroyal|Maguskönigskraut|Mage royal|Marregal|Magi-real|Магороза|마법초 꽃잎|魔皇草|魔皇草
+Mageweave Bag|Magiestofftasche|Sac en tisse-mage|Bolsa de tejido mágico|Bolsa de Magitrama|Сумка из магической ткани|마법매듭 가방|魔纹包|魔紋包
+Mageweave Bandage|Magiestoffverband|Bandage en tisse-mage|Venda de tejido mágico|Bandagem de Magitrama|Бинты из магической ткани|마법 붕대|魔纹绷带|魔紋繃帶
+Mageweave Cloth|Magiestoff|Etoffe de tisse-mage|Tela de paño mágico|Magitrama|Магическая ткань|마법 옷감|魔纹布|魔紋布
+Major Healing Potion|Erheblicher Heiltrank|Potion de soins majeure|Poción de curación sublime|Poção Elevada de Cura|Сильнейшее лечебное зелье|일급 치유 물약|特效治疗药水|極效治療藥水
+Major Intellect|Erhebliche Intelligenz|Intelligence majeure|Intelecto sublime|Intelecto Elevado|Великий интеллект|일급 지능|极效智力|極效智力
+Major Stamina|Erhebliche Ausdauer|Endurance majeure|Aguante sublime|Vigor Elevado|Великая выносливость|일급 체력|极效耐力|極效耐力
+Mana Potion|Manatrank|Potion de mana|Poción de maná|Poção de Mana|Зелье маны|마나 물약|法力药水|法力藥水
+Mana Regeneration|Manaregeneration|Régénération de mana|Regeneración de maná|Regeneração de Mana|Восполнение маны|마나 회복|法力回复|法力回復
+Mangle|Zerfleischen|Mutilation|Destrozar|Destroçar|Нанесение увечья|짓이기기|割碎|割碎
+Maple Seed|Ahornsamenkorn|Graine d'érable|Semillas de arce|Semente de Bordo|Семена клена|단풍나무 씨앗|枫树种子|楓樹種子
+Marksmanship|Treffsicherheit|Précision|Puntería|Precisão|Стрельба|사격|射击|射擊
+Medium Hide|Mittlerer Balg|Peau moyenne|Pellejo fino|Pelego Médio|Средняя шкура|일반 통가죽|中毛皮|中毛皮
+Medium Leather|Mittleres Leder|Cuir moyen|Cuero medio|Couro Médio|Жесткая кожа|일반 가죽|中皮|中皮
+Mightfish Steak|Machtfischsteak|Steak de barracuda|Filete de vigorpez|Filé de Parrudo|Стейк из мощь-рыбы|망둥어 스테이크|大鱼片|大魚片
+Mighty Intellect|Mächtige Intelligenz|Intelligence renforcée|Intelecto poderoso|Potente de Intelecto|Могучий интеллект|뛰어난 지능|聪颖过人|聰穎過人
+Mild Spices|Milde Gewürze|Epices douces|Especias suaves|Temperos Suaves|Пряные травы|부드러운 양념|甜香料|甜香料
+Mining|Bergbau|Minage|Minería|Mineração|Горное дело|채광|采矿|採礦
+Mining Pick|Spitzhacke|Pioche de mineur|Pico de minero|Picareta de Mineração|Шахтерская кирка|채광용 곡괭이|矿工锄|礦工鋤
+Minor Absorption|Schwache Absorption|Absorption mineure|Absorción menor|Absorção Menor|Слабое зелье поглощения|최하급 흡수|初级吸收|初級吸收
+Minor Agility|Schwache Beweglichkeit|Agilité mineure|Agilidad menor|Agilidade Menor|Слабое зелье ловкости|최하급 민첩성|初级敏捷|初級敏捷
+Minor Arcane Elixir|Schwaches Arkanelixier|Élixir des arcanes mineur|Elixir Arcano menor|Elixir Arcano Menor|Малый чародейский эликсир|최하급 신비의 비약|初级奥法药剂|初級秘法藥劑
+Minor Haste|Schwache Hast|Hâte mineure|Velocidad menor|Aceleração Menor|Слабое зелье ускорения|최하급 신속|初级加速|初級加速
+Minor Healing Potion|Schwacher Heiltrank|Potion de soins mineure|Poción de curación menor|Poção Menor de Cura|Слабое лечебное зелье|최하급 치유 물약|初级治疗药水|初級治療藥水
+Minor Intellect|Schwache Intelligenz|Intelligence mineure|Intelecto menor|Intelecto Menor|Слабый интеллект|최하급 지능|初级智力|初級智力
+Minor Mana Oil|Schwaches Manaöl|Huile de mana mineure|Aceite de maná menor|Óleo Menor de Mana|Слабое масло маны|최하급 마나 오일|初级法力之油|初級法力之油
+Minor Mana Potion|Schwacher Manatrank|Potion de mana mineure|Poción de maná menor|Poção Menor de Mana|Слабое зелье маны|최하급 마나 물약|初级法力药水|初級法力藥水
+Minor Resistance|Schwacher Widerstand|Résistance mineure|Resistencia menor|Resistência Menor|Слабое зелье сопротивления|최하급 저항력|初级抗性|初級抗性
+Minor Speed|Schwaches Tempo|Vitesse mineure|Velocidad menor|Velocidade Menor|Слабое зелье скорости|최하급 속도|初级速度|初級速度
+Minor Spirit|Schwache Willenskraft|Esprit mineur|Espíritu menor|Espírito Menor|Слабое зелье духа|최하급 정신력|初级精神|初級精神
+Minor Stamina|Schwache Ausdauer|Endurance mineur|Aguante menor|Vigor Menor|Слабое зелье выносливости|최하급 체력|初级耐力|初級耐力
+Minor Stats|Schwache Werte|Caractéristiques mineures|Estadísticas menores|Atributos Menores|Малые характеристики|최하급 능력치|初级属性|初級屬性
+Minor Strength|Schwache Stärke|Force mineure|Fuerza menor|Força Menor|Слабое зелье силы|최하급 힘|初级力量|初級力量
+Misty Reed Mahi Mahi|Nebelschilf-Mahi-Mahi|Mahi Mahi de Brumejonc|Mahi mahi de Juncobruma|Graçapé-brumalga|Махи-махи с берега Туманных Тростников|안개갈대 황새치|芦苇海岸大马哈鱼|蘆葦海岸大馬哈魚
+Misty Reed Strand|Nebelschilfstrand|Grève de Brumejonc|Playa Juncobruma|Praia Brumalga|Тростниковый берег|안개갈대 해안|芦苇海滩|蘆葦海灘
+Mithril Bar|Mithrilbarren|Barre de mithril|Lingote de mitril|Barra de Mithril|Мифриловый слиток|미스릴 주괴|秘银锭|秘銀錠
+Mithril Casing|Mithrilgehäuse|Caisse en mithril|Envoltura de mitril|Carcaça de Mithril|Мифриловая обшивка|미스릴 형틀|秘银外壳|秘銀外殼
+Mithril Coif|Mithrilhelmkappe|Camail en mithril|Almófar de mitril|Coifa de Mithril|Мифриловый капюшон|미스릴 코이프|秘银罩帽|秘銀罩帽
+Mithril Head Trout|Mithrilkopfforelle|Truite tête-mithril|Trucha de cabeza de mitril|Truta Cabeça-de-mithril|Мифрилоголовая форель|미스릴송어 구이|秘银冠鳟|銀頭鮭魚
+Mithril Headed Trout|Mithrilkopfforelle|Truite tête-mithril|Trucha cabeza de mitril|Truta Cabeça-de-mithril|Рецепт мифрилоголовой форели|미스릴송어 구이|秘银冠鳟|銀頭鮭魚
+Mithril Ore|Mithrilerz|Minerai de mithril|Mineral de mitril|Minério de Mithril|Мифриловая руда|미스릴 광석|秘银矿石|秘銀礦石
+Mithril Plate Pants|Mithrilplattenhose|Jambières en plaques de mithril|Pantalones de placas de mitril|Calças de Placa de Mithril|Мифриловые латные штаны|미스릴 판금 바지|秘银板甲短裤|秘銀鎧甲束褲
+Mithril Spurs|Mithrilsporen|Eperons en mithril|Aguijones de mitril|Esporas de Mithril|Мифриловые шпоры|미스릴 박차|秘银马刺|秘銀馬刺
+Mithril Tube|Mithrilrohr|Tube en mithril|Tubo de mitril|Tubo de Mithril|Мифриловая труба|미스릴관|秘银管|秘銀管
+Molten Heart of the Mountain|Geschmolzenes Herz des Berges|Cœur brûlant de la montagne|Corazón de la montaña fundido|Coração Derretido da Montanha|Раскаленное сердце горы|불타는 산의 정수|熔火山脉之心|熔火山脈之心
+Moonbrook||Ruisselune|Arroyo de la Luna|Arroio da Lua|Луноречье|문브룩|月溪镇|月溪鎮
+Moonglade||Reflet-de-Lune|Claro de la Luna|Clareira da Lua|Лунная поляна|달의 숲|月光林地|月光林地
+Moss Agate|Moosachat|Agate mousse|Ágata musgosa|Ágata Musgosa|Моховой агат|태마노|苔藓玛瑙|綠瑪瑙
+Mote of Magic|Magiepartikel|Granule de magie|Mota de magia|Partícula de Magia|Частица магии|마법의 티끌|魔法微粒|魔法微粒
+Mount Hyjal|Hyjal|Mont Hyjal|Monte Hyjal|Monte Hyjal|Гора Хиджал|하이잘 산|海加尔山|海加爾山
+Mountain Silversage|Bergsilberweisling|Sauge-argent des montagnes|Salviargenta de montaña|Sálvia-prata-da-montanha|Горный серебряный шалфей|은초롱이|山鼠草|山鼠草
+Mulgore|||||Мулгор|멀고어|莫高雷|莫高雷
+Mystic Mushroom|Mystischer Pilz|Champignon mystique|Champiñón místico|Cogumelo Místico|Мистический гриб|신비한 버섯|秘法蘑菇|神秘蘑菇
+Mystral Lake|Mystralsee|Lac Mystral|Lago Mystral|Lago Mistral|Озеро Мистраль|미스트랄 호수|密斯特拉湖|密斯特拉湖
+Nature Protection|Naturschutz|Protection contre la Nature|Protección contra la Naturaleza|Proteção Natural|Защита от сил природы|자연 보호|防护自然|自然防護
+Nature Protection Potion|Naturschutztrank|Potion de protection contre la Nature|Poción de protección de Naturaleza|Poção de Proteção contra a Natureza|Зелье защиты от сил природы|자연 보호 물약|自然防护药水|自然防護藥水
+Nature Resistance|Naturwiderstand|Résistance à la Nature|Resistencia a la naturaleza|Resistência à Natureza|Сопротивление силам природы|자연 저항|自然抗性|自然抗性
+Nexus Crystal|Nexuskristall|Cristal de nexus|Cristal Nexus|Cristal do Nexus|Кристалл-источник|마력의 결정체|连结水晶|聯結水晶
+Nightcrawlers|Nachtkriecher|Asticots|Reptadores nocturnos|Reptantes|Выползки|큰지렁이|夜色虫|夜色蟲
+Nightfin Soup|Nachtflossensuppe|Soupe de lutjan nagenuit|Sopa de pargo nocturno|Sopa de Pinoturno|Суп из ночницы|밤비늘퉁돔 수프|夜鳞鱼汤|夜鱗魚湯
+Nightscape Headband|Stirnband des Nachtschleichers|Bandeau de la nuit|Cinta Nochefugaz|Bandana da Escapada Noturna|Ночная головная повязка|밤하늘 머리띠|夜色头带|夜色頭帶
+Nightscape Pants|Hose des Nachtschleichers|Pantalon de la nuit|Pantalones Nochefugaz|Calças da Escapada Noturna|Ночные штаны|밤하늘 바지|夜色短裤|夜色短褲
+Northshire Valley|Nordhaintal|Vallée de Comté-du-Nord|Valle de Villanorte|Vale de Vila Norte|Долина Североземья|노스샤이어 계곡|北郡山谷|北郡山谷
+Northwatch Hold|Die Feste Northwatch|Fort de Guet-du-Nord|Fuerte del Norte|Fortaleza da Guardanorte|Крепость Северной Стражи|북부 전초기지|北方城堡|北方城堡
+Orange Dye|Oranger Farbstoff|Teinture orange|Tinte naranja|Pigmento Laranja|Оранжевая краска|주황색 염료|橙色染料|橙色染料
+Orgrimmar|||||Оргриммар|오그리마|奥格瑞玛|奧格瑪
+Patterned Bronze Bracers|Gemusterte bronzene Armschienen|Brassards guillochés en bronze|Brazales de bronce estampados|Braçadeiras Decoradas de Bronze|Украшенные узором бронзовые наручи|청동 무늬 팔보호구|青铜花纹护腕|青銅花紋護腕
+Peacebloom|Friedensblume|Pacifique|Flor de paz|Botão-da-paz|Мироцвет|평온초|宁神花|寧神花
+Philosopher's Stone|Stein der Weisen|Pierre philosophale|Piedra de filósofo|Pedra Filosofal|Философский камень|현자의 돌|点金石|點金石
+Plaguebloom|Pestblüte|Fleur de peste|Flor de peste|Pragônia|Чумоцвет|역병초|瘟疫花|瘟疫花
+Polished Driftwood Icon|Ikone aus poliertem Treibholz|Icône en bois flotté poli|Icono de madera a la deriva pulido|Ícone de Madeira Flutuante Polida|Полированная икона из сплавного леса|광택 나는 유목 문장|抛光的流木神像|拋光漂流木聖像
+Powderfuse Port|Hafen von Powderfuse|Port de Poudremèche|Puerto Polvofusil|Porto Detonapavio|Пороховой порт|화약심지 항구|爆破引线港|火線港
+Protection|Schutz||Protección|Proteção|Защита|방어|防护|防護
+Purple Lotus|Lila Lotus|Lotus pourpre|Loto morado|Lótus Roxo|Лиловый лотос|보라 연꽃|紫莲花|紫蓮花
+Radiant Boots|Strahlende Stiefel|Bottes radieuses|Botas radiantes|Botas Radiantes|Светозарные сапоги|찬란하게 빛나는 장화|辐光长靴|輻光長靴
+Radiant Leggings|Strahlende Gamaschen|Jambières radieuses|Leotardos radiantes|Perneiras Radiantes|Светозарные поножи|찬란하게 빛나는 다리보호구|辐光护腿|輻光護腿
+Rage Potion|Wuttrank|Potion de Rage|Poción de ira|Poção de Raiva|Зелье ярости|분노의 물약|怒气药水|怒氣藥水
+Ragefire Chasm|Ragefireabgrund|Gouffre de Ragefeu|Sima Ígnea|Cavernas Ígneas|Огненная пропасть|성난불길 협곡|怒焰裂谷|怒焰裂谷
+Rainbow Fin Albacore|Regenbogenflossenthunfisch|Thon arc-en-ciel|Atún blanco arco iris|Albacora Arco-íris|Радужный тунец|무지개날개다랑어 구이|彩鳍鱼|彩鰭魚
+Raptor Egg|Raptorei|Oeuf de raptor|Huevo de raptor|Ovo de Raptor|Яйцо ящера|랩터 알|迅猛龙蛋|迅猛龍蛋
+Raptor Flesh|Raptorfleisch|Chair de raptor|Carne de raptor|Carne de Raptor|Плоть ящера|랩터 고기|迅猛龙肉|迅猛龍肉
+Raptor Hide|Raptorbalg|Peau de raptor|Pellejo de raptor|Pelego de Raptor|Шкура ящера|랩터 통가죽|迅猛龙的外皮|迅猛龍的外皮
+Raptor Hide Harness|Raptorbalgharnisch|Harnais en peau de raptor|Arnés de pellejo de raptor|Arnês de Pelego de Raptor|Портупея из шкуры ящера|랩터 가죽 멜빵|迅猛龙皮背心|迅猛龍皮背心
+Ratchet||Cabestan|Trinquete|Vila Catraca|Кабестан|톱니항|棘齿城|棘齒城
+Raw Brilliant Smallfish|Roher glänzender Kleinfisch|Goujon brillant cru|Pececito luminoso crudo|Peixinho Brilhante Cru|Сырая блестящая рыбка|비단잉어|新鲜的闪亮小鱼|新鮮的美味小魚
+Raw Bristle Whisker Catfish|Roher Stoppelfühlerwels|Poisson-chat moustachu cru|Siluro mostacherizo crudo|Bagre de Bigode Cerdoso Cru|Сырая зубатка ощетиненная|표범메기|新鲜的刺须鲶鱼|新鮮的刺鬚鯰魚
+Raw Longjaw Mud Snapper|Roher Langzahniger Matschschnapper|Lutjan à longue mâchoire cru|Pargo de loco boquilargo crudo|Pargo-da-lama Bocalonga Cru|Сырой илистый луциан|긴주둥이진흙퉁돔|新鲜的长颌泥鲷|新鮮的長嘴泥鰍
+Raw Mithril Head Trout|Rohe Mithrilkopfforelle|Truite tête-mithril crue|Trucha cabeza de mitril cruda|Truta Cabeça-de-mithril Crua|Сырая мифрилоголовая форель|미스릴송어|新鲜的秘银冠鳟|新鮮的銀頭鮭魚
+Raw Nightfin Snapper|Roher Nachtflossenschnapper|Lutjan nagenuit cru|Pargo nocturno crudo|Pargo Pinoturno Cru|Сырой черноперый луциан|밤비늘퉁돔|新鲜的夜鳍鲷鱼|新鮮的夜鱗鯛魚
+Raw Rainbow Fin Albacore|Roher Regenbogenflossenthunfisch|Thon arc-en-ciel cru|Atún blanco arco iris crudo|Albacora Arco-íris Crua|Сырой радужный тунец|무지개날개다랑어|新鲜的彩鳍鱼|新鮮的彩鰭魚
+Raw Redgill|Roher Rotkiemen|Rouget cru|Branquirrojo crudo|Vermelhão Cru|Сырая краснобородка|붉은아가미돔|新鲜的红腮鱼|新鮮的紅腮魚
+Raw Slitherskin Mackerel|Rohe Glitschhautmakrele|Maquereau ombré cru|Caballa suave cruda|Cavala Deslizapele Crua|Сырая скользкая скумбрия|줄무늬고등어|新鲜的滑皮鲭鱼|新鮮的滑皮鯖魚
+Raw Spotted Yellowtail|Roher Tüpfelgelbschwanz|Jaune-queue tacheté cru|Serviola moteada cruda|Rabo-amarelo Mosqueado Cru|Сырой пятнистый желтохвост|점박이놀래기|新鲜的斑点黄尾鱼|新鮮的斑點黃尾魚
+Razor Hill|Klingenhügel|Tranchecolline|Cerrotajo|Monte Navalha|Колючий Холм|칼바위 언덕|剃刀岭|剃刀嶺
+Razorfen Kraul|Der Kral von Razorfen|Kraal de Tranchebauge|Horado Rajacieno|Urzal dos Tuscos|Лабиринты Иглошкурых|가시덩굴 우리|剃刀沼泽|剃刀沼澤
+Recipe: Nature Protection Potion|Rezept: Naturschutztrank|Recette : Potion de protection contre la Nature|Receta: poción de protección de Naturaleza|Receita: Poção de Proteção contra a Natureza|Рецепт: зелье защиты от сил природы|조제법: 자연 보호 물약|配方：自然防护药水|配方：自然防護藥水
+Recipe: Philosopher's Stone|Rezept: Stein der Weisen|Recette : Pierre philosophale|Receta: piedra de filósofo|Receita: Pedra Filosofal|Рецепт: философский камень|조제법: 현자의 돌|配方：点金石|配方：點金石
+Recovery|Genesung|Récupération|Recuperación|Recuperação|Восстановление|회복|恢复|恢復
+Red Cloud Mesa||Mesa de Nuage rouge|Mesa de la Nube Roja|Chapada Nuvem Vermelha|Плато Красного Облака|붉은구름 고원|红云台地|紅雲台地
+Red Dye|Roter Farbstoff|Teinture rouge|Tinte rojo|Pigmento Vermelho|Красная краска|적색 염료|红色染料|紅色染料
+Red Mageweave Bag|Rote Magiestofftasche|Sac rouge en tisse-mage|Bolsa de tejido mágico roja|Bolsa de Magitrama Vermelha|Красная сумка из магической ткани|빨간색 마법매듭 가방|红色魔纹包|紅色魔紋包
+Red Power Crystal|Roter Machtkristall|Cristal de puissance rouge|Cristal de poder rojo|Cristal de Poder Vermelho|Красный кристалл силы|붉은 마력의 수정|红色能量水晶|紅色能量水晶
+Redridge Mountains|Rotkammgebirge|Les Carmines|Montañas Crestagrana|Montanhas Cristarrubra|Красногорье|붉은마루 산맥|赤脊山|赤脊山
+Refreshing Spring Water|Erfrischendes Quellwasser|Eau de source|Agua de manantial refrescante|Água Refrescante da Fonte|Освежающая ключевая вода|맑은 샘물|清凉的泉水|清涼的泉水
+Refuge Pointe|Die Zuflucht|Refuge de l'Ornière|Refugio de la Zaga|Ponta do Refúgio|Опорный пункт|임시 주둔지|避难谷地|避難谷地
+Render's Valley|Renders Tal|Vallée des Etripeurs|Valle de Render|Vale dos Laceradores|Долина Ренда|약탈의 계곡|撕裂者山谷|撕裂者山谷
+Resistance|Widerstand|Résistance|Resistencia|Resistência|Сопротивление|마법 저항|抗性|抗性
+Restoration|Wiederherstellung|Restauration|Restauración|Restauração|Восстановление|복원|恢复|恢復
+Retribution|Vergeltung|Vindicte|Reprensión|Retribuição|Воздаяние|징벌|惩戒|懲戒
+Retricutioner|Vergelter|Électrocution vengeresse|Retribucionismo|Re-talhação|Электровоздаяние|응징의 집행자|惩刑人|懲戒者
+Revelation|Offenbarung|Révélation|Revelación|Revelação|Откровение|계시|启示|揭露
+Rip|Zerfetzen|Déchirure|Destripar|Rasgar|Разорвать|도려내기|撕扯|撕扯
+Riverglades|Flusslande|Rives Claires|Clarofluvial|Sendas do Rio|Лесоречье|강물터|河林|大河林地
+Roast Raptor|Gerösteter Raptor|Rôti de raptor|Raptor asado|Raptor Assado|Жареный ящер|랩터 숯불구이|烤迅猛龙肉|烤迅猛龍肉
+Roasted Boar Meat|Geröstetes Eberfleisch|Viande de sanglier rôtie|Carne de jabalí asado|Carne Assada de Porco|Жареная кабанина|멧돼지 숯불구이|烤野猪肉|烤野豬肉
+Rough Blasting Powder|Raues Sprengpulver|Poudre d'explosion basique|Pólvora férrea|Pó Explosivo Grosseiro|Грубое взрывчатое вещество|천연 화약|劣质火药|劣質火藥
+Rough Bronze Leggings|Raue bronzene Gamaschen|Jambières grossières en bronze|Leotardos de bronce férreos|Perneiras Rústicas de Bronze|Грубые бронзовые поножи|청동 다리보호구|劣质青铜护腿|劣質青銅護腿
+Rough Copper Bomb|Raue Kupferbombe|Bombe grossière en cuivre|Bomba de cobre férrea|Bomba Grosseira de Cobre|Грубая медная бомба|천연 구리 폭탄|劣质铜壳炸弹|劣質銅殼炸彈
+Rough Grinding Stone|Rauer Schleifstein|Silex à aiguiser brut|Piedra de pulir férrea|Pedra de Amolar Rústica|Грубый шлифовальный камень|조잡한 연마석|劣质砂轮|劣質砂輪
+Rough Sharpening Stone|Rauer Wetzstein|Pierre à aiguiser brute|Piedra de afilar férrea|Pedra de Afiar Rústica|Грубое точило|조잡한 숫돌|劣质磨刀石|劣質磨刀石
+Rough Stone|Rauer Stein|Pierre brute|Piedra basta|Pedra Rústica|Грубый камень|작은 암석|劣质的石头|劣質的石頭
+Rugged Leather|Unverwüstliches Leder|Cuir robuste|Cuero basto|Couro Rústico|Грубая кожа|튼튼한 가죽|硬甲皮|硬甲皮
+Ruined Leather Scraps|Verdorbene Lederfetzen|Lanières de cuir déchirées|Restos de cuero estropeado|Pedaços Arruinados de Couro|Обрывки кожи|손상된 가죽 조각|破烂的皮革|破爛的皮革
+Rune Thread|Runenfaden|Fil runique|Hilo rúnico|Fio Rúnico|Руническая нить|룬문자 실타래|符文线|符文線
+Runecloth|Runenstoff|Etoffe runique|Paño rúnico|Runatrama|Рунная ткань|룬무늬 옷감|符文布|符文布
+Runecloth Bandage|Runenstoffverband|Bandage en étoffe runique|Venda de paño rúnico|Bandagem de Runatrama|Бинты из рунной ткани|룬매듭 붕대|符文布绷带|符文布繃帶
+Runecloth Belt|Runenstoffgürtel|Ceinture en étoffe runique|Cinturón de paño rúnico|Cinto de Runatrama|Пояс из рунной ткани|룬매듭 허리띠|符文布腰带|符文布腰帶
+Runecloth Cuffs|Runenstoffmanschetten|Crispins en étoffe runique|Puños de paño rúnico|Manilhas de Runatrama|Манжеты из рунной ткани|룬매듭 소매장식|符文布护腕|符文布腕輪
+Runecloth Gloves|Runenstoffhandschuhe|Gants en étoffe runique|Guantes de paño rúnico|Luvas de Runatrama|Перчатки из рунной ткани|룬매듭 장갑|符文布手套|符文布手套
+Runecloth Shoulders|Runenstoffschultern|Epaulières en étoffe runique|Hombreras de paño rúnico|Omoplatas de Runatrama|Наплечники из рунной ткани|룬매듭 어깨보호구|符文布护肩|符文布護肩
+Runed Arcanite Rod|Runenverzierte Arkanitrute|Bâtonnet runique en arcanite|Vara arcanita con runas|Bastão Rúnico de Arcanita|Рунный арканитовый жезл|룬문자 아케이나이트 마법막대|符文奥金棒|符文奧金棒
+Runed Copper Rod|Runenverzierte Kupferrute|Bâtonnet runique en cuivre|Vara de cobre con runas|Bastão Rúnico de Cobre|Рунический медный жезл|룬문자 구리마법막대|符文铜棒|符文銅棒
+Runed Golden Rod|Runenverzierte Goldrute|Bâtonnet runique en or|Vara de oro rúnica|Bastão Rúnico Dourado|Рунический золотой жезл|룬문자 금마법막대|符文金棒|符文金棒
+Runed Silver Rod|Runenverzierte Silberrute|Bâtonnet runique en argent|Vara de plata con runas|Bastão Rúnico de Prata|Рунный серебряный жезл|룬문자 은마법막대|符文银棒|符文銀棒
+Runed Truesilver Rod|Runenverzierte Echtsilberrute|Bâtonnet runique en vrai-argent|Vara de veraplata con runas|Bastão Rúnico de Veraprata|Рунический жезл из истинного серебра|룬문자 진은마법막대|符文真银棒|符文真銀棒
+Runic Leather Headband|Runenverziertes Lederstirnband|Bandeau runique en cuir|Cinta de cuero rúnico|Bandana de Couro Rúnico|Руническая кожаная головная повязка|룬문자 가죽 머리띠|符文皮甲头环|符刻皮甲頭環
+Rut'theran Village|Rut'theran|Rut'theran|Aldea Rut'theran|Vila de Rut'theran|Деревня Рут'теран|루테란 마을|鲁瑟兰村|魯瑟蘭村
+SAF-T Ultra Precision Scope|SAF-T-Ultrapräzisionsfernrohr|Lunettes d’ultra-précision SUR-T|SECUR-mira de ultraprecisión|Mira de Ultraprecisão SGR-O|Сверхточный прицел "Б-ЗОП"|안전-제일 초정밀 조준경|安全型超级精确瞄准镜|SAF-T究極精確瞄準鏡
+Salt|Salz|Sel|Sal|Sal|Соль|소금|盐|鹽
+Sar'theris Strand|Sar'theris-Strand|Grève de Sar'theris|Playa de Sar'theris|Praia de Sar'theris|Побережье Сар'Терис|살데리스 해안|萨瑟里斯海岸|薩瑟里斯海岸
+Sar'theris Striker|Sar'theris-Barsch|Frappeur Sar'theris|Golpeador Sar'theris|Piranha-de-sar'theris|Ударник Сартериса|살데리스 아귀|萨瑟里斯虎鱼|薩瑟里斯虎魚
+Savage Coast Blue Sailfin|Blauwimpel von der ungezähmten Küste|Sailfin bleu de la Côte sauvage|Latipinia azul de La Costa Salvaje|Molinésia-azul-da-costa-selvagem|Синий плавник Гибельного берега|폭풍 해안 푸른도루묵|野人海岸蓝色叉牙鱼|野人海岸藍色叉牙魚
+Scarlet Monastery|Das Scharlachrote Kloster|Monastère écarlate|Monasterio Escarlata|Monastério Escarlate|Монастырь Алого ордена|붉은십자군 수도원|血色修道院|血色修道院
+Searing Gorge|Sengende Schlucht|Gorge des Vents brûlants|La Garganta de Fuego|Garganta Abrasadora|Тлеющее ущелье|이글거리는 협곡|灼热峡谷|灼熱峽谷
+Sen'jin Village|Sen'jin|Village de Sen'jin|Poblado Sen'jin|Aldeia Sen'jin|Деревня Сен'джин|센진 마을|森金村|森金村
+Shadow|Schatten|Ombre|Sombras|Sombra|Тень|어둠|暗影|暗影
+Shadow Power|Schattenmacht|Puissance de l'ombre|Poder de las Sombras|Poder Sombrio|Мощь темной магии|암흑 마법 강화|暗影强化|暗影強化
+Shadow Resistance|Schattenwiderstand|Résistance à l'Ombre|Resistencia a las Sombras|Resistência à Sombra|Сопротивление темной магии|암흑 마법 저항|暗影抗性|暗影抗性
+Shadowfang Keep|Burg Shadowfang|Donjon d'Ombrecroc|Castillo de Colmillo Oscuro|Bastilha da Presa Negra|Крепость Темного Клыка|그림자송곳니 성채|影牙城堡|影牙城堡
+Shadowgale Forest|Schattenwindwald|Forêt de Trombenoire|Bosque Ventosombra|Floresta Umbréola|Теневейный лес|그늘돌풍 숲|影风森林|影風森林
+Shadowgem|Schattenedelstein|Oeil ténébreux|Gema de las Sombras|Tenebrita|Камень теней|음영석|暗影石|暗影石
+Shadowglen||Sombrevallon|Cañada Umbría|Umbravale|Тенистая долина|그늘 협곡|幽影谷|幽影谷
+Shadowprey Village|Shadowprey|Proie-de-l'Ombre|Aldea Cazasombras|Aldeia Pescassombra|Деревня Ночных Охотников|그늘수렵 마을|葬影村|葬影村
+Sharp Claw|Scharfe Klaue|Griffe aiguisée|Garra afilada|Garra Afiada|Острый коготь|날카로운 발톱|锋利的爪子|鋒利的爪子
+Shen'dar Village|Shen'dar|Shen’dar|Aldea Shen'dar|Aldeia de Shen'dar|Деревня Шен'дар|셴다르 마을|申达尔村|申德村
+Shield|Schild|Bouclier|Escudo|Escudo|Щит|방패|盾牌|盾牌
+Shiny Bauble|Glänzendes Schmuckstück|Verroterie brillante|Adorno lustroso|Miçanga Brilhosa|Блесна|반짝이는 미끼|闪光的小珠|閃光的小珠
+Silithus|||||Силитус|실리더스|希利苏斯|希利蘇斯
+Silk Bandage|Seidenverband|Bandage en soie|Venda de seda|Bandagem de Seda|Шелковые бинты|비단 붕대|丝质绷带|絲質繃帶
+Silk Cloth|Seidenstoff|Etoffe de soie|Paño de seda|Seda|Шелковый материал|비단 옷감|丝绸|絲綢
+Silken Thread|Seidenfaden|Bobine de soie|Hilo de seda|Fio de Seda|Шелковая нить|비단 실타래|丝线|絲線
+Silver Bar|Silberbarren|Barre d'argent|Lingote de plata|Barra de Prata|Серебряный слиток|은괴|银锭|銀錠
+Silver Contact|Silberkontakt|Contact en argent|Contacto de plata|Contato de Prata|Серебряный контакт|은 접지|银触媒|銀觸媒
+Silver Ore|Silbererz|Minerai d'argent|Mineral de plata|Minério de Prata|Серебряная руда|은 광석|银矿石|銀礦石
+Silver Rod|Silberrute|Bâtonnet en argent|Vara de plata|Bastão de Prata|Серебряный жезл|은마법막대|银棒|銀棒
+Silvered Bronze Gauntlets|Bronzene Stulpen mit Versilberung|Gantelets en bronze argenté|Guanteletes de bronce bañados en plata|Manoplas de Bronze Prateado|Посеребренные бронзовые рукавицы|은도금한 청동 건틀릿|镀银青铜护手|鍍銀青銅護手
+Silverleaf|Silberblatt|Feuillargent|Hojaplata|Folha-prata|Сребролист|은엽수잎|银叶草|銀葉草
+Silverpine Forest|Silberwald|Forêt des Pins argentés (Silverpine Forest)|Bosque de Argénteos|Floresta de Pinhaprata|Серебряный бор|은빛소나무 숲|银松森林|銀松森林
+Silverwind Refuge|Silberwindzuflucht|Refuge de Vent-argent|Refugio Brisa de Plata|Refúgio Brisaprata|Приют Серебряного Ветра|실바람 산장|银风避难所|銀風避難所
+Simple Wood|Einfaches Holz|Bois simple|Madera simple|Madeira Simples|Простая древесина|장작나무|普通木柴|普通木柴
+Skinning|Kürschnerei|Dépeçage|Desollar|Esfolamento|Снятие шкур|무두질|剥皮|剝皮
+Skinning Knife|Kürschnermesser|Couteau à dépecer|Cuchillo para desollar|Faca de Esfolamento|Нож для снятия шкур|무두질용 손칼|剥皮小刀|剝皮小刀
+Slitherskin Mackerel|Glitschhautmakrele|Maquereau ombré|Caballa de piel escurridiza|Cavala Deslizapele|Скользкая скумбрия|줄무늬고등어 구이|滑皮鲭鱼|滑皮鯖魚
+Small Brilliant Shard|Kleiner glänzender Splitter|Petit éclat brillant|Fragmento luminoso pequeño|Estilhaço Brilhante Pequeno|Малый сверкающий осколок|눈부신 작은 결정|小块魔光碎片|小塊魔光碎片
+Small Glimmering Shard|Kleiner gleißender Splitter|Petit éclat scintillant|Fragmento de luz trémula pequeño|Estilhaço Luminoso Pequeno|Малый мерцающий осколок|희미하게 빛나는 작은 결정|小块微光碎片|小塊微光碎片
+Small Glowing Shard|Kleiner leuchtender Splitter|Petit éclat luminescent|Fragmento resplandeciente pequeño|Estilhaço Faiscante Pequeno|Малый светящийся осколок|붉게 빛나는 작은 결정|小块闪光碎片|小塊閃光碎片
+Small Radiant Shard|Kleiner strahlender Splitter|Petit éclat irradiant|Fragmento radiante pequeño|Estilhaço Radiante Pequeno|Малый светозарный осколок|찬란하게 빛나는 작은 결정|小块强光碎片|小塊強光碎片
+Small Silk Pack|Kleines Seidenpack|Petit sac en soie|Talega de seda pequeña|Mochila Pequena de Seda|Маленькая шелковая сумка|작은 비단 배낭|丝绸小包|絲綢小包
+Smelt Copper|Kupfer verhütten|Fonte du cuivre|Cobre fundido|Fundir Cobre|Выплавка меди|구리 제련|熔炼铜锭|熔煉銅錠
+Smelt Iron|Eisen verhütten|Fonte du fer|Hierro fundido|Fundir Ferro|Выплавка железа|철 제련|熔炼铁锭|熔煉鐵錠
+Smelt Mithril|Mithril verhütten|Fonte du mithril|Mitril fundido|Fundir Mithril|Выплавка мифрила|미스릴 제련|熔炼秘银|熔煉秘銀
+Smelt Silver|Silber verhütten|Fonte de l'argent|Palata fundida|Fundir Prata|Выплавка серебра|은 제련|熔炼银锭|熔煉銀錠
+Smelt Thorium|Thorium verhütten|Fonte du thorium|Torio fundido|Fundir Tório|Выплавка тория|토륨 제련|熔炼瑟银|熔煉瑟銀
+Sniper Scope|Heckenschützen-Zielfernrohr|Lunette de sniper|Mira de francotirador|Mira de Francoatirador|Снайперский прицел|저격용 조준경|狙击瞄准镜|狙擊瞄準鏡
+Solid Blasting Powder|Robustes Sprengpulver|Poudre noire solide|Pólvora|Pó Explosivo Maciço|Твердое взрывчатое вещество|조밀한 화약|实心炸药|實心炸藥
+Solid Grinding Stone|Robuster Schleifstein|Silex à aiguiser solide|Piedra de pulir sólida|Pedra de Amolar Maciça|Твердый шлифовальный камень|견고한 연마석|坚固的砂轮|堅固的砂輪
+Solid Sharpening Stone|Robuster Wetzstein|Pierre à aiguiser solide|Piedra de afilar sólida|Pedra de Afiar Maciça|Твердое точило|견고한 숫돌|坚固的磨刀石|堅固的磨刀石
+Solid Stone|Robuster Stein|Pierre solide|Piedra sólida|Pedra Maciça|Твердый камень|견고한 암석|坚固的石头|堅固的石頭
+Soothing Spices|Feine Gewürze|Epices apaisantes|Especias calmantes|Temperos Reconfortantes|Ароматные специи|독특한 양념|舒心草|舒心草
+Soul Dust|Seelenstaub|Poussière d'âme|Polvo de alma|Pó d'Alma|Пыль духа|영혼 가루|灵魂之尘|靈魂之塵
+Southshore||Austrivage|Costasur|Costa Sul|Южнобережье|사우스쇼어|南海镇|南海鎮
+Speed|Tempo|Vitesse|Velocidad|Velocidade|Скорость|신속|速度|速度
+Spell Power|Zaubermacht|Puissance des sorts|Poder con hechizos|Poder Mágico|Сила заклинаний|주문 강화|法术强权|法術能量
+Spirit|Willenskraft|Esprit|Espíritu|Espírito|Дух|정신력|精神|精神
+Spirit Rise|Die Anhöhe der Geister|Cime des Esprits|Alto de los Espíritus|Platô dos Espíritos|Вершина Духов|정기의 봉우리|灵魂高地|靈魂高地
+Spotted Yellowtail|Tüpfelgelbschwanz|Jaune-queue tacheté|Serviola moteada|Rabo-amarelo Mosqueado|Пятнистый желтохвост|점박이놀래기 구이|斑点黄尾鱼|斑點黃尾魚
+Stamina|Ausdauer|Endurance|Aguante|Vigor|Выносливость|체력|耐力|耐力
+Standard Scope|Standardzielfernrohr|Lunette standard|Mira estándar|Mira Padrão|Обычный прицел|일반 조준경|普通瞄准镜|普通瞄準鏡
+Star Ruby|Sternrubin|Rubis étoilé|Rubí estrella|Rubi-estrela|Звездный рубин|별루비|星光红宝石|紅寶石
+Stats|Werte|Caractéristiques|Estadísticas|Atributos|Характеристики персонажа|능력치|属性|屬性
+Steadfast Libram|Standhafter Buchband|Libram inébranlable|Tratado sobre firmeza|Incunábulo Inabalável|Манускрипт непреклонности|견실한 성서|坚定圣契|堅定聖契
+Stealth|Verstohlenheit|Camouflage|Sigilo|Furtividade|Незаметность|은신|潜行|潛行
+Steamwheedle Port|Steamwheedle|Port Gentepression|Puerto Bonvapor|Porto de Bondebico|Порт Картеля|스팀휘들 항구|热砂港|熱砂港
+Steel Bar|Stahlbarren|Barre d'acier|Lingote de acero|Barra de Aço|Стальной слиток|강철 주괴|钢锭|鋼錠
+Steelgrill's Depot|Steelgrills Depot|Dépôt de Steelgrill|Almacén de Brasacerada|Garagem do Gradaço|Поселок Сталежара|스틸그릴의 정비소|钢架补给站|鋼架補給站
+Stonard||Pierrêche|Rocal|Pedregal|Каменор|스토나드|斯通纳德|斯通納德
+Stonebull Lake|Stonebullsee|Lac Taureau-de-pierre|Lago Toro de Piedra|Lago da Ferradura|Озеро Каменного Быка|황소바위 호수|石牛湖|石牛湖
+Stonescale Eel|Steinschuppenaal|Anguille pierre-écaille|Anguila Escama Tormentosa|Enguia Petrescama|Каменный угорь|돌비늘뱀장어|石鳞鳗|石鱗鰻
+Stonescale Oil|Steinschuppenöl|Huile de pierre-écaille|Aceite de Escama Tormentosa|Óleo de Petrescama|Масло каменного угря|돌비늘 오일|石鳞鱼油|石鱗魚油
+Stonetalon Mountains|Steinkrallengebirge|Les Serres-Rocheuses|Sierra Espolón|Cordilheira das Torres de Pedra|Когтистые горы|돌발톱 산맥|石爪山脉|石爪山脈
+Stonewrought Dam|Der Stonewroughtdamm|Barrage de Formepierre|Presa de las Tres Cabezas|Dique Lapidado|Каменная Плотина|돌다지 댐|巨石水坝|巨石水壩
+Stormwind City|Sturmwind|Hurlevent|Ciudad de Ventormenta|Ventobravo|Штормград|스톰윈드|暴风城|暴風城
+Strange Dust|Seltsamer Staub|Poussière étrange|Polvo extraño|Pó Estranho|Странная пыль|이상한 가루|奇异之尘|奇異之塵
+Stranglekelp|Würgetang|Etouffante|Alga estranguladora|Estrangulalga|Удавник|갈래물풀|荆棘藻|荊棘藻
+Stranglethorn Seed|Schlingendornsamenkorn|Graine de strangleronce|Semilla Tuercespina|Semente-do-espinhaço|Семя из Тернистой долины|가시덩굴 씨앗|荆棘种子|荊棘種子
+Stranglethorn Vale|Schlingendorntal|Vallée de Strangleronce|Vega de Tuercespina|Selva do Espinhaço|Тернистая долина|가시덤불 골짜기|荆棘谷|荊棘谷
+Stratholme|||||Стратхольм|스트라솔름|斯坦索姆|斯坦索姆
+Strength|Stärke|Force|Fuerza|Força|Сила|힘|力量|力量
+Striking|Schlag|Frappe|Golpear|Ataque|Удар|공격력|疾攻|打擊
+Stromgarde Keep|Burg Stromgarde|Donjon de Stromgarde|Castillo de Stromgarde|Bastilha de Stromgarde|Крепость Стромгард|스트롬가드 요새|激流堡|激流堡
+Strong Flux|Starker Fluxus|Catalyseur puissant|Flujo fuerte|Catalisador Forte|Сильный плавень|강한 융해촉진제|强效助熔剂|強效助熔劑
+Subtlety|Feingefühl|Discrétion|Sutileza|Subterfúgio|Скрытность|미묘함|微妙|微妙
+Sun Rock Retreat|Sonnenfels|Retraite de Roche-Soleil|Refugio Roca del Sol|Retiro Rocha do Sol|Приют у Солнечного Камня|해바위 야영지|烈日石居|烈日石居
+Sungrass|Sonnengras|Soleillette|Solea|Ervassol|Солнечник|태양풀|太阳草|太陽草
+Superior Agility|Überragende Beweglichkeit|Agilité excellente|Agilidad superior|Agilidade Superior|Высшая ловкость|최상급 민첩|超强敏捷|超強敏捷
+Superior Intellect|Überragende Intelligenz|Intelligence excellente|Intelecto excelente|Intelecto Superior|Высший интеллект|최상급 지능|超强智力|超強智力
+Superior Mana Potion|Überragender Manatrank|Potion de mana excellente|Poción de maná excelente|Poção Superior de Mana|Высшее зелье маны|최상급 마나 물약|超强法力药水|超強法力藥水
+Superior Spirit|Überragende Willenskraft|Esprit excellent|Espíritu excelente|Espírito Superior|Высший дух|최상급 정신력|超强精神|超強精神
+Superior Stamina|Überragende Ausdauer|Endurance excellente|Aguante excelente|Vigor Superior|Высшая выносливость|최상급 체력|超强耐力|超強耐力
+Superior Strength|Überragende Stärke|Force excellente|Fuerza excelente|Força Superior|Высшая сила|최상급 힘|超强力量|超強力量
+Survival|Überleben|Survie|Supervivencia|Sobrevivência|Выживание|생존|生存|生存技能
+Swamp of Sorrows|Sümpfe des Elends|Marais des Chagrins|Pantano de las Penas|Pântano das Mágoas|Болото Печали|슬픔의 늪|悲伤沼泽|悲傷沼澤
+Swiftmend|Rasche Heilung|Prompte guérison|Arreglo rápido|Recomposição Rápida|Быстрое восстановление|신속한 치유|迅捷治愈|迅癒
+Tailoring|Schneiderei|Couture|Sastrería|Alfaiataria|Портняжное дело|재봉술|裁缝|裁縫
+Talons of Wrath|Klauen des Zorns|Serres de la colère|Garfas de Cólera|Garras da Ira|Когти гнева|천벌의 갈퀴발톱|愤怒之爪|憤怒利爪
+Tanaris|||||Танарис|타나리스|塔纳利斯|塔納利斯
+Tangy Clam Meat|Würziges Muschelfleisch|Chair de palourde relevée|Carne de almeja ácida|Carne de Marisco Pungente|Пикантное мясо моллюска|톡 쏘는 조갯살|有腥味的蚌肉|有腥味的蚌肉
+Tarren Mill|Tarrens Mühle|Moulin-de-Tarren|Molino Tarren|Serraria Tarren|Мельница Таррен|타렌 밀농장|塔伦米尔|塔倫米爾
+Teldrassil|||||Тельдрассил|텔드랏실|泰达希尔|泰達希爾
+Tender Wolf Meat|Zartes Wolfsfleisch|Viande de loup tendre|Carne de lobo tierna|Carne Tenra de Lobo|Нежная волчатина|연한 늑대 고기|嫩狼肉|嫩狼肉
+Tender Wolf Steak|Zartes Wolfsteak|Steak de loup tendre|Chuleta de lobo tierno|Filé Macio de Lobo|Сочный стейк из волчатины|연한 늑대 스테이크|嫩狼肉排|嫩狼肉排
+Tenets of the Silver Hand|Grundsätze der Silbernen Hand|Doctrines de la Main d’argent|Principios de la Mano de Plata|Preceitos do Punho de Prata|Догматы Серебряной Длани|은빛 성기사단의 교리|白银之手的信条|白銀之手教義
+The Barrens|Brachland|Les Tarides|Los Baldíos|Sertões|Степи|불모의 땅|贫瘠之地|貧瘠之地
+The Crossroads|Crossroads|La Croisée|El Cruce|A Encruzilhada|Перекресток|크로스로드|十字路口|十字路口
+The Deadmines|Die Todesminen|Les Mortemines|Las Minas de la Muerte|Minas Mortas|Мертвые копи|죽음의 폐광|死亡矿井|死亡礦坑
+The Hinterlands|Hinterland|Les Hinterlands|Tierras del Interior|Terras Agrestes|Внутренние земли|동부 내륙지|辛特兰|辛特蘭
+The Loch|Der Loch|Le Loch|Loch Modan|Loch|Озеро Лок|대호수|洛克湖|洛克湖
+The Sepulcher|Das Grabmal|Le Sépulcre|El Sepulcro|O Sepulcro|Гробница|공동묘지|瑟伯切尔|瑟伯切爾
+The Shimmering Flats|Die Schimmernde Ebene|Les Salines|El Desierto de Sal|Chapada Cintilante|Мерцающая равнина|소금 평원|闪光平原|閃光平原
+The Stockade|Das Verlies|La Prison|Las Mazmorras|O Cárcere|Тюрьма|스톰윈드 지하감옥|监狱|監獄
+The Temple Gardens|Die Tempelgärten|Les Jardins du temple|Los Jardines del Templo|Jardins do Templo|Храмовые сады|신전 정원|神殿花园|神殿花園
+Thelsamar|||||Телсамар|텔사마|塞尔萨玛|塞爾薩瑪
+Theramore Isle|Die Insel Theramore|Ile de Theramore|Isla de Theramore|Ilha Theramore|Остров Терамор|테라모어 섬|塞拉摩岛|塞拉摩島
+Thick Armor Kit|Dickes Rüstungsset|Renfort d'armure épais|Complemento grueso para armadura|Kit de Armadura Grossa|Накладки из плотной кожи|두꺼운 방어구 키트|厚重护甲片|厚重護甲片
+Thick Leather|Dickes Leder|Cuir épais|Cuero grueso|Couro Grosso|Плотная кожа|두꺼운 가죽|厚皮|厚皮
+Thick-shelled Clam|Dickschalige Muschel|Palourde à coque épaisse|Almeja de concha espesa|Marisco de Casca Grossa|Тонкостенный моллюск|큰 조개|厚蚌壳|厚蚌殼
+Thorium Bar|Thoriumbarren|Barre de thorium|Lingote de torio|Barra de Tório|Ториевый слиток|토륨 주괴|瑟银锭|瑟銀錠
+Thorium Belt|Thoriumgürtel|Ceinture en thorium|Cinturón de torio|Cinto de Tório|Ториевый пояс|토륨 허리띠|瑟银腰带|瑟銀腰帶
+Thorium Bracers|Thoriumarmschienen|Brassards en thorium|Brazales de torio|Braçadeiras de Tório|Ториевые наручи|토륨 팔보호구|瑟银护腕|瑟銀護腕
+Thorium Grenade|Thoriumgranate|Grenade en thorium|Granada de torio|Granada de Tório|Ториевая граната|토륨 수류탄|瑟银手榴弹|瑟銀手榴彈
+Thorium Leggings|Thoriumgamaschen|Jambières en thorium|Leotardos de torio|Perneiras de Tório|Ториевые поножи|토륨 다리보호구|瑟银护腿|瑟銀護腿
+Thorium Ore|Thoriumerz|Minerai de thorium|Torio|Minério de Tório|Ториевая руда|토륨 광석|瑟银矿石|瑟銀礦石
+Thorium Shells|Thoriumpatronen|Obus en thorium|Proyectiles de torio|Cartuchos de Tório|Ториевые патроны|토륨 탄환|瑟银弹|瑟銀彈
+Thorium Tube|Thoriumröhre|Tube en thorium|Tubo de torio|Tubo de Tório|Ториевая труба|토륨관|瑟银管|瑟銀管
+Thorium Widget|Thoriumapparat|Rouage en thorium|Trastos wow de torio|Treco de Tório|Ториевое устройство|토륨 부품|瑟银零件|瑟銀零件
+Thousand Needles|Tausend Nadeln|Mille pointes|Las Mil Agujas|Mil Agulhas|Тысяча Игл|버섯구름 봉우리|千针石林|千針石林
+Threat|Bedrohung|Menace|Amenaza|Ameaça|Угроза|위협|威胁|威脅
+Three Corners|Drei Ecken|Trois chemins|Tres Caminos|Três Caminhos|Три Угла|붉은마루 삼거리|三角路口|三角路口
+Thunder Bluff|||Cima del Trueno|Penhasco do Trovão|Громовой Утес|썬더 블러프|雷霆崖|雷霆崖
+Tigerseye|Tigerauge|Oeil de tigre|Ojo de tigre|Olho-de-tigre|Тигровый глаз|호안석|虎眼石|虎眼石
+Tin Bar|Zinnbarren|Barre d'étain|Lingote de estaño|Barra de Estanho|Оловянный слиток|주석 주괴|锡锭|錫錠
+Tin Ore|Zinnerz|Minerai d'étain|Mineral de estaño|Minério de Estanho|Оловянная руда|주석 광석|锡矿石|錫礦石
+Tirisfal Glades|Tirisfal|Clairières de Tirisfal|Claros de Tirisfal|Clareiras de Tirisfal|Тирисфальские леса|티리스팔 숲|提瑞斯法林地|提里斯法林地
+Tooled Leather Bracers|Kunstvoll gefertigte Lederarmschienen|Brassards ouvragés en cuir|Brazales de cuero trabajado|Braçadeiras de Couro Trabalhado|Гибельные кожаные наручи|무늬새김 가죽 팔보호구|雕花皮护腕|雕花皮甲護腕
+Totem of Ancestral Protection|Totem des Schutzes der Ahnen|Totem de protection ancestrale|Tótem de protección ancestral|Totem da Proteção Ancestral|Тотем защиты предков|선조의 보호 토템|先祖护佑图腾|先祖保護圖騰
+Totem of Thunder|Totem des Donners|Totem du tonnerre|Tótem de trueno|Totem do Trovão|Тотем грома|천둥의 토템|滚滚惊雷图腾|雷霆圖騰
+Totem of Urgency|Totem der Dringlichkeit|Totem d’urgence|Tótem de urgencia|Totem da Urgência|Тотем безотлагательности|긴급함의 토템|紧迫图腾|迅急圖騰
+Tower of Azora|Turm von Azora|Tour d'Azora|Torre de Azora|Torre de Azora|Башня Азоры|아조라의 탑|阿祖拉之塔|阿祖拉之塔
+Tracking|Verfolgung|Pistage|Rastreando|Rastreando|Выслеживание|추적|追踪|追蹤
+Transmute: Iron to Gold|Transmutieren: Eisen in Gold|Transmutation : Fer en Or|Transmutar: hierro a oro|Transmutar: Ferro em Ouro|Трансмутация железа в золото|변환식: 철을 금으로|点铁成金|點鐵成金
+Transmute: Mithril to Truesilver|Transmutieren: Mithril in Echtsilber|Transmutation de mithril en vrai-argent|Transmutar: mitril a veraplata|Transmutar: Mithril em Veraprata|Трансмутация мифрила в истинное серебро|변환식: 미스릴을 진은으로|转化秘银|轉化秘銀
+Triage|||Ayuda|Triagem|Очередь на медобслуживание|응급 치료|救伤|救傷
+Triage Bandage|Triagenverband|Bandage de Triage|Venda de selección|Bandagem de Triagem|Очередные перевязочные бинты|응급 붕대|急救绷带|急救繃帶
+Tribal Leatherworking|Stammeslederverarbeitung|Travail du cuir tribal|Peletería tribal|Couraria Tribal|Кожевничество: традиции предков|전통 가죽세공|部族制皮|部族製皮
+Truesilver Ore|Echtsilbererz|Minerai de vrai-argent|Veraplata|Minério de Veraprata|Руда истинного серебра|진은 광석|真银矿石|真銀礦石
+Truesilver Rod|Echtsilberrute|Bâtonnet en vrai-argent|Vara de veraplata|Bastão de Veraprata|Жезл из истинного серебра|진은마법막대|真银棒|真銀棒
+Tyr's Hand|Tyrs Hand|Main de Tyr|Mano de Tyr|Manopla de Tyr|Длань Тира|티르의 손 수도원|提尔之手|提爾之手
+Uldaman|||||Ульдаман|울다만|奥达曼|奧達曼
+Un'Goro Crater|Un'Goro-Krater|Cratère d'Un'Goro|Cráter de Un'Goro|Cratera Un'Goro|Кратер Ун'Горо|운고로 분화구|安戈洛环形山|安戈洛環形山
+Undercity||Fossoyeuse|Entrañas|Cidade Baixa|Подгород|언더시티|幽暗城|幽暗城
+Unstable Trigger|Instabiler Auslöser|Déclencheur instable|Disparador inestable|Gatilho Instável|Нестабильное пусковое устройство|유동성 제동장치|不牢固的扳机|不牢固的扳機
+Valanaar|||||Валанаар|발라나르|瓦拉纳尔|瓦拉納爾
+Valley of Trials|Das Tal der Prüfungen|Vallée des épreuves|Valle de los Retos|Vale das Provações|Долина Испытаний|시험의 골짜기|试炼谷|試煉谷
+Verdantis River|Verdantis|La Verdantis|Río Verdantis|Rio Verdantis|Река Вердантис|베르단티스 강|沃丹提斯河|沃丹提斯河
+Vision Dust|Visionenstaub|Poussière de vision|Polvo de visión|Pó Visionário|Пыль провидения|환상 가루|幻象之尘|幻象之塵
+Wailing Caverns|Die Höhlen des Wehklagens|Cavernes des lamentations|Cuevas de los Lamentos|Caverna Ululante|Пещеры Стенаний|통곡의 동굴|哀嚎洞穴|哀嚎洞穴
+Waylaid Crate|Abgefangene Kiste|Caisse détournée|Cajón saqueado|Caixote Extraviado|Перехваченный ящик|잘못 놓인 보급품|遭劫的板条箱|遭攔截的木箱
+Weak Flux|Schwacher Fluxus|Catalyseur léger|Flujo débil|Catalisador Fraco|Слабый плавень|약한 융해촉진제|弱效助熔剂|弱效助熔劑
+Weaponsmith|Waffenschmied|Fabricant d'armes|Forjador de armas|Forja de Armas|Оружейник|무기제작|武器锻造师|武器鑄造
+Western Plaguelands|Westliche Pestländer|Maleterres de l’ouest|Tierras de la Peste del Oeste|Terras Pestilentas Ocidentais|Западные Чумные земли|서부 역병지대|西瘟疫之地|西瘟疫之地
+Westfall||Marche de l'Ouest (Westfall)|Páramos de Poniente|Cerro Oeste|Западный Край|서부 몰락지대|西部荒野|西部荒野
+Wetlands|Sumpfland|Les Paluns|Los Humedales|Pantanal|Болотина|저습지|湿地|濕地
+Whelgar's Excavation Site|Whelgars Ausgrabungsstätte|Excavations de Whelgar|Excavación de Whelgar|Sítio de Escavação de Whelgar|Раскопки Вельгара|웰가르의 발굴현장|维尔加挖掘场|維爾加挖掘場
+Whirring Bronze Gizmo|Surrendes bronzenes Dingsda|Bidule bourdonnant en bronze|Cacharros zumbones de bronce|Tranqueira Zumbidora de Bronze|Трещащий бронзовый механизм|청동 회전 장치|高速青铜齿轮|高速青銅齒輪
+Wicked Leather Gauntlets|Tückische Lederstulpen|Gantelets corrompus en cuir|Guanteletes de cuero maligno|Manoplas de Couro Maléfico|Гибельные кожаные рукавицы|악의의 가죽 건틀릿|邪恶皮甲护手|邪惡皮甲護手
+Wild Steelbloom|Wildstahlblume|Aciérite sauvage|Acérita salvaje|Ácera-agreste|Дикий сталецвет|야생 철쭉|野钢花|野鋼花
+Windshear Crag|Die Scherwindklippe|Combe des Cisailles|Risco Cortaviento|Rochedo Cortavento|Утес Ветрорезов|칼바람 바위산|狂风峭壁|狂風峭壁
+Winter's Might|Wintermacht|Puissance de l'hiver|Poderío del invierno|Poder do Inverno|Мощь Зимы|한겨울 추위|寒冬之力|寒冬之力
+Winterspring||Berceau-de-l’Hiver|Cuna del Invierno|Hibérnia|Зимние Ключи|여명의 설원|冬泉谷|冬泉谷
+Wizard Oil|Zauberöl|Huile de sorcier|Aceite de zahorí|Óleo de Teurgo|Волшебное масло|마술사 오일|巫师之油|巫師之油
+Wizardweave Robe|Hexerzwirnrobe|Robe en tisse-sorcier|Toga de tejido zahorí|Veste de Bruxatrama|Одеяние из чародейской ткани|마술매듭 로브|巫纹长袍|巫紋長袍
+Wizardweave Turban|Hexerzwirnturban|Turban en tisse-sorcier|Turbante de tejido zahorí|Turbante de Bruxatrama|Тюрбан из чародейской ткани|마술매듭 터번|巫纹头巾|巫紋頭巾
+Wool Bandage|Wollverband|Bandage en laine|Venda de lana|Bandagem de Lã|Шерстяные бинты|양모 붕대|绒线绷带|絨線繃帶
+Wool Cloth|Wollstoff|Etoffe de laine|Paño de lana|Lã|Шерсть|양모 옷감|毛料|毛料
+Woolen Cape|Wollcape|Cape en laine|Manteo de lana|Capa de Lã|Шерстяная накидка|양모 단망토|毛纺斗篷|毛紡斗篷
+Working Overtime|Überstunden machen|Heures supplémentaires|Horas extra|Hora Extra|Сверхурочные|초과 근무|加班加点|加班
+Wrath|Zorn|Colère|Cólera|Ira|Гнев|천벌|愤怒|憤怒
+Zephras Isle|Insel Zephras|Île de Zéphras|Isla de Zephras|Ilha de Zefras|Остров Зефрис|제프라스 섬|泽风岛|微風島
+Zesty Clam Meat|Scharfes Muschelfleisch|Chair de palourde piquante|Carne de almeja sabrosa|Carne de Marisco Condimentada|Острое мясо моллюска|고소한 조갯살|美味的蚌肉|美味的蚌肉
 ]==]

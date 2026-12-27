@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.31.0
+
+- LevelSmith now also speaks Korean and Chinese, Simplified and Traditional: the whole guide, every window and the tooltips, with the game's own names for items, recipes and zones. It follows your game's language, and Settings has a switch back to English.
+
 ## 1.30.0
 
 - LevelSmith now also speaks Brazilian Portuguese and Russian: the whole guide, every window and the tooltips, with the game's own names for items, recipes and zones. It follows your game's language, and Settings has a switch back to English.

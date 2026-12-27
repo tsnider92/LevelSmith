@@ -21,7 +21,7 @@ L.language = text and text["@language"] or nil
 
 local names = {}                                              -- English name -> the game's name in this language
 do
-  local col = ({ deDE = 1, frFR = 2, esES = 3, ptBR = 4, ruRU = 5 })[code]   -- as in LANGS, tools/build_names.py
+  local col = ({ deDE = 1, frFR = 2, esES = 3, ptBR = 4, ruRU = 5, koKR = 6, zhCN = 7, zhTW = 8 })[code]   -- as in LANGS, tools/build_names.py
   if text and col and LS.NAMES then
     local want = "^([^|]*)" .. ("|[^|]*"):rep(col - 1) .. "|([^|]*)"
     for line in LS.NAMES:gmatch("[^\n]+") do
@@ -39,7 +39,7 @@ for k, v in pairs(text or {}) do
   v = Named(v)
   if not k:find("{#?%d}") then
     exact[k] = v
-    if k:sub(-1) == ":" then exact[k:sub(1, -2)] = exact[k:sub(1, -2)] or v:gsub("%s*:$", "") end   -- "Prices:" with something after it
+    if k:sub(-1) == ":" then exact[k:sub(1, -2)] = exact[k:sub(1, -2)] or v:gsub("%s*:$", ""):gsub("：$", "") end   -- "Prices:" with something after it
   else
     local order, plain = {}, 0
     local p = k:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0"):gsub("{(#?)(%d)}", function(num, n)
@@ -162,6 +162,40 @@ function Tr(s, part)
   return lead .. out .. tail
 end
 
+-- The last touch on a finished text. Korean: which of two endings a word takes hangs on its last sound, so "양모을(를)" becomes "양모를".
+-- Behind Latin letters both stay. Chinese: no space after a full stop.
+local Polish = {}
+do
+  local ENDS = { ["을(를)"] = { "을", "를" }, ["이(가)"] = { "이", "가" }, ["은(는)"] = { "은", "는" }, ["과(와)"] = { "과", "와" },
+    ["(으)로"] = { "으로", "로" }, ["(이)라고"] = { "이라고", "라고" } }
+  local DIGIT = { [0] = 21, 8, 0, 16, 0, 0, 1, 8, 8, 0 }       -- the closing sound of each digit's name (0 = none, 8 = L)
+  local function Close(before)                                -- the closing sound of the last letter, or nil when it can't be told
+    local a, b, c = before:match("([\234-\237])([\128-\191])([\128-\191])$")
+    if a then
+      local n = (a:byte() - 224) * 4096 + (b:byte() - 128) * 64 + c:byte() - 128 - 44032
+      return n >= 0 and n < 11172 and n % 28 or nil
+    end
+    return DIGIT[tonumber(before:match("%d$") or "")]
+  end
+  function Polish.koKR(s)
+    if not s:find("(", 1, true) then return s end
+    for both, one in pairs(ENDS) do
+      local from = 1
+      while true do
+        local a, b = s:find(both, from, true)
+        if not a then break end
+        local close = Close((s:sub(1, a - 1):gsub("|r$", "")))
+        local pick = close and ((close == 0 or (close == 8 and both == "(으)로")) and one[2] or one[1]) or both
+        s = s:sub(1, a - 1) .. pick .. s:sub(b + 1)
+        from = a + #pick
+      end
+    end
+    return s
+  end
+  function Polish.zhCN(s) return (s:gsub("。 (%S)", "。%1")) end
+  Polish.zhTW = Polish.zhCN
+end
+
 -- Money ("12g 5s") isn't words; texts repeat a lot, so the last ones are kept
 local cache, kept = {}, 0
 function L.Tr(s)
@@ -170,6 +204,7 @@ function L.Tr(s)
   if c then return c end
   local ok, out = pcall(Tr, s)
   if not ok then out = s end
+  if ok and Polish[L.code] then out = Polish[L.code](out) end
   if kept > 1500 then cache, kept = {}, 0 end
   cache[s] = out; kept = kept + 1
   return out

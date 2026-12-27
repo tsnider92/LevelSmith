@@ -1,0 +1,94 @@
+# Where herbs and ore grow: how many places in each named area. Facts from MetaBot.GG (https://metabot.gg/en/wow-forever/map/farming,
+# world | zone | uiMap | herb or ore | area count, ...
+# "open": the zone's counts are known but not its areas, so the round goes through open country all over it.
+# Left out: camps of elite mobs and the other side's towns (classic-era knowledge), islands and reefs.
+kal | Mulgore | 1412 | herb | Red Cloud Mesa 4, Stonebull Lake 7, Winterhoof Water Well 6, Ravaged Caravan 6, The Golden Plains 17, Red Rocks 31, Windfury Ridge 20
+ek | Tirisfal Glades | 1420 | herb | Stillwater Pond 11, Cold Hearth Manor 15, Brill 5, Agamand Mills 31, Nightmare Vale 9, Garren's Haunt 5, Whispering Shore 10, Balnir Farmstead 9, Venomweb Vale 11, Gunther's Retreat 9, The Bulwark 5
+ek | Tirisfal Glades | 1420 | ore | Brightwater Lake 11, Nightmare Vale 33, The Bulwark 11, Agamand Mills 15, Venomweb Vale 11, Scarlet Watch Post 9
+ek | Westfall | 1436 | herb | Furlbrow's Pumpkin Farm 4, The Jansen Stead 4, Jangolode Mine 4, The Molsen Farm 5, Saldean's Farm 8, Gold Coast Quarry 10, Sentinel Hill 5, Longshore 30, Alexston Farmstead 9, Moonbrook 13, Demont's Place 5, Stendel's Pond 4, The Dagger Hills 4, The Dust Plains 9, The Dead Acre 15
+ek | Westfall | 1436 | ore | The Dagger Hills 60, Moonbrook 31, Jangolode Mine 7
+ek | Loch Modan | 1432 | herb | Silver Stream Mine 13, Grizzlepaw Ridge 7, Thelsamar 4, Algaz Station 5, Stonesplinter Valley 8, The Loch 8, The Farstrider Lodge 5, Ironband's Excavation Site 17, Mo'grosh Stronghold 18
+ek | Loch Modan | 1432 | ore | Silver Stream Mine 21, Grizzlepaw Ridge 6, Stonesplinter Valley 61, The Loch 17, The Farstrider Lodge 17, Ironband's Excavation Site 23, Mo'grosh Stronghold 46
+kal | Darkshore | 1439 | herb | Mist's Edge 32, Bashal'Aran 4, Twilight Vale 4, Remtravel's Excavation 9, Twilight Shore 32, Tower of Althalaxx 4, Ruins of Mathystra 13
+kal | Darkshore | 1439 | ore | Ameth'Aran 10, Remtravel's Excavation 10, Twilight Shore 19, Cliffspring Falls 10, Ruins of Mathystra 19
+kal | The Barrens | 1413 | herb | Agama'gor 57, Dreadmist Peak 6, Lushwater Oasis 15, The Merchant Coast 50, The Forgotten Pools 11, Grol'dom Farm 9, The Dry Hills 49, Bramblescar 10, Northwatch Hold 13, Southern Barrens 113, Field of Giants 24, Blackthorn Ridge 46, Bael Modan 9
+kal | The Barrens | 1413 | ore | Agama'gor 56, Thorn Hill 17, Lushwater Oasis 19, The Merchant Coast 10, The Forgotten Pools 19, The Stagnant Oasis 12, The Dry Hills 23, Bramblescar 41, Northwatch Hold 8, Southern Barrens 33, Field of Giants 15, Blackthorn Ridge 21, Bael Modan 146
+ek | Redridge Mountains | 1433 | herb | Three Corners 13, Lakeridge Highway 22, Redridge Canyons 13, Alther's Mill 9, Stonewatch Falls 5, Render's Valley 10, Galardell Valley 13, Stonewatch 14, Render's Camp 4
+ek | Redridge Mountains | 1433 | ore | Three Corners 4, Lakeridge Highway 9, Lake Everstill 4, Redridge Canyons 40, Alther's Mill 5, Stonewatch Falls 5, Render's Valley 12, Galardell Valley 22, Stonewatch 4, Render's Camp 9, Render's Rock 20
+kal | Teldrassil | 1438 | herb | Lake Al'Ameth 18, Ban'ethil Hollow 5, Pools of Arlithrien 14, The Oracle Glade 10, Wellspring Lake 14, Gnarlpine Hold 16
+ek | Duskwood | 1431 | herb | The Darkened Bank 18, Addle's Stead 8, Brightwood Grove 31, Tranquil Gardens Cemetery 15, Raven Hill Cemetery 17, The Yorgen Farmstead 6, Vul'Gol Ogre Mound 7, The Rotting Orchard 14, Manor Mistmantle 9
+ek | Duskwood | 1431 | ore | The Darkened Bank 6, Addle's Stead 13, Brightwood Grove 35, Tranquil Gardens Cemetery 8, Raven Hill Cemetery 8, The Yorgen Farmstead 9, Vul'Gol Ogre Mound 38, The Rotting Orchard 10, Manor Mistmantle 12
+ek | Wetlands | 1437 | herb | Bluegill Marsh 17, Mosshide Fen 17, Thelgen Rock 9, Sundown Marsh 21, The Green Belt 34, Black Channel Marsh 12, Direforge Hill 26, Saltspray Glen 15, Ironbeard's Tomb 16, Dragonmaw Retreat 10, Whelgar's Excavation Site 5, Angerfang Encampment 27, Dun Modr 7, Raptor Ridge 9
+ek | Wetlands | 1437 | ore | Bluegill Marsh 2, Mosshide Fen 4, Thelgen Rock 20, Sundown Marsh 8, The Green Belt 2, Black Channel Marsh 3, Direforge Hill 22, Saltspray Glen 12, Whelgar's Excavation Site 18, Angerfang Encampment 18, Raptor Ridge 29
+ek | Hillsbrad Foothills | 1424 | herb | Durnholde Keep 29, Hillsbrad Fields 19, Darrow Hill 8, Nethander Stead 12, Azurelode Mine 9, Western Strand 8, Eastern Strand 37
+ek | Hillsbrad Foothills | 1424 | ore | Durnholde Keep 31, Hillsbrad Fields 19, Darrow Hill 17, Nethander Stead 12, Azurelode Mine 27, Western Strand 4, Eastern Strand 10
+ek | Arathi Highlands | 1417 | herb | Boulder'gor 14, Northfold Manor 17, Dabyrie's Farmstead 10, Witherbark Village 30, Circle of Inner Binding 8, Boulderfist Hall 4, Drywhisker Gorge 8, Circle of West Binding 4
+ek | Arathi Highlands | 1417 | ore | Boulder'gor 33, Northfold Manor 35, Dabyrie's Farmstead 3, Witherbark Village 35, Circle of Inner Binding 26, Boulderfist Hall 60, Drywhisker Gorge 9, Circle of West Binding 12
+kal | Ashenvale | 1440 | herb | The Zoram Strand 23, Lake Falathim 10, Nightsong Woods 37, Night Run 6, Xavian 13, Falfarren River 19, Satyrnaar 5, Felfire Hill 26, Demon Fall Ridge 7, Demon Fall Canyon 14
+kal | Ashenvale | 1440 | ore | The Zoram Strand 11, The Ruins of Ordil'Aran 11, The Shrine of Aessina 16, Nightsong Woods 52, Iris Lake 27, Thistlefur Village 39, Mystral Lake 44, Falfarren River 49, Demon Fall Ridge 5, Demon Fall Canyon 44
+ek | Alterac Mountains | 1416 | herb | Lordamere Lake 6, The Uplands 35, Dandred's Fold 10, The Headland 2, Chillwind Point 14, Growless Cave 4, Corrahn's Dagger 6, Sofera's Naze 4, Gavin's Naze 8, Ruins of Alterac 37, Strahnbrad 18, Crushridge Hold 6, Gallows' Corner 6, Slaughter Hollow 2
+ek | Alterac Mountains | 1416 | ore | Lordamere Lake 6, The Uplands 34, Dandred's Fold 4, The Headland 33, Chillwind Point 4, Growless Cave 16, Corrahn's Dagger 2, Gavin's Naze 7, Ruins of Alterac 58, Strahnbrad 6, Crushridge Hold 77, Gallows' Corner 32, Slaughter Hollow 32
+kal | Desolace | 1443 | herb | Sar'theris Strand 34, Thunder Axe Fortress 8, Kolkar Village 6, Sargeron 7, Magram Village 7, Gelkis Village 3, Kodo Graveyard 11, Mannoroc Coven 29, Valley of Spears 19
+kal | Desolace | 1443 | ore | Sar'theris Strand 120, Thunder Axe Fortress 14, Kolkar Village 20, Sargeron 32, Magram Village 27, Gelkis Village 23, Kodo Graveyard 24, Mannoroc Coven 88, Valley of Spears 104
+ek | Stranglethorn Vale | 1434 | herb | Tkashi Ruins 7, Kurzen's Compound 7, Bal'lal Ruins 8, Ruins of Zul'Kunda 19, The Savage Coast 21, Venture Co. Base Camp 12, Kal'ai Ruins 20, Mosh'Ogg Ogre Mound 15, Balia'mah Ruins 10, Ruins of Zul'Mamwe 41, The Cape of Stranglethorn 50, Southern Savage Coast 65, Wild Shore 15, Bloodsail Compound 6, Mistvale Valley 25, Crystalvein Mine 5, Nek'mani Wellspring 13
+ek | Stranglethorn Vale | 1434 | ore | Tkashi Ruins 10, Kurzen's Compound 16, Venture Co. Base Camp 10, Gurubashi Arena 15, Mosh'Ogg Ogre Mound 35, Ruins of Zul'Mamwe 36, The Cape of Stranglethorn 116, Wild Shore 22, Bloodsail Compound 14, Mistvale Valley 10, Crystalvein Mine 3, The Crystal Shore 11, Nek'mani Wellspring 7
+kal | Thousand Needles | 1441 | herb | Splithoof Crag 2, Darkcloud Pinnacle 6, The Screeching Canyon 6, Camp E'thok 5, Windbreak Canyon 6, Highperch 3, The Shimmering Flats 25, Mirage Raceway 9, The Rustmaul Dig Site 3
+kal | Thousand Needles | 1441 | ore | Splithoof Crag 38, Darkcloud Pinnacle 18, The Screeching Canyon 32, Camp E'thok 6, Windbreak Canyon 9, Highperch 41, The Shimmering Flats 53, Mirage Raceway 2, The Rustmaul Dig Site 24
+kal | Dustwallow Marsh | 1445 | herb | Witch Hill 12, Bluefen 13, Darkmist Cavern 8, Dreadmurk Shore 14, The Quagmire 47, The Dragonmurk 31, Beezil's Wreck 18, The Den of Flame 5, Wyrmbog 20
+kal | Dustwallow Marsh | 1445 | ore | Witch Hill 11, Bluefen 10, Darkmist Cavern 14, Dreadmurk Shore 15, The Quagmire 9, The Dragonmurk 39, Beezil's Wreck 8, The Den of Flame 15, Bloodfen Burrow 9, Wyrmbog 30
+ek | Badlands | 1418 | herb | Valley of Fangs 6, The Dustbowl 19, Dustwind Gulch 4, Agmond's End 4, Camp Boff 5, Mirage Flats 9, Camp Wurg 4, Apocryphan's Rest 6, Camp Cagg 9, Lethlor Ravine 5, Dustbelch Grotto 2
+ek | Badlands | 1418 | ore | Valley of Fangs 14, The Dustbowl 27, Dustwind Gulch 5, Agmond's End 6, Camp Boff 13, Mirage Flats 31, Camp Wurg 6, Apocryphan's Rest 12, Camp Cagg 22, Lethlor Ravine 52, Dustbelch Grotto 25
+ek | Swamp of Sorrows | 1435 | herb | The Shifting Mire 45, Itharius's Cave 15, The Harborage 6, Misty Valley 19, Misty Reed Strand 12, Sorrowmurk 28, Stagalbog 7
+ek | Swamp of Sorrows | 1435 | ore | The Shifting Mire 18, Itharius's Cave 15, The Harborage 6, Misty Valley 18, Misty Reed Strand 3, Stagalbog 30
+ek | The Hinterlands | 1425 | herb | Zun'watha 6, Hiri'watha 6, Bogen's Ledge 3, Shadra'Alor 9, Agol'watha 6, Valorwind Lake 2, The Altar of Zul 14, Skulk Rock 24, The Overlook Cliffs 43, Seradane 6
+ek | The Hinterlands | 1425 | ore | Zun'watha 11, Bogen's Ledge 2, Shadra'Alor 27, Agol'watha 10, Valorwind Lake 9, The Altar of Zul 27, Skulk Rock 50, The Overlook Cliffs 54, Seradane 25
+kal | Tanaris | 1446 | herb | Waterspring Field 20, Wavestrider Beach 3, Noonshade Ruins 18, Abyssal Sands 7, Broken Pillar 10, Lost Rigger Cove 4, Southmoon Ruins 4, Eastmoon Ruins 14
+kal | Tanaris | 1446 | ore | Waterspring Field 23, Wavestrider Beach 4, Sandsorrow Watch 15, Lost Rigger Cove 26, The Noxious Lair 49, Dunemaul Compound 22, Southmoon Ruins 14, The Gaping Chasm 72, Thistleshrub Valley 13, Southbreak Shore 40
+kal | Feralas | 1444 | herb | Woodpaw Hills 13, Lower Wilds 23, Gordunni Outpost 14, Lariss Pavilion 7, High Wilderness 24, Grimtotem Compound 12, Ruins of Isildien 25, The Forgotten Coast 32, Frayfeather Highlands 12, The Twin Colossals 47, Ruins of Ravenwind 30, Oneiros 10
+kal | Feralas | 1444 | ore | Woodpaw Hills 12, Lower Wilds 9, Gordunni Outpost 6, High Wilderness 41, Grimtotem Compound 3, Ruins of Isildien 17, Feral Scar Vale 12, The Forgotten Coast 10, The Writhing Deep 39, Frayfeather Highlands 6, The Twin Colossals 21, Ruins of Ravenwind 6, Oneiros 3
+ek | Searing Gorge | 1427 | herb | Dustfire Valley 6, Tanner Camp 12, The Sea of Cinders 6, Firewatch Ridge 6, Blackchar Cave 6
+ek | Searing Gorge | 1427 | ore | Grimesilt Dig Site 11, Dustfire Valley 3, Tanner Camp 6, The Cauldron 47, The Sea of Cinders 20, Firewatch Ridge 28, Blackchar Cave 17
+kal | Azshara | 1447 | herb | Haldarr Encampment 20, Ruins of Eldarath 37, Bear's Head 8, Blackmaw Hold 28, Ursolan 12, Lake Mennar 22, Southridge Beach 5, Legashi Encampment 18, The Shattered Strand 3, Legashi Stronghold 10, Bitter Reaches 19
+kal | Azshara | 1447 | ore | Haldarr Encampment 11, Ruins of Eldarath 8, Bear's Head 17, Temple of Zin-Malor 9, Lake Mennar 14, Southridge Beach 14, Legashi Encampment 28, The Shattered Strand 7, Legashi Stronghold 8, Bitter Reaches 28, The Ruined Reaches 36
+ek | Blasted Lands | 1419 | herb | Dreadmaul Hold 6, Serpent's Coil 4, The Dark Portal 32, Altar of Storms 6
+ek | Blasted Lands | 1419 | ore | Dreadmaul Hold 11, Rise of the Defiler 10, Serpent's Coil 17, The Dark Portal 15, Altar of Storms 4
+kal | Felwood | 1448 | herb | Morlos'Aran 11, Ruins of Constellas 21, Deadwood Village 4, Irontree Woods 39, Jadefire Glen 7, Jadefire Run 9, Shatter Scar Vale 21, Jaedenar 11, Talonbranch Glade 9, Felpaw Village 7
+kal | Felwood | 1448 | ore | Morlos'Aran 12, Ruins of Constellas 12, Deadwood Village 13, Irontree Woods 31, Jadefire Glen 3, Jadefire Run 6, Shatter Scar Vale 15, Jaedenar 41, Felpaw Village 12
+ek | Burning Steppes | 1428 | herb | Dreadmaul Rock 11, Terror Wing Path 17, Ruins of Thaurissan 7, The Pillar of Ash 4, Draco'dar 11
+ek | Burning Steppes | 1428 | ore | Dreadmaul Rock 78, Terror Wing Path 8, Slither Rock 12, Ruins of Thaurissan 31, The Pillar of Ash 19, Draco'dar 21
+ek | Western Plaguelands | 1422 | herb | Felstone Field 10, Dalson's Tears 11, Northridge Lumber Camp 16, The Writhing Haunt 16, Ruins of Andorhal 19, The Weeping Cave 5, Gahrron's Withering 16
+ek | Western Plaguelands | 1422 | ore | Felstone Field 6, Sorrow Hill 15, Dalson's Tears 6, Northridge Lumber Camp 10, The Writhing Haunt 13, Ruins of Andorhal 18, The Weeping Cave 10, Gahrron's Withering 5
+ek | Eastern Plaguelands | 1423 | herb | Plaguewood 28, Terrordale 2, Lake Mereldar 12, The Undercroft 6, Darrowshire 11, The Marris Stead 2, The Infectis Scar 3, Corin's Crossing 7, Northdale 9, Eastwall Tower 5, Zul'Mashar 20, The Fungal Vale 25, The Noxious Glade 10, Browman Mill 9
+ek | Eastern Plaguelands | 1423 | ore | Plaguewood 18, Lake Mereldar 4, Darrowshire 6, The Marris Stead 6, Pestilent Scar 17, The Infectis Scar 9, Northdale 3, Zul'Mashar 11, The Fungal Vale 5, The Noxious Glade 9, Browman Mill 5
+kal | Winterspring | 1452 | herb | Frostfire Hot Springs 32, Timbermaw Post 17, Mazthoril 21, Winterfall Village 21, Frostsaber Rock 23, Ice Thistle Hills 6, Frostwhisper Gorge 12
+kal | Winterspring | 1452 | ore | Frostfire Hot Springs 12, Lake Kel'Theril 5, Timbermaw Post 18, Mazthoril 25, Winterfall Village 18, The Ruins of Kel'Theril 10, Frostsaber Rock 9, Ice Thistle Hills 13, Owl Wing Thicket 5, Darkwhisper Gorge 58, Frostwhisper Gorge 28
+kal | Silithus | 1451 | herb | Hive'Ashi 8, Southwind Village 9, Hive'Regal 8, The Swarming Pillar 2, Twilight Base Camp 4
+kal | Silithus | 1451 | ore | Hive'Ashi 59, Southwind Village 11, The Crystal Vale 9, Hive'Regal 40, The Swarming Pillar 5, Hive'Zora 32
+ek | Elwynn Forest | 1429 | herb open | Elwynn Forest 179
+ek | Elwynn Forest | 1429 | ore open | Elwynn Forest 127
+ek | Dun Morogh | 1426 | herb open | Dun Morogh 201
+ek | Dun Morogh | 1426 | ore open | Dun Morogh 158
+kal | Durotar | 1411 | herb open | Durotar 194
+kal | Durotar | 1411 | ore open | Durotar 165
+ek | Silverpine Forest | 1421 | herb open | Silverpine Forest 118
+ek | Silverpine Forest | 1421 | ore open | Silverpine Forest 65
+kal | Stonetalon Mountains | 1442 | herb open | Stonetalon Mountains 174
+kal | Stonetalon Mountains | 1442 | ore open | Stonetalon Mountains 65
+kal | Un'Goro Crater | 1449 | herb open | Un'Goro Crater 172
+kal | Un'Goro Crater | 1449 | ore open | Un'Goro Crater 74
+# Cloth: the camps that Farm.lua names (classic-era knowledge, no counts). A short round through each.
+ek | Westfall | 1436 | cloth 2589 | Moonbrook 1
+ek | Silverpine Forest | 1421 | cloth 2589 | Ambermill 1
+kal | Durotar | 1411 | cloth 2589 | Razormane Grounds 1
+ek | Hillsbrad Foothills | 1424 | cloth 2592 | Durnholde Keep 1
+ek | Redridge Mountains | 1433 | cloth 2592 | Render's Valley 1
+kal | Ashenvale | 1440 | cloth 2592 | Thistlefur Village 1
+kal | Stonetalon Mountains | 1442 | cloth 2592 | Windshear Crag 1
+ek | Stranglethorn Vale | 1434 | cloth 4306 | Ruins of Zul'Kunda 1
+ek | Arathi Highlands | 1417 | cloth 4306 | Witherbark Village 1
+kal | Desolace | 1443 | cloth 4306 | Kolkar Village 1
+kal | Desolace | 1443 | cloth 4306 | Magram Village 1
+kal | Tanaris | 1446 | cloth 4338 | Lost Rigger Cove 1
+kal | Feralas | 1444 | cloth 4338 | Gordunni Outpost 1
+kal | Winterspring | 1452 | cloth 14047 | Winterfall Village 1
+kal | Silithus | 1451 | cloth 14047 | Twilight Base Camp 1

@@ -52,8 +52,16 @@ end
 -- the lines still ahead: { continent, x, y, ... }, each with its colour. The walk you're on starts where you are
 local function Ahead(here)
   local out = {}
-  for i = LS.wayAt or 1, #(LS.wayLegs or {}) do
+  for i = 1, #(LS.wayLegs or {}) do
     local leg = LS.wayLegs[i]
+    if i < (LS.wayAt or 1) then                                -- behind you: only a farming round stays on the map
+      if leg.round then
+        local l = { leg.from[1], leg.from[2], leg.from[3], c = T.accent }
+        for k = 3, #(leg.path or {}) do l[#l + 1] = leg.path[k] end
+        if not leg.path then l[4], l[5] = leg.to[2], leg.to[3] end
+        out[#out + 1] = l
+      end
+    else
     if leg.kind == "walk" then
       local from = i == LS.wayAt and here or leg.from
       if leg.path then
@@ -66,6 +74,7 @@ local function Ahead(here)
         out[#out + 1] = l
       elseif from[1] == leg.to[1] then out[#out + 1] = { from[1], from[2], from[3], leg.to[2], leg.to[3], c = T.accent } end
     else for _, l in ipairs(leg.lines) do l.c = RIDE; out[#out + 1] = l end end
+    end
   end
   return out
 end

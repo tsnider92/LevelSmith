@@ -12,6 +12,7 @@ LS.navAuto = "arrow"                                          -- our own arrow s
 local WALK, RIDE, DETOUR = 7, 11.2, 1.3                       -- yards a second on foot and mounted; roads are longer than straight lines
 local STOP = 20                                               -- seconds to talk to a flight master
 local NEAR, DOCK, THERE = 25, 45, 250                         -- yards: a point reached, a dock reached, a ship's other end reached
+local ROUND = 60                                              -- yards: a stop of a farming round reached
 local BEND, OFF, LOST = 12, 45, 200                           -- yards: a bend reached, off the path, so far off that everything is planned again
 local sqrt, min, max, huge = math.sqrt, math.min, math.max, math.huge
 
@@ -46,6 +47,8 @@ local function Flights()
   return db.flights[name]
 end
 local function Side() return UnitFactionGroup and UnitFactionGroup("player") == "Horde" and "H" or "A" end
+local function Pace() return (UnitLevel and UnitLevel("player") or 1) >= 40 and RIDE or WALK end
+LS.WayPace = Pace
 local function Nodes(fn, map)
   if not (fn and map) then return {} end
   local ok, nodes = pcall(fn, map)
@@ -102,7 +105,7 @@ end
 -- all: as if every flight master of your side were discovered
 function LS.PlanWay(from, to, all)
   local side = Side()
-  local pace = (UnitLevel and UnitLevel("player") or 1) >= 40 and RIDE or WALK
+  local pace = Pace()
   local places, rides = { from, to }, {}                      -- place: { continent, x, y, id }; rides[place] = the rides that leave from it
   local function Add(c, x, y, id) places[#places + 1] = { c, x, y, id = id } return #places end
   -- yards on foot, or nil when you can't walk there. Between docks and flight masters they are known beforehand
@@ -114,7 +117,7 @@ function LS.PlanWay(from, to, all)
     if a < 3 and ends[a] then yards = LS.WalkYards(ends[a], q)
     elseif b < 3 and ends[b] then yards = LS.WalkYards(ends[b], p)
     elseif p.id and q.id then yards = LS.WALKS[p.id] and LS.WALKS[p.id][q.id] or LS.WALKS[q.id] and LS.WALKS[q.id][p.id] end
-    if yards == huge or yards == 0 then return nil end
+    if yards == huge or yards == 0 and a > 2 and b > 2 then return nil end               -- 0 between known places: no way; else you stand there
     return yards or Dist(p[2], p[3], q[2], q[3]) * DETOUR
   end
   local known, at = all and LS.FLIGHTS or Flights(), {}
@@ -197,6 +200,7 @@ local function Quiet(fn, ...)
   if not ok then error(err, 0) end
 end
 local FindPaths
+function LS.WayLoop() return goal and goal.loop end
 local function Leg() return LS.wayLegs and LS.wayLegs[LS.wayAt] end
 -- what to do now, for the arrow
 function LS.WayText()
@@ -204,6 +208,8 @@ function LS.WayText()
   if not leg then return nil end
   if leg.kind == "walk" then
     local after = LS.wayLegs[LS.wayAt + 1]
+    if leg.round then return leg.name end
+    if after and after.round then after = nil end
     local jump = leg.path and leg.path.jump
     if jump and leg.next < jump then                          -- the only portal on foot, up into the tree or down to the dock
       return leg.path[jump * 2 - 1] > 9400 and "Take the portal to Darnassus" or "Take the portal to Rut'theran Village"
@@ -216,8 +222,9 @@ end
 local function Point()
   local leg = Leg()
   if leg.kind == "walk" then
+    if leg.round then return goal.loop[leg.round] end
     local after = LS.wayLegs[LS.wayAt + 1]
-    if not after then return goal.target end
+    if not after or after.round then return goal.target end
     leg = after
   end
   return { name = BOARD[leg.kind]:format(leg.name), zone = leg.name, map = leg.map[1], x = leg.map[2], y = leg.map[3], title = BOARD[leg.kind]:format(leg.name) }
@@ -248,6 +255,20 @@ function FindPaths()
       return
     end
   end
+end
+-- A farming round (FarmRun.lua): t.loop = { { c, wx, wy, name, zone, map, x, y }, ..., at = the stop the way there leads to }. Its walks follow
+-- the way there as legs of their own, once round and back to where it began; then it starts over, until you stop it.
+local function AddLoop(legs, loop)
+  local n, pace = #loop, Pace()
+  legs.there = #legs
+  for k = 0, n - 1 do
+    local a, i = loop[(loop.at + k - 1) % n + 1], (loop.at + k) % n + 1
+    local b = loop[i]
+    local from, to = { a.c, a.wx, a.wy }, { b.c, b.wx, b.wy }
+    legs[#legs + 1] = { kind = "walk", round = i, name = b.name, from = from, to = to, secs = Dist(a.wx, a.wy, b.wx, b.wy) * DETOUR / pace,
+      lines = { { a.c, a.wx, a.wy, b.wx, b.wy } } }
+  end
+  return legs
 end
 local choosing                                                -- a trainer being chosen in the background (below)
 local function SetLegs(legs)
@@ -294,8 +315,18 @@ local function Same(a, b)
   return true
 end
 local function Replan(p)
+  local loop = goal.loop
+  if loop then                                                -- back to the stop of the round that is nearest now
+    local best = huge
+    for i, s in ipairs(loop) do
+      local d = s.c == p[1] and Dist(p[2], p[3], s.wx, s.wy) or huge
+      if d < best then best, loop.at = d, i end
+    end
+    goal.target, goal.place = loop[loop.at], { loop[loop.at].c, loop[loop.at].wx, loop[loop.at].wy }
+  end
   local legs = LS.PlanWay(p, goal.place)
   if not legs or #legs == 0 then return end
+  if loop then AddLoop(legs, loop) end
   local old = LS.wayLegs
   if old then old.at = LS.wayAt end
   local changed = not Same(old, legs)
@@ -314,8 +345,20 @@ local function Travel(elapsed)
   if not leg then return end
   local d = p[1] == leg.to[1] and Dist(p[2], p[3], leg.to[2], leg.to[3]) or huge
   local last = LS.wayAt == #LS.wayLegs
+  if goal.loop and leg.kind == "walk" and (leg.round or LS.wayAt == LS.wayLegs.there) then
+    local reached = d < ROUND and LS.wayAt or nil             -- the next stop, or the one after it when you cut the corner
+    local n = LS.wayLegs[LS.wayAt + 1]
+    if n and Dist(p[2], p[3], n.to[2], n.to[3]) < ROUND and p[1] == n.to[1] then reached = LS.wayAt + 1 end
+    if reached then
+      local r = LS.wayLegs[reached].round or goal.loop.at
+      if reached == #LS.wayLegs then goal.loop.at = r; SetLegs(AddLoop({}, goal.loop)) else LS.wayAt = reached + 1; FindPaths() end
+      since = 0
+      goal.target = goal.loop[LS.wayLegs[LS.wayAt].round]
+      Lead(); return
+    end
+  end
   if leg.kind == "walk" then
-    if d < (last and 20 or DOCK) then
+    if not goal.loop and d < (last and 20 or DOCK) or goal.loop and not leg.round and LS.wayAt ~= LS.wayLegs.there and d < DOCK then
       if last then
         LS.Say("arrived at " .. goal.target.name .. ".")
         LS.NavStop()
@@ -348,9 +391,11 @@ local function ArrowTick(self, elapsed)
   if not (goal and leg) then return end
   Put(self.sub, LS.WayText())
   local secs = 0
-  for i = LS.wayAt, #LS.wayLegs do secs = secs + LS.wayLegs[i].secs end
+  local steps = LS.wayLegs.there or #LS.wayLegs                -- without the walks of a farming round
+  for i = LS.wayAt, steps do secs = secs + LS.wayLegs[i].secs end
   local rest = max(1, math.floor(secs / 60 + 0.5))
-  Put(self.hint, goal.tip and leg.kind == "walk" and GetTime() % 12 < 6 and "Open a flight map once, so flights count" or #LS.wayLegs > 1 and ("Step %d of %d, about %d min"):format(LS.wayAt, #LS.wayLegs, rest) or goal.target.zone)
+  Put(self.hint, goal.tip and leg.kind == "walk" and GetTime() % 12 < 6 and "Open a flight map once, so flights count" or leg.round and ("Farming round, stop %d of %d"):format(leg.round, #goal.loop)
+    or steps > 1 and ("Step %d of %d, about %d min"):format(LS.wayAt, steps, rest) or goal.target.zone)
   local p = Here()
   local to, more = leg.kind == "walk" and leg.to or leg.from, 0
   if leg.kind == "walk" and leg.path then                     -- to the next bend; the yards count to the end
@@ -412,7 +457,8 @@ function LS.NavTo(t, rank, key)
     return
   end
   if nav.target then LS.NavStop() end
-  goal = { target = t, place = place, rank = rank, key = rank and (key or LS.prof) or nil }
+  goal = { target = t, place = place, rank = rank, key = rank and (key or LS.prof) or nil, loop = t.loop }
+  if t.loop then AddLoop(legs, t.loop) end
   SetLegs(legs)
   since = 0
   Lead()

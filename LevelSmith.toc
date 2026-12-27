@@ -60,6 +60,8 @@ Advisor.lua
 Options.lua
 Farm.lua
 Errand.lua
+FarmLoops.lua
+FarmRun.lua
 Planner.lua
 Picker.lua
 Pair.lua

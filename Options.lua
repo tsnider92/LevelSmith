@@ -289,7 +289,7 @@ function LS.OptionsUpdate()
       for _, trip in ipairs(LS.FarmTrips and LS.FarmTrips(farm) or {}) do
         if #trip.items > 1 and shown < 4 then
           shown = shown + 1
-          local names, labels, seenLabel, lines, goId, goWhere = {}, {}, {}, {}, nil, nil
+          local names, labels, seenLabel, lines, goId, goWhere, nowId = {}, {}, {}, {}, nil, nil, nil
           for _, o in ipairs(trip.items) do
             local m = byId[o.id] or o
             done[o.id] = true
@@ -297,8 +297,9 @@ function LS.OptionsUpdate()
             if m.label and not seenLabel[m.label] then seenLabel[m.label] = true; labels[#labels + 1] = m.label end
             lines[#lines + 1] = T.Commas(m.missing) .. " " .. m.name .. ": " .. (LS.FARM[o.id] and LS.FARM[o.id].how or "")
             if not goId and m.learned and m.learned.zone == trip.zone then goId = o.id; goWhere = m.where end
+            nowId = nowId or LS.FarmNow(o.id) and o.id or nil
           end
-          local right = goId and T.Paint(C.info, "go there") or (trip.value > 0 and T.Paint(C.good, "saves " .. T.Money(trip.value))) or T.Paint(C.faint, "no price")
+          local right = (goId or nowId) and T.Paint(C.info, "farm now") or (trip.value > 0 and T.Paint(C.good, "saves " .. T.Money(trip.value))) or T.Paint(C.faint, "no price")
           -- one line: the names that fit, then "+N" (the counts are in the tooltip)
           local short, used = {}, 0
           for k, o in ipairs(trip.items) do
@@ -310,8 +311,8 @@ function LS.OptionsUpdate()
             LS.TripLabel(trip.items) .. " · " .. (goId and ("your spot: " .. goWhere) or trip.zone), right, nil,
             "Farm together in " .. trip.zone, "One trip for all of these:\n" .. table.concat(lines, "\n")
               .. (trip.value > 0 and ("\nBuying them would cost about " .. T.Money(trip.value) .. ".") or "")
-              .. (goId and "\nClick to go to your best spot there." or ""))
-          local r = F.rows[ri]; if r and goId then r.farm = goId end
+              .. ((goId or nowId) and "\nClick to farm now." or ""))
+          local r = F.rows[ri]; if r then r.farm = nowId or goId end
         end
       end
       for _, m in ipairs(farm) do
@@ -319,15 +320,16 @@ function LS.OptionsUpdate()
           -- already in a trip row
         elseif m.ok and shown < 4 then
           shown = shown + 1
-          local right = m.learned and T.Paint(C.info, "go there") or (m.value and T.Paint(C.good, "saves " .. T.Money(m.value))) or T.Paint(C.faint, "no price")
+          local now = m.learned or LS.FarmNow(m.id)
+          local right = now and T.Paint(C.info, "farm now") or (m.value and T.Paint(C.good, "saves " .. T.Money(m.value))) or T.Paint(C.faint, "no price")
           local lines = {}
           for _, l in ipairs(LS.FarmLines and LS.FarmLines(m.id) or {}) do lines[#lines + 1] = l[1] end
           local tip = table.concat(lines, "\n")
             .. (m.value and ("\nAt auction prices, " .. T.Commas(m.missing) .. " cost about " .. T.Money(m.value) .. ".") or "")
-            .. (m.learned and "\nClick to go to your best spot." or "")
+            .. (now and "\nClick to farm now." or "")
           row(T.ItemIcon(m.id), T.Commas(m.missing) .. " " .. m.name, m.label .. ((m.where or "") ~= "" and (" · " .. (m.learned and "your spot: " or "") .. m.where) or ""),
             right, nil, m.name, tip)
-          local r = F.rows[ri]; if r and m.learned then r.farm = m.id end
+          local r = F.rows[ri]; if r and now then r.farm = m.id end
         elseif not m.ok then
           if not cant[m.why] then cant[m.why] = {}; order[#order + 1] = m.why end
           table.insert(cant[m.why], m)

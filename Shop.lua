@@ -112,6 +112,7 @@ for i = 1, VIS do
   r.head = T.Text(r, 10, C.faint); r.head:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", 6, 5); r.head:SetWidth(SW - 60)
   r.cost = T.Text(r, 12, C.dim); r.cost:SetJustifyH("RIGHT"); r.cost:SetJustifyV("MIDDLE")
   r.cost:SetPoint("RIGHT", r, "RIGHT", -8, 0); r.cost:SetWidth(96)
+  r.farm = LS.FarmButton(r); r.farm:SetPoint("LEFT", r, "LEFT", 164, 0)
   r:SetScript("OnEnter", function(self) if self.header then return end; self.hl:Show(); ShowTip(self) end)
   r:SetScript("OnMouseUp", function(self, button)
     if self.recipe then if button == "LeftButton" and self.recipe.trainer then LS.GoLearn(self.recipe) end return end
@@ -229,7 +230,8 @@ local function Paint()
       r.itemID, r.need, r.have, r.price, r.src, r.vendor = e.id, e.need, e.have, e.price, e.src, e.vendor
       r.gross, r.made, r.extras, r.recipe, r.header = e.gross, e.made, e.extras, e.recipe, e.header
       r.head:SetText(e.header or ""); r.icon:SetShown(not e.header)
-      r.name:SetWidth(e.recipe and 230 or 176); r.cost:SetWidth(e.recipe and 150 or 96)
+      local farm = r.farm.Show_(not e.header and not e.recipe and not e.vendor)
+      r.name:SetWidth(e.recipe and 230 or farm and 128 or 176); r.cost:SetWidth(e.recipe and 150 or 96)
       if e.header then
         r.name:SetText(""); r.qty:SetText(""); r.cost:SetText("")
       elseif e.recipe then
@@ -238,7 +240,7 @@ local function Paint()
         r.cost:SetText(T.Paint(C.gold, e.recipe.now and "now" or ("by skill " .. e.recipe.by)) .. T.Paint(C.faint, e.recipe.get and "  recipe item" or "  trainer"))
       else
         r.icon:SetIcon(T.ItemIcon(e.id))
-        r.name:SetText(e.name .. (e.vendor and T.Paint(C.faint, "  vendor") or ((F.farmOK or {})[e.id] and T.Paint(C.good, "  farm") or "")))
+        r.name:SetText(e.name .. (e.vendor and T.Paint(C.faint, "  vendor") or ((F.farmOK or {})[e.id] and not farm and T.Paint(C.good, "  farm") or "")))
         r.qty:SetText("x" .. T.Commas(e.missing))
         r.cost:SetText(e.cost and T.Money(e.cost) or T.Paint(C.faint, "no price"))
       end

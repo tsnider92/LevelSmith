@@ -2,9 +2,11 @@
 
 ## Level any profession from 1 to 300, one clear step at a time
 
-**LevelSmith is a step-by-step profession guide that plays right in the game: 12 professions, 1 to 300, in 4 languages.**
+**LevelSmith is a step-by-step profession guide that plays right in the game: 12 professions, 1 to 300, in 9 languages.**
 
 Click the minimap icon, pick a profession, and LevelSmith tells you what to do next: what to craft or gather, how many, what you still need to buy, and which trainer to visit. It counts what's in your bags and bank and uses your realm's prices, so the advice fits your character.
+
+[**Watch LevelSmith in 20 seconds on YouTube**](https://www.youtube.com/shorts/GEyrv9IZt6s)
 
 **All 12 professions:**
 
@@ -13,7 +15,7 @@ Click the minimap icon, pick a profession, and LevelSmith tells you what to do n
 
 **New to professions?** You don't need to have learned one yet. The guide starts with the nearest trainer and what to bring for your first crafts.
 
-**In your language:** English, German (Deutsch), French (Français) and Spanish (Español).
+**In your language:** English, German (Deutsch), French (Français), Spanish (Español), Brazilian Portuguese (Português), Russian (Русский), Korean (한국어), Simplified Chinese (简体中文) and Traditional Chinese (繁體中文).
 
 **Built for WoW Forever:** every crafting route is checked against WoW Forever's own game data, and again against your recipe list in game. Prices come from Auctionator and the vendors you visit, never from guesses.
 
@@ -127,7 +129,7 @@ A one-line view for handhelds and busy screens, and key bindings for controller 
 
 **Is it heavy on performance?** No. It only redraws when something on screen changes. It was tuned on the AYN Thor handheld.
 
-**Which game languages work?** The guide is in English, German, French and Spanish and follows your game's language, with a switch back to English in Settings. The translations are machine-made, so please tell us if something reads wrong. Recipes match by their game ID, so the routes work on any client language.
+**Which game languages work?** The guide is in the nine languages listed at the top and follows your game's language, with a switch back to English in Settings. The translations are machine-made, so please tell us if something reads wrong. Trainer names stay in English in some languages. Recipes match by their game ID, so the routes work on any client language.
 
 **Where do I report a problem?** In the comments here or on [GitHub Issues](https://github.com/tsnider92/LevelSmith/issues). Include the output of `/ls check` or `/ls debug`.
 

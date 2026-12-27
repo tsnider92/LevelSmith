@@ -74,6 +74,19 @@ local function OnMap(c, x, y, map)
   local okXY, px, py = pcall(pos.GetXY, pos)
   if okXY and type(px) == "number" and type(py) == "number" then return px, py end
 end
+-- The add-on OpenMap lays one large map of its own over the game's and says where a place is on it (OpenMapAPI, its docs/api.md).
+-- Zoomed in, the game's map under it is one zone while the view shows the zones around it too: places outside 0 to 1 still count.
+local VIEW = 5                                                 -- how many times the zone's size around it a line is drawn
+local function OpenMap()
+  local OM = OpenMapAPI
+  if type(OM) ~= "table" or OM.major ~= 1 or (OM.version or 0) < 2 then return nil end
+  local ok, on = pcall(OM.IsStitched)
+  return ok and on and OM or nil
+end
+local function OnOpenMap(c, x, y)
+  local ok, px, py = pcall(OpenMapAPI.CanvasFromWorldPos, c, x, y)
+  if ok and type(px) == "number" and type(py) == "number" then return px, py end
+end
 local function DrawWorld(here)
   local W = WorldMapFrame
   if not (W and W.GetCanvas and W.GetMapID) then return end
@@ -84,17 +97,25 @@ local function DrawWorld(here)
   end
   world:SetShown(show and true or false)
   if not show then return end
-  local map = W:GetMapID()
+  local OM, map = OpenMap(), W:GetMapID()
+  local Spot, lo, hi = OnMap, 0, 1
+  local level = (W:GetCanvas():GetFrameLevel() or 1) + 150
+  if OM then
+    Spot, lo, hi = OnOpenMap, -VIEW, 1 + VIEW
+    local ok, top = pcall(OM.ArtTopLevel)
+    if ok and type(top) == "number" then level = max(level, top + 5) end
+  end
+  if world:GetFrameLevel() ~= level then world:SetFrameLevel(level) end
   local w, h = world:GetSize()
   local ok, scale = pcall(function() return W:GetCanvasScale() end)
   local thick = 3 / (ok and type(scale) == "number" and scale > 0 and scale or 1)
   world:Start()
   for _, l in ipairs(map and Ahead(here) or {}) do
-    local ax, ay = OnMap(l[1], l[2], l[3], map)
+    local ax, ay = Spot(l[1], l[2], l[3], map)
     for k = 4, #l, 2 do
-      local bx, by = OnMap(l[1], l[k], l[k + 1], map)
+      local bx, by = Spot(l[1], l[k], l[k + 1], map)
       if ax and bx then
-        local x1, y1, x2, y2 = Inside(ax, ay, bx, by, 0, 0, 1, 1)
+        local x1, y1, x2, y2 = Inside(ax, ay, bx, by, lo, lo, hi, hi)
         if x1 then world:Line(x1 * w, -y1 * h, x2 * w, -y2 * h, thick, l.c) end
       end
       ax, ay = bx, by
@@ -167,6 +188,12 @@ ev:SetScript("OnEvent", function()
   if WorldMapFrame and hooksecurefunc then
     for _, m in ipairs({ "OnMapChanged", "Show" }) do
       if WorldMapFrame[m] then pcall(hooksecurefunc, WorldMapFrame, m, function() if LS.wayLegs then LS.DrawWay() end end) end
+    end
+  end
+  local OM = OpenMapAPI
+  if type(OM) == "table" and OM.major == 1 and OM.RegisterCallback then
+    for _, e in ipairs({ "OpenMap_StitchedChanged", "OpenMap_ViewChanged" }) do
+      pcall(OM.RegisterCallback, ev, e, function() if LS.wayLegs then LS.DrawWay() end end)
     end
   end
 end)

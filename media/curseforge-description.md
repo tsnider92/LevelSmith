@@ -25,7 +25,7 @@ Click the minimap icon, pick a profession, and LevelSmith tells you what to do n
 
 ![Go there leads the way](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/15-walking-paths.png)
 
-Press **Go there** and LevelSmith leads you to the trainer or farming spot. Its own walking paths go around cliffs, walls and water, over bridges and into the cities, and prefer roads. The path is drawn on the game's world map and the minimap, and the arrow points to the next bend.
+Press **Go there** and LevelSmith leads you to the trainer or farming spot. Its own walking paths go around cliffs, walls and water, over bridges and into the cities, and prefer roads. The path is drawn on the game's world map and the minimap, also with OpenMap, and the arrow points to the next bend.
 
 When it's far, the way includes flights, boats, zeppelins, skyships and the Deeprun Tram, with a rough time. LevelSmith tells you what to board, and finds a new way if you wander off. You don't need another addon for any of it.
 
@@ -51,7 +51,7 @@ The CRAFT NOW card shows the recipe for your skill, the crafts left, and only th
 
 ![Learn the right recipe first](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/09-recipes-to-learn.png)
 
-If your next recipe isn't one you know, the card says LEARN THIS FIRST, names a trainer or where to get the recipe, and shows the way. It also lists the recipes your next steps need, so one visit to the trainer covers them.
+If your next recipe isn't one you know, the card says LEARN THIS FIRST, names a trainer or where to get the recipe, and shows the way. It also lists the recipes your next steps need, so one visit to the trainer covers them. The route uses recipes your trainer teaches and sends you to a vendor only when no trainer recipe covers those points. Prefer fewer or cheaper crafts? Settings can bring the vendor recipes back.
 
 ### Easy decisions for your next point
 
@@ -63,7 +63,7 @@ If your next recipe isn't one you know, the card says LEARN THIS FIRST, names a 
 
 ![Know exactly what to buy](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/03-shopping-list.png)
 
-Your shopping list is split into 1–75, 75–150, 150–225 and 225–300, and each part starts with the recipes to learn. It leaves out what you own and never double-counts what you craft along the way. Under the total: what selling your crafts brings back, and the **net cost** of leveling after that. One click sends the part you're looking at to Auctionator.
+Your shopping list is split into 1–75, 75–150, 150–225 and 225–300, and each part starts with the recipes to learn. It leaves out what you own and never double-counts what you craft along the way. Under the total: what selling your crafts brings back, and the **net cost** of leveling after that. One click sends the part you're looking at to Auctionator. Click a material and LevelSmith leads you to the nearest vendor who sells it, or else to the nearest auction house. Right-click for your best farming spot.
 
 When a route step has an alternative recipe, LevelSmith prices both at your prices, counting what's already in your bags, and the craft card tells you when the alternative is clearly cheaper and by how much. For the later parts of Blacksmithing, Leatherworking, Tailoring and Engineering it can also name cheaper recipes you would have to buy first, with the recipe's price already counted.
 
@@ -143,7 +143,7 @@ A one-line view for handhelds and busy screens, and key bindings for controller 
 
 **Why does a step say it differs from my game?** WoW Forever changes some recipes, and LevelSmith always follows what your game says. Type `/ls check` and post the lines in a comment so the route gets fixed for everyone.
 
-**Does it need TomTom?** No. LevelSmith has its own paths and arrow. If you prefer TomTom or the map pin, choose it in Settings. Two limits: flights count once you've opened a flight master's map on that character, and in Valanaar the walking parts are still straight lines.
+**Does it need TomTom?** No. LevelSmith has its own paths and arrow. If you prefer TomTom or the map pin, choose it in Settings. One limit: in Valanaar the walking parts are still straight lines.
 
 **Is it heavy on performance?** No. It only redraws when something on screen changes. It was tuned on the AYN Thor handheld.
 
@@ -156,5 +156,7 @@ A one-line view for handhelds and busy screens, and key bindings for controller 
 `/ls` choose a profession · `/ls settings` · `/ls bags` · `/ls mat` · `/ls help all` for everything else.
 
 [Changelog](https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md) · [Source and issues](https://github.com/tsnider92/LevelSmith)
+
+**Sources:** vendor facts from [MetaBot.GG](https://metabot.gg/en/wow-forever/vendors/trade-goods). Trainer recipes from [Talents Forever](https://talentsforever.com/professions), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 *LevelSmith is a fan-made add-on, not affiliated with or endorsed by Blizzard Entertainment. Pictures are drawn from LevelSmith's own windows with stand-in icons; prices and item stats in them are examples.*

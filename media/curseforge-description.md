@@ -23,7 +23,13 @@ Click the minimap icon, pick a profession, and LevelSmith tells you what to do n
 
 ![Pick a profession and go](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/08-choose-a-profession.png)
 
-Every profession is one click away, with your skill in each. One menu beside every window takes you from there to your next step, your shopping list, profession pairs, gear, alts, costs and settings.
+Every profession is one click away, with your skill in each. One menu beside every window takes you from there to your best move, your next step, your shopping list, profession pairs, gear, alts, costs and settings.
+
+### What should I do right now?
+
+![What should I do right now?](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/14-best-move.png)
+
+Best move answers from what you already have: your materials, skills, prices and other characters. Craft, train, sell, send materials to an alt who can use them, switch to a character with more to do, or buy for the profession that costs least right now. Each one says how many points or how much gold it brings.
 
 ### Always know what to craft next
 
@@ -49,7 +55,7 @@ If your next recipe isn't one you know, the card says LEARN THIS FIRST, names a 
 
 Your shopping list is split into 1–75, 75–150, 150–225 and 225–300, and each part starts with the recipes to learn. It leaves out what you own and never double-counts what you craft along the way. Under the total: what selling your crafts brings back, and the **net cost** of leveling after that. One click sends the part you're looking at to Auctionator.
 
-When a route step has an alternative recipe, LevelSmith prices both at your prices, counting what's already in your bags, and the craft card tells you when the alternative is clearly cheaper and by how much.
+When a route step has an alternative recipe, LevelSmith prices both at your prices, counting what's already in your bags, and the craft card tells you when the alternative is clearly cheaper and by how much. For the later parts of Blacksmithing, Leatherworking, Tailoring and Engineering it can also name cheaper recipes you would have to buy first, with the recipe's price already counted.
 
 ### Level two professions together
 

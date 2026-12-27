@@ -23,7 +23,7 @@ Click the minimap icon, pick a profession, and LevelSmith tells you what to do n
 
 ![Pick a profession and go](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/08-choose-a-profession.png)
 
-Every profession is one click away, with your skill in each. One menu beside every window takes you from there to your next step, your shopping list, gear, costs and settings.
+Every profession is one click away, with your skill in each. One menu beside every window takes you from there to your next step, your shopping list, profession pairs, gear, alts, costs and settings.
 
 ### Always know what to craft next
 
@@ -51,6 +51,12 @@ Your shopping list is split into 1–75, 75–150, 150–225 and 225–300, and 
 
 When a route step has an alternative recipe, LevelSmith prices both at your prices, counting what's already in your bags, and the craft card tells you when the alternative is clearly cheaper and by how much.
 
+### Level two professions together
+
+![Level two professions together](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/12-pair.png)
+
+Pair shows a gathering profession next to the craft it feeds: Mining with Blacksmithing or Engineering, Herbalism with Alchemy, Skinning with Leatherworking, and Fishing with Cooking. For each skill range it lists what to gather, and says which of the two to level first.
+
 ### Farm together, save the trip
 
 ![Farm together](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/07-farm-together.png)
@@ -66,6 +72,12 @@ Every green, blue and purple item shows what it's worth as dust and whether to s
 ### Gear you can make, for your spec
 
 LevelSmith reads your talents and shows the crafted gear and enchants your spec wants, for all nine classes and 27 specs. It only calls something a big upgrade when the stats say so.
+
+### Craft for your alts
+
+![Craft for your alts](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/13-alts.png)
+
+Alts lists what you can craft that's an upgrade for one of your other characters, and what they can craft for you. Log in on each character once and open its profession windows to start. It covers characters on the same realm and side, because mail goes no further.
 
 ### Know the cost before you start
 
@@ -119,4 +131,4 @@ A one-line view for handhelds and busy screens, and key bindings for controller 
 
 [Changelog](https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md) · [Source and issues](https://github.com/tsnider92/LevelSmith)
 
-*LevelSmith is a fan-made add-on, not affiliated with or endorsed by Blizzard Entertainment. Pictures are drawn from LevelSmith's own windows with stand-in icons; prices in them are examples.*
+*LevelSmith is a fan-made add-on, not affiliated with or endorsed by Blizzard Entertainment. Pictures are drawn from LevelSmith's own windows with stand-in icons; prices and item stats in them are examples.*

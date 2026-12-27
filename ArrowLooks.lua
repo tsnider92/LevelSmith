@@ -152,7 +152,7 @@ function LS.DressArrow()
     a.dress = d
     if a.SetBackdrop then a:SetBackdrop(nil) end
     a.bar:Hide(); a.tex:Hide()
-    if a.glow then a.glow:SetAlpha(0) end
+    if a.glow then a.glow:SetTexture(nil); a.glow:ClearAllPoints() end      -- Looks.lua lights it again with every new color, so it goes for good
     d.strip = Strip(a)
     local function On() return d.holders[a.look].picture end
     a.tex = {                                                 -- Nav.lua and Journey.lua turn and hide "the arrow", whichever it is

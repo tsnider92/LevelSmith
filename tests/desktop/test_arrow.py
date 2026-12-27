@@ -41,6 +41,19 @@ class Arrow(unittest.TestCase):
                 self.assertAlmostEqual(math.remainder(turn, math.tau), -math.pi / 2, delta=0.05)
             self.assertIn("Tester", self.d.see("LevelSmithArrow"))
 
+    def test_nothing_behind_the_arrow(self):
+        """No box: the frame has no backdrop and no picture of its own, also after the colors change."""
+        for look in LOOKS:
+            d = self.login('LevelSmithDB.arrowLook = "%s"' % look)
+            self.go(60, 50)
+            for change in ("", "LS.SetLook('forge')", "LS.T.SetAccent({ 1, 0, 0 })"):
+                d.g.LS = d.LS
+                d.lua.execute(change)
+                left = d.lua.eval("""function() local n = LevelSmithArrow._.backdrop and 1 or 0
+                  for _, r in ipairs(LevelSmithArrow._.regs) do
+                    if r._.otype == "Texture" and r._.shown and (r._.tex or r._.color) and #(r._.pts or {}) > 0 then n = n + 1 end end return n end""")()
+                self.assertEqual(left, 0, (look, change))
+
     def test_choosing_by_picture(self):
         d = self.login()
         self.go(60, 50)

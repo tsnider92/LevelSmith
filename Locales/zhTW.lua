@@ -1706,4 +1706,9 @@ LS.LOCALES.zhTW = {
 ["the whole guide now also comes in Korean and in Simplified and Traditional Chinese, and follows your game's language."] = "整個指南現在也有韓語、簡體中文和繁體中文版，並跟隨你的遊戲語言。",
 ["Help improve it"] = "幫助改進",
 ["the translations are machine-made. If a text reads wrong, tell us on the CurseForge page. Settings has a switch to English."] = "翻譯由機器完成。如果有文字不對，請在 CurseForge 頁面告訴我們。設定中可切換為英文。",
+
+-- 1.31.1
+["TomTom can't point there from here, so LevelSmith's arrow leads for now."] = "TomTom 無法從這裡指向那裡，暫時由 LevelSmith 的箭頭指路。",
+["TomTom's arrow is switched off in its options, so LevelSmith's arrow leads."] = "TomTom 的箭頭已在其選項中關閉，由 LevelSmith 的箭頭指路。",
+["TomTom's arrow didn't appear, so LevelSmith's arrow leads."] = "TomTom 的箭頭沒有出現，由 LevelSmith 的箭頭指路。",
 }

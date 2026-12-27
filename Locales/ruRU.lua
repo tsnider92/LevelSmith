@@ -1706,4 +1706,9 @@ LS.LOCALES.ruRU = {
 ["the whole guide now also comes in Korean and in Simplified and Traditional Chinese, and follows your game's language."] = "всё руководство теперь есть и на корейском, а также на упрощённом и традиционном китайском. Язык выбирается по языку игры.",
 ["Help improve it"] = "Помогите улучшить",
 ["the translations are machine-made. If a text reads wrong, tell us on the CurseForge page. Settings has a switch to English."] = "переводы сделаны машиной. Если текст звучит неправильно, напишите на странице CurseForge. В настройках можно переключиться на английский.",
+
+-- 1.31.1
+["TomTom can't point there from here, so LevelSmith's arrow leads for now."] = "TomTom не может указать туда отсюда, поэтому пока ведёт стрелка LevelSmith.",
+["TomTom's arrow is switched off in its options, so LevelSmith's arrow leads."] = "Стрелка TomTom выключена в его настройках, поэтому ведёт стрелка LevelSmith.",
+["TomTom's arrow didn't appear, so LevelSmith's arrow leads."] = "Стрелка TomTom не появилась, поэтому ведёт стрелка LevelSmith.",
 }

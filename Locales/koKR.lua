@@ -1706,4 +1706,9 @@ LS.LOCALES.koKR = {
 ["the whole guide now also comes in Korean and in Simplified and Traditional Chinese, and follows your game's language."] = "이제 가이드 전체가 한국어와 중국어 간체, 번체로도 제공되며 게임 언어를 따릅니다.",
 ["Help improve it"] = "개선 돕기",
 ["the translations are machine-made. If a text reads wrong, tell us on the CurseForge page. Settings has a switch to English."] = "기계 번역입니다. 어색한 문장이 있으면 CurseForge 페이지에 알려 주세요. 설정에서 영어로 바꿀 수 있습니다.",
+
+-- 1.31.1
+["TomTom can't point there from here, so LevelSmith's arrow leads for now."] = "여기서는 TomTom이 그곳을 가리킬 수 없어 지금은 LevelSmith 화살표가 안내합니다.",
+["TomTom's arrow is switched off in its options, so LevelSmith's arrow leads."] = "TomTom 설정에서 화살표가 꺼져 있어 LevelSmith 화살표가 안내합니다.",
+["TomTom's arrow didn't appear, so LevelSmith's arrow leads."] = "TomTom 화살표가 나타나지 않아 LevelSmith 화살표가 안내합니다.",
 }

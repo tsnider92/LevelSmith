@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.31.1
+
+- Fixed: with TomTom installed, "Go there" could leave you with no arrow at all, for example when the trainer is on another continent. LevelSmith now checks that TomTom's arrow really appeared. If it didn't, LevelSmith's own arrow leads and a chat line says why. TomTom takes over again as soon as it can.
+
 ## 1.31.0
 
 - LevelSmith now also speaks Korean and Chinese, Simplified and Traditional: the whole guide, every window and the tooltips, with the game's own names for items, recipes and zones. It follows your game's language, and Settings has a switch back to English.

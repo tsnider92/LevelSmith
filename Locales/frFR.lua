@@ -1706,4 +1706,9 @@ LS.LOCALES.frFR = {
 ["the whole guide now also comes in Korean and in Simplified and Traditional Chinese, and follows your game's language."] = "tout le guide existe maintenant aussi en coréen et en chinois simplifié et traditionnel, et suit la langue de votre jeu.",
 ["Help improve it"] = "Aidez-nous",
 ["the translations are machine-made. If a text reads wrong, tell us on the CurseForge page. Settings has a switch to English."] = "les traductions sont automatiques. Si un texte sonne faux, dites-le sur la page CurseForge. Les Réglages permettent de revenir à l'anglais.",
+
+-- 1.31.1
+["TomTom can't point there from here, so LevelSmith's arrow leads for now."] = "TomTom ne peut pas indiquer cet endroit d'ici : la flèche de LevelSmith vous guide pour l'instant.",
+["TomTom's arrow is switched off in its options, so LevelSmith's arrow leads."] = "La flèche de TomTom est désactivée dans ses options : la flèche de LevelSmith vous guide.",
+["TomTom's arrow didn't appear, so LevelSmith's arrow leads."] = "La flèche de TomTom n'est pas apparue : la flèche de LevelSmith vous guide.",
 }

@@ -1706,4 +1706,9 @@ LS.LOCALES.deDE = {
 ["the whole guide now also comes in Korean and in Simplified and Traditional Chinese, and follows your game's language."] = "den ganzen Leitfaden gibt es jetzt auch auf Koreanisch sowie in vereinfachtem und traditionellem Chinesisch. Er folgt der Sprache deines Spiels.",
 ["Help improve it"] = "Hilf mit",
 ["the translations are machine-made. If a text reads wrong, tell us on the CurseForge page. Settings has a switch to English."] = "Die Übersetzungen sind maschinell. Klingt ein Text falsch, sag es uns auf der CurseForge-Seite. In den Einstellungen kannst du auf Englisch umschalten.",
+
+-- 1.31.1
+["TomTom can't point there from here, so LevelSmith's arrow leads for now."] = "TomTom kann von hier aus nicht dorthin zeigen, darum führt vorerst der Pfeil von LevelSmith.",
+["TomTom's arrow is switched off in its options, so LevelSmith's arrow leads."] = "Der Pfeil von TomTom ist in dessen Optionen ausgeschaltet, darum führt der Pfeil von LevelSmith.",
+["TomTom's arrow didn't appear, so LevelSmith's arrow leads."] = "Der Pfeil von TomTom ist nicht erschienen, darum führt der Pfeil von LevelSmith.",
 }

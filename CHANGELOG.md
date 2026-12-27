@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.34.1
+
+- Fixed: a faint box showed behind LevelSmith's arrow.
+
 ## 1.34.0
 
 - New: LevelSmith's arrow has four looks. Forged is a 3D arrow in steel and gold, Compass has a needle that points the way, Chevrons glow in your accent color, and Slim is a small strip whose ring fills as you get closer.

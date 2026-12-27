@@ -89,7 +89,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 ## Compatibility
 
 - Built for the WoW Forever client (interface 16001). Other clients are not supported.
-- Auctionator and TomTom are optional. Without them LevelSmith still works: prices are left out, and directions use LevelSmith's own arrow.
+- Auctionator, TomTom and Shortest Path Forever are optional. Without them LevelSmith still works: prices are left out, and directions use LevelSmith's own arrow. With Shortest Path Forever, "Go there" follows its walking paths around hills, walls and water.
 - Languages: English, German, French, Spanish, Brazilian Portuguese, Russian, Korean, and Simplified and Traditional Chinese, following your game. Settings has a switch back to English. Other game languages show English text with your game's own recipe names. The translations are machine-made and not yet checked by native speakers: corrections are welcome, one line each in `Locales/`. In a game that isn't English, enchant advice in More › Gear leaves out the enchants in your own open Enchanting window, and `/ls` chat messages with lists stay partly English.
 
 ## Accuracy

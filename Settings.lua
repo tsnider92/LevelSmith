@@ -130,6 +130,11 @@ S.path = T.Check(S, SW - 28, "Path on the map and minimap", function(v) LS.DB().
 S.path:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
 S.path.tipTitle = "Path on the map and minimap"
 S.path.tipText = "Draws the way to a trainer or spot: on foot in your accent color, flights and ships in blue."
+y = y + 22 + 4
+S.shortest = T.Check(S, SW - 28, "Use Shortest Path Forever", function(v) LS.DB().shortest = v and true or false end)
+S.shortest:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
+S.shortest.tipTitle = "Use Shortest Path Forever"
+S.shortest.tipText = "With this free add-on installed, Go there uses its paths around hills, walls and water. It counts while Arrow is set to LevelSmith."
 y = y + 22 + 12
 
 Heading("SIZE")
@@ -179,6 +184,7 @@ S:SetHeight(y); S.h = y
 
 T.OnAccent(function()
   S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle(); S.overtime:Restyle(); S.detips:Restyle(); S.mattips:Restyle(); S.mapicon:Restyle(); S.plan:Restyle()
+  S.path:Restyle(); S.shortest:Restyle()
   if S.english then S.english:Restyle() end
 end)
 
@@ -205,6 +211,7 @@ function LS.RefreshSettings()
   for i, n in ipairs(NAVS) do if n == nav then idx = i end end
   S.nav:Select(idx)
   S.path:SetChecked(db.path ~= false)
+  S.shortest:SetChecked(db.shortest ~= false)
   local have = {}
   local prov = LS.NavProviders and LS.NavProviders() or "arrow"
   if prov:find("TomTom") then have[#have + 1] = "TomTom" end

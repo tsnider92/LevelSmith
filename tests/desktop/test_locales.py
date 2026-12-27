@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 from desktop import ROOT, Desktop, game_names
 
 LANGS = ["deDE", "frFR", "esES", "ptBR", "ruRU", "koKR", "zhCN", "zhTW"]
-SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.32.0" }'
+SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.33.0" }'
 LINE = re.compile(r'^\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",$')
 CRAFTS = {"alchemy": 171, "blacksmithing": 164, "cooking": 185, "enchanting": 333, "engineering": 202, "firstaid": 129,
           "leatherworking": 165, "tailoring": 197}

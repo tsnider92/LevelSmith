@@ -120,10 +120,17 @@ jobs:
           m = re.search(r"^## " + re.escape(v) + r"\s*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
           kind = "alpha" if "alpha" in v else ("beta" if "beta" in v else "release")
           print(json.dumps({"changelog": (m.group(1).strip() if m else "LevelSmith " + v), "changelogType": "markdown",
-                            "displayName": "LevelSmith " + v, "gameVersions": ids[:1], "releaseType": kind}))
+                            "displayName": "LevelSmith " + v, "gameVersions": ids[:1], "releaseType": kind,
+                            "relations": {"projects": [{"slug": "shortest-path-forever", "type": "optionalDependency"}]}}))
           PY
           echo "CurseForge: project $PID, $(cat metadata.json | head -c 300)"
-          curl -sSf -H "X-Api-Token: $CF_API_KEY" -F "metadata=<metadata.json" -F "file=@$Z" \
-            "https://wow.curseforge.com/api/projects/$PID/upload-file"
-          echo
+          upload() { curl -sS -o answer.json -w '%{http_code}' -H "X-Api-Token: $CF_API_KEY" -F "metadata=<metadata.json" -F "file=@$Z" \
+            "https://wow.curseforge.com/api/projects/$PID/upload-file"; }
+          CODE=$(upload); cat answer.json; echo
+          if [ "$CODE" = 400 ] || [ "$CODE" = 422 ]; then        # refused, so nothing was uploaded: try without the optional add-on
+            python3 -c 'import json; m = json.load(open("metadata.json")); m.pop("relations"); json.dump(m, open("metadata.json", "w"))'
+            echo "Refused ($CODE): once more without the optional add-on."
+            CODE=$(upload); cat answer.json; echo
+          fi
+          [ "$CODE" = 200 ] || { echo "CurseForge answered $CODE"; exit 1; }
           echo "Uploaded $Z to CurseForge project $PID."

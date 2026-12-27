@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.33.0
+
+- New: real walking paths. With the free add-on Shortest Path Forever installed, "Go there" uses its paths around hills, walls and water, with its arrow and its lines on the maps. LevelSmith hands over the destination and does the rest as before.
+- Without it nothing changes: LevelSmith's own arrow leads, with straight lines on foot. It also steps in when Shortest Path Forever can't lead there.
+- Settings can switch it off, under Arrow.
+
 ## 1.32.0
 
 - New: the path. "Go there" now plans the way to a trainer or farming spot and draws it as a line on the world map and the minimap. When it's far, the way includes flights, boats, zeppelins, skyships and the Deeprun Tram, with a rough time. Walking parts are straight lines, not roads.

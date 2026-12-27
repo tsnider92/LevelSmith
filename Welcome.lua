@@ -37,12 +37,13 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.31.0",
+  version = "1.32.0",
   title = "What's new in LevelSmith",
-  sub = "LevelSmith in your language:",
+  sub = "Directions that take you all the way:",
   lines = {
-    { "Languages", "the whole guide now also comes in Korean and in Simplified and Traditional Chinese, and follows your game's language." },
-    { "Help improve it", "the translations are machine-made. If a text reads wrong, tell us on the CurseForge page. Settings has a switch to English." },
+    { "The path", "a line on the world map and minimap shows the way to a trainer or farming spot, with flights, boats and zeppelins when it's far." },
+    { "Our own arrow", "leads you from one step to the next and says what to board. Prefer TomTom? Choose it in Settings." },
+    { "Your flights", "count once you've opened a flight master's map on this character." },
   },
 }
 LS.NEWS = NEWS

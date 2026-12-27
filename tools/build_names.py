@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGS = ["deDE", "frFR", "esES", "ptBR", "ruRU", "koKR", "zhCN", "zhTW"]             # the order of the columns; Locale.lua and tests/desktop/desktop.py know it too
 # where a name is looked for, in this order: table, its name column
 TABLES = [("ItemSparse", "Display_lang"), ("SpellName", "Name_lang"), ("AreaTable", "AreaName_lang"), ("UiMap", "Name_lang"),
-          ("SkillLine", "DisplayName_lang")]
+          ("SkillLine", "DisplayName_lang"), ("TaxiNodes", "Name_lang")]
 
 
 def table(name, build, lang):

@@ -10,10 +10,10 @@ local ARRIVAL = 15                                            -- yards: TomTom's
 local way                                                     -- the way TomTom has: { target, uid, args, own = our arrow leads }
 
 local function Quiet(fn)                                      -- a change of arrows isn't a new start: no chat line, no refresh
-  local say, refresh = LS.Say, LS.Refresh
-  LS.Say, LS.Refresh = function() end, nil
+  local say, refresh, moving, last = LS.Say, LS.Refresh, LS.wayMoving, LS.navTarget
+  LS.Say, LS.Refresh, LS.wayMoving = function() end, nil, true
   local ok, err = pcall(fn)
-  LS.Say, LS.Refresh = say, refresh
+  LS.Say, LS.Refresh, LS.wayMoving, LS.navTarget = say, refresh, moving, last
   if not ok then error(err, 0) end
 end
 

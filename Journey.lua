@@ -1,0 +1,314 @@
+-- The way to a trainer or a spot, leg by leg (desktop only): on foot, by flight, boat, zeppelin, skyship or tram. Nav.lua and Way.lua
+-- lead to one point; this plans the points in between, moves on from one to the next and draws the path on the world map and minimap.
+--   LS.PlanWay(from, to)   the quickest legs between two places { continent, x, y } in the world, and the seconds they take
+--   LS.wayLegs, LS.wayAt   the legs of the way you're on, and which one
+-- Flights count once a flight master's map was opened on this character: only the places it could fly to are used.
+-- Walking parts are straight lines: the game's data has no roads.
+local _, LS = ...
+local nav = LS.nav
+local NavTo, NavStop = LS.NavTo, LS.NavStop
+LS.navAuto = "arrow"                                          -- our own arrow says what to board; TomTom and the map pin are a choice in Settings
+local WALK, RIDE, DETOUR = 7, 11.2, 1.3                       -- yards a second on foot and mounted; roads are longer than straight lines
+local STOP = 20                                               -- seconds to talk to a flight master
+local NEAR, DOCK, THERE = 25, 45, 250                         -- yards: a point reached, a dock reached, a ship's other end reached
+local sqrt, min, max, huge = math.sqrt, math.min, math.max, math.huge
+
+local function Dist(ax, ay, bx, by) return sqrt((ax - bx) ^ 2 + (ay - by) ^ 2) end
+local function World(map, x, y)
+  if not (map and C_Map and C_Map.GetWorldPosFromMapPos and CreateVector2D) then return nil end
+  local ok, c, v = pcall(C_Map.GetWorldPosFromMapPos, map, CreateVector2D(x, y))
+  if not (ok and c and v) then return nil end
+  local okXY, wx, wy = pcall(v.GetXY, v)
+  if okXY and type(wx) == "number" and type(wy) == "number" then return { c, wx, wy } end
+end
+local function Here()
+  local ok, map = pcall(C_Map.GetBestMapForUnit, "player")
+  if not (ok and map) then return nil end
+  local ok2, pos = pcall(C_Map.GetPlayerMapPosition, map, "player")
+  if not (ok2 and pos) then return nil end
+  local ok3, x, y = pcall(pos.GetXY, pos)
+  if ok3 and type(x) == "number" and type(y) == "number" and (x ~= 0 or y ~= 0) then return World(map, x, y) end
+end
+LS.WorldHere = Here
+
+-- Planning ------------------------------------------------------------------
+-- Places you can walk between share a land: a continent, but Teldrassil is an island of its own.
+local function Land(c, x, y) return c == 1 and x > 8400 and y > -1300 and "teldrassil" or c end
+
+-- the flight masters this character can use, seen on a flight master's map
+local function Flights()
+  local db, name = LS.DB(), (UnitName and UnitName("player") or "?") .. "-" .. (GetRealmName and GetRealmName() or "?")
+  db.flights = db.flights or {}
+  db.flights[name] = db.flights[name] or {}
+  return db.flights[name]
+end
+local function NoteFlights()
+  local M = C_TaxiMap
+  if not (M and M.GetAllTaxiNodes) then return end
+  local id = GetTaxiMapID and GetTaxiMapID() or nil
+  local ok, nodes = pcall(M.GetAllTaxiNodes, id)
+  if not (ok and type(nodes) == "table") then return end
+  local S = Enum and Enum.FlightPathState or {}
+  local known = Flights()
+  for _, n in ipairs(nodes) do
+    if n.nodeID and LS.FLIGHTS[n.nodeID] and (n.state == (S.Current or 0) or n.state == (S.Reachable or 1)) then known[n.nodeID] = true end
+  end
+end
+
+function LS.PlanWay(from, to)
+  local side = UnitFactionGroup and UnitFactionGroup("player") == "Horde" and "H" or "A"
+  local pace = (UnitLevel and UnitLevel("player") or 1) >= 40 and RIDE or WALK
+  local places, rides = { from, to }, {}                      -- place: { continent, x, y }; rides[place] = the rides that leave from it
+  local function Add(c, x, y) places[#places + 1] = { c, x, y } return #places end
+  local known, at = Flights(), {}
+  for id in pairs(known) do
+    local f = LS.FLIGHTS[id]
+    if f and (f[2] == side or f[2] == "B") then at[id] = Add(f[3], f[4], f[5]) end
+  end
+  for _, p in ipairs(LS.FLIGHTPATHS) do
+    local a, b = at[p[1]], at[p[2]]
+    if a and b then
+      rides[a] = rides[a] or {}
+      local line = { places[a][1], places[a][2], places[a][3] }
+      for _, v in ipairs(p[4]) do line[#line + 1] = v end
+      line[#line + 1] = places[b][2]; line[#line + 1] = places[b][3]
+      table.insert(rides[a], { to = b, secs = p[3], kind = "fly", name = LS.FLIGHTS[p[2]][1], lines = { line },
+        map = { LS.FLIGHTS[p[1]][6], LS.FLIGHTS[p[1]][7], LS.FLIGHTS[p[1]][8] } })
+    end
+  end
+  for _, s in ipairs(LS.SHIPS) do
+    if s[2] == side or s[2] == "B" then
+      local a, b = Add(s[3][2], s[3][3], s[3][4]), Add(s[4][2], s[4][3], s[4][4])
+      rides[a] = { { to = b, secs = s[5], kind = s[1], name = s[4][1], lines = s[6], map = { s[3][5], s[3][6], s[3][7] } } }
+    end
+  end
+
+  -- the quickest way from place 1 to place 2 (Dijkstra)
+  local cost, back, done = { 0 }, {}, {}
+  while true do
+    local at_, best
+    for i in pairs(cost) do if not done[i] and (not best or cost[i] < best) then at_, best = i, cost[i] end end
+    if not at_ or at_ == 2 then break end
+    done[at_] = true
+    local p = places[at_]
+    local land = Land(p[1], p[2], p[3])
+    for i, q in ipairs(places) do
+      if not done[i] and Land(q[1], q[2], q[3]) == land then
+        local c = best + Dist(p[2], p[3], q[2], q[3]) * DETOUR / pace
+        if c < (cost[i] or huge) then cost[i], back[i] = c, { from = at_ } end
+      end
+    end
+    for _, r in ipairs(rides[at_] or {}) do
+      local flying = r.kind == "fly" and back[at_] and back[at_].ride and back[at_].ride.kind == "fly"
+      local c = best + r.secs + ((r.kind ~= "fly" or flying) and 0 or STOP)
+      if not done[r.to] and c < (cost[r.to] or huge) then cost[r.to], back[r.to] = c, { from = at_, ride = r } end
+    end
+  end
+  if not cost[2] then return nil end
+
+  local legs, i = {}, 2
+  while back[i] do
+    local b = back[i]
+    local p, q, r = places[b.from], places[i], b.ride
+    local leg = { kind = r and r.kind or "walk", name = r and r.name, map = r and r.map, from = p, to = q, secs = cost[i] - cost[b.from], lines = {} }
+    for k, l in ipairs(r and r.lines or { { p[1], p[2], p[3], q[2], q[3] } }) do leg.lines[k] = l end
+    local after = legs[1]
+    if after and leg.kind == "fly" and after.kind == "fly" then                                     -- over several flight masters: one ride
+      for _, l in ipairs(after.lines) do leg.lines[#leg.lines + 1] = l end
+      leg.name, leg.to, leg.secs = after.name, after.to, leg.secs + after.secs
+      legs[1] = leg
+    else table.insert(legs, 1, leg) end
+    i = b.from
+  end
+  return legs, cost[2]
+end
+
+-- On the way -----------------------------------------------------------------
+local goal                                                    -- { target, place, rank, key }: where the way ends
+local BOARD = { boat = "Take the boat to %s", zeppelin = "Take the zeppelin to %s", skyship = "Take the skyship to %s", tram = "Take the tram to %s",
+                fly = "Fly to %s" }
+
+local function Quiet(fn, ...)
+  local say, refresh = LS.Say, LS.Refresh
+  LS.Say, LS.Refresh, LS.wayMoving = function() end, nil, true
+  local ok, err = pcall(fn, ...)
+  LS.Say, LS.Refresh, LS.wayMoving = say, refresh, nil
+  if not ok then error(err, 0) end
+end
+local function Leg() return LS.wayLegs and LS.wayLegs[LS.wayAt] end
+-- what to do now, for the arrow
+function LS.WayText()
+  local leg = Leg()
+  if not leg then return nil end
+  if leg.kind == "walk" then
+    local after = LS.wayLegs[LS.wayAt + 1]
+    return after and BOARD[after.kind]:format(after.name) or goal.target.name
+  end
+  return BOARD[leg.kind]:format(leg.name)
+end
+-- the point the arrow leads to: the end of a walk, or the place where you board
+local function Point()
+  local leg = Leg()
+  if leg.kind == "walk" then
+    local after = LS.wayLegs[LS.wayAt + 1]
+    if not after then return goal.target end
+    leg = after
+  end
+  return { name = BOARD[leg.kind]:format(leg.name), zone = leg.name, map = leg.map[1], x = leg.map[2], y = leg.map[3], title = BOARD[leg.kind]:format(leg.name) }
+end
+local OwnArrow
+local function Lead()
+  local g = goal
+  local p = Point()
+  if nav.target and nav.target.map == p.map and nav.target.x == p.x and nav.target.y == p.y then return end
+  Quiet(NavTo, p, g.rank, g.key)
+  LS.navTarget = g.target                                     -- for the rest of the guide the way still leads to the trainer
+  OwnArrow()
+end
+local function SetLegs(legs) LS.wayLegs, LS.wayAt = legs, legs and 1 or nil end
+
+local function OffLine(leg, p)                                -- yards between you and a ride's line
+  local best = huge
+  for _, l in ipairs(leg.lines) do
+    if l[1] == p[1] then
+      for k = 2, #l - 3, 2 do
+        local ax, ay, bx, by = l[k], l[k + 1], l[k + 2], l[k + 3]
+        local dx, dy = bx - ax, by - ay
+        local n = dx * dx + dy * dy
+        local t = n > 0 and max(0, min(1, ((p[2] - ax) * dx + (p[3] - ay) * dy) / n)) or 0
+        best = min(best, Dist(p[2], p[3], ax + t * dx, ay + t * dy))
+      end
+    end
+  end
+  return best
+end
+
+local function Same(a, b)
+  if not (a and b) or #a - (a.at or 1) ~= #b - (b.at or 1) then return false end
+  for i = 0, #b - (b.at or 1) do if a[(a.at or 1) + i].kind ~= b[(b.at or 1) + i].kind or a[(a.at or 1) + i].name ~= b[(b.at or 1) + i].name then return false end end
+  return true
+end
+local function Replan(p)
+  local legs = LS.PlanWay(p, goal.place)
+  if not legs or #legs == 0 then return end
+  local old = LS.wayLegs
+  if old then old.at = LS.wayAt end
+  local changed = not Same(old, legs)
+  SetLegs(legs)
+  Lead()
+  return changed
+end
+
+local since = 0
+local function Travel(elapsed)
+  if not goal then return end
+  if nav.target == nil then goal = nil; SetLegs(nil) return end
+  local p = Here()
+  if not p or (UnitOnTaxi and UnitOnTaxi("player")) then return end
+  local leg = Leg()
+  if not leg then return end
+  local d = p[1] == leg.to[1] and Dist(p[2], p[3], leg.to[2], leg.to[3]) or huge
+  local last = LS.wayAt == #LS.wayLegs
+  if leg.kind == "walk" then
+    if d < (last and 20 or DOCK) then
+      if last then
+        LS.Say("arrived at " .. goal.target.name .. ".")
+        LS.NavStop()
+        return
+      end
+      LS.wayAt = LS.wayAt + 1; Lead(); return
+    end
+    since = since + elapsed
+    if since > 8 then since = 0; Replan(p) end
+  elseif d < THERE and not (leg.from[1] == p[1] and Dist(p[2], p[3], leg.from[2], leg.from[3]) < d) then
+    if last then LS.NavStop() else LS.wayAt = LS.wayAt + 1; Lead() end
+  elseif (leg.kind == "fly" or leg.kind == "tram") and not (leg.from[1] == p[1] and Dist(p[2], p[3], leg.from[2], leg.from[3]) < 150)
+      or (leg.kind ~= "fly" and leg.kind ~= "tram" and OffLine(leg, p) > 400) then
+    Replan(p)                                                 -- landed somewhere else, or walked away from the dock
+  end
+end
+
+-- The arrow: which way, how far, what to do there, and how long the rest takes
+local TAU = math.pi * 2
+local function Put(fs, text) if fs.lsText ~= text then fs.lsText = text; fs:SetText(text) end end
+local function ArrowTick(self, elapsed)
+  self.t = (self.t or 0) + elapsed
+  if self.t < 0.05 then return end
+  self.t = 0
+  local leg = Leg()
+  if not (goal and leg) then return end
+  Put(self.sub, LS.WayText())
+  local secs = 0
+  for i = LS.wayAt, #LS.wayLegs do secs = secs + LS.wayLegs[i].secs end
+  local rest = max(1, math.floor(secs / 60 + 0.5))
+  Put(self.hint, #LS.wayLegs > 1 and ("Step %d of %d, about %d min"):format(LS.wayAt, #LS.wayLegs, rest) or goal.target.zone)
+  local p = Here()
+  local to = leg.kind == "walk" and leg.to or leg.from
+  if UnitOnTaxi and UnitOnTaxi("player") then self.tex:Hide(); Put(self.dist, "On the way") return end
+  if not p or p[1] ~= to[1] then self.tex:Hide(); Put(self.dist, p and "On the way" or "?") return end
+  local north, west = to[2] - p[2], to[3] - p[3]
+  local d = sqrt(north * north + west * west)
+  if leg.kind ~= "walk" and d < DOCK then self.tex:Hide(); Put(self.dist, leg.kind == "fly" and "Fly" or "Wait here") return end
+  if leg.kind ~= "walk" and leg.kind ~= "fly" and d > 150 then self.tex:Hide(); Put(self.dist, "On the way") return end
+  Put(self.dist, ("%d yd"):format(math.floor(d)))
+  local facing = GetPlayerFacing and GetPlayerFacing()
+  self.tex:SetShown(facing ~= nil)
+  if facing then self.tex:SetRotation((math.atan2 or math.atan)(west, north) - facing) end    -- both count against the clock from north
+end
+
+function OwnArrow()                                           -- our arrow shows the legs, whoever put it on the screen
+  local arrow = _G[LS.arrowName or "LevelSmithArrow"]
+  if goal and arrow and nav.provider == "arrow" and arrow:GetScript("OnUpdate") ~= ArrowTick then
+    arrow:SetScript("OnUpdate", ArrowTick)
+    arrow:SetWidth(300); arrow.dist:SetWidth(190); arrow.sub:SetWidth(224); arrow.hint:SetWidth(224)      -- room for what to board
+  end
+end
+
+local ticker = CreateFrame("Frame")
+ticker:Hide()
+ticker:SetScript("OnUpdate", function(self, elapsed)
+  self.t = (self.t or 0) + elapsed
+  if self.t < 0.25 then return end
+  local t = self.t
+  self.t = 0
+  Travel(t)
+  if not goal then self:Hide() end
+  OwnArrow()
+  if LS.DrawWay then LS.DrawWay() end
+end)
+
+function LS.NavTo(t, rank, key)
+  goal = nil; SetLegs(nil)
+  local from, place = Here(), t and World(t.map, t.x / 100, t.y / 100)
+  local legs, secs
+  if from and place then legs, secs = LS.PlanWay(from, place) end
+  if not legs or #legs == 0 then
+    NavTo(t, rank, key)
+    if LS.DrawWay then LS.DrawWay() end
+    return
+  end
+  if nav.target then LS.NavStop() end
+  goal = { target = t, place = place, rank = rank, key = rank and (key or LS.prof) or nil }
+  SetLegs(legs)
+  since = 0
+  Lead()
+  LS.Say(("heading to %s (%s), about %d min."):format(t.name, t.zone, max(1, math.floor(secs / 60 + 0.5))))
+  for _, l in ipairs(legs) do if l.kind ~= "walk" then LS.Say(BOARD[l.kind]:format(l.name) .. ".") end end
+  if not next(Flights()) and secs > 300 then LS.Say("Open a flight master's map once, and flights count too.") end
+  if t.warn then LS.Say(t.warn) end
+  ticker:Show()
+  if LS.DrawWay then LS.DrawWay() end
+  if LS.Refresh then LS.Refresh() end
+end
+function LS.NavStop()
+  if LS.wayMoving then NavStop() return end                   -- only the point the arrow leads to changes
+  local arrow = _G[LS.arrowName or "LevelSmithArrow"]
+  if arrow and arrow.tex then arrow.tex:Show() end
+  goal = nil; SetLegs(nil)
+  NavStop()
+  if LS.DrawWay then LS.DrawWay() end
+end
+
+local ev = CreateFrame("Frame")
+pcall(ev.RegisterEvent, ev, "TAXIMAP_OPENED")
+ev:SetScript("OnEvent", function() C_Timer.After(0, function() pcall(NoteFlights) end) end)

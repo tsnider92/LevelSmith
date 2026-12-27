@@ -273,11 +273,13 @@ function LS.WalkFlood(p)
   end
   return { c = p[1], x = p[2], y = p[3], g = g }
 end
+local doors = {}                                              -- by dock or flight master: the regions round it, the same in every search
 function LS.WalkYards(flood, p)
   if not flood or flood.c ~= p[1] then return nil end
   local straight = sqrt((flood.x - p[2]) ^ 2 + (flood.y - p[3]) ^ 2)
   if straight < 200 then return straight * 1.3 end
-  p.near = p.near or Regions(Map(p[1]), p[2], p[3])
+  p.near = p.near or p.id and doors[p.id] or Regions(Map(p[1]), p[2], p[3])
+  if p.id then doors[p.id] = p.near end
   if not p.near then return nil end
   local best = HUGE
   for r, w in pairs(p.near) do if flood.g[r] then best = min(best, flood.g[r] + w) end end

@@ -144,20 +144,21 @@ class Walk(unittest.TestCase):
     def test_the_trainer_you_reach_first(self):
         """The trainers outside Darnassus' far gate are nearer in a straight line, the ones inside are nearer on foot."""
         d = self.d
-        for prof, inside in (("leatherworking", "Darianna"), ("skinning", "Eladriel")):
+        for prof, inside in (("leatherworking", "Darianna"), ("skinning", "Eladriel"), ("cooking", "Alegorn")):
             for x, y in ((8560, 1000), (6594, 760)):                                  # Rut'theran Village, Auberdine
                 with self.subTest(prof=prof, x=x):
                     d.LS.SetProfession(prof)
                     self.move(1, -2000, -3000)
-                    d.LS.PickTrainer("Apprentice")
+                    rank = "Journeyman" if prof == "cooking" else "Apprentice"
+                    d.LS.PickTrainer(rank)
                     d.wait(8)
                     self.move(1, x, y)
                     d.wait(65)
                     d.LS.SetProfession(prof)
-                    d.LS.PickTrainer("Apprentice")
+                    d.LS.PickTrainer(rank)
                     d.wait(8)
                     d.LS.SetProfession(prof)
-                    self.assertEqual(d.LS.PickTrainer("Apprentice")[0].name, inside)
+                    self.assertEqual(d.LS.PickTrainer(rank)[0].name, inside)
         d.LS.SetProfession("leatherworking")
         d.LS.NextTrainer("Apprentice")                                                # the player's own choice stays
         chosen = d.LS.PDB().trainer["Apprentice"]
@@ -172,6 +173,13 @@ class Walk(unittest.TestCase):
         self.move(1, 8560, 1000)
         d.LS.GoTrainer("apprentice")
         self.assertEqual(d.LS.navTarget.name, "Eladriel")
+        d.LS.NavStop()
+        d.LS.SetProfession("cooking")                                                 # a recipe to learn: not Zarrin in Dolanaar
+        self.move(1, 1300, -4400)
+        e = next(e for e in d.LS.RouteRecipes(100, 225).values() if e.rank == "Journeyman")
+        self.move(1, 8560, 1000)
+        d.LS.GoLearn(e)
+        self.assertEqual(d.LS.navTarget.name, "Alegorn")
 
     def test_drawn_with_its_bends(self):
         d = self.d

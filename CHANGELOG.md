@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.37.0
+
+- New: click a material in the guide or the shopping list and LevelSmith shows the way to the nearest vendor who sells it, or else to the nearest auction house. The tooltip says where the click leads and how long the way takes.
+- When the vendor or your own auction house is a long trip, you choose: go there, or buy closer by.
+- Right-click a material to go to your best farming spot. That was the left click before.
+- LevelSmith remembers which vendors sell crafting materials when you open them. The others come from MetaBot.GG (https://metabot.gg/en/wow-forever/vendors/trade-goods).
+- "Go learn it" also chooses the trainer you can reach first, and compares more trainers.
+
 ## 1.36.3
 
 - Fixed: "Go there" could stop with an error when the way led on foot past a flight master.

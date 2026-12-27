@@ -190,6 +190,7 @@ local function ShowMatTip(row)
   LS.suppressMatTip = nil
   LS.Tip():AddLine(" ")
   if row.need then LS.Tip():AddLine("This step needs " .. T.Commas(row.need) .. " and you have " .. T.Commas(row.have) .. " (bags and bank).", 0.8, 0.82, 0.9, true) end
+  LS.AddErrandTip(row)
   if LS.AddFarmTip then LS.AddFarmTip(GameTooltip, row.itemID) end
   GameTooltip:Show()
 end
@@ -206,7 +207,7 @@ local function NewMatRow(card)
   r.count:SetPoint("RIGHT", r, "RIGHT", -2, 0); r.count:SetWidth(72)
   r:SetScript("OnEnter", function(self) self.hl:Show(); ShowMatTip(self) end)
   r:SetScript("OnLeave", function(self) self.hl:Hide(); T.HideTip() end)
-  r:SetScript("OnMouseUp", function(self, button) if button == "LeftButton" and self.itemID and LS.GoFarm then LS.GoFarm(self.itemID) end end)
+  r:SetScript("OnMouseUp", function(self, button) LS.ErrandClick(button, self.itemID, (self.need or 0) - (self.have or 0)) end)
   r:Hide()
   return r
 end

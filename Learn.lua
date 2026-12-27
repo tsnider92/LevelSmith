@@ -118,7 +118,7 @@ end
 local goal
 function LS.GoLearn(e)
   if LS.navTarget then LS.NavStop() return end
-  local t = e and e.trainer
+  local t = e and (e.rank and LS.TrainerNow(e.rank) or e.trainer)
   if not t then return end
   LS.NavTo({ name = t.name, zone = t.zone, map = t.map, x = t.x, y = t.y, warn = t.warn, title = "Learn " .. e.name .. ": " .. t.name })
   goal = { target = LS.navTarget, prof = LS.prof, key = e.key }

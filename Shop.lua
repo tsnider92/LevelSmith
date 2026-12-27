@@ -87,6 +87,7 @@ local function ShowTip(row)
   if row.price then
     LS.Tip():AddLine((row.src == "vendor" and "Vendor price each: " or "Auction price each: ") .. T.Money(row.price), 0.8, 0.82, 0.9, true)
   end
+  LS.AddErrandTip(row)
   if LS.AddFarmTip and not row.vendor then LS.AddFarmTip(GameTooltip, row.itemID) end
   if row.vendor and row.src ~= "vendor" then
     LS.Tip():AddLine("Usually sold by trade supply vendors, often cheaper than the auction house. Open a vendor that sells it "
@@ -114,7 +115,7 @@ for i = 1, VIS do
   r:SetScript("OnEnter", function(self) if self.header then return end; self.hl:Show(); ShowTip(self) end)
   r:SetScript("OnMouseUp", function(self, button)
     if self.recipe then if button == "LeftButton" and self.recipe.trainer then LS.GoLearn(self.recipe) end return end
-    if button == "LeftButton" and self.itemID and LS.GoFarm then LS.GoFarm(self.itemID) end
+    LS.ErrandClick(button, self.itemID, (self.need or 0) - (self.have or 0))
   end)
   r:SetScript("OnLeave", function(self) self.hl:Hide(); T.HideTip() end)
   r:Hide()

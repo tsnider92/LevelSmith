@@ -37,13 +37,13 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.36.0",
+  version = "1.37.0",
   title = "What's new in LevelSmith",
-  sub = "The Gear page now starts from the recipes you know:",
+  sub = "Click a material and LevelSmith shows the way to it:",
   lines = {
-    { "All your professions", "gear and enchants you can make that beat what you wear, the ones you have materials for first." },
-    { "Your alts", "what to make and send to them, and what they can make for you." },
-    { "To start", "open each profession's window once on every character." },
+    { "Click", "to the nearest vendor who sells it, or else to the auction house." },
+    { "Right-click", "to your best farming spot, once LevelSmith has learned one." },
+    { "Far away?", "you choose between the trip and buying closer by." },
   },
 }
 LS.NEWS = NEWS

@@ -2,7 +2,8 @@
 -- lead to one point; this plans the points in between, moves on from one to the next and draws the path on the world map and minimap.
 --   LS.PlanWay(from, to)   the quickest legs between two places { continent, x, y } in the world, and the seconds they take
 --   LS.wayLegs, LS.wayAt   the legs of the way you're on, and which one
--- Flights count once a flight master's map was opened on this character: only the places it could fly to are used.
+-- Flights: only the ones this character has discovered are used. The game's own map knows them; a flight master's map, once opened,
+-- tells too. When neither has said so yet, NavTo says what flying would save instead of leaving you on a long walk without a word.
 -- Walking parts follow Walk.lua's paths. Where it has none (off its maps), they are straight lines.
 local _, LS = ...
 local nav = LS.nav
@@ -44,21 +45,63 @@ local function Flights()
   db.flights[name] = db.flights[name] or {}
   return db.flights[name]
 end
-local function NoteFlights()
+local function Side() return UnitFactionGroup and UnitFactionGroup("player") == "Horde" and "H" or "A" end
+local function Nodes(fn, map)
+  if not (fn and map) then return {} end
+  local ok, nodes = pcall(fn, map)
+  return ok and type(nodes) == "table" and nodes or {}
+end
+-- What the game's map shows as discovered. Believed once it has marked at least one of your side's as undiscovered: a map that marks
+-- none may just not say.
+local sure, names = false, {}                                 -- names: what the game calls each flight master, in its language
+local function ReadFlights()
   local M = C_TaxiMap
-  if not (M and M.GetAllTaxiNodes) then return end
-  local id = GetTaxiMapID and GetTaxiMapID() or nil
-  local ok, nodes = pcall(M.GetAllTaxiNodes, id)
-  if not (ok and type(nodes) == "table") then return end
-  local S = Enum and Enum.FlightPathState or {}
+  if not (M and M.GetTaxiNodesForMap) then return end
+  local side, seen, open, maps = Side(), {}, false, { 1414, 1415 }
+  local function Read(map)
+    for _, n in ipairs(Nodes(M.GetTaxiNodesForMap, map)) do
+      local f = n.nodeID and LS.FLIGHTS[n.nodeID]
+      if f and (f[2] == side or f[2] == "B") then
+        if n.name then names[n.name] = n.nodeID end
+        seen[n.nodeID] = not n.isUndiscovered
+        open = open or n.isUndiscovered == true
+      end
+    end
+  end
+  for _, map in ipairs(maps) do Read(map) end
+  if not next(seen) then                                      -- the continents show none: ask zone by zone
+    local asked = {}
+    for _, f in pairs(LS.FLIGHTS) do if not asked[f[6]] then asked[f[6]] = true; Read(f[6]) end end
+  end
+  if not open then return end
+  sure = true
   local known = Flights()
-  for _, n in ipairs(nodes) do
-    if n.nodeID and LS.FLIGHTS[n.nodeID] and (n.state == (S.Current or 0) or n.state == (S.Reachable or 1)) then known[n.nodeID] = true end
+  for id, yes in pairs(seen) do if yes then known[id] = true end end
+end
+local function NoteFlights()                                  -- a flight master's map is open
+  local M, known, S = C_TaxiMap, Flights(), Enum and Enum.FlightPathState or {}
+  local function Read(map)
+    local any = false
+    for _, n in ipairs(Nodes(M and M.GetAllTaxiNodes, map)) do
+      if n.nodeID and LS.FLIGHTS[n.nodeID] then
+        any = true
+        if n.state == (S.Current or 0) or n.state == (S.Reachable or 1) then known[n.nodeID] = true end
+      end
+    end
+    return any
+  end
+  if Read(GetTaxiMapID and GetTaxiMapID() or nil) or Read(1463) or Read(1464) then return end      -- its own map, or the game's two flight maps
+  if not (NumTaxiNodes and TaxiNodeName and TaxiNodeGetType) then return end                       -- the older window: names only
+  for id, f in pairs(LS.FLIGHTS) do if f[2] == Side() or f[2] == "B" then names[f[1]] = names[f[1]] or id end end
+  for i = 1, NumTaxiNodes() or 0 do
+    local id, kind = names[TaxiNodeName(i) or ""], TaxiNodeGetType(i)
+    if id and (kind == "CURRENT" or kind == "REACHABLE") then known[id] = true end
   end
 end
 
-function LS.PlanWay(from, to)
-  local side = UnitFactionGroup and UnitFactionGroup("player") == "Horde" and "H" or "A"
+-- all: as if every flight master of your side were discovered
+function LS.PlanWay(from, to, all)
+  local side = Side()
   local pace = (UnitLevel and UnitLevel("player") or 1) >= 40 and RIDE or WALK
   local places, rides = { from, to }, {}                      -- place: { continent, x, y, id }; rides[place] = the rides that leave from it
   local function Add(c, x, y, id) places[#places + 1] = { c, x, y, id = id } return #places end
@@ -73,7 +116,7 @@ function LS.PlanWay(from, to)
     if yards == huge or yards == 0 then return nil end
     return yards or Dist(p[2], p[3], q[2], q[3]) * DETOUR
   end
-  local known, at = Flights(), {}
+  local known, at = all and LS.FLIGHTS or Flights(), {}
   for id in pairs(known) do
     local f = LS.FLIGHTS[id]
     if f and (f[2] == side or f[2] == "B") then at[id] = Add(f[3], f[4], f[5], id) end
@@ -130,6 +173,9 @@ function LS.PlanWay(from, to)
     if after and leg.kind == "fly" and after.kind == "fly" then                                     -- over several flight masters: one ride
       for _, l in ipairs(after.lines) do leg.lines[#leg.lines + 1] = l end
       leg.name, leg.to, leg.secs = after.name, after.to, leg.secs + after.secs
+      legs[1] = leg
+    elseif after and leg.kind == "walk" and after.kind == "walk" then                               -- on foot past a flight master: one walk
+      leg.to, leg.secs, leg.lines = after.to, leg.secs + after.secs, { { p[1], p[2], p[3], after.to[2], after.to[3] } }
       legs[1] = leg
     else table.insert(legs, 1, leg) end
     i = b.from
@@ -303,7 +349,7 @@ local function ArrowTick(self, elapsed)
   local secs = 0
   for i = LS.wayAt, #LS.wayLegs do secs = secs + LS.wayLegs[i].secs end
   local rest = max(1, math.floor(secs / 60 + 0.5))
-  Put(self.hint, #LS.wayLegs > 1 and ("Step %d of %d, about %d min"):format(LS.wayAt, #LS.wayLegs, rest) or goal.target.zone)
+  Put(self.hint, goal.tip and leg.kind == "walk" and GetTime() % 12 < 6 and "Open a flight map once, so flights count" or #LS.wayLegs > 1 and ("Step %d of %d, about %d min"):format(LS.wayAt, #LS.wayLegs, rest) or goal.target.zone)
   local p = Here()
   local to, more = leg.kind == "walk" and leg.to or leg.from, 0
   if leg.kind == "walk" and leg.path then                     -- to the next bend; the yards count to the end
@@ -342,6 +388,18 @@ ticker:SetScript("OnUpdate", function(self, elapsed)
   if LS.DrawWay then LS.DrawWay() end
 end)
 
+-- What flights this character isn't known to have would save: minutes, and where the first one leaves
+local function MissedFlights(from, to, secs)
+  if secs < 180 or (not sure and next(Flights())) then return nil end
+  local legs, best = LS.PlanWay(from, to, true)
+  if not best or secs - best < 90 then return nil end
+  for _, l in ipairs(legs) do
+    if l.kind == "fly" and not Flights()[l.from.id] or l.kind == "fly" and not Flights()[l.to.id] then
+      return math.floor((secs - best) / 60 + 0.5), LS.FLIGHTS[l.from.id][1]
+    end
+  end
+end
+
 function LS.NavTo(t, rank, key)
   goal = nil; SetLegs(nil)
   local from, place = Here(), t and World(t.map, t.x / 100, t.y / 100)
@@ -359,7 +417,12 @@ function LS.NavTo(t, rank, key)
   Lead()
   LS.Say(("heading to %s (%s), about %d min."):format(t.name, t.zone, max(1, math.floor(secs / 60 + 0.5))))
   for _, l in ipairs(legs) do if l.kind ~= "walk" then LS.Say(BOARD[l.kind]:format(l.name) .. ".") end end
-  if not next(Flights()) and secs > 300 then LS.Say("Open a flight master's map once, and flights count too.") end
+  local save, where = MissedFlights(from, place, secs)
+  if save then
+    LS.Say(sure and ("Flying would save about %d min, but you haven't discovered those flights yet."):format(save)
+      or ("Flying could save about %d min. Open the flight map at %s once, so your flights count."):format(save, where))
+  end
+  goal.tip = save and not sure
   if t.warn then LS.Say(t.warn) end
   ticker:Show()
   if LS.DrawWay then LS.DrawWay() end
@@ -429,5 +492,17 @@ function LS.GoTrainer(arg)                                    -- pressed before 
 end
 
 local ev = CreateFrame("Frame")
-pcall(ev.RegisterEvent, ev, "TAXIMAP_OPENED")
-ev:SetScript("OnEvent", function() C_Timer.After(0, function() pcall(NoteFlights) end) end)
+for _, e in ipairs({ "TAXIMAP_OPENED", "TAXI_NODE_STATUS_CHANGED", "PLAYER_ENTERING_WORLD" }) do pcall(ev.RegisterEvent, ev, e) end
+local function Count() local n = 0 for _ in pairs(Flights()) do n = n + 1 end return n end
+ev:SetScript("OnEvent", function(_, event)
+  C_Timer.After(event == "PLAYER_ENTERING_WORLD" and 2 or 0, function()
+    local had = Count()
+    pcall(event == "TAXIMAP_OPENED" and NoteFlights or ReadFlights)
+    local leg = Leg()
+    if Count() > had and goal then
+      goal.tip = nil
+      local p = Here()
+      if p and leg and leg.kind == "walk" and not (UnitOnTaxi and UnitOnTaxi("player")) then Replan(p) end       -- a new flight may be quicker
+    end
+  end)
+end)

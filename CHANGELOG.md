@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.36.3
+
+- Fixed: "Go there" could stop with an error when the way led on foot past a flight master.
+- LevelSmith now reads which flights your character has discovered from the game's own map, so you no longer have to open a flight master's map first.
+- When LevelSmith can't tell which flights you have, or you haven't discovered them yet, it says how much time flying would save.
+
 ## 1.36.2
 
 - Fixed: for some professions, such as Leatherworking and Skinning, "Go there" led past Darnassus to a trainer outside the city, who is closer in a straight line but further to walk. LevelSmith now picks the trainer you can reach first, by foot, flight, boat or portal, wherever you are.

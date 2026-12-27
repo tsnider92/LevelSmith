@@ -4,3 +4,4 @@ ds/
 *.zip
 __pycache__/
 .thor/
+node_modules/

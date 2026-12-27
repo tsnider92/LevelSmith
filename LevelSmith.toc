@@ -45,6 +45,7 @@ Travel.lua
 Journey.lua
 Path.lua
 Shortest.lua
+ArrowLooks.lua
 Learn.lua
 Open.lua
 Update.lua

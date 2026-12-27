@@ -1,0 +1,61 @@
+<!doctype html><meta charset=utf8>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type=module>
+// LevelSmith's arrows, drawn for the game (render.js saves them). Every picture is original.
+import * as T from 'three';
+const out = {};
+const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; return [c, x]; };
+
+// 1. Forged: 64 turns of a steel and gold arrow, clockwise from straight ahead, eight in a row
+{
+  const r = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+  r.setSize(512, 512); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.2;
+  const s = new T.Scene(), c = new T.PerspectiveCamera(31, 1, .1, 50);
+  c.position.set(0, 4.1, 4.9); c.lookAt(0, 0, .02);
+  const P = k => { const h = new T.Shape();
+    [[0, 1.35], [.98, .12], [.42, .22], [.34, -1.02], [0, -.72], [-.34, -1.02], [-.42, .22], [-.98, .12]].forEach(([x, y], i) => i ? h.lineTo(x * k, y * k) : h.moveTo(x * k, y * k));
+    h.closePath(); return h; };
+  const G = new T.Group();
+  const add = (k, d, b, color, metalness, roughness, z, glow) => {
+    const o = new T.Mesh(new T.ExtrudeGeometry(P(k), { depth: d, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 1 }),
+      new T.MeshStandardMaterial({ color, metalness, roughness, flatShading: true, emissive: glow || 0, emissiveIntensity: glow ? .5 : 0 }));
+    o.position.z = z; G.add(o); };
+  add(1, .2, .09, 0x5a6072, .35, .5, 0);
+  add(.74, .1, .1, 0xffa21f, .15, .45, .24, 0xff5a00);
+  G.rotation.x = -Math.PI / 2;
+  const H = new T.Group(); H.add(G); s.add(H);
+  s.add(new T.HemisphereLight(0xffffff, 0x40405a, 2.2));
+  const l = new T.DirectionalLight(0xfff2dd, 4); l.position.set(-3, 5, 2); s.add(l);
+  const m = new T.DirectionalLight(0x9fb4ff, 1.6); m.position.set(4, 2, -3); s.add(m);
+  const [a, x] = sheet(1024, 1024);
+  for (let i = 0; i < 64; i++) {
+    H.rotation.y = -i * Math.PI / 32; r.render(s, c);
+    x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 4; x.shadowOffsetY = 3;
+    x.beginPath(); x.rect(i % 8 * 128, (i >> 3) * 128, 128, 128); x.clip();
+    x.drawImage(r.domElement, i % 8 * 128 + 4, (i >> 3) * 128 + 2, 120, 120); x.restore();
+  }
+  out.forged = a.toDataURL();
+}
+const svg = async (name, w, h, box, body) => { const i = new Image();
+  i.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${box}">${body}</svg>`);
+  await i.decode(); const [c, x] = sheet(w, h); x.drawImage(i, 0, 0, w, h); out[name] = c.toDataURL(); };
+const brass = '<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9b0"/><stop offset=".45" stop-color="#b98a35"/><stop offset="1" stop-color="#5d3f12"/></linearGradient>';
+// 2. Compass: the face stays, the needle turns
+let t = '';
+for (let i = 0; i < 24; i++) t += `<path d="M50 ${i % 6 ? 9.5 : 8}V${i % 6 ? 13 : 16}" stroke="${i % 6 ? '#8f7a4c' : '#ffe2a0'}" stroke-width="${i % 6 ? 1.2 : 2.2}" transform="rotate(${i * 15} 50 50)"/>`;
+await svg('compass', 256, 256, '-3 -3 106 106', `<defs>${brass}<radialGradient id="f"><stop stop-color="#232a3d"/><stop offset="1" stop-color="#0d111c"/></radialGradient></defs>
+  <circle cx="50" cy="51.5" r="49.5" fill="#000" opacity=".35"/><circle cx="50" cy="50" r="48" fill="url(#b)"/><circle cx="50" cy="50" r="43" fill="url(#f)" stroke="#3a270a" stroke-width="1.5"/>${t}`);
+await svg('needle', 256, 256, '-3 -3 106 106', `<defs>${brass}</defs><path d="M50 13L62 50H50Z" fill="#ff6a4a"/><path d="M50 13L38 50H50Z" fill="#c9341f"/><path d="M50 87L62 50H50Z" fill="#aeb6c9"/>
+  <path d="M50 87L38 50H50Z" fill="#7f889f"/><circle cx="50" cy="50" r="6" fill="url(#b)" stroke="#3a270a"/>`);
+// 3. Chevrons: in greys, so that the accent colour can tint them
+await svg('chevrons', 256, 256, '0 0 120 120', [[84, .32], [60, .64], [36, 1]].map(([y, o]) => `<g opacity="${o}" fill="none"><path d="M26 ${y + 19}L60 ${y - 9}L94 ${y + 19}" stroke="#1c1c1c" stroke-width="17"/>
+  <path d="M28 ${y + 18}L60 ${y - 8}L92 ${y + 18}" stroke="#c4c4c4" stroke-width="11"/><path d="M28 ${y + 14.5}L60 ${y - 11.5}L92 ${y + 14.5}" stroke="#fff" stroke-width="3.6"/></g>`).join(''));
+// 4. Slim: the round ends of the strip, its pointer, and the ring in 32 steps from empty to full
+await svg('round', 128, 128, '0 0 64 64', '<circle cx="32" cy="32" r="31.5" fill="#fff"/>');
+await svg('pointer', 128, 128, '0 0 40 40', '<path d="M20 5.5L30.5 31L20 25.4L9.5 31Z" fill="#fff"/>');
+let g = '';
+for (let i = 0; i < 32; i++) { const n = 2 * Math.PI * 27, f = i / 31;
+  g += `<g transform="translate(${i % 8 * 64} ${(i >> 3) * 64})" fill="none" stroke-width="5"><circle cx="32" cy="32" r="27" stroke="#3a4054"/>${i ? `<circle cx="32" cy="32" r="27" stroke="#54d88a" stroke-dasharray="${f * n + .01} ${n * 2}" transform="rotate(-90 32 32)"/>` : ''}</g>`; }
+await svg('ring', 512, 256, '0 0 512 256', g);
+window.ART = out; document.title = 'ok';
+</script>

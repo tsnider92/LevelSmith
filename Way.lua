@@ -44,6 +44,7 @@ local function Lead(w)
     db.nav = pref
     if not ok then error(err, 0) end
   end)
+  if LS.DressArrow then LS.DressArrow() end
   way, w.own = w, true                                      -- the change ended the old way
   if not Measured(w.uid) then LS.Say("TomTom can't point there from here, so LevelSmith's arrow leads for now.")
   elseif Profile().enable == false then LS.Say("TomTom's arrow is switched off in its options, so LevelSmith's arrow leads.")

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.34.0
+
+- New: LevelSmith's arrow has four looks. Forged is a 3D arrow in steel and gold, Compass has a needle that points the way, Chevrons glow in your accent color, and Slim is a small strip whose ring fills as you get closer.
+- Pick one by its picture in Settings, under Arrow, or right-click the arrow to get there. Forged is the one you start with.
+- The box around the arrow is gone. The button to stop appears when your mouse is on the arrow.
+
 ## 1.33.0
 
 - New: real walking paths. With the free add-on Shortest Path Forever installed, "Go there" uses its paths around hills, walls and water, with its arrow and its lines on the maps. LevelSmith hands over the destination and does the rest as before.

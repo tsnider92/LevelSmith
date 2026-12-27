@@ -165,6 +165,25 @@ class Journey(unittest.TestCase):
         d.wait(1)
         self.assertEqual(self.lines("minimap"), [])
 
+    def test_lines_on_openmap(self):
+        """OpenMap covers the game's map with its own, and says itself where a place is (its docs/api.md)."""
+        d = self.login(saved=SAVED + """ TOLD, STITCHED = {}, true
+          OpenMapAPI = { major = 1, version = 7, IsStitched = function() return STITCHED end, ArtTopLevel = function() return 2600 end,
+            CanvasFromWorldPos = function(c, x, y) return 3 - y / 1000, 2 - x / 1000 end, RegisterCallback = function(_, e, fn) TOLD[e] = fn end }""")
+        world = d.g.WorldMapFrame
+        world.Show(world)
+        world.map = 1446                                                              # a zone the way doesn't touch: OpenMap still shows it
+        self.go()
+        self.assertTrue(self.lines("world"))
+        self.assertTrue(any(not 0 <= x <= 1002 for l in self.lines("world") for x in l[::2]))
+        d.g.CANVAS = world.GetCanvas()
+        self.assertGreater(d.lua.eval("(function() for _, f in ipairs(MADE) do if f._.parent == CANVAS and f.Piece then return f:GetFrameLevel() end end end)()"), 2600)
+        before = self.lines("world")
+        d.lua.execute("local old = OpenMapAPI.CanvasFromWorldPos; OpenMapAPI.CanvasFromWorldPos = function(...) local x, y = old(...) return x + 0.1, y end; TOLD.OpenMap_ViewChanged()")
+        self.assertAlmostEqual(self.lines("world")[0][0] - before[0][0], 100.2, 1)      # moved with the view at once
+        d.lua.execute("STITCHED = false; TOLD.OpenMap_StitchedChanged()")               # back on the game's own map
+        self.assertEqual(self.lines("world"), [])
+
     def test_path_can_be_switched_off(self):
         d = self.login()
         d.type("/ls settings")

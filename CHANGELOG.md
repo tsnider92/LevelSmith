@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.36.1
+
+- Fixed: with the add-on OpenMap, the path didn't show on the world map. It does now, across zones and at any zoom.
+
 ## 1.36.0
 
 - The Gear page now starts from the recipes you know. It shows gear from every profession you have, not only the one whose window is open, and works with the window closed.

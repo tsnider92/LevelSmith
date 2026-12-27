@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.29.0
+
+- The craft card's Cheaper line looks further: for Blacksmithing 235 to 300, Leatherworking 143 to 290, Tailoring 240 to 300 and the end of Engineering it checks other recipes at your own prices, including ones you'd have to buy first, and names the best one while it's clearly cheaper. At December 26's prices that saved about 48 gold in Blacksmithing 245 to 260 and 71 gold from 275 to 300.
+- It counts everything: the materials you still need, the price of the recipe, and what vendors pay for the results. Two recipes with the same materials can give very different amounts back.
+- The Leatherworking guide no longer says Blue Suede Shoes save gold. Vendors pay nothing for them, so they usually cost more in the end.
+
 ## 1.28.0
 
 - Best move, a new page in the menu: what to do now, worked out from your materials, skills, prices and other characters. Craft what you already have the materials for, train or learn first, sell materials nobody needs, sell them and make something cheaper instead, send them to an alt who can level with them, switch to an alt who has more to do, start a profession your spare materials would level, or buy for the profession that costs least right now. Each says how many points or how much gold it brings.

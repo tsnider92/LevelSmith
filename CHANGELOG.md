@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.36.0
+
+- The Gear page now starts from the recipes you know. It shows gear from every profession you have, not only the one whose window is open, and works with the window closed.
+- Fixed: Gear listed enchants you haven't learned. It now only suggests enchants this character knows, for pieces that have none.
+- What you have the materials for comes first, and pointing at a recipe says what you still need. Click one to open its profession and show it.
+- Your alts are on the page too: what to craft and send to them, and what they can craft for you. Gear that can't be mailed is left out.
+- To start, open each profession's window once on every character. The Gear page has a button for each.
+
 ## 1.35.0
 
 - New: LevelSmith's own walking paths. "Go there" now leads you around hills, walls and water and prefers roads, with nothing else to install. The world map and minimap show the path, and the arrow points to the next bend.

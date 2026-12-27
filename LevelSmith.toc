@@ -63,6 +63,7 @@ Pair.lua
 MapIcon.lua
 Disenchant.lua
 Alts.lua
+Gear.lua
 Moves.lua
 More.lua
 Welcome.lua

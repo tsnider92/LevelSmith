@@ -100,7 +100,7 @@ end
 
 -- The windows in the middle of the screen share one layer, and two of them at once draw through each other: opening one puts the
 -- others away. Settings joins them only when it opened there itself (beside the panel it is out of the way).
-local MIDDLE = { LS.pickerFrame, LS.movesFrame, LS.pairFrame, LS.altsFrame, LS.plannerFrame, LS.optionsFrame, LS.shopFrame }
+local MIDDLE = { LS.pickerFrame, LS.movesFrame, LS.pairFrame, LS.altsFrame, LS.gearFrame, LS.plannerFrame, LS.optionsFrame, LS.shopFrame }
 function LS.CloseWindows(except)
   for _, w in ipairs(MIDDLE) do if w ~= except and w:IsShown() then w:Hide() end end
   if except ~= LS.settings and LS.settings.page and LS.settings:IsShown() then LS.settings:Hide() end
@@ -151,9 +151,10 @@ local HELP = {
 }
 local HELP_ALL = {
   "|cff9fb4ffLevelSmith|r commands:",
-  "  /ls more             the More window (Next, Shopping, Gear)",
+  "  /ls more             the More window (Next, Shopping)",
   "  /ls pair             two professions side by side: what to gather for the one you craft with",
   "  /ls best             the best move now: craft, sell, train or switch character, from what you have",
+  "  /ls gear             gear and enchants your professions can make for you and your alts",
   "  /ls alts             gear to make and send to your other characters, and what they can make for you",
   "  /ls craft [n|all]    craft the craft-now recipe (good for a macro or a controller)",
   "  /ls open             show the craft-now recipe in your profession window",
@@ -176,6 +177,7 @@ function Cmd.help(arg) for _, l in ipairs(arg == "all" and HELP_ALL or HELP) do 
 function Cmd.picker() LS.TogglePicker() end
 function Cmd.pair() LS.TogglePair() end
 function Cmd.alts() LS.ToggleAlts() end
+function Cmd.gear() LS.ToggleGear() end
 function Cmd.best() LS.ToggleMoves() end
 function Cmd.more() if LS.ShowMore then LS.ShowMore() end end
 

@@ -2,7 +2,7 @@
 -- it, and the gear it can craft when you open its profession window. From that the page says what to make here and send to whom, and
 -- which of your characters can make an upgrade for the one you are on.
 -- Kept in LevelSmithDB.chars (State.lua), beside each character's skills: side, level, spec, seen, gear[slot] = { id, loc, stats },
--- makes[profession] = { [recipe] = item }, noAlt = left out here.
+-- makes[profession] = { [recipe] = item }, enchants = { [recipe] = name }, noAlt = left out here.
 local _, LS = ...
 local T = LS.T
 local C = T.C
@@ -190,6 +190,7 @@ end
 -- The gear it can craft: from its own open profession window.
 local function MakesGear(id)
   if not (C_Item and C_Item.GetItemInfoInstant) then return true end
+  for _, sc in ipairs(LS.SCOPES or {}) do if sc[1] == id then return true end end      -- goes on a ranged weapon (Gear.lua)
   local loc = select(4, C_Item.GetItemInfoInstant(id))
   return loc == nil or SLOTS[loc] ~= nil
 end
@@ -198,16 +199,23 @@ function LS.SaveMakes()
   local key = LS.ProfKey(LS.ProfInfo())
   local ids = key and Safe(TS.GetAllRecipeIDs)
   if type(ids) ~= "table" or #ids == 0 then return end
-  local list = {}
+  local infos, says = {}, false                                     -- a window that marks what you know: only that counts
   for _, rid in ipairs(ids) do
     local ri = Safe(TS.GetRecipeInfo, rid)
-    local sch = type(ri) == "table" and ri.learned ~= false and Safe(TS.GetRecipeSchematic, rid, false)
+    if type(ri) == "table" then infos[rid] = ri; says = says or ri.learned ~= nil end
+  end
+  local list, enchants = {}, {}
+  for rid, ri in pairs(infos) do
+    local learned = ri.learned or not says
+    local sch = learned and Safe(TS.GetRecipeSchematic, rid, false)
     local out = type(sch) == "table" and sch.outputItemID
     if out and MakesGear(out) then list[rid] = out end
+    if key == "enchanting" and learned and LS.ENCHANTOF[rid] then enchants[rid] = ri.name end
   end
   local c = LS.CharDB()
   c.makes = c.makes or {}
   c.makes[key] = list
+  if key == "enchanting" then c.enchants = enchants end
   -- a profession given up: a character has two of these at most, so a third one saved means one is gone
   local MAIN = { "alchemy", "blacksmithing", "enchanting", "engineering", "leatherworking", "tailoring" }
   local n = 0
@@ -260,11 +268,13 @@ local function Order(a, b)
   return a.rid < b.rid
 end
 
--- { send = what to make here for the others, ask = what the others can make for you (better than you can yourself), alts = everyone }
+-- { mine = what to make for yourself, send = what to make here for the others, ask = what the others can make for you (better than you can yourself), alts = everyone }
 function LS.AltPlan()
   LS.SaveGear()
-  local me, plan = LS.CharDB(), { send = {}, ask = {}, alts = LS.Alts() }
+  local me, plan = LS.CharDB(), { mine = {}, send = {}, ask = {}, alts = LS.Alts() }
   local mine, theirs = BestFor(me, me), {}
+  for _, u in pairs(mine) do plan.mine[#plan.mine + 1] = u end
+  table.sort(plan.mine, Order)
   for _, c in ipairs(plan.alts) do
     if not c.noAlt then
       local list = {}
@@ -488,7 +498,7 @@ do
   end
   local tries = 0
   local function Gear()
-    if LS.SaveGear() then tries = 0; LS.AltsUpdate()
+    if LS.SaveGear() then tries = 0; LS.AltsUpdate(); LS.GearUpdate()
     elseif tries < 5 then tries = tries + 1; Later("gear", 2, Gear) end
   end
   local ev = CreateFrame("Frame")
@@ -496,7 +506,7 @@ do
                        "TRADE_SKILL_SHOW", "TRADE_SKILL_LIST_UPDATE", "PLAYER_LOGOUT" }) do pcall(ev.RegisterEvent, ev, e) end
   ev:SetScript("OnEvent", function(_, e)
     if e == "PLAYER_LOGOUT" then pcall(LS.SaveGear)
-    elseif e:find("^TRADE") then Later("makes", 0.6, function() LS.SaveMakes(); LS.AltsUpdate() end)
+    elseif e:find("^TRADE") then Later("makes", 0.6, function() LS.SaveMakes(); LS.AltsUpdate(); LS.GearUpdate() end)
     else tries = 0; Later("gear", 1, Gear) end
   end)
 end

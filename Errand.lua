@@ -196,6 +196,8 @@ function LS.AddErrandTip(row)
     end)
   end
   LS.Tip():AddLine(text, C.info[1], C.info[2], C.info[3], true)
+  local zone = LS.FarmNow(id)
+  if zone then LS.Tip():AddLine(("Right-click: farm it now, a round in %s."):format(zone), C.info[1], C.info[2], C.info[3], true) end
 end
 
 local FarmLines = LS.FarmLines
@@ -203,7 +205,11 @@ function LS.FarmLines(id, most)                               -- on these rows t
   local lines = FarmLines(id, most)
   local owner = GameTooltip and GameTooltip:GetOwner()
   if not (owner and owner.errand) then return lines end
-  for _, l in ipairs(lines) do if l[1] == "  Click to go to your best spot." then l[1] = "Right-click: the way to your best farming spot." end end
+  for i = #lines, 1, -1 do
+    if lines[i][1] == "  Click to go to your best spot." then
+      if LS.FarmNow(id) then table.remove(lines, i) else lines[i][1] = "Right-click: the way to your best farming spot." end      -- said below
+    end
+  end
   return lines
 end
 

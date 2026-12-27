@@ -37,14 +37,14 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.38.0",
+  version = "1.39.0",
   title = "What's new in LevelSmith",
-  sub = "Less running, and the way to every material:",
+  sub = "Farm now: a round to follow, on both maps:",
   lines = {
-    { "Trainer recipes", "your route uses them now, and only sends you to a vendor for a recipe when nothing else works." },
-    { "Rather save materials?", "switch on Vendor recipes in Settings." },
-    { "Click a material", "to the nearest vendor who sells it, or else to the auction house." },
-    { "Right-click", "to your best farming spot, once LevelSmith has learned one." },
+    { "Press Farm", "next to a material, or right-click it: the arrow leads you round the areas it is known for." },
+    { "Your level and skill", "only rounds you can do are offered, and nearby ones come first." },
+    { "Your own spots", "loot a material in 5 places in a zone and you get a round of your own." },
+    { "Not every zone yet", "no Farm button means no round is known for you there." },
   },
 }
 LS.NEWS = NEWS

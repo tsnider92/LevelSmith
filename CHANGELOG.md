@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.39.0
+
+- New: Farm now. Press Farm next to a material in the guide or the shopping list (or right-click it) and LevelSmith leads you to a farming round and keeps leading you round it, stop by stop. The whole round is drawn on the world map and the minimap. Press again to stop.
+- 128 rounds in 38 zones for herbs, ore and cloth, on real walking paths. Only rounds for your side, level and gathering skill are offered. The nearest is taken unless a longer trip pays off, and then you choose.
+- Your own spots count too: loot a material in 5 places in one zone and LevelSmith makes a round of them.
+- Good to know: exact herb and vein positions aren't published, so a round leads through the areas a material is known for. Which areas those are comes from MetaBot.GG (https://metabot.gg/en/wow-forever/map/farming), counted in Classic's world data, so WoW Forever may differ. In Elwynn Forest, Dun Morogh, Durotar, Silverpine Forest, Stonetalon Mountains and Un'Goro Crater only the totals are known, so the round there leads through the whole zone.
+- Fixed: when you already stood at the place you were going to, directions could send you on a long detour.
+
 ## 1.38.0
 
 - Less running for recipes: the route now uses recipes your trainer teaches and only sends you to a vendor when no trainer recipe covers those skill points. This changes most of Cooking, Alchemy from 195 to 235 and Enchanting from 250 to 295 (no more trip to Silithus).

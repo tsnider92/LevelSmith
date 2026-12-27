@@ -195,6 +195,15 @@ local function ShowMatTip(row)
   GameTooltip:Show()
 end
 
+-- The small "Farm" button on a material's row (also in Shop.lua): shown when there is a round you can do (FarmRun.lua)
+function LS.FarmButton(row)
+  local b = T.Button(row, 44, 16, "Farm")
+  b.tipTitle, b.tipText, b.tipAnchor = "Farm now", "Leads you to a farming round for this and keeps leading you round it. Press again to stop.", "ANCHOR_RIGHT"
+  b:Hide()
+  T.OnClick(b, function() LS.GoFarm(row.itemID) end)
+  function b.Show_(on) b:SetShown(on and LS.FarmNow(row.itemID) ~= nil) return b:IsShown() end
+  return b
+end
 local function NewMatRow(card)
   local r = CreateFrame("Frame", nil, card)
   r:SetSize(TW, 20)
@@ -208,6 +217,7 @@ local function NewMatRow(card)
   r:SetScript("OnEnter", function(self) self.hl:Show(); ShowMatTip(self) end)
   r:SetScript("OnLeave", function(self) self.hl:Hide(); T.HideTip() end)
   r:SetScript("OnMouseUp", function(self, button) LS.ErrandClick(button, self.itemID, (self.need or 0) - (self.have or 0)) end)
+  r.farm = LS.FarmButton(r); r.farm:SetPoint("RIGHT", r, "RIGHT", -78, 0)
   r:Hide()
   return r
 end
@@ -620,6 +630,7 @@ local function LayoutCraft(st, y)
       local cc = CountColor(m)
       row.icon:SetBorder(m.have >= m.need and C.border or T.Mix(C.border, cc, 0.5))
       row.count:SetText(Paint(cc, T.Commas(m.have)) .. Paint(C.faint, " / ") .. Paint(C.text, T.Commas(m.need)))
+      row.name:SetWidth(TW - 23 - 76 - (row.farm.Show_(m.have < m.need) and 50 or 0))
       row:Show()
       cy = cy + 21
     else

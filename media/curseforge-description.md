@@ -2,6 +2,8 @@
 
 ## Level any profession from 1 to 300, one clear step at a time
 
+**LevelSmith is a step-by-step profession guide that plays right in the game: 12 professions, 1 to 300, in 4 languages.**
+
 Click the minimap icon, pick a profession, and LevelSmith tells you what to do next: what to craft or gather, how many, what you still need to buy, and which trainer to visit. It counts what's in your bags and bank and uses your realm's prices, so the advice fits your character.
 
 **All 12 professions:**
@@ -17,13 +19,23 @@ Click the minimap icon, pick a profession, and LevelSmith tells you what to do n
 
 **Use Polestar or another guide?** LevelSmith works alongside it and adds the gold side: what each recipe costs and earns at your prices, what leveling really costs after you sell what you make, and whether to sell or disenchant your gear.
 
+### Pick a profession and go
+
+![Pick a profession and go](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/08-choose-a-profession.png)
+
+Every profession is one click away, with your skill in each. One menu beside every window takes you from there to your next step, your shopping list, gear, costs and settings.
+
 ### Always know what to craft next
 
 ![Always know what to craft next](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/01-craft-next.png)
 
 The CRAFT NOW card shows the recipe for your skill, the crafts left, and only the materials you're still missing. When a step is done, the card says so and moves on. When your next rank is ready, TRAINING lights up and **Go there** walks you to the trainer.
 
-**Know which recipes to learn.** If your next recipe isn't one you know, the card says LEARN THIS FIRST, names a trainer or where to get the recipe, and shows the way. It also lists the recipes your next steps need, so one visit to the trainer covers them.
+### Learn the right recipe first
+
+![Learn the right recipe first](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/09-recipes-to-learn.png)
+
+If your next recipe isn't one you know, the card says LEARN THIS FIRST, names a trainer or where to get the recipe, and shows the way. It also lists the recipes your next steps need, so one visit to the trainer covers them.
 
 ### Easy decisions for your next point
 
@@ -53,9 +65,19 @@ Every green, blue and purple item shows what it's worth as dust and whether to s
 
 ### Gear you can make, for your spec
 
-![Gear for your spec](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/06-gear-for-your-spec.png)
-
 LevelSmith reads your talents and shows the crafted gear and enchants your spec wants, for all nine classes and 27 specs. It only calls something a big upgrade when the stats say so.
+
+### Know the cost before you start
+
+![Know the cost before you start](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/11-costs.png)
+
+The Costs page prices every crafting profession from your skill to 300 at today's prices, and takes off what selling your crafts brings back.
+
+### Make it yours
+
+![Make it yours](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/10-looks.png)
+
+Choose one of eight looks for LevelSmith's windows, including one in your class color. Resize it, dock it or let it float.
 
 ### Small screen? Go compact
 
@@ -65,7 +87,6 @@ A one-line view for handhelds and busy screens, and key bindings for controller 
 
 ### Also included
 
-- **Profession planner:** what each profession would cost you to 300 at today's prices, and net after selling what you make, cheapest first.
 - **Craft in one press:** with the materials in your bags, the first button crafts the whole step.
 - **Where to farm:** LevelSmith learns where you loot each material and walks you back there.
 - **Craftsman's Writs and Merchant's Favor:** writs you can fill, your Favor balance and the recipe vendors.
@@ -98,4 +119,4 @@ A one-line view for handhelds and busy screens, and key bindings for controller 
 
 [Changelog](https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md) · [Source and issues](https://github.com/tsnider92/LevelSmith)
 
-*LevelSmith is a fan-made add-on, not affiliated with or endorsed by Blizzard Entertainment. Images show LevelSmith's own windows; prices in them are illustrative.*
+*LevelSmith is a fan-made add-on, not affiliated with or endorsed by Blizzard Entertainment. Pictures are drawn from LevelSmith's own windows with stand-in icons; prices in them are examples.*

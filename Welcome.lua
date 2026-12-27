@@ -37,13 +37,14 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.37.0",
+  version = "1.38.0",
   title = "What's new in LevelSmith",
-  sub = "Click a material and LevelSmith shows the way to it:",
+  sub = "Less running, and the way to every material:",
   lines = {
-    { "Click", "to the nearest vendor who sells it, or else to the auction house." },
+    { "Trainer recipes", "your route uses them now, and only sends you to a vendor for a recipe when nothing else works." },
+    { "Rather save materials?", "switch on Vendor recipes in Settings." },
+    { "Click a material", "to the nearest vendor who sells it, or else to the auction house." },
     { "Right-click", "to your best farming spot, once LevelSmith has learned one." },
-    { "Far away?", "you choose between the trip and buying closer by." },
   },
 }
 LS.NEWS = NEWS

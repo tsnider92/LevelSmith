@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.38.0
+
+- Less running for recipes: the route now uses recipes your trainer teaches and only sends you to a vendor when no trainer recipe covers those skill points. This changes most of Cooking, Alchemy from 195 to 235 and Enchanting from 250 to 295 (no more trip to Silithus).
+- Rather have fewer or cheaper crafts? Switch on "Vendor recipes, even far away" in Settings. A vendor recipe you already know stays in your route.
+- Where a trip for a recipe is needed, the card says why.
+
 ## 1.37.0
 
 - New: click a material in the guide or the shopping list and LevelSmith shows the way to the nearest vendor who sells it, or else to the nearest auction house. The tooltip says where the click leads and how long the way takes.

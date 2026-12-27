@@ -49,6 +49,7 @@ Path.lua
 Shortest.lua
 ArrowLooks.lua
 Learn.lua
+Trainer.lua
 Open.lua
 Update.lua
 UI.lua

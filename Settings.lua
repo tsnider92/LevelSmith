@@ -48,9 +48,9 @@ for i, l in ipairs(LS.LOOKS) do
   end)
   S.looks[i] = b
 end
-y = y + 23 + 4
-S.lookName = T.Text(S, 10, C.dim); S.lookName:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y); S.lookName:SetWidth(SW - 28)
-y = y + 14 + 6
+S.lookName = T.Text(S, 10, C.dim); S.lookName:SetJustifyH("RIGHT")                  -- beside the heading
+S.lookName:SetPoint("TOPRIGHT", S, "TOPLEFT", SW - 14, -(y - 16)); S.lookName:SetWidth(SW - 128)
+y = y + 23 + 10
 
 local MODES = { "dock", "float" }
 Heading("LAYOUT")
@@ -75,6 +75,17 @@ S.overtime = T.Check(S, SW - 28, "I have Working Overtime (Legacy perk)", functi
   LS.Refresh()
 end)
 S.overtime:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
+y = y + 22 + 4
+
+-- Which way the route goes where both work (Trainer.lua)
+S.vendors = T.Check(S, SW - 28, "Vendor recipes, even far away", function(v)
+  LS.DB().vendorRecipes = v or nil
+  for prof in pairs(LS.PROFS) do LS.TrainerFirst(prof) end
+  LS.Refresh()
+end)
+S.vendors:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
+S.vendors.tipTitle = "Vendor recipes, even far away"
+S.vendors.tipText = "Off: the route uses trainer recipes and only sends you to a vendor when no trainer recipe works. On: fewer or cheaper crafts, with trips to the vendors who sell those recipes."
 y = y + 22 + 4
 
 -- Disenchant advice in item tooltips (Disenchant.lua): likely results, their worth, sell or disenchant
@@ -163,7 +174,7 @@ S.scale = T.Stepper(S, SW - 28, 24, function(d)
   LS.Refresh(); LS.RefreshSettings()
 end)
 S.scale:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
-y = y + 24 + 12
+y = y + 24 + 8
 
 Heading("BACKGROUND OPACITY")
 S.alpha = T.Stepper(S, SW - 28, 24, function(d)
@@ -173,14 +184,14 @@ S.alpha = T.Stepper(S, SW - 28, 24, function(d)
   LS.Refresh(); LS.RefreshSettings()
 end)
 S.alpha:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
-y = y + 24 + 14
+y = y + 24 + 10
 
 S.plan = T.Button(S, SW - 28, 24, "Profession planner", "primary")
 S.plan:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
 S.plan.tipTitle = "Profession planner"
 S.plan.tipText = "What leveling each profession to 300 would cost you at today's prices, cheapest first."
 T.OnClick(S.plan, function() if LS.TogglePlanner then LS.TogglePlanner() end end)
-y = y + 24 + 8
+y = y + 24 + 6
 
 S.reset = T.Button(S, SW - 28, 24, "Reset position and layout")
 S.reset:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
@@ -192,7 +203,7 @@ T.OnClick(S.reset, function()
   LS.MapIconUpdate(); LS.Refresh(); LS.RefreshSettings()
   LS.Say("layout reset.")
 end)
-y = y + 24 + 12
+y = y + 24 + 10
 
 S.foot = T.Text(S, 10, C.faint)
 S.foot:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y); S.foot:SetWidth(SW - 28)
@@ -234,6 +245,7 @@ function LS.RefreshSettings()
     S.arrows[i]:SetBackdropBorderColor(e[1], e[2], e[3], 1)
     S.arrows[i]:SetAlpha(idx == 1 and 1 or 0.45)
   end
+  S.vendors:SetChecked(db.vendorRecipes and true or false)
   S.path:SetChecked(db.path ~= false)
   S.shortest:SetChecked(db.shortest and true or false)
   local have = {}

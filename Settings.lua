@@ -235,13 +235,13 @@ function LS.RefreshSettings()
     S.arrows[i]:SetAlpha(idx == 1 and 1 or 0.45)
   end
   S.path:SetChecked(db.path ~= false)
-  S.shortest:SetChecked(db.shortest ~= false)
+  S.shortest:SetChecked(db.shortest and true or false)
   local have = {}
   local prov = LS.NavProviders and LS.NavProviders() or "arrow"
   if prov:find("TomTom") then have[#have + 1] = "TomTom" end
   if prov:find("Blizzard") then have[#have + 1] = "map waypoint" end
   have[#have + 1] = "built-in arrow"
-  if idx == 1 and db.shortest ~= false and LS.HasShortest() then S.navHint:SetText("Shortest Path Forever leads with its own arrow.")
+  if idx == 1 and db.shortest and LS.HasShortest() then S.navHint:SetText("Shortest Path Forever leads with its own arrow.")
   else S.navHint:SetText("Available here: " .. table.concat(have, ", ") .. ".") end
   S.scale:SetValue(Pct(db.scale or 1))
   S.alpha:SetValue(Pct(db.alpha or 1))

@@ -42,6 +42,8 @@ Locale.lua
 Nav.lua
 Way.lua
 Travel.lua
+WalkMaps.lua
+Walk.lua
 Journey.lua
 Path.lua
 Shortest.lua

@@ -3,7 +3,7 @@ import unittest
 
 from test_desktop import Desktop
 
-SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.34.0" } '
+SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.35.0" } '
 SPF = """ SPF = { calls = {}, accept = true }
 ShortestPathForever = { API = {
   Navigate = function(owner, map, x, y, title) SPF.calls[#SPF.calls + 1] = { owner, map, x, y, title }
@@ -17,7 +17,7 @@ class Shortest(unittest.TestCase):
         self.assertEqual(self.d.errors, [])
 
     def login(self, extra="", locale=None):
-        d = self.d = Desktop(saved=SEEN + extra, level=30, side="Alliance", map=1438, x=0.56, y=0.60, locale=locale)
+        d = self.d = Desktop(saved=SEEN + "LevelSmithDB.shortest = true " + extra, level=30, side="Alliance", map=1438, x=0.56, y=0.60, locale=locale)
         d.learn(171, 60, 75)
         d.wait(1)
         d.LS.NavTo(d.lua.table_from({"name": "Tester", "zone": "Far away", "map": 1431, "x": 77.6, "y": 44.4}))
@@ -65,17 +65,10 @@ class Shortest(unittest.TestCase):
             self.assertIn("can't lead there", self.said())
 
     def test_choices(self):
-        for off in ("LevelSmithDB.shortest = false", 'LevelSmithDB.nav = "blizzard"'):
+        for off in ("LevelSmithDB.shortest = nil", 'LevelSmithDB.nav = "blizzard"'):
             d = self.login(SPF + off)
             self.assertEqual(len(d.g.SPF.calls), 0)
-            self.assertNotIn("Want paths", self.said())
-
-    def test_suggested_once(self):
-        d = self.login()
-        self.assertTrue(self.ours())
-        d.LS.NavStop()
-        d.LS.NavTo(d.lua.table_from({"name": "Tester", "zone": "Far away", "map": 1431, "x": 77.6, "y": 44.4}))
-        self.assertEqual(self.said().count("Want paths"), 1)
+            self.assertTrue(self.ours() or "blizzard" in off)
 
     def test_broken_version(self):
         self.login("ShortestPathForever = { API = { Navigate = function() error('changed') end, Journey = function() end } }")

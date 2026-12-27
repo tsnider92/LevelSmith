@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.35.0
+
+- New: LevelSmith's own walking paths. "Go there" now leads you around hills, walls and water and prefers roads, with nothing else to install. The world map and minimap show the path, and the arrow points to the next bend.
+- Leave the path and LevelSmith finds a new way from where you are.
+- Travel plans now count the real distance on foot, so they choose better between walking, flights and boats.
+- Shortest Path Forever no longer takes over by itself when it's installed. If you'd rather have it lead, tick it in Settings, under Arrow.
+
 ## 1.34.0
 
 - New: LevelSmith's arrow has four looks. Forged is a 3D arrow in steel and gold, Compass has a needle that points the way, Chevrons glow in your accent color, and Slim is a small strip whose ring fills as you get closer.

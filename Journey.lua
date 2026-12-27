@@ -3,7 +3,7 @@
 --   LS.PlanWay(from, to)   the quickest legs between two places { continent, x, y } in the world, and the seconds they take
 --   LS.wayLegs, LS.wayAt   the legs of the way you're on, and which one
 -- Flights count once a flight master's map was opened on this character: only the places it could fly to are used.
--- Walking parts are straight lines: the game's data has no roads.
+-- Walking parts follow Walk.lua's paths. Where it has none (off its maps), they are straight lines.
 local _, LS = ...
 local nav = LS.nav
 local NavTo, NavStop = LS.NavTo, LS.NavStop
@@ -11,6 +11,7 @@ LS.navAuto = "arrow"                                          -- our own arrow s
 local WALK, RIDE, DETOUR = 7, 11.2, 1.3                       -- yards a second on foot and mounted; roads are longer than straight lines
 local STOP = 20                                               -- seconds to talk to a flight master
 local NEAR, DOCK, THERE = 25, 45, 250                         -- yards: a point reached, a dock reached, a ship's other end reached
+local BEND, OFF, LOST = 12, 45, 200                           -- yards: a bend reached, off the path, so far off that everything is planned again
 local sqrt, min, max, huge = math.sqrt, math.min, math.max, math.huge
 
 local function Dist(ax, ay, bx, by) return sqrt((ax - bx) ^ 2 + (ay - by) ^ 2) end
@@ -59,12 +60,23 @@ end
 function LS.PlanWay(from, to)
   local side = UnitFactionGroup and UnitFactionGroup("player") == "Horde" and "H" or "A"
   local pace = (UnitLevel and UnitLevel("player") or 1) >= 40 and RIDE or WALK
-  local places, rides = { from, to }, {}                      -- place: { continent, x, y }; rides[place] = the rides that leave from it
-  local function Add(c, x, y) places[#places + 1] = { c, x, y } return #places end
+  local places, rides = { from, to }, {}                      -- place: { continent, x, y, id }; rides[place] = the rides that leave from it
+  local function Add(c, x, y, id) places[#places + 1] = { c, x, y, id = id } return #places end
+  -- yards on foot, or nil when you can't walk there. Between docks and flight masters they are known beforehand
+  if to.flood == nil then to.flood = LS.WalkFlood(to) or false end
+  local ends = { LS.WalkFlood(from) or false, to.flood }
+  local function Walk(a, b)
+    local p, q, yards = places[a], places[b], nil
+    if a < 3 and ends[a] then yards = LS.WalkYards(ends[a], q)
+    elseif b < 3 and ends[b] then yards = LS.WalkYards(ends[b], p)
+    elseif p.id and q.id then yards = LS.WALKS[p.id] and LS.WALKS[p.id][q.id] or LS.WALKS[q.id] and LS.WALKS[q.id][p.id] end
+    if yards == huge or yards == 0 then return nil end
+    return yards or Dist(p[2], p[3], q[2], q[3]) * DETOUR
+  end
   local known, at = Flights(), {}
   for id in pairs(known) do
     local f = LS.FLIGHTS[id]
-    if f and (f[2] == side or f[2] == "B") then at[id] = Add(f[3], f[4], f[5]) end
+    if f and (f[2] == side or f[2] == "B") then at[id] = Add(f[3], f[4], f[5], id) end
   end
   for _, p in ipairs(LS.FLIGHTPATHS) do
     local a, b = at[p[1]], at[p[2]]
@@ -77,9 +89,9 @@ function LS.PlanWay(from, to)
         map = { LS.FLIGHTS[p[1]][6], LS.FLIGHTS[p[1]][7], LS.FLIGHTS[p[1]][8] } })
     end
   end
-  for _, s in ipairs(LS.SHIPS) do
+  for n, s in ipairs(LS.SHIPS) do
     if s[2] == side or s[2] == "B" then
-      local a, b = Add(s[3][2], s[3][3], s[3][4]), Add(s[4][2], s[4][3], s[4][4])
+      local a, b = Add(s[3][2], s[3][3], s[3][4], 1000 + n), Add(s[4][2], s[4][3], s[4][4], 2000 + n)
       rides[a] = { { to = b, secs = s[5], kind = s[1], name = s[4][1], lines = s[6], map = { s[3][5], s[3][6], s[3][7] } } }
     end
   end
@@ -95,8 +107,9 @@ function LS.PlanWay(from, to)
     local land = Land(p[1], p[2], p[3])
     for i, q in ipairs(places) do
       if not done[i] and Land(q[1], q[2], q[3]) == land then
-        local c = best + Dist(p[2], p[3], q[2], q[3]) * DETOUR / pace
-        if c < (cost[i] or huge) then cost[i], back[i] = c, { from = at_ } end
+        local yards = Walk(at_, i)
+        local c = yards and best + yards / pace
+        if c and c < (cost[i] or huge) then cost[i], back[i] = c, { from = at_ } end
       end
     end
     for _, r in ipairs(rides[at_] or {}) do
@@ -136,6 +149,7 @@ local function Quiet(fn, ...)
   LS.Say, LS.Refresh, LS.wayMoving = say, refresh, nil
   if not ok then error(err, 0) end
 end
+local FindPaths
 local function Leg() return LS.wayLegs and LS.wayLegs[LS.wayAt] end
 -- what to do now, for the arrow
 function LS.WayText()
@@ -166,7 +180,44 @@ local function Lead()
   LS.navTarget = g.target                                     -- for the rest of the guide the way still leads to the trainer
   OwnArrow()
 end
-local function SetLegs(legs) LS.wayLegs, LS.wayAt = legs, legs and 1 or nil end
+-- The walks of the way get their paths in the background, the one you're on first. leg.path = { x, y, x, y, ... }, leg.rest[i] = yards from
+-- point i to its end; false when there is none, and then it's a straight line
+function FindPaths()
+  for i = LS.wayAt or 1, #(LS.wayLegs or {}) do
+    local leg = LS.wayLegs[i]
+    if leg.kind == "walk" and leg.path == nil then
+      LS.WalkPath(leg.from, leg.to, function(path)
+        leg.path = path or false
+        if path then
+          leg.rest, leg.next = { [#path / 2] = 0 }, 2
+          for k = #path / 2 - 1, 1, -1 do leg.rest[k] = leg.rest[k + 1] + Dist(path[k * 2 - 1], path[k * 2], path[k * 2 + 1], path[k * 2 + 2]) end
+        end
+        FindPaths()
+      end)
+      return
+    end
+  end
+end
+local function SetLegs(legs)
+  LS.WalkHalt()
+  LS.wayLegs, LS.wayAt = legs, legs and 1 or nil
+  FindPaths()
+end
+-- Follows the path from p: moves on to the bend ahead and says how far you are from the line
+local function Follow(leg, p)
+  local path, best = leg.path, huge
+  if not path then return 0 end
+  for k = max(2, leg.next - 1), min(#path / 2, leg.next + 6) do
+    local ax, ay, bx, by = path[k * 2 - 3], path[k * 2 - 2], path[k * 2 - 1], path[k * 2]
+    local dx, dy = bx - ax, by - ay
+    local n = dx * dx + dy * dy
+    local t = n > 0 and max(0, min(1, ((p[2] - ax) * dx + (p[3] - ay) * dy) / n)) or 0
+    local d = Dist(p[2], p[3], ax + t * dx, ay + t * dy)
+    if d < best - 1 then best, leg.next = d, k end
+  end
+  while leg.next < #path / 2 and Dist(p[2], p[3], path[leg.next * 2 - 1], path[leg.next * 2]) < BEND do leg.next = leg.next + 1 end
+  return best
+end
 
 local function OffLine(leg, p)                                -- yards between you and a ride's line
   local best = huge
@@ -220,7 +271,11 @@ local function Travel(elapsed)
       LS.wayAt = LS.wayAt + 1; Lead(); return
     end
     since = since + elapsed
-    if since > 8 then since = 0; Replan(p) end
+    local off = Follow(leg, p)
+    if leg.path then
+      if off > LOST and since > 3 then since = 0; Replan(p)
+      elseif off > OFF and since > 3 then since = 0; leg.from, leg.path = p, nil; LS.WalkHalt(); FindPaths() end
+    elseif leg.path == false and since > 8 then since = 0; Replan(p) end
   elseif d < THERE and not (leg.from[1] == p[1] and Dist(p[2], p[3], leg.from[2], leg.from[3]) < d) then
     if last then LS.NavStop() else LS.wayAt = LS.wayAt + 1; Lead() end
   elseif (leg.kind == "fly" or leg.kind == "tram") and not (leg.from[1] == p[1] and Dist(p[2], p[3], leg.from[2], leg.from[3]) < 150)
@@ -244,14 +299,17 @@ local function ArrowTick(self, elapsed)
   local rest = max(1, math.floor(secs / 60 + 0.5))
   Put(self.hint, #LS.wayLegs > 1 and ("Step %d of %d, about %d min"):format(LS.wayAt, #LS.wayLegs, rest) or goal.target.zone)
   local p = Here()
-  local to = leg.kind == "walk" and leg.to or leg.from
+  local to, more = leg.kind == "walk" and leg.to or leg.from, 0
+  if leg.kind == "walk" and leg.path then                     -- to the next bend; the yards count to the end
+    to, more = { leg.to[1], leg.path[leg.next * 2 - 1], leg.path[leg.next * 2] }, leg.rest[leg.next]
+  end
   if UnitOnTaxi and UnitOnTaxi("player") then self.tex:Hide(); Put(self.dist, "On the way") return end
   if not p or p[1] ~= to[1] then self.tex:Hide(); Put(self.dist, p and "On the way" or "?") return end
   local north, west = to[2] - p[2], to[3] - p[3]
   local d = sqrt(north * north + west * west)
   if leg.kind ~= "walk" and d < DOCK then self.tex:Hide(); Put(self.dist, leg.kind == "fly" and "Fly" or "Wait here") return end
   if leg.kind ~= "walk" and leg.kind ~= "fly" and d > 150 then self.tex:Hide(); Put(self.dist, "On the way") return end
-  Put(self.dist, ("%d yd"):format(math.floor(d)))
+  Put(self.dist, ("%d yd"):format(math.floor(d + more)))
   local facing = GetPlayerFacing and GetPlayerFacing()
   self.tex:SetShown(facing ~= nil)
   if facing then self.tex:SetRotation((math.atan2 or math.atan)(west, north) - facing) end    -- both count against the clock from north
@@ -305,7 +363,7 @@ function LS.NavStop()
   if LS.wayMoving then NavStop() return end                   -- only the point the arrow leads to changes
   local arrow = _G[LS.arrowName or "LevelSmithArrow"]
   if arrow and arrow.tex then arrow.tex:Show() end
-  goal = nil; SetLegs(nil)
+  goal = nil; SetLegs(nil); LS.WalkForget()
   NavStop()
   if LS.DrawWay then LS.DrawWay() end
 end

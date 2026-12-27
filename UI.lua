@@ -460,6 +460,8 @@ local function BuildNotes(st, s)
     out[#out + 1] = Paint(C.info, "Also") .. "   " .. Paint(C.text, "Make " .. T.Commas(a.crafts) .. " " .. a.name)
       .. " in the same stretch" .. (#needs > 0 and (": " .. table.concat(needs, ", ")) or "") .. "."
   end
+  local alt = LS.AltNote(s.spell)
+  if alt then out[#out + 1] = Paint(C.good, "Send") .. "   " .. alt end
   -- one extra hint at most, the most useful one (the rest are in More)
   if s.writ then out[#out + 1] = Paint(C.gold, "Writ") .. "   " .. s.writ
   elseif s.cheaper then out[#out + 1] = Paint(C.good, "Cheaper") .. "   " .. s.cheaper

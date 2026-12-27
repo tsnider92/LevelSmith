@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.27.0
+
+- Alts, a new page in the menu: gear your characters can make for each other. It lists what you can craft here that is an upgrade for one of your other characters, and who to send it to, and which of your characters can craft an upgrade for the one you're on.
+- The craft card says when its recipe makes an upgrade for an alt, and item tooltips name the alts that would gain from a piece that isn't soulbound.
+- To start, log in on each character once and open its profession windows. Click a character on the page to leave it out. Only characters on the same realm and side are shown, because mail goes no further.
+
 ## 1.26.0
 
 - Pair, a new page in the menu: two professions side by side. For Mining with Blacksmithing or Engineering, Herbalism with Alchemy, Skinning with Leatherworking and Fishing with Cooking, it lists what to gather for 1-75, 75-150, 150-225 and 225-300, with amounts minus what's in your bags.

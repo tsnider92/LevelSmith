@@ -1767,4 +1767,5 @@ LS.LOCALES.esES = {
 ["no enchant yet"] = "aún sin encantar",
 ["no scope yet"] = "aún sin mira",
 ["Take the portal to Darnassus"] = "Toma el portal a [Darnassus]",
+["Take the portal to Rut'theran Village"] = "Toma el portal a [Rut'theran Village]",
 }

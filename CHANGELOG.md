@@ -3,7 +3,7 @@
 ## 1.36.2
 
 - Fixed: for some professions, such as Leatherworking and Skinning, "Go there" led past Darnassus to a trainer outside the city, who is closer in a straight line but further to walk. LevelSmith now picks the trainer you can reach first, by foot, flight, boat or portal, wherever you are.
-- At Rut'theran Village the arrow now says to take the portal to Darnassus and stays on it, the distance no longer counts the way across the sea, and the map draws no line there.
+- At the portal between Rut'theran Village and Darnassus the arrow now says to take it and stays on it, the distance no longer counts the way across the sea, and the map draws no line there.
 
 ## 1.36.1
 

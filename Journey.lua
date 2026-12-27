@@ -157,7 +157,10 @@ function LS.WayText()
   if not leg then return nil end
   if leg.kind == "walk" then
     local after = LS.wayLegs[LS.wayAt + 1]
-    if leg.path and leg.path.jump and leg.next < leg.path.jump then return "Take the portal to Darnassus" end      -- the only one on foot
+    local jump = leg.path and leg.path.jump
+    if jump and leg.next < jump then                          -- the only portal on foot, up into the tree or down to the dock
+      return leg.path[jump * 2 - 1] > 9400 and "Take the portal to Darnassus" or "Take the portal to Rut'theran Village"
+    end
     return after and BOARD[after.kind]:format(after.name) or goal.target.name
   end
   return BOARD[leg.kind]:format(leg.name)

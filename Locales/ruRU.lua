@@ -1767,4 +1767,5 @@ LS.LOCALES.ruRU = {
 ["no enchant yet"] = "ещё не зачаровано",
 ["no scope yet"] = "ещё нет прицела",
 ["Take the portal to Darnassus"] = "Войдите в портал в [Darnassus]",
+["Take the portal to Rut'theran Village"] = "Войдите в портал в [Rut'theran Village]",
 }

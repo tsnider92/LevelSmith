@@ -1767,4 +1767,5 @@ LS.LOCALES.ptBR = {
 ["no enchant yet"] = "ainda sem encantamento",
 ["no scope yet"] = "ainda sem mira",
 ["Take the portal to Darnassus"] = "Pegue o portal para [Darnassus]",
+["Take the portal to Rut'theran Village"] = "Pegue o portal para [Rut'theran Village]",
 }

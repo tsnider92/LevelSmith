@@ -1767,4 +1767,5 @@ LS.LOCALES.frFR = {
 ["no enchant yet"] = "pas encore d'enchantement",
 ["no scope yet"] = "pas encore de lunette",
 ["Take the portal to Darnassus"] = "Prenez le portail vers [Darnassus]",
+["Take the portal to Rut'theran Village"] = "Prenez le portail vers [Rut'theran Village]",
 }

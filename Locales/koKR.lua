@@ -1767,4 +1767,5 @@ LS.LOCALES.koKR = {
 ["no enchant yet"] = "아직 마법부여 없음",
 ["no scope yet"] = "아직 조준경 없음",
 ["Take the portal to Darnassus"] = "[Darnassus] 차원문을 타세요",
+["Take the portal to Rut'theran Village"] = "[Rut'theran Village] 차원문을 타세요",
 }

@@ -1767,4 +1767,5 @@ LS.LOCALES.zhCN = {
 ["no enchant yet"] = "尚未附魔",
 ["no scope yet"] = "尚无瞄准镜",
 ["Take the portal to Darnassus"] = "乘坐传送门前往[Darnassus]",
+["Take the portal to Rut'theran Village"] = "乘坐传送门前往[Rut'theran Village]",
 }

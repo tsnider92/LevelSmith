@@ -54,9 +54,11 @@ Update.lua
 UI.lua
 Settings.lua
 Shop.lua
+Vendors.lua
 Advisor.lua
 Options.lua
 Farm.lua
+Errand.lua
 Planner.lua
 Picker.lua
 Pair.lua

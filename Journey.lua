@@ -107,7 +107,8 @@ function LS.PlanWay(from, to, all)
   local function Add(c, x, y, id) places[#places + 1] = { c, x, y, id = id } return #places end
   -- yards on foot, or nil when you can't walk there. Between docks and flight masters they are known beforehand
   if to.flood == nil then to.flood = LS.WalkFlood(to) or false end
-  local ends = { LS.WalkFlood(from) or false, to.flood }
+  if from.flood == nil then from.flood = LS.WalkFlood(from) or false end
+  local ends = { from.flood, to.flood }
   local function Walk(a, b)
     local p, q, yards = places[a], places[b], nil
     if a < 3 and ends[a] then yards = LS.WalkYards(ends[a], q)
@@ -440,24 +441,47 @@ end
 -- Which trainer ---------------------------------------------------------------
 -- The guide takes the trainer who is nearest in a straight line (State.lua). Here it is the one you get to first, by the way there: from
 -- Rut'theran Village the straight line ends outside Darnassus' far gate, while the trainers inside are much closer to the portal.
--- The four nearest in a straight line are compared, in the background, and again once you are somewhere else.
+-- The eight nearest in a straight line are compared, in the background, and again once you are somewhere else.
 local PickTrainer, GoTrainer = LS.PickTrainer, LS.GoTrainer
 local AGAIN, PAUSE = 300, 60                                  -- yards from where it was worked out; seconds between two goes
 local picks, spots, atOnce = {}, {}, false
-local function Quickest(list, here)
-  local near = {}
+local function Quickest(list, here, anywhere)
+  local near = {}                                             -- here.flood: the walks from here, worked out once for all of them
   for i, t in ipairs(list) do
     if spots[t] == nil then spots[t] = World(t.map, t.x / 100, t.y / 100) or false end
     local w = spots[t]
     if w and w[1] == here[1] then near[#near + 1] = { i = i, w = w, d = Dist(here[2], here[3], w[2], w[3]) } end
   end
+  if #near == 0 and anywhere then                             -- none on this continent: by ship
+    for i, t in ipairs(list) do if spots[t] then near[#near + 1] = { i = i, w = spots[t], d = 0 } end end
+  end
   table.sort(near, function(a, b) if a.d ~= b.d then return a.d < b.d end return a.i < b.i end)
   local best, least
-  for k = 1, min(4, #near) do
+  for k = 1, min(8, #near) do
     local _, secs = LS.PlanWay(here, { near[k].w[1], near[k].w[2], near[k].w[3] })
     if secs and (not least or secs < least) then best, least = near[k].i, secs end
   end
-  return best
+  return best, least
+end
+-- Of each list the place you get to first and the seconds it takes, worked out in the background: done({ { place, secs }, ... }).
+-- Returns false when that has to wait (on your way somewhere, in combat, another search); pressed = the player asked for it: now.
+function LS.Nearest(lists, done, pressed)
+  local here = Here()
+  if not here or not pressed and (goal or choosing or (InCombatLockdown and InCombatLockdown())) then return false end
+  choosing = "errand"
+  LS.WalkRun(function()
+    local out = {}
+    for k, list in ipairs(lists) do
+      local i, secs = Quickest(list, here, true)
+      out[k] = { list[i or 1], secs }                         -- no way known from here (on a rock, in a cave): the first
+    end
+    return out
+  end, function(out)
+    choosing = nil
+    LS.WalkForget()
+    done(out or {})
+  end)
+  return true
 end
 function LS.PickTrainer(rank)
   local t, i, n = PickTrainer(rank)
@@ -484,12 +508,15 @@ function LS.PickTrainer(rank)
   if e and list[e.i] then return list[e.i], e.i, n end
   return t, i, n
 end
-function LS.GoTrainer(arg)                                    -- pressed before that was done: work it out now
+local function AtOnce(fn, arg)                                -- pressed before that was done: work it out now
   atOnce = true
-  local ok, err = pcall(GoTrainer, arg)
+  local ok, t = pcall(fn, arg)
   atOnce = false
-  if not ok then error(err, 0) end
+  if not ok then error(t, 0) end
+  return t
 end
+function LS.GoTrainer(arg) AtOnce(GoTrainer, arg) end
+function LS.TrainerNow(rank) return AtOnce(LS.PickTrainer, rank) end
 
 local ev = CreateFrame("Frame")
 for _, e in ipairs({ "TAXIMAP_OPENED", "TAXI_NODE_STATUS_CHANGED", "PLAYER_ENTERING_WORLD" }) do pcall(ev.RegisterEvent, ev, e) end

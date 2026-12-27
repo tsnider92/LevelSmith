@@ -181,6 +181,14 @@ class Journey(unittest.TestCase):
         self.assertIsNone(d.LS.wayLegs)
         self.assertTrue(d.see("LevelSmithArrow"))
 
+    def test_our_arrow_leads_with_tomtom_installed(self):
+        d = self.login(saved=SAVED + """ LevelSmithDB.nav = "auto"
+          TomTom = { AddWaypoint = function() ASKED = true return {} end, RemoveWaypoint = function() end }""")
+        self.go()
+        self.assertIsNone(d.g.ASKED)
+        self.assertTrue(d.see("LevelSmithArrow"))
+        self.assertNotIn("TomTom", " ".join(d.g.CHAT.values()))
+
     def test_german(self):
         d = self.login(locale="deDE")
         self.go()

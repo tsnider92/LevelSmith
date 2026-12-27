@@ -66,6 +66,12 @@ class Way(unittest.TestCase):
         d.wait(2)
         self.assertEqual((self.shown(), self.points()), ((False, False), 0))
 
+    def test_arrow_under_another_name(self):
+        d = self.login("TomTomCrazyArrow = nil; TomTom.SetCrazyArrow = function() end")
+        d.LS.GoTrainer()
+        d.wait(2)
+        self.assertTrue(d.see("LevelSmithArrow"))
+
     def test_lost_on_the_way(self):
         d = self.login()
         d.LS.GoTrainer()

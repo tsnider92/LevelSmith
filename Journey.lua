@@ -22,6 +22,7 @@ local function World(map, x, y)
   if okXY and type(wx) == "number" and type(wy) == "number" then return { c, wx, wy } end
 end
 local function Here()
+  if not (C_Map and C_Map.GetBestMapForUnit and C_Map.GetPlayerMapPosition) then return nil end
   local ok, map = pcall(C_Map.GetBestMapForUnit, "player")
   if not (ok and map) then return nil end
   local ok2, pos = pcall(C_Map.GetPlayerMapPosition, map, "player")

@@ -37,12 +37,12 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.28.0",
+  version = "1.29.0",
   title = "What's new in LevelSmith",
-  sub = "The guide now looks at what you have:",
+  sub = "Cheaper ways to level, checked at your prices:",
   lines = {
-    { "Best move", "the one thing to do now: craft from your materials, train, sell, send, or switch character, with the points or gold it brings." },
-    { "Craft card", "it picks a sure point from materials you already have. To go back to the fixed route, turn off \"follow this advice\" on the Next page." },
+    { "Cheaper", "the craft card names a better recipe while it saves you gold, even one you'd have to buy first. It counts the recipe's price and what vendors pay for the results." },
+    { "Where", "Blacksmithing, Leatherworking and Tailoring from the middle of the route on, and the end of Engineering. It needs Auctionator for prices." },
   },
 }
 LS.NEWS = NEWS

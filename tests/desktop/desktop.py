@@ -54,11 +54,24 @@ end
 
 def game_names(locale):
     """English name -> the game's own in another language (Locales/Names.lua). The few it lacks stay English."""
-    col = {"deDE": 1, "frFR": 2, "esES": 3, "esMX": 3}.get(locale)
+    col = {"deDE": 1, "frFR": 2, "esES": 3, "esMX": 3, "ptBR": 4, "ruRU": 5}.get(locale)
     if not col:
         return {}
-    rows = (r.split("|") for r in (ROOT / "Locales" / "Names.lua").read_text(encoding="utf-8").splitlines() if r.count("|") == 3)
+    rows = (r.split("|") for r in (ROOT / "Locales" / "Names.lua").read_text(encoding="utf-8").splitlines() if r.count("|") == 5)
     return {r[0]: r[col] for r in rows if r[col]}
+
+
+# Theme.lua uses the narrow font for Latin letters only; the game's own font for the others is about this much wider
+WIDE = {"ruRU": 1.15}
+
+
+def measure_in(locale):
+    k = WIDE.get(locale, 1)
+
+    def wide(text, size, w, wrap):
+        width, height = measure(text, size, w and w / k, wrap)
+        return width * k, height
+    return wide
 
 
 class Desktop(Thor):
@@ -69,7 +82,7 @@ class Desktop(Thor):
         self.read, self.parts, self.sent = 0, [], []
         self.lua = LuaRuntime(unpack_returned_tuples=True)
         g = self.g = self.lua.globals()
-        g.MEASURE = measure
+        g.MEASURE = self.measure = measure_in(locale)
         data = json.loads((ROOT / "tools" / "gamedata.json").read_text(encoding="utf-8"))
         names = game_names(locale)                          # a German game has German items, recipes and professions
         for r in data["recipes"].values():

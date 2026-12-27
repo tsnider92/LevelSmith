@@ -1,4 +1,4 @@
-"""Writes Locales/Names.lua: the game's own German, French and Spanish names for the items, recipes and zones LevelSmith mentions.
+"""Writes Locales/Names.lua: the game's own names, in every language LevelSmith speaks, for the items, recipes and zones LevelSmith mentions.
 
     python tools/build_names.py            uses the build in tools/gamedata.json
 
@@ -13,7 +13,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGS = ["deDE", "frFR", "esES"]
+LANGS = ["deDE", "frFR", "esES", "ptBR", "ruRU"]             # the order of the columns; Locale.lua and tests/desktop/desktop.py know it too
 # where a name is looked for, in this order: table, its name column
 TABLES = [("ItemSparse", "Display_lang"), ("SpellName", "Name_lang"), ("AreaTable", "AreaName_lang"), ("UiMap", "Name_lang"),
           ("SkillLine", "DisplayName_lang")]
@@ -74,7 +74,7 @@ def main():
                 found[n] = ["" if x == n else x for x in got]
     lines = ["|".join([n] + v) for n, v in sorted(found.items()) if any(v)]
     (ROOT / "Locales" / "Names.lua").write_text(
-        f"-- Made by tools/build_names.py from the game's data, build {build}: don't edit. English|German|French|Spanish; empty = the same.\n"
+        f"-- Made by tools/build_names.py from the game's data, build {build}: don't edit. English|" + "|".join(LANGS) + "; empty = the same.\n"
         "local _, LS = ...\nLS.NAMES = [==[\n" + "\n".join(lines) + "\n]==]\n", encoding="utf-8")
     print(len(lines), "names")
 

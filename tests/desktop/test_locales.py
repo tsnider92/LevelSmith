@@ -1,12 +1,12 @@
-"""LevelSmith in German, French and Spanish: the translations are sound, and the windows work and fit in each language."""
+"""LevelSmith in every language it speaks: the translations are sound, and the windows work and fit in each language."""
 import re
 import unittest
 from concurrent.futures import ProcessPoolExecutor
 
-from desktop import ROOT, Desktop, measure
+from desktop import ROOT, Desktop, game_names
 
-LANGS = ["deDE", "frFR", "esES"]
-SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.29.0" }'
+LANGS = ["deDE", "frFR", "esES", "ptBR", "ruRU"]
+SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.30.0" }'
 LINE = re.compile(r'^\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",$')
 CRAFTS = {"alchemy": 171, "blacksmithing": 164, "cooking": 185, "enchanting": 333, "engineering": 202, "firstaid": 129,
           "leatherworking": 165, "tailoring": 197}
@@ -24,14 +24,14 @@ def lines(lang):
     return out
 
 
-def cut(d):
-    """Texts on one line that are more than a word too long for their place. (Long item names may lose their end.)"""
+def cut(d, names):
+    """Texts on one line that are more than a word too long for their place. (The game's own long names may lose their end.)"""
     out = []
     for e in d.g.DRAW().values():
         if e["t"] == "text" and e["text"] and not e["wrap"] and e["w"]:
             s = re.sub(r"\|c[0-9a-fA-F]{8}|\|r|\|T.*?\|t", "", e["text"])
-            w = measure(s, e["size"], None, True)[0]
-            if w > e["w"] + 45:
+            w = d.measure(s, e["size"], None, True)[0]
+            if w > e["w"] + (70 if s in names else 45):
                 out.append(s)
     return out
 
@@ -39,15 +39,16 @@ def cut(d):
 def play(job):
     lang, prof, (skill, cap, level) = job
     d = Desktop(saved=SEEN, locale=lang, level=level, side="Horde" if skill == 150 else "Alliance")
+    names = set(game_names(lang).values())
     d.know(prof, skill)
     d.learn(CRAFTS[prof], skill, cap)
     d.open(CRAFTS[prof])
-    seen, long = [d.see("LevelSmithFrame")], cut(d)
+    seen, long = [d.see("LevelSmithFrame")], cut(d, names)
     for page, frame in (("next", "LevelSmithOptionsFrame"), ("shop", "LevelSmithShopFrame"), ("gear", "LevelSmithOptionsFrame")):
         d.LS.ShowMore(page)
         d.wait(1)
         seen.append(d.see(frame))
-        long += cut(d)
+        long += cut(d, names)
     return job, d.errors, long, "\n".join(t or "MISSING WINDOW" for t in seen)
 
 
@@ -77,7 +78,7 @@ class Locales(unittest.TestCase):
 
     def test_key_texts(self):
         for lang, title in (("deDE", "Wähle einen Beruf"), ("frFR", "Choisissez un métier"), ("esES", "Elige una profesión"),
-                            ("esMX", "Elige una profesión"), ("ruRU", "Choose a profession"), (None, "Choose a profession")):
+                            ("esMX", "Elige una profesión"), ("ptBR", "Escolha uma profissão"), ("ruRU", "Выберите профессию"), ("itIT", "Choose a profession"), (None, "Choose a profession")):
             d = Desktop(saved=SEEN, locale=lang)
             d.type("/ls")
             self.assertIn(title, d.see("LevelSmithPickerFrame"))

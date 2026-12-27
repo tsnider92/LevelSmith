@@ -120,14 +120,14 @@ bar:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -52)
 bar:SetSize(CW, 6)
 bar:EnableMouse(true)
 bar.bg = bar:CreateTexture(nil, "BACKGROUND"); bar.bg:SetAllPoints()
-bar.bg:SetColorTexture(C.line[1], C.line[2], C.line[3], 1)
+T.Fill(bar.bg, C.line)
 bar.fill = bar:CreateTexture(nil, "ARTWORK")
 bar.fill:SetPoint("TOPLEFT", bar, "TOPLEFT", 0, 0); bar.fill:SetPoint("BOTTOMLEFT", bar, "BOTTOMLEFT", 0, 0)
 bar.fill:SetWidth(1)
 bar.gaps = {}
 for i, gate in ipairs({ 75, 150, 225 }) do
   local g = bar:CreateTexture(nil, "OVERLAY")
-  g:SetColorTexture(C.bg[1], C.bg[2], C.bg[3], 1)
+  T.Fill(g, C.bg)
   g:SetSize(2, 6)
   g:SetPoint("TOPLEFT", bar, "TOPLEFT", floor(CW * gate / 300) - 1, 0)
   bar.gaps[i] = g
@@ -357,7 +357,7 @@ rt.check.text:SetPoint("LEFT", rt.check, "LEFT", 0, 0)
 rt.check:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_RIGHT", "Route check", self.tip) end)
 rt.check:SetScript("OnLeave", function() T.HideTip() end)
 rt.check:SetScript("OnClick", function() if SlashCmdList and SlashCmdList.LEVELSMITH then SlashCmdList.LEVELSMITH("check") end end)
-rt.line = rt:CreateTexture(nil, "BACKGROUND"); rt.line:SetColorTexture(C.line[1], C.line[2], C.line[3], 1); rt.line:SetWidth(1)
+rt.line = rt:CreateTexture(nil, "BACKGROUND"); T.Fill(rt.line, C.line); rt.line:SetWidth(1)
 rt.rows = {}
 for i = 1, ROUTEROWS do
   local r = CreateFrame("Button", nil, rt)

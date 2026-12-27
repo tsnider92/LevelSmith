@@ -32,6 +32,26 @@ S.close:SetPoint("TOPRIGHT", S, "TOPRIGHT", -8, -y + 2)
 T.OnClick(S.close, function() S:Hide() end)
 y = y + 28
 
+Heading("LOOK")
+S.looks = {}
+for i, l in ipairs(LS.LOOKS) do
+  local b = CreateFrame("Button", nil, S, "BackdropTemplate")
+  b:SetSize(23, 23); b:SetPoint("TOPLEFT", S, "TOPLEFT", 14 + (i - 1) * 27.5, -y)
+  T.Skin(b, { 0, 0, 0, 1 }, { 0, 0, 0, 1 })
+  b.key = l.key
+  b:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", l.name, l.key == "class" and "Windows and buttons in your class color." or nil) end)
+  b:SetScript("OnLeave", T.HideTip)
+  b:SetScript("OnClick", function(self)
+    T.Click()
+    LS.DB().look = self.key
+    LS.SetLook(self.key); LS.Refresh(); LS.RefreshSettings()
+  end)
+  S.looks[i] = b
+end
+y = y + 23 + 4
+S.lookName = T.Text(S, 10, C.dim); S.lookName:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y); S.lookName:SetWidth(SW - 28)
+y = y + 14 + 10
+
 local MODES = { "dock", "float" }
 Heading("LAYOUT")
 S.mode = T.Segmented(S, { "Docked to window", "Floating" }, SW - 28, 24, function(i)
@@ -150,7 +170,7 @@ S.foot = T.Text(S, 10, C.faint)
 S.foot:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y); S.foot:SetWidth(SW - 28)
 S.foot:SetText("LevelSmith " .. (LS.version or "") .. "   ·   /ls help for commands")
 y = y + 14 + 12
-S:SetHeight(y)
+S:SetHeight(y); S.h = y
 
 T.OnAccent(function()
   S.mode:Restyle(); S.nav:Restyle(); S.lock:Restyle(); S.overtime:Restyle(); S.detips:Restyle(); S.mattips:Restyle(); S.mapicon:Restyle(); S.plan:Restyle()
@@ -161,6 +181,13 @@ local function Pct(v) return floor(v * 100 + 0.5) .. "%" end
 
 function LS.RefreshSettings()
   local db = LS.DB()
+  for i, l in ipairs(LS.LOOKS) do
+    local b, on, c = S.looks[i], l.key == (LS.look or "slate"), LS.LookColor(l.key)
+    b:SetBackdropColor(c[1], c[2], c[3], 1)
+    local e = on and C.text or C.border
+    b:SetBackdropBorderColor(e[1], e[2], e[3], 1)
+    if on then S.lookName:SetText(l.name) end
+  end
   S.mode:Select(db.mode == "float" and 2 or 1)
   S.lock:SetChecked(db.locked and true or false)
   S.overtime:SetChecked(db.overtime and true or false)
@@ -182,10 +209,13 @@ function LS.RefreshSettings()
   S.alpha:SetValue(Pct(db.alpha or 1))
 end
 
-function LS.ToggleSettings()
-  if S:IsShown() then S:Hide() return end
+-- Beside the panel, to see what you change; or as a page of the menu (Hub.lua) when it was opened from there or the panel is hidden.
+function LS.ToggleSettings(page)
+  if S:IsShown() then S:Hide(); if not page then return end end
   S:ClearAllPoints()
-  if LS.frame:IsShown() then S:SetPoint("TOPLEFT", LS.frame, "TOPRIGHT", 8, 0)
+  S.page = (page or not LS.frame:IsShown()) and true or false
+  S:SetHeight(S.h)
+  if not S.page then S:SetPoint("TOPLEFT", LS.frame, "TOPRIGHT", 8, 0)
   else LS.CloseWindows(S); S:SetPoint("CENTER", UIParent, "CENTER", 0, 40) end   -- opened from the minimap: a hidden panel may have no place yet
   LS.RefreshSettings()
   S:Show()

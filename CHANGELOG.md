@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.25.0
+
+- One menu for everything. Every LevelSmith window has a menu at its left with Professions, Next, Shopping, Gear, Costs and Settings, and the next page opens where the last one was. More on the panel opens it, and so does the minimap icon.
+- Looks: choose one of eight colors for LevelSmith's windows in Settings, from Slate (as before) to Coal, Night, Forge, Grove, Arcane, Rose and Your class, which takes your class color for the buttons too. The game's skill colors and the texts stay the same in every look.
+- A soft light in the profession's color runs along the top of each window.
+
 ## 1.24.0
 
 - The guide now tells you which recipes to learn. When your route's next recipe isn't one you know, the card says LEARN THIS FIRST instead of CRAFT NOW, names a trainer (or the recipe item and who sells it) and shows the way with Go learn it. More › Next says the same, and lists what you know that still gives points until then.

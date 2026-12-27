@@ -27,6 +27,7 @@ Data.lua
 State.lua
 Gather.lua
 Theme.lua
+Looks.lua
 Locales/Names.lua
 Locales/deDE.lua
 Locales/frFR.lua
@@ -51,3 +52,4 @@ Welcome.lua
 Core.lua
 Commands.lua
 Main.lua
+Hub.lua

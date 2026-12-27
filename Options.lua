@@ -30,7 +30,7 @@ hdr:SetPoint("TOPLEFT", F, "TOPLEFT", 0, 0); hdr:SetPoint("TOPRIGHT", F, "TOPRIG
 hdr:EnableMouse(true); hdr:RegisterForDrag("LeftButton")
 hdr:SetScript("OnDragStart", function() F:StartMoving() end)
 hdr:SetScript("OnDragStop", function() F:StopMovingOrSizing() end)
-F.title = T.Text(hdr, 15, C.text); F.title:SetText("What next")
+F.title = T.Text(hdr, 15, C.text); F.title:SetText("Next")
 F.title:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -13)
 F.sub = T.Text(hdr, 11, C.dim); F.sub:SetWordWrap(false); F.sub:SetWidth(SW - 60)
 F.sub:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -33)

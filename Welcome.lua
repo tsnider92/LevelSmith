@@ -37,13 +37,12 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.24.0",
+  version = "1.25.0",
   title = "What's new in LevelSmith",
-  sub = "The guide now tells you what to learn:",
+  sub = "One place for everything, in your colors:",
   lines = {
-    { "Recipes to learn", "when your route needs a recipe you don't know, the card says LEARN THIS FIRST and shows the way to a trainer." },
-    { "Learn next", "the recipes coming up, so one visit to the trainer covers them." },
-    { "Shopping list", "split into 1-75, 75-150, 150-225 and 225-300, with the recipes to learn in each." },
+    { "Menu", "professions, next, shopping, gear, costs and settings are one click apart, at the left of every window." },
+    { "Looks", "eight colors for the windows, one of them your class color. Choose in Settings." },
   },
 }
 LS.NEWS = NEWS

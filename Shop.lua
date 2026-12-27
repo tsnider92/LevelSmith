@@ -122,7 +122,7 @@ for i = 1, VIS do
 end
 
 -- scroll bar
-F.track = F:CreateTexture(nil, "ARTWORK"); F.track:SetColorTexture(C.line[1], C.line[2], C.line[3], 1); F.track:SetWidth(3)
+F.track = F:CreateTexture(nil, "ARTWORK"); T.Fill(F.track, C.line); F.track:SetWidth(3)
 F.thumb = F:CreateTexture(nil, "OVERLAY"); F.thumb:SetWidth(3)
 
 -- empty state

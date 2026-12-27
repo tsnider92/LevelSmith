@@ -26,6 +26,18 @@ end
 """
 
 
+# what the windows' looks use and world.lua leaves out: class colours, and a gradient (drawn as one flat colour, half as strong)
+LOOKS = """
+RAID_CLASS_COLORS = { ROGUE = { r = 1, g = 0.96, b = 0.41 }, MAGE = { r = 0.25, g = 0.78, b = 0.92 }, WARLOCK = { r = 0.53, g = 0.53, b = 0.93 } }
+do
+  local mt = getmetatable(UIParent)
+  local index = mt.__index
+  local function Gradient(self, _, from, to) self._.vertex = { to.r, to.g, to.b, (from.a + to.a) / 2 } end
+  mt.__index = function(t, k) if k == "SetGradient" then return Gradient end return index(t, k) end
+end
+"""
+
+
 def game_names(locale):
     """English name -> the game's own in another language (Locales/Names.lua). The few it lacks stay English."""
     col = {"deDE": 1, "frFR": 2, "esES": 3, "esMX": 3}.get(locale)
@@ -57,6 +69,7 @@ class Desktop(Thor):
                                     "makesN": (r.get("makes") or [None, 1])[1]})
                         for k, r in data["recipes"].items() if r.get("yellow") is not None and r.get("grey") is not None})
         self.lua.execute((ROOT / "tests" / "thor" / "world.lua").read_text(encoding="utf-8"))
+        self.lua.execute(LOOKS)
         for k, v in me.items():
             g.ME[k] = v
         if prices:

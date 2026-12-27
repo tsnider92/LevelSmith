@@ -103,7 +103,7 @@ end
 local MIDDLE = { LS.pickerFrame, LS.plannerFrame, LS.optionsFrame, LS.shopFrame }
 function LS.CloseWindows(except)
   for _, w in ipairs(MIDDLE) do if w ~= except and w:IsShown() then w:Hide() end end
-  if except ~= LS.settings and not f:IsShown() and LS.settings:IsShown() then LS.settings:Hide() end
+  if except ~= LS.settings and LS.settings.page and LS.settings:IsShown() then LS.settings:Hide() end
 end
 for _, w in ipairs(MIDDLE) do w:HookScript("OnShow", function(self) LS.CloseWindows(self) end) end
 

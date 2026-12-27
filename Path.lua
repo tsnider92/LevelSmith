@@ -1,4 +1,4 @@
--- The path on the world map and the minimap (desktop only). Journey.lua plans the legs; here they are drawn: walking in the accent colour,
+-- The path on the world map and the minimap (desktop only). Journey.lua plans the legs; here they are drawn: walking in the accent colour along Walk.lua's path,
 -- flights and ships in blue, what lies behind you left out.
 local _, LS = ...
 local T = LS.T
@@ -56,7 +56,11 @@ local function Ahead(here)
     local leg = LS.wayLegs[i]
     if leg.kind == "walk" then
       local from = i == LS.wayAt and here or leg.from
-      if from[1] == leg.to[1] then out[#out + 1] = { from[1], from[2], from[3], leg.to[2], leg.to[3], c = T.accent } end
+      if leg.path then
+        local l = { from[1], from[2], from[3], c = T.accent }
+        for k = i == LS.wayAt and leg.next * 2 - 1 or 3, #leg.path do l[#l + 1] = leg.path[k] end
+        out[#out + 1] = l
+      elseif from[1] == leg.to[1] then out[#out + 1] = { from[1], from[2], from[3], leg.to[2], leg.to[3], c = T.accent } end
     else for _, l in ipairs(leg.lines) do l.c = RIDE; out[#out + 1] = l end end
   end
   return out

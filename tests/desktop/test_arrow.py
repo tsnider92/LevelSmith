@@ -4,7 +4,7 @@ import unittest
 
 from desktop import ROOT, Desktop
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.34.0" } '
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.35.0" } '
 LOOKS = ("forged", "compass", "chevrons", "slim")
 REGIONS = """function(file) for _, f in ipairs(MADE) do if f:IsVisible() then for _, r in ipairs(f._.regs) do
   if r._.tex == "Interface\\\\AddOns\\\\LevelSmith\\\\Arrows\\\\" .. file then local p = f
@@ -17,6 +17,7 @@ class Arrow(unittest.TestCase):
 
     def login(self, extra="", facing=0.0, **me):
         d = self.d = Desktop(saved=SAVED + "function GetPlayerFacing() return %f end " % facing + extra, level=30, side="Alliance", map=1438, x=0.5, y=0.5, **me)
+        d.LS.WALK = None                                                  # no walking maps: the arrow points straight there
         d.learn(171, 60, 75)
         d.wait(1)
         return d

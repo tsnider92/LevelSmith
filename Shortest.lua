@@ -1,4 +1,4 @@
--- Walking paths around hills, walls and water (desktop only), from the add-on Shortest Path Forever when the player has it. LevelSmith
+-- The add-on Shortest Path Forever leads instead of LevelSmith's own arrow and paths (desktop only), when the player has it and ticks it in Settings. LevelSmith
 -- only asks it to lead the way, through the functions it offers other add-ons (ShortestPathForever.API); nothing of it is in LevelSmith.
 -- It then shows its own arrow and path. Without it, or when it can't lead there, Journey.lua's arrow and lines do.
 local _, LS = ...
@@ -16,7 +16,7 @@ end
 function LS.HasShortest() return API() ~= nil end
 local function Wanted()
   local db = LS.DB()
-  return db.shortest ~= false and (db.nav == nil or db.nav == "auto" or db.nav == "arrow")
+  return db.shortest and (db.nav == nil or db.nav == "auto" or db.nav == "arrow")
 end
 
 local function Ours()                                         -- does it have our way, and is it leading?
@@ -65,11 +65,6 @@ function LS.NavTo(t, rank, key)
     end
   end
   NavTo(t, rank, key)
-  local db = LS.DB()
-  if nav.target and Wanted() and not a and not db.shortestTip then          -- said once
-    db.shortestTip = true
-    LS.Say("Want paths around hills and walls? Install the free add-on Shortest Path Forever, and Go there will use it.")
-  end
 end
 
 function LS.NavStop()

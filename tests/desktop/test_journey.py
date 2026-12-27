@@ -4,7 +4,7 @@ import unittest
 
 from test_desktop import Desktop
 
-SAVED = """LevelSmithDB = { welcomed = "x", newsSeen = "1.34.0" }
+SAVED = """LevelSmithDB = { welcomed = "x", newsSeen = "1.35.0" }
 Minimap = CreateFrame("Frame", "Minimap", UIParent); Minimap:SetSize(140, 140); Minimap:SetPoint("TOPRIGHT", -20, -20)
 function Minimap:GetZoom() return 0 end"""
 DARKSHIRE = (1431, 77.6, 44.4)
@@ -87,7 +87,7 @@ class Journey(unittest.TestCase):
             leg = d.LS.wayLegs[d.LS.wayAt]
             seen.append((leg.kind, leg.name))
             if leg.kind == "walk":
-                self.move(*leg.to.values())
+                self.move(*list(leg.to.values())[:3])
                 d.wait(1)
                 if d.LS.wayLegs:
                     self.assertIn("Wait here", d.see("LevelSmithArrow"))
@@ -96,7 +96,7 @@ class Journey(unittest.TestCase):
                 self.move(line[0], line[3], line[4]) if len(line) > 6 else None        # aboard, on the ship's own line
                 d.wait(10)
                 self.assertEqual(self.legs()[d.LS.wayAt - 1], (leg.kind, leg.name))
-                self.move(*leg.to.values())
+                self.move(*list(leg.to.values())[:3])
                 d.wait(1)
         self.assertEqual(seen, [("walk", None), ("boat", "Auberdine"), ("walk", None), ("boat", "Stormwind City"), ("walk", None)])
         self.assertIsNone(d.LS.navTarget)
@@ -108,7 +108,7 @@ class Journey(unittest.TestCase):
         self.fly_everywhere()
         self.go((1446, 52, 28))
         leg = d.LS.wayLegs[1]
-        self.move(*leg.to.values())
+        self.move(*list(leg.to.values())[:3])
         d.wait(1)
         self.assertIn("Fly to Gadgetzan, Tanaris", d.see("LevelSmithArrow"))
         d.g.ME.flying = True
@@ -117,14 +117,14 @@ class Journey(unittest.TestCase):
         self.assertEqual((d.LS.wayAt, d.LS.wayLegs[2].kind), (2, "fly"))
         self.assertIn("On the way", d.see("LevelSmithArrow"))
         d.g.ME.flying = False
-        self.move(*d.LS.wayLegs[2].to.values())
+        self.move(*list(d.LS.wayLegs[2].to.values())[:3])
         d.wait(1)
         self.assertEqual(d.LS.wayLegs[d.LS.wayAt].kind, "walk")
 
     def test_walking_away_from_the_dock_plans_again(self):
         d = self.login()
         self.go()
-        self.move(*d.LS.wayLegs[1].to.values())
+        self.move(*list(d.LS.wayLegs[1].to.values())[:3])
         d.wait(1)
         self.assertEqual(d.LS.wayAt, 2)
         self.move(1, 9900, 2000)
@@ -133,6 +133,7 @@ class Journey(unittest.TestCase):
 
     def test_arrow_points_the_right_way(self):
         d = self.login(map=1429, x=0.5, y=0.5)
+        d.LS.WALK = None                                                              # straight there
         for facing, target, turn in ((0, (1429, 50, 10), 0), (0, (1429, 10, 50), math.pi / 2), (math.pi / 2, (1429, 10, 50), 0), (0, (1429, 50, 90), math.pi)):
             d.g.ME.facing = facing
             d.lua.execute("TURN = nil")
@@ -157,8 +158,6 @@ class Journey(unittest.TestCase):
         self.assertTrue(self.lines("minimap"))
         for x1, y1, x2, y2 in self.lines("minimap"):
             self.assertLessEqual(max(math.hypot(x1, y1), math.hypot(x2, y2)), edge)
-        first = self.lines("minimap")[0]
-        self.assertLess(first[3], first[1])                                           # the dock lies south
         world.map = 1446                                                              # a zone the way doesn't touch
         d.wait(1)
         self.assertEqual(self.lines("world"), [])

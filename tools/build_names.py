@@ -29,7 +29,7 @@ def table(name, build, lang):
 def wanted():
     out = {}
     for line in (ROOT / "LevelSmith.toc").read_text(encoding="utf-8").splitlines():
-        if not line.endswith(".lua") or line == "Locales/Names.lua":
+        if not line.endswith(".lua") or line in ("Locales/Names.lua", "WalkMaps.lua"):
             continue
         for s in (ROOT / line).read_text(encoding="utf-8").splitlines():
             if s.lstrip().startswith("--"):

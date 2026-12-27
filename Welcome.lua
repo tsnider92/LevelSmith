@@ -37,13 +37,13 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.26.0",
+  version = "1.27.0",
   title = "What's new in LevelSmith",
-  sub = "Two professions that feed each other, side by side:",
+  sub = "Your other characters can now help each other:",
   lines = {
-    { "Pair", "what to gather for the profession you craft with, by skill range: ore, herbs, leather or fish, with amounts." },
-    { "Which first", "it says when your gathering skill is too low for the next recipes, and how far to level it." },
-    { "Menu", "professions, next, shopping, gear, costs and settings are one click apart, at the left of every window." },
+    { "Make and send", "gear you can craft that is an upgrade for one of your alts, with who to mail it to." },
+    { "Made for you", "upgrades your alts can craft for the character you're on." },
+    { "Get started", "log in on each character once and open its profession windows, so LevelSmith can see its gear and recipes." },
   },
 }
 LS.NEWS = NEWS

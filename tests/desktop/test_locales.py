@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 from desktop import ROOT, Desktop, game_names
 
 LANGS = ["deDE", "frFR", "esES", "ptBR", "ruRU", "koKR", "zhCN", "zhTW"]
-SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.35.0" }'
+SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.36.0" }'
 LINE = re.compile(r'^\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",$')
 CRAFTS = {"alchemy": 171, "blacksmithing": 164, "cooking": 185, "enchanting": 333, "engineering": 202, "firstaid": 129,
           "leatherworking": 165, "tailoring": 197}
@@ -44,8 +44,8 @@ def play(job):
     d.learn(CRAFTS[prof], skill, cap)
     d.open(CRAFTS[prof])
     seen, long = [d.see("LevelSmithFrame")], cut(d, names)
-    for page, frame in (("next", "LevelSmithOptionsFrame"), ("shop", "LevelSmithShopFrame"), ("gear", "LevelSmithOptionsFrame")):
-        d.LS.ShowMore(page)
+    for page, frame in (("next", "LevelSmithOptionsFrame"), ("shop", "LevelSmithShopFrame"), ("gear", "LevelSmithGearFrame")):
+        d.LS.OpenPage(page)
         d.wait(1)
         seen.append(d.see(frame))
         long += cut(d, names)

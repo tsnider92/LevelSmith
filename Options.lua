@@ -4,7 +4,6 @@
 --                   make from your bags, each with what it earns or costs at today's prices (Show all for the full list).
 --                   Click one to put it on the card. The craft card shows the first three.
 --   Sell instead  - materials only your green and grey recipes still use, that none of your routes need later.
---   Upgrades      - gear you can craft that beats what you wear; enchants for slots that have none (enchanters).
 -- The panel's What next button, the craft card's Other options link, or /ls advice opens it. Esc closes it.
 local _, LS = ...
 local T = LS.T
@@ -166,7 +165,6 @@ function LS.OptionsUpdate()
   F.more:Hide()
   local y = HEAD + 10
   local ri, hi = 0, 0
-  local gearTab = F.tab == "gear"                                  -- the More window's Gear tab: upgrades only
   local function heading(text)
     hi = hi + 1
     local h = Head(hi)
@@ -183,8 +181,8 @@ function LS.OptionsUpdate()
     y = y + ROWH
   end
 
-  local train = st and (st.capped or st.unlearned) and st.training and not gearTab
-  local learn = st and not train and not gearTab and st.learn or nil
+  local train = st and (st.capped or st.unlearned) and st.training
+  local learn = st and not train and st.learn or nil
   B.train, B.learn = train and true or nil, learn
   if train or learn then
     B.rid = nil
@@ -207,7 +205,7 @@ function LS.OptionsUpdate()
   else
     local np = adv.next
     local best = np.best
-    if gearTab then B:Hide() elseif not (train or learn) then
+    if not (train or learn) then
     B:ClearAllPoints(); B:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y)
     local onCard
     B.head:SetText("DO THIS NEXT")
@@ -237,7 +235,7 @@ function LS.OptionsUpdate()
     y = y + B:GetHeight() + 10
     end
 
-    if not gearTab and #(adv.writs or {}) > 0 then
+    if #(adv.writs or {}) > 0 then
       heading("WRITS AND ORDERS")
       for i = 1, math.min(3, #adv.writs) do
         local w = adv.writs[i]
@@ -253,7 +251,7 @@ function LS.OptionsUpdate()
     -- at a cap the best one isn't in the box, so it leads the list
     local others = np.others
     if (train or learn) and best then others = { best }; for _, c in ipairs(np.others) do others[#others + 1] = c end end
-    if not gearTab and #others > 0 then
+    if #others > 0 then
       heading(train and "THESE GIVE POINTS ONCE YOU'VE TRAINED" or learn and "UNTIL THEN: RECIPES YOU KNOW THAT GIVE POINTS" or "OTHER RECIPES THAT GIVE POINTS")
       local SHOWN = 5
       for i = 1, (F.showAll and #others or math.min(SHOWN, #others)) do
@@ -281,7 +279,7 @@ function LS.OptionsUpdate()
 
     -- materials on your shopping list you can farm yourself: how, where, and what it saves; ones you can't yet say why
     local farm = adv.farm or {}
-    if not gearTab and #farm > 0 then
+    if #farm > 0 then
       y = y + 4
       heading("FARM INSTEAD OF BUYING  ·  TO SKILL " .. (LS.NextBracket and LS.NextBracket(st and st.skill or 1) or LS.TOTAL))
       local shown, cant, order = 0, {}, {}
@@ -347,7 +345,7 @@ function LS.OptionsUpdate()
       end
     end
 
-    if not gearTab and #adv.sell > 0 then
+    if #adv.sell > 0 then
       y = y + 4
       heading("SELL INSTEAD")
       for _, s in ipairs(adv.sell) do
@@ -358,33 +356,9 @@ function LS.OptionsUpdate()
       end
     end
 
-    -- gear you can make (crafted gear, then class items), then enchants: each its own list, so neither crowds out the other
-    local gear, ench = {}, {}
-    for _, u in ipairs(adv.gear or {}) do gear[#gear + 1] = u end
-    for _, u in ipairs(adv.classItems or {}) do gear[#gear + 1] = u end
-    for _, e in ipairs(adv.enchants or {}) do ench[#ench + 1] = e end
-    for _, part in ipairs(gearTab and { { "GEAR YOU CAN MAKE  ·  FOR YOUR " .. string.upper(LS.L10N.Tr(LS.SpecName and LS.SpecName() or "")), gear, 5 },
-                            { "ENCHANTS FOR YOUR GEAR", ench, 3 } } or {}) do
-      local ups = part[2]
-      if #ups > 0 then
-      y = y + 4
-      heading(part[1])
-      for i = 1, math.min(part[3], #ups) do
-        local u = ups[i]
-        if u.ask then
-          row(u.icon, u.name, u.text, T.Paint(C.faint, "ask " .. (u.maker or "a crafter")), nil, u.name,
-            u.text .. " Ask " .. (u.maker or "a crafter") .. " in Trade chat, or look on the auction house.")
-        else
-          row(u.icon, u.name, u.text, (u.can or 0) > 0 and T.Paint(C.good, "can make now") or T.Paint(C.faint, "needs materials"), nil, u.name,
-            u.text .. ((u.can or 0) > 0 and " You have the materials." or " Check its materials in your profession window.") .. " Click to show it in your profession window.")
-          local r = F.rows[ri]; if r then r.open, r.openName = u.rid, u.name end
-        end
-      end
-      end
-    end
     -- Merchant's Favor: balance, where it buys recipes, and the Certification near 300
     local camp = LS.FavorCamp and LS.FavorCamp()
-    if camp and not gearTab then
+    if camp then
       y = y + 4
       heading("MERCHANT'S FAVOR")
       local bal = adv.favor
@@ -399,9 +373,7 @@ function LS.OptionsUpdate()
           "Sold by the same vendor for 1,000 Merchant's Favor, no reputation needed. Use it once your skill is 300.")
       end
     end
-    F.note:SetText(gearTab and ((#gear + #ench == 0) and "Nothing you can make beats what you wear right now. Upgrades show here as your skill grows." or
-      "Judged for your spec from your talents. Crafted gear comes from the open profession's recipes.")
-      or train and "Learn the rank first: crafting before it uses up materials for no points."
+    F.note:SetText(train and "Learn the rank first: crafting before it uses up materials for no points."
       or "Do this next never picks green (a point now and then) or yellow you'd have to buy for. They're listed so you can choose them yourself.")
   end
 
@@ -410,8 +382,7 @@ function LS.OptionsUpdate()
   F.note:ClearAllPoints(); F.note:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(y + 10))
   local by = y + 10 + (F.note:GetStringHeight() or 24) + 10
   local picked = LS.PDB().pick ~= nil
-  F.auto:SetShown(not gearTab); F.guide:SetShown(not gearTab and picked)
-  if gearTab then F.done:ClearAllPoints(); F.done:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -by); F:SetHeight(by + 24 + 16) return end
+  F.guide:SetShown(picked)
   F.auto:SetLabel("Let the craft card follow this advice: " .. (LS.SmartOn() and "on" or "off"))
   F.auto:SetSelected(LS.SmartOn())
   F.auto:ClearAllPoints(); F.auto:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -by)

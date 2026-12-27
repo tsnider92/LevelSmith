@@ -4,7 +4,7 @@ import unittest
 from test_desktop import MIDDLE, Desktop, login
 
 PAGES = {"Professions": "LevelSmithPickerFrame", "Best move": "LevelSmithMovesFrame", "Next": "LevelSmithOptionsFrame", "Shopping": "LevelSmithShopFrame",
-         "Pair": "LevelSmithPairFrame", "Alts": "LevelSmithAltsFrame", "Gear": "LevelSmithOptionsFrame", "Costs": "LevelSmithPlannerFrame", "Settings": "LevelSmithSettings"}
+         "Pair": "LevelSmithPairFrame", "Alts": "LevelSmithAltsFrame", "Gear": "LevelSmithGearFrame", "Costs": "LevelSmithPlannerFrame", "Settings": "LevelSmithSettings"}
 
 
 class Menu(unittest.TestCase):
@@ -47,12 +47,6 @@ class Menu(unittest.TestCase):
                     self.assertAlmostEqual(mx + mw, x2 + 1, 1)
                     self.assertAlmostEqual(mh, h2, 1)
                     self.assertGreaterEqual(mx, 0)
-
-    def test_gear_and_next_are_named(self):
-        d = self.start()
-        d.LS.ShowMore("next")
-        self.go("Gear")
-        self.assertEqual(d.LS.optionsFrame.title.GetText(d.LS.optionsFrame.title), "Gear")
 
     def test_settings_beside_the_panel_has_no_menu(self):
         d = self.start()

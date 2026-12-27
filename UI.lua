@@ -395,7 +395,7 @@ f.btnOpen = T.Button(f, floor((CW - 12) / 3), 26, "Open recipe")
 f.btnOpts = T.Button(f, floor((CW - 12) / 3), 26, "More")
 f.btnShop = T.Button(f, floor((CW - 12) / 3), 26, "Shopping list")
 f.btnOpts.tipTitle = "More"
-f.btnOpts.tipText = "Next: other recipes, farming and what to sell. Shopping: everything to buy. Gear: upgrades you can make."
+f.btnOpts.tipText = "Next: other recipes, farming and what to sell. Shopping: everything to buy. The menu beside it has every other page."
 T.OnClick(f.btnOpts, function() if LS.ToggleMore then LS.ToggleMore() end end)
 -- The button is dimmed when the recipe cannot be shown right now, but a click is never silent: it says why.
 f.btnOpen.flash = f.btnOpen:CreateTexture(nil, "OVERLAY"); f.btnOpen.flash:SetAllPoints(); f.btnOpen.flash:SetColorTexture(1, 1, 1, 0)

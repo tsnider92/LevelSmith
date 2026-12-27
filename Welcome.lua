@@ -37,13 +37,13 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.35.0",
+  version = "1.36.0",
   title = "What's new in LevelSmith",
-  sub = "Go there now follows real paths:",
+  sub = "The Gear page now starts from the recipes you know:",
   lines = {
-    { "Walking paths", "around hills, walls and water, and along roads, all the way to the trainer." },
-    { "Nothing to install", "LevelSmith's own arrow leads you from bend to bend, and the maps show the path." },
-    { "Took a shortcut?", "LevelSmith finds a new way from where you are." },
+    { "All your professions", "gear and enchants you can make that beat what you wear, the ones you have materials for first." },
+    { "Your alts", "what to make and send to them, and what they can make for you." },
+    { "To start", "open each profession's window once on every character." },
   },
 }
 LS.NEWS = NEWS

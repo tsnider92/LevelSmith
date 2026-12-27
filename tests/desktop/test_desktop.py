@@ -7,7 +7,7 @@ from desktop import Desktop
 SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "x" }'
 LINES = {"alchemy": 171, "blacksmithing": 164, "cooking": 185, "enchanting": 333, "engineering": 202, "firstaid": 129,
          "leatherworking": 165, "tailoring": 197}
-MIDDLE = ["LevelSmithPickerFrame", "LevelSmithMovesFrame", "LevelSmithPairFrame", "LevelSmithAltsFrame", "LevelSmithPlannerFrame", "LevelSmithOptionsFrame", "LevelSmithShopFrame"]
+MIDDLE = ["LevelSmithPickerFrame", "LevelSmithMovesFrame", "LevelSmithPairFrame", "LevelSmithAltsFrame", "LevelSmithGearFrame", "LevelSmithPlannerFrame", "LevelSmithOptionsFrame", "LevelSmithShopFrame"]
 
 
 def login(**me):

@@ -115,9 +115,9 @@ if LS.L10N.code then
 end
 y = y + 22 + 12
 
-local NAVS = { "auto", "tomtom", "blizzard", "arrow" }
-Heading("TRAINER NAVIGATION")
-S.nav = T.Segmented(S, { "Auto", "TomTom", "Map", "Arrow" }, SW - 28, 24, function(i)
+local NAVS = { "arrow", "tomtom", "blizzard" }                          -- not chosen yet: our own arrow (Journey.lua)
+Heading("ARROW")
+S.nav = T.Segmented(S, { "LevelSmith", "TomTom", "Map pin" }, SW - 28, 24, function(i)
   LS.DB().nav = NAVS[i]
   LS.RefreshSettings()
 end)
@@ -126,6 +126,11 @@ y = y + 24 + 5
 S.navHint = T.Text(S, 10, C.faint)
 S.navHint:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y); S.navHint:SetWidth(SW - 28)
 y = y + 28
+S.path = T.Check(S, SW - 28, "Path on the map and minimap", function(v) LS.DB().path = v and true or false; if LS.DrawWay then LS.DrawWay() end end)
+S.path:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
+S.path.tipTitle = "Path on the map and minimap"
+S.path.tipText = "Draws the way to a trainer or spot: on foot in your accent color, flights and ships in blue."
+y = y + 22 + 12
 
 Heading("SIZE")
 S.scale = T.Stepper(S, SW - 28, 24, function(d)
@@ -195,10 +200,11 @@ function LS.RefreshSettings()
   S.mattips:SetChecked(db.matTips ~= false)
   S.mapicon:SetChecked(LS.MapIconShown())
   if S.english then S.english:SetChecked(db.english and true or false) end
-  local nav = db.nav or "auto"
+  local nav = db.nav or "arrow"
   local idx = 1
   for i, n in ipairs(NAVS) do if n == nav then idx = i end end
   S.nav:Select(idx)
+  S.path:SetChecked(db.path ~= false)
   local have = {}
   local prov = LS.NavProviders and LS.NavProviders() or "arrow"
   if prov:find("TomTom") then have[#have + 1] = "TomTom" end

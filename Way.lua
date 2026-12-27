@@ -10,10 +10,10 @@ local ARRIVAL = 15                                            -- yards: TomTom's
 local way                                                     -- the way TomTom has: { target, uid, args, own = our arrow leads }
 
 local function Quiet(fn)                                      -- a change of arrows isn't a new start: no chat line, no refresh
-  local say, refresh = LS.Say, LS.Refresh
-  LS.Say, LS.Refresh = function() end, nil
+  local say, refresh, moving, last = LS.Say, LS.Refresh, LS.wayMoving, LS.navTarget
+  LS.Say, LS.Refresh, LS.wayMoving = function() end, nil, true
   local ok, err = pcall(fn)
-  LS.Say, LS.Refresh = say, refresh
+  LS.Say, LS.Refresh, LS.wayMoving, LS.navTarget = say, refresh, moving, last
   if not ok then error(err, 0) end
 end
 
@@ -21,10 +21,10 @@ local function Profile()
   local p = TomTom.db and TomTom.db.profile or TomTom.profile
   return type(p) == "table" and type(p.arrow) == "table" and p.arrow or {}
 end
--- true or false; nil when this TomTom's arrow has another name, so that nobody can tell
+-- Can't tell (this TomTom's arrow has another name)? Then it counts as missing: two arrows are better than none
 local function Showing()
   local a = TomTomCrazyArrow
-  if type(a) ~= "table" or not a.IsVisible then return nil end
+  if type(a) ~= "table" or not a.IsVisible then return false end
   return a:IsVisible() and (not a.GetEffectiveAlpha or a:GetEffectiveAlpha() > 0.05) or false
 end
 local function Measured(uid)                                  -- can TomTom tell how far it is? Not to another continent
@@ -59,7 +59,7 @@ local function Look(w)
     if ours then ours:SetShown(not shown) end
   elseif shown then w.seen = true
   -- once it has been seen, a missing arrow is the player's choice or the end of the way, unless TomTom lost the distance
-  elseif shown == false and not (w.seen and Measured(w.uid)) then Lead(w) end
+  elseif not (w.seen and Measured(w.uid)) then Lead(w) end
   C_Timer.After(LOOK, function() Look(w) end)
 end
 

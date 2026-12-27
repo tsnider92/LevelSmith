@@ -6,6 +6,7 @@ Accurate Scope|Genaues Zielfernrohr|Lunette de précision|Mira de precisión|Mir
 Advanced Herbalism|Hochentwickelte Kräuterkunde|Herboristerie avancée|Herboristería avanzada|Herborismo Avançado|Улучшенное травничество|약초채집 숙련|高级草药学|高級草藥學
 Advanced Mining|Hochentwickelter Bergbau|Minage avancé|Minería avanzada|Mineração Avançada|Улучшенное горное дело|채광 숙련|高级采矿|高級採礦
 Aerie Peak||Nid-de-l'Aigle|Pico Nidal|Ninho da Águia|Заоблачный Пик|맹금의 봉우리|鹰巢山|鷹巢山
+Aerie Peak, The Hinterlands|Aerie Peak, Hinterland|Nid-de-l'Aigle, Les Hinterlands|Pico Nidal, Tierras del Interior|Ninho da Águia, Terras Agrestes|Заоблачный пик, Внутренние земли|맹금의 봉우리 (동부 내륙지)|鹰巢山，辛特兰|鷹巢山，辛特蘭
 Affliction|Gebrechen||Aflicción|Suplício|Колдовство|고통|痛苦|痛苦
 Agility|Beweglichkeit|Agilité|Agilidad|Agilidade|Ловкость|민첩|敏捷|敏捷
 Alchemy|Alchimie|Alchimie|Alquimia|Alquimia|Алхимия|연금술|炼金术|鍊金術
@@ -35,7 +36,10 @@ Artisan Skinning|Kürschnereifachmann|Artisan dépeceur|Desuello artesanal|Esfol
 Artisan Tailoring|Fachmännische Schneiderei|Couture d’artisan|Sastrería de artesano|Alfaiataria Artífice|Портняжное дело (искусник)|전문 재봉술|大师级裁缝|專家級裁縫
 Ashenvale||Orneval|Vallefresno|Vale Gris|Ясеневый лес|잿빛 골짜기|灰谷|梣谷
 Assassination|Meucheln|Assassinat|Asesinato|Assassinato|Ликвидация|암살|奇袭|刺殺
+Astranaar|||||Астранаар|아스트라나르|阿斯特兰纳|阿斯特蘭納
+Astranaar, Ashenvale|||Astranaar, Vallefresno|Astranaar, Vale Gris|Астранаар, Ясеневый лес|아스트라나르 (잿빛 골짜기)|阿斯特兰纳，灰谷|阿斯特蘭納，梣谷
 Auberdine|||||Аубердин|아우버다인|奥伯丁|奧伯丁
+Auberdine, Darkshore|Auberdine, Dunkelküste|Auberdine, Sombrivage|Auberdine, Costa Oscura|Auberdine, Costa Negra|Аубердин, Темный Берег|아우버다인 (어둠의 해안)|奥伯丁，黑海岸|奧伯丁，黑海岸
 Azshara|||||Азшара|아즈샤라|艾萨拉|艾薩拉
 Azure Silk Hood|Azurblaue Seidenkapuze|Chaperon azur en soie|Caperuza de seda azur|Capuz de Seda Lazúli|Лазурный шелковый капюшон|감청색 비단 두건|碧蓝丝质头巾|碧藍絲質頭巾
 Badlands|Ödland|Terres ingrates (Badlands)|Tierras Inhóspitas|Ermos|Бесплодные земли|황야의 땅|荒芜之地|荒蕪之地
@@ -62,6 +66,7 @@ Blasted Lands|Verwüstete Lande|Terres foudroyées|Las Tierras Devastadas|Barrei
 Blindweed|Blindkraut|Aveuglette|Carolina|Ervacega|Пастушья сумка|실명초|盲目草|盲目草
 Blizzard|||Ventisca|Nevasca|Снежная буря|눈보라|暴风雪|暴風雪
 Bloodhoof Village|Dorf der Bluthufe|Sabot-de-Sang|Poblado Pezuña de Sangre|Aldeia Casco Sangrento|Деревня Кровавого Копыта|블러드후프 마을|血蹄村|血蹄村
+Bloodvenom Post, Felwood|Blutgiftposten, Teufelswald|Poste de la Vénéneuse, Gangrebois|Puesto del Veneno|Posto Peçonha, Selva Maleva|Застава Отравленной Крови, Оскверненный лес|피멍울 초소 (악령의 숲)|血毒河，费伍德森林|血毒崗哨，費伍德森林
 Blue Dye|Blauer Farbstoff|Teinture bleue|Tinte azul|Pigmento Azul|Синяя краска|청색 염료|蓝色染料|藍色染料
 Blue Light|Blaues Licht|Lumière bleue|Luz azul|Luz Azul|Синий свет|푸른색 빛|蓝光|藍光
 Blue Power Crystal|Blauer Machtkristall|Cristal de puissance bleu|Cristal de poder azul|Cristal de Poder Azul|Синий кристалл силы|푸른 마력의 수정|蓝色能量水晶|藍色能量水晶
@@ -72,7 +77,9 @@ Bolt of Runecloth|Runenstoffballen|Rouleau d'étoffe runique|Madeja de paño rú
 Bolt of Silk Cloth|Seidenstoffballen|Rouleau d'étoffe de soie|Madeja de paño de seda|Peça de Seda|Рулон шелка|비단 두루마리|丝绸卷|絲綢卷
 Bolt of Woolen Cloth|Wollstoffballen|Rouleau d'étoffe de laine|Madeja de paño de lana|Peça de Lã|Рулон шерсти|양모 두루마리|毛布卷|毛布卷
 Booty Bay||Baie-du-Butin|Bahía del Botín|Angra do Butim|Пиратская бухта|무법항|藏宝海湾|藏寶海灣
+Booty Bay, Stranglethorn|Booty Bay, Schlingendorntal|Baie-du-Butin, Strangleronce|Bahía del Botín, Tuercespina|Angra do Butim, Selva do Espinhaço|Пиратская бухта, Тернистая долина|무법항 (가시덤불 골짜기)|藏宝海湾，荆棘谷|藏寶海灣，荊棘谷
 Brackenwall Village|Brackenwall|Mur-de-Fougères|Poblado Murohelecho|Aldeia Muralha Verde|Деревня Гиблотопь|담쟁이 마을|蕨墙村|蕨牆村
+Brackenwall Village, Dustwallow Marsh|Brackenwall, Marschen von Dustwallow|Mur-de-Fougères, marécage d'Âprefange|Poblado Murohelecho, Marjal Revolcafango|Aldeia Muralha Verde, Pântano Vadeoso|Деревня Гиблотопь, Пылевые топи|담쟁이 마을 (먼지진흙 습지대)|蕨墙村，尘泥沼泽|蕨牆村，塵泥沼澤
 Briarthorn|Wilddornrose|Eglantine|Brezospina|Cravespinho|Остротерн|찔레가시|石南草|石南草
 Bright Baubles|Helle Schmuckstücke|Verroterie|Adornos brillante|Iscas Brilhantes|Яркая побрякушка|화려한 미끼|明亮的小珠|明亮的小珠
 Brightcloth Cloak|Hellstoffumhang|Cape en étoffe lumineuse|Capa de paño brillante|Manto de Lumetrama|Плащ из яркой ткани|빛매듭 망토|亮布披风|亮布披風
@@ -87,7 +94,13 @@ Bronze Warhammer|Bronzener Kriegshammer|Marteau de guerre en bronze|Martillo de 
 Bruiseweed|Beulengras|Doulourante|Hierba cardenal|Ervamossa|Синячник|생채기풀|跌打草|跌打草
 Burning Steppes|Brennende Steppe|Steppes ardentes|Las Estepas Ardientes|Estepes Ardentes|Пылающие степи|불타는 평원|燃烧平原|燃燒平原
 Camp Mojache|||Campamento Mojache|Aldeia Mojache|Лагерь Мохаче|모자케 야영지|莫沙彻营地|莫沙徹營地
+Camp Mojache, Feralas|||Campamento Mojache, Feralas|Aldeia Mojache, Feralas|Лагерь Мохаче, Фералас|모자케 야영지 (페랄라스)|莫沙彻营地，菲拉斯|莫沙徹營地，菲拉斯
 Camp Taurajo|||Campamento Taurajo|Acampamento Taurajo|Лагерь Таурахо|타우라조 야영지|陶拉祖营地|陶拉祖營地
+Camp Taurajo, The Barrens|Camp Taurajo, Brachland|Camp Taurajo, les Tarides|Campamento Taurajo, Los Baldíos|Acampamento Taurajo, Sertões|Лагерь Таурахо, Степи|타우라조 야영지 (불모의 땅)|陶拉祖营地，贫瘠之地|陶拉祖營地，貧瘠之地
+Cenarion Hold|Burg Cenarius|Fort cénarien|Fuerte Cenarion|Forte Cenariano|Крепость Кенария|세나리온 요새|塞纳里奥要塞|塞納里奧城堡
+Cenarion Hold, Silithus|Burg Cenarius, Silithus|Fort cénarien, Silithus|Fuerte Cenarion, Silithus|Forte Cenariano, Silithus|Крепость Кенария, Силитус|세나리온 요새 (실리더스)|塞纳里奥要塞，希利苏斯|塞納里奧城堡，希利蘇斯
+Chillwind Camp|Chillwind-Lager|Camp du Noroît|Campamento del Orvallo|Acampamento Ventogelante|Лагерь Промозглого Ветра|서리바람 야영지|寒风营地|冰風營地
+Chillwind Camp, Western Plaguelands|Chillwind-Lager, westliche Pestländer|Camp du Noroît, Maleterres de l'ouest|Campamento del Orvallo, Tierras de la Peste del Oeste|Acampamento Ventogelante, Terras Pestilentas Ocidentais|Лагерь Промозглого Ветра, Западные Чумные земли|서리바람 야영지 (서부 역병지대)|冰风岗，西瘟疫之地|冰風營地，西瘟疫之地
 Chimeric Boots|Schimärenstiefel|Bottes chimériques|Botas quiméricas|Botas Quiméricas|Химерические сапоги|키메라 장화|奇美拉长靴|奇美拉長靴
 Chimeric Vest|Schimärenweste|Gilet chimérique|Jubón quimérico|Colete Quimérico|Химерический жилет|키메라 조끼|奇美拉外衣|奇美拉外衣
 Chunk of Boar Meat|Brocken Eberfleisch|Morceau de viande de sanglier|Trozo de carne de jabalí|Naco de Carne de Javali|Кусок кабанины|멧돼지 고기|大块野猪肉|大塊野豬肉
@@ -112,6 +125,7 @@ Craftsmen's Terrace|Die Terrasse der Handwerker|Terrasse des Artisans|Bancal del
 Crimson Silk Pantaloons|Purpurrote Seidenpantalons|Culotte cramoisie en soie|Pantalones bombacho de seda carmesí|Pantalonas de Seda Carmesim|Багровые шелковые кюлоты|심홍색 비단 바지|深红丝质马裤|深紅絲質馬褲
 Crimson Silk Vest|Purpurrote Seidenweste|Gilet cramoisi en soie|Jubón de seda carmesí|Colete de Seda Carmesim|Багровый шелковый жилет|심홍색 비단 조끼|深红丝质外衣|深紅絲質外衣
 Critical Strike|Kritischer Treffer|Coup critique|Golpe crítico|Acerto Crítico|Критический удар|치명타|爆击|致命一擊
+Crossroads, The Barrens|Crossroads, Brachland|La Croisée, Tarides|El Cruce, Los Baldíos|Encruzilhada, Sertões|Перекресток, Степи|크로스로드 (불모의 땅)|十字路口，贫瘠之地|十字路口，貧瘠之地
 Crude Scope|Kunstloses Zielfernrohr|Lunette basique|Mira rudimentaria|Mira Rudimentar|Кустарный прицел|조잡한 조준경|粗制瞄准镜|粗製瞄準鏡
 Crusader|Kreuzfahrer|Croisé|Cruzado|Cruzado|Рыцарь|성전사|十字军|十字軍
 Crystal Lake|Kristallsee|Lac de Cristal|Lago de Cristal|Lago de Cristal|Озеро Хрустальное|수정 호수|水晶湖|水晶湖
@@ -124,6 +138,7 @@ Dalaran|||||Даларан|달라란|达拉然|達拉然
 Dark Leather Belt|Dunkler Ledergürtel|Ceinture noire en cuir|Cinturón de cuero oscuro|Cinto de Couro Escuro|Темный кожаный пояс|암색 가죽 허리띠|黑皮腰带|黑皮腰帶
 Dark Leather Pants|Dunkle Lederhose|Pantalon noir en cuir|Pantalones de cuero oscuro|Calças de Couro Escuro|Темные кожаные штаны|암색 가죽 바지|黑皮短裤|黑皮短褲
 Darkshire|Dunkelhain|Sombre-Comté|Villa Oscura|Vila Sombria|Темнолесье|다크샤이어|夜色镇|夜色鎮
+Darkshire, Duskwood|Dunkelhain, Dämmerwald|Darkshire, bois de la Pénombre|Villa Oscura, Bosque del Ocaso|Vila Sombria, Floresta do Crepúsculo|Темнолесье, Сумеречный лес|다크샤이어 (그늘숲)|夜色镇，暮色森林|夜色鎮，暮色森林
 Darkshore|Dunkelküste|Sombrivage (Darkshore)|Costa Oscura|Costa Negra|Темные берега|어둠의 해안|黑海岸|黑海岸
 Darnassus|||||Дарнасс|다르나서스|达纳苏斯|達納蘇斯
 Dazzling Mithril Rapier|Funkelndes Mithrilrapier|Rapière éblouissante en mithril|Estoque de mitril deslumbrante|Florete Ofuscante de Mithril|Ослепительная мифриловая рапира|눈부신 미스릴 레이피어|秘银细剑|秘銀細劍
@@ -350,6 +365,7 @@ Enchanting|Verzauberkunst|Enchantement|Encantamiento|Encantamento|Наложен
 Engineering|Ingenieurskunst|Ingénieur|Ingeniería|Engenharia|Инженерное дело|기계공학|工程学|工程學
 Enhancement|Verstärkung|Amélioration|Mejora|Aperfeiçoamento|Совершенствование|고양|增强|增強
 Everlook||Long-Guet|Vista Eterna|Visteterna|Круговзор|눈망루 마을|永望镇|永望鎮
+Everlook, Winterspring||Long-guet, Berceau-de-l'Hiver|Vista Eterna, Cuna del Invierno|Visteterna, Hibérnia|Круговзор, Зимние Ключи|눈망루 마을 (여명의 설원)|永望镇，冬泉谷|永望鎮，冬泉谷
 Expert Cookbook|Expertenkochbuch|Livre de cuisine pour expert|Libro de cocina para expertos|Livro de Receitas de Perito|Поваренная книга умельца|고급 요리책|中级烹饪教材|高級烹飪教材
 Expert Enchanting|Verzauberkunstexperte|Enchanteur (expert)|Experto encantador|Encantamento de Perito|Умелец наложения чар|숙련 마법부여|高级附魔|高級附魔
 Expert First Aid|Experte für Erste Hilfe|Premiers soins (expert)|Experto en primeros auxilios|Socorrista Perito|Умелец первой помощи|숙련 응급치료|高级急救|高級急救
@@ -363,8 +379,11 @@ Expert Skinning|Kürschnerexperte|Dépeçage (expert)|Experto desollador|Esfolam
 Expert Tailoring|Expertenschneiderei|Couture d’expert|Sastrería de experto|Alfaiataria Perita|Портняжное дело (умелец)|숙련 재봉술|高级裁缝|高級裁縫
 Explosive Sheep|Explodierendes Schaf|Mouton explosif|Oveja explosiva|Ovelha Explosiva|Взрывоопасная овца|양 폭탄|自爆绵羊|自爆綿羊
 Fadeleaf|Blassblatt|Pâlerette|Pálida|Some-folha|Бледнолист|미명초|枯叶草|枯葉草
+Farholde Keep|Burg Farholde|Donjon de Fort-Lointain|Castillo de Farholde|Bastilha de Ermoforte|Крепость Фархолд|파홀드 성채|法霍德要塞|遠境堡要塞
+Farholde Keep, Riverglades|Burg Farholde, Flusslande|Donjon de Fort-Lointain, rives Claires|Castillo de Farholde, Clarofluvial|Bastilha de Ermoforte, Sendas do Rio|Крепость Фархолд, Лесоречье|파홀드 성채 - 강물터|法霍德要塞，河林|遠境堡要塞，大河林地
 Farm|Hof|Ferme|Granja|Fazenda|Ферма|농장|农场|農場
 Feathermoon Stronghold|Festung Feathermoon|Bastion de Pennelune|Bastión Plumaluna|Domínio de Plumaluna|Крепость Оперенной Луны|페더문 요새|羽月要塞|羽月要塞
+Feathermoon, Feralas|||Plumaluna, Feralas|Plumaluna, Feralas|Лунное Перо, Фералас|페더문 요새 (페랄라스)|羽月要塞，菲拉斯|羽月要塞，菲拉斯
 Felwood|Teufelswald|Gangrebois (Felwood)|Frondavil|Selva Maleva|Оскверненный лес|악령의 숲|费伍德森林|費伍德森林
 Feral Scar Vale|Wildschrammtal|Val des Griffes farouches|Vega Cicatriz Feral|Vale dos Abomináveis|Долина Свирепого Утеса|거친흉터 골짜기|深痕谷|深痕谷
 Feralas|||||Фералас|페랄라스|菲拉斯|菲拉斯
@@ -384,11 +403,14 @@ Firefin Snapper|Feuerflossenschnapper|Lutjan de nagefeu|Pargo de Fuego|Pargo Pin
 First Aid|Erste Hilfe|Premiers soins|Primeros auxilios|Primeiros Socorros|Первая помощь|응급치료|急救|急救
 Fishing|Angeln|Pêche|Pesca|Pesca|Рыбная ловля|낚시|钓鱼|釣魚
 Fishing Pole|Angel|Canne à pêche|Caña de pescar|Vara de Pescar|Удочка|낚싯대|鱼竿|魚竿
+Flame Crest|Flammenkamm|Corniche des flammes|Peñasco Llamarada|Monte Candente|Пламенеющий Стяг|화염 마루|烈焰峰|烈焰峰
+Flame Crest, Burning Steppes|Flammenkamm, brennende Steppe|Corniches des flammes, Steppes ardentes|Peñasco Llamarada, Las Estepas Ardientes|Monte Candente, Estepes Ardentes|Пламенеющий Стяг, Пылающие степи|화염 마루 (불타는 평원)|烈焰峰，燃烧平原|烈焰峰，燃燒平原
 Flint and Tinder|Feuerstein und Zunder|Silex et amadou|Sílex y Yesca|Pederneira e Lenha|Кремень и трут|부싯돌과 불쏘시개|燧石和火绒|燧石和火絨
 Flying Tiger Goggles|Fliegerbrille|Lunettes de tigre volant|Gafas de tigre volador|Óculos de Tigre Voador|Очки летающего тигра|비호 고글|飞虎护目镜|飛虎護目鏡
 Formula: Lesser Wizard Oil|Formel: Geringes Zauberöl|Formule : Huile de sorcier inférieure|Fórmula: aceite de zahorí inferior|Fórmula: Óleo Inferior de Teurgo|Формула: малое волшебное масло|주문식: 하급 마술사 오일|公式：次级巫师之油|公式：次級巫師之油
 Formula: Minor Mana Oil|Formel: Schwaches Manaöl|Formule : Huile de mana mineure|Fórmula: aceite de maná menor|Fórmula: Óleo Menor de Mana|Формула: слабое масло маны|주문식: 최하급 마나 오일|公式：初级法力之油|公式：初級法力之油
 Freewind Post|Freiwindposten|Poste de Librevent|Poblado Viento Libre|Aldeia Vento Livre|Застава Вольного Ветра|높새바람 봉우리|乱风岗|亂風崗
+Freewind Post, Thousand Needles|Freiwindposten, Tausend Nadeln|Poste de Librevent, Mille Pointes|Poblado Viento Libre, Las Mil Agujas|Aldeia Vento Livre, Mil Agulhas|Застава Вольный Ветер, Тысяча Игл|높새바람 봉우리 (버섯구름 봉우리)|乱风岗 ，千针石林|亂風崗 ，千針石林
 Frost||Givre|Escarcha|Gélido|Лед|냉기|冰霜|冰霜
 Frost Power|Frostmacht|Puissance du givre|Poder de Escarcha|Poder Gélido|Сила льда|냉기 마법 강화|冰霜强化|冰霜強化
 Frost Resistance|Frostwiderstand|Résistance au Givre|Resistencia a la Escarcha|Resistência ao Gelo|Сопротивление магии льда|냉기 마법 저항|冰霜抗性|冰霜抗性
@@ -397,6 +419,7 @@ Frostsaber Leggings|Frostsäblergamaschen|Jambières de sabre-de-givre|Leotardos
 Frozen Heart of the Mountain|Gefrorenes Herz des Berges|Cœur gelé de la montagne|Corazón de la montaña congelado|Coração Congelado da Montanha|Замерзшее сердце горы|얼어붙은 산의 정수|冰冻山脉之心|冰凍山脈之心
 Fury|Furor|Fureur|Furia|Fúria|Неистовство|분노|狂怒|狂怒
 Gadgetzan||||Geringontzan|Прибамбасск|가젯잔|加基森|加基森
+Gadgetzan, Tanaris||||Geringontzan, Tanaris|Прибамбасск, Танарис|가젯잔 (타나리스)|加基森，塔纳利斯|加基森，塔納利斯
 Ghost Mushroom|Geisterpilz|Champignon fantôme|Champiñón fantasma|Cogumelo-fantasma|Призрачная поганка|유령버섯|幽灵菇|幽靈菇
 Giant Egg|Riesenei|Oeuf géant|Huevo gigante|Ovo Gigantesco|Гигантское яйцо|거대한 알|巨蛋|巨蛋
 Girdle of the Dawn|Gurt der Dämmerung|Ceinturon de l'Aube|Faja del Alba|Cinturão da Aurora|Ремень Рассвета|여명의 벨트|黎明束带|黎明束腰
@@ -434,11 +457,13 @@ Greater Strength|Große Stärke|Force supérieure|Fuerza superior|Força Maior|�
 Green Dye|Grüner Farbstoff|Teinture verte|Tinte verde|Pigmento Verde|Зеленая краска|녹색 염료|绿色染料|綠色染料
 Green Iron Bracers|Grüne Eisenarmschienen|Brassards en fer émeraude|Brazales de hierro verde|Braçadeiras Verdes de Ferro|Зеленые железные наручи|녹색 철제 팔보호구|绿铁护腕|綠鐵護腕
 Grom'gol Base Camp|Das Basislager von Grom'gol|Campement Grom'gol|Campamento Grom'gol|Acampamento Grom'gol|Лагерь Гром'гол|그롬골 주둔지|格罗姆高营地|格羅姆高營地
+Grom'gol, Stranglethorn|Grom'gol, Schlingendorntal|Grom'gol, Strangleronce|Grom'gol, Tuercespina|Grom'gol, Selva do Espinhaço|Гром'гол, Тернистая долина|그롬골 (가시덤불 골짜기)|格罗姆高，荆棘谷|格羅姆高，荊棘谷
 Gromsblood|Gromsblut|Gromsang|Gromsanguina|Sangue-de-grom|Кровь Грома|그롬의 피|格罗姆之血|格羅姆之血
 Grounding Totem|Totem der Erdung|Totem de Glèbe|Tótem derribador|Totem de Aterramento|Тотем заземления|마법흡수 토템|根基图腾|根基圖騰
 Guardian Gloves|Wächterhandschuhe|Gants de gardien|Guantes de guardián|Luvas do Guardião|Перчатки стража|수호 장갑|守护手套|守護手套
 Gyromatic Micro-Adjustor|Gyromatischer Mikroregler|Micro-ajusteur gyromatique|Microajustador giromático|Micro-ajustador Giromático|Шлицевой гироинструмент|자동회전 초정밀조율기|侏儒微调器|地精微調器
 Hammerfall||Trépas-d'Orgrim|Sentencia|Ruína do Martelo|Павший Молот|해머폴|落锤镇|落錘鎮
+Hammerfall, Arathi||Trépas-d'Orgrim, Arathi|Sentencia, Arathi|Ruína do Martelo, Arathi|Павший Молот, Арати|해머폴 (아라시 고원)|落锤镇，阿拉希高地|落錘鎮，阿拉希高地
 Handful of Copper Bolts|Eine Hand voll Kupferbolzen|Poignée de boulons en cuivre|Un puñado de tornillos de cobre|Punhado de Parafusos de Cobre|Горсть медных винтов|구리 나사 한줌|一把螺栓|一把螺栓
 Healing Potion|Heiltrank|Potion de soins|Poción de curación|Poção de Cura|Лечебное зелье|치유 물약|治疗药水|治療藥水
 Healing Wave|Welle der Heilung|Vague de soins|Onda de curación|Onda Curativa|Волна исцеления|치유의 물결|治疗波|治療波
@@ -464,6 +489,7 @@ Hi-Explosive Bomb|Hochexplosive Bombe|Bombe explosive|Bomba de gran carga|Bomba 
 Hide|Verbergen|Se cacher|Ocultar|Esconder-se|Укрытие|은신|隐藏|隱藏
 Highperch|Der Steilhang|Haut-perchoir|Nido Alto|Alcândora|Скальное гнездовье|마루둥지|风巢|風巢
 Hillman's Leather Gloves|Lederhandschuhe des Hügelwächters|Gants d'homme des collines en cuir|Guantes de cuero de montañero|Luvas de Couro do Montanhista|Кожаные перчатки жителя холмов|산악인의 가죽 장갑|山地皮手套|山地皮手套
+Hillsbrad||Hautebrande|Trabalomas|Eira dos Montes|Хилсбрад|힐스브래드|希尔斯布莱德|希爾斯布萊德
 Hillsbrad Foothills|Vorgebirge von Hillsbrad|Contreforts de Hautebrande|Laderas de Trabalomas|Contraforte de Eira dos Montes|Предгорья Хилсбрада|힐스브래드 구릉지|希尔斯布莱德丘陵|希爾斯布萊德丘陵
 Holy|Heilig|Sacré|Sagrado|Sagrado|Свет|신성|神圣|神聖
 Holy Light|Heiliges Licht|Lumière sacrée|Luz Sagrada|Luz Sagrada|Свет небес|성스러운 빛|圣光术|聖光術
@@ -491,6 +517,7 @@ Iron Buckle|Eiserne Gürtelschnalle|Boucle en fer|Hebilla de hierro|Fivela de Fe
 Iron Grenade|Eisengranate|Grenade en fer|Granada de hierro|Granada de Ferro|Железная граната|철제 수류탄|铁皮手雷|鐵皮手雷
 Iron Ore|Eisenerz|Minerai de fer|Hierro|Minério de Ferro|Железная руда|철 광석|铁矿石|鐵礦石
 Ironforge||Forgefer|Forjaz|Altaforja|Стальгорн|아이언포지|铁炉堡|鐵爐堡
+Ironforge, Dun Morogh||Forgefer, Dun Morogh|Forjaz, Dun Morogh|Altaforja, Dun Morogh|Стальгорн, Дун Морог|아이언포지 (던 모로)|铁炉堡，丹莫罗|鐵爐堡，丹莫洛
 Ironweb Spider Silk|Eisenweberseide|Soie d'araignée toilacier|Seda de araña Tejehierro|Seda de Aranha Ferroteia|Железношелковая паутина|강철그물 거미줄|铁网蛛丝|鐵網蛛絲
 Jangolode Mine|Der Jangoschacht|Mine Veine-de-Jango|Mina de Jango|Mina Veiojango|Рудник Янго|장고로드 광산|詹戈洛德矿洞|詹戈洛德礦坑
 Jintha'Alor|||||Джинта'Алор|진타알로|辛萨罗|辛薩羅
@@ -505,12 +532,14 @@ Journeyman Leatherworking|Lederverarbeitungsgeselle|Travail du cuir (compagnon)|
 Journeyman Mining|Gesellenbergbau|Minage de compagnon|Minería de oficial|Mineração Profissional|Горное дело (подмастерье)|수습 채광|中级采矿|中級採礦
 Journeyman Skinning|Kürschnergeselle|Dépeçage (compagnon)|Oficial desollador|Esfolamento Profissional|Снятие шкур (подмастерье)|수습 무두질|中级剥皮|中級剝皮
 Journeyman Tailoring|Gesellenschneiderei|Couture de compagnon|Sastrería de oficial|Alfaiataria Profissional|Портняжное дело (подмастерье)|수습 재봉술|中级裁缝|中級裁縫
+Kargath||||Karrath|Каргат|카르가스|卡加斯|卡加斯
+Kargath, Badlands|Kargath, Ödland|Kargath, Terres ingrates|Kargath, Tierras Inhóspitas|Karrath, Ermos|Каргат, Бесплодные земли|카르가스 (황야의 땅)|卡加斯，荒芜之地|卡加斯，荒蕪之地
 Khadgar's Whisker|Khadgars Schnurrbart|Moustache de Khadgar|Mostacho de Khadgar|Bigode-de-hadggar|Кадгаров ус|카드가의 수염|卡德加的胡须|卡德加的鬍鬚
 Kharanos|||||Каранос|카라노스|卡拉诺斯|卡拉諾斯
 Kingsblood|Königsblut|Sang-royal|Sangrerregia|Sangue-real|Королевская кровь|왕꽃잎풀|皇血草|皇血草
 Lacerate|Aufschlitzen|Lacérer|Lacerar|Lacerar|Растерзать|가르기|割伤|割傷
 Lakeshire|Seenhain|Comté-du-Lac|Villa del Lago|Vila Plácida|Приозерье|레이크샤이어|湖畔镇|湖畔鎮
-Languages|Sprachen|Langues|Idiomas|Línguas|Языки|언어|语言|語言
+Lakeshire, Redridge|Seenhain, Rotkammgebirge|Comté-du-Lac, les Carmines|Villa del Lago, Crestagrana|Vila Plácida, Montanhas Cristarrubra|Приозерье, Красногорье|레이크샤이어 (붉은마루 산맥)|湖畔镇，赤脊山|湖畔鎮，赤脊山
 Large Brilliant Shard|Großer glänzender Splitter|Grand éclat brillant|Fragmento luminoso grande|Estilhaço Brilhante Grande|Большой сверкающий осколок|눈부신 큰 결정|大块魔光碎片|大塊魔光碎片
 Large Glimmering Shard|Großer gleißender Splitter|Gros éclat scintillant|Fragmento con luz trémula grande|Estilhaço Luminoso Grande|Большой мерцающий осколок|희미하게 빛나는 큰 결정|大块微光碎片|大塊微光碎片
 Large Glowing Shard|Großer leuchtender Splitter|Gros éclat luminescent|Fragmento resplandeciente grande|Estilhaço Faiscante Grande|Большой светящийся осколок|붉게 빛나는 큰 결정|大块闪光碎片|大塊閃光碎片
@@ -549,6 +578,7 @@ Light Hide|Leichter Balg|Peau légère|Pellejo ligero|Pelego Leve|Легкая �
 Light Leather|Leichtes Leder|Cuir léger|Cuero ligero|Couro Leve|Тонкая кожа|얇은 가죽|轻皮|輕皮
 Light's Hope|Hoffnung des Lichts|Espoir de Lumière|Esperanza de la Luz|Esperança da Luz|Последняя надежда|빛의 희망|圣光之愿|聖光希望
 Light's Hope Chapel|Kapelle des Hoffnungsvollen Lichts|Chapelle de l'Espoir de Lumière|Capilla de la Esperanza de la Luz|Capela Esperança da Luz|Часовня Последней Надежды|희망의 빛 예배당|圣光之愿礼拜堂|聖光之願禮拜堂
+Light's Hope Chapel, Eastern Plaguelands|Kapelle des hoffnungsvollen Lichts, östliche Pestländer|Chapelle de l'Espoir de Lumière, Maleterres de l'est|Capilla de la Esperanza de la Luz, Tierras de la Peste del Este|Capela Esperança da Luz, Terras Pestilentas Orientais|Часовня Последней Надежды, Восточные Чумные земли|희망의 빛 예배당 (동부 역병지대)|圣光之愿礼拜堂，东瘟疫之地|聖光之願禮拜堂，東瘟疫之地
 Lightning Bolt|Blitzschlag|Eclair|Descarga de relámpagos|Raio|Молния|번개 화살|闪电箭|閃電箭
 Linen Bandage|Leinenverband|Bandage en lin|Venda de lino|Bandagem de Linho|Льняные бинты|리넨 붕대|亚麻绷带|亞麻繃帶
 Linen Belt|Leinengürtel|Ceinture en lin|Cinturón de lino|Cinto de Linho|Льняной пояс|리넨 허리띠|亚麻腰带|亞麻腰帶
@@ -570,8 +600,12 @@ Mana Regeneration|Manaregeneration|Régénération de mana|Regeneración de man�
 Mangle|Zerfleischen|Mutilation|Destrozar|Destroçar|Нанесение увечья|짓이기기|割碎|割碎
 Maple Seed|Ahornsamenkorn|Graine d'érable|Semillas de arce|Semente de Bordo|Семена клена|단풍나무 씨앗|枫树种子|楓樹種子
 Marksmanship|Treffsicherheit|Précision|Puntería|Precisão|Стрельба|사격|射击|射擊
+Marshal's Refuge|Marshals Zuflucht|Refuge des Marshal|Refugio de Marshal|Refúgio do Marshal|Укрытие Маршалла|마샬의 야영지|马绍尔营地|馬紹爾營地
+Marshal's Refuge, Un'Goro Crater|Marshals Zuflucht, Un'Goro-Krater|Refuge des Marshal, cratère d'Un'Goro|Refugio de Marshal, Cráter de Un'Goro|Refúgio do Marshal, Cratera Un'Goro|Укрытие Маршалла, Кратер Ун'Горо|마샬의 야영지 (운고로 분화구)|马绍尔营地，安戈洛环形山|馬紹爾營地，安戈洛環形山
 Medium Hide|Mittlerer Balg|Peau moyenne|Pellejo fino|Pelego Médio|Средняя шкура|일반 통가죽|中毛皮|中毛皮
 Medium Leather|Mittleres Leder|Cuir moyen|Cuero medio|Couro Médio|Жесткая кожа|일반 가죽|中皮|中皮
+Menethil Harbor|Der Hafen von Menethil|Port de Menethil|Puerto de Menethil|Porto de Menethil|Гавань Менетилов|메네실 항구|米奈希尔港|米奈希爾港
+Menethil Harbor, Wetlands|Hafen von Menethil, Sumpfland|Port de Menethil, les Paluns|Puerto de Menethil, Los Humedales|Porto de Menethil, Pantanal|Гавань Менетилов, Болотина|메네실 항구 (저습지)|米奈希尔港，湿地|米奈希爾港，濕地
 Mightfish Steak|Machtfischsteak|Steak de barracuda|Filete de vigorpez|Filé de Parrudo|Стейк из мощь-рыбы|망둥어 스테이크|大鱼片|大魚片
 Mighty Intellect|Mächtige Intelligenz|Intelligence renforcée|Intelecto poderoso|Potente de Intelecto|Могучий интеллект|뛰어난 지능|聪颖过人|聰穎過人
 Mild Spices|Milde Gewürze|Epices douces|Especias suaves|Temperos Suaves|Пряные травы|부드러운 양념|甜香料|甜香料
@@ -605,6 +639,8 @@ Mithril Tube|Mithrilrohr|Tube en mithril|Tubo de mitril|Tubo de Mithril|Мифр
 Molten Heart of the Mountain|Geschmolzenes Herz des Berges|Cœur brûlant de la montagne|Corazón de la montaña fundido|Coração Derretido da Montanha|Раскаленное сердце горы|불타는 산의 정수|熔火山脉之心|熔火山脈之心
 Moonbrook||Ruisselune|Arroyo de la Luna|Arroio da Lua|Луноречье|문브룩|月溪镇|月溪鎮
 Moonglade||Reflet-de-Lune|Claro de la Luna|Clareira da Lua|Лунная поляна|달의 숲|月光林地|月光林地
+Morgan's Vigil|Morgans Wacht|Veille de Morgan|Vigilia de Morgan|Vigia de Morgan|Дозор Моргана|모건의 망루|摩根的岗哨|摩根的崗哨
+Morgan's Vigil, Burning Steppes|Morgans Wacht, brennende Steppe|Veille de Morgan, Steppes ardentes|Vigilia de Morgan, Las Estepas Ardientes|Vigia de Morgan, Estepes Ardentes|Дозор Моргана, Пылающие степи|모건의 망루 (불타는 평원)|摩根的岗哨，燃烧平原|摩根的崗哨，燃燒平原
 Moss Agate|Moosachat|Agate mousse|Ágata musgosa|Ágata Musgosa|Моховой агат|태마노|苔藓玛瑙|綠瑪瑙
 Mote of Magic|Magiepartikel|Granule de magie|Mota de magia|Partícula de Magia|Частица магии|마법의 티끌|魔法微粒|魔法微粒
 Mount Hyjal|Hyjal|Mont Hyjal|Monte Hyjal|Monte Hyjal|Гора Хиджал|하이잘 산|海加尔山|海加爾山
@@ -615,15 +651,20 @@ Mystral Lake|Mystralsee|Lac Mystral|Lago Mystral|Lago Mistral|Озеро Мис�
 Nature Protection|Naturschutz|Protection contre la Nature|Protección contra la Naturaleza|Proteção Natural|Защита от сил природы|자연 보호|防护自然|自然防護
 Nature Protection Potion|Naturschutztrank|Potion de protection contre la Nature|Poción de protección de Naturaleza|Poção de Proteção contra a Natureza|Зелье защиты от сил природы|자연 보호 물약|自然防护药水|自然防護藥水
 Nature Resistance|Naturwiderstand|Résistance à la Nature|Resistencia a la naturaleza|Resistência à Natureza|Сопротивление силам природы|자연 저항|自然抗性|自然抗性
+Nethergarde Keep|Burg Nethergarde|Rempart-du-Néant|Castillo de Nethergarde|Bastilha de Etergarde|Крепость Стражей Пустоты|네더가드 요새|守望堡|守望堡
+Nethergarde Keep, Blasted Lands|Burg Nethergarde, Verwüstete Lande|Rempart-du-Néant, Terres foudroyées|Castillo de Nethergarde, Las Tierras Devastadas|Bastilha de Etergarde, Barreira do Inferno|Крепость Стражей Пустоты, Выжженные земли|네더가드 요새 (저주받은 땅)|守望堡，诅咒之地|守望堡，詛咒之地
 Nexus Crystal|Nexuskristall|Cristal de nexus|Cristal Nexus|Cristal do Nexus|Кристалл-источник|마력의 결정체|连结水晶|聯結水晶
 Nightcrawlers|Nachtkriecher|Asticots|Reptadores nocturnos|Reptantes|Выползки|큰지렁이|夜色虫|夜色蟲
 Nightfin Soup|Nachtflossensuppe|Soupe de lutjan nagenuit|Sopa de pargo nocturno|Sopa de Pinoturno|Суп из ночницы|밤비늘퉁돔 수프|夜鳞鱼汤|夜鱗魚湯
 Nightscape Headband|Stirnband des Nachtschleichers|Bandeau de la nuit|Cinta Nochefugaz|Bandana da Escapada Noturna|Ночная головная повязка|밤하늘 머리띠|夜色头带|夜色頭帶
 Nightscape Pants|Hose des Nachtschleichers|Pantalon de la nuit|Pantalones Nochefugaz|Calças da Escapada Noturna|Ночные штаны|밤하늘 바지|夜色短裤|夜色短褲
+Nijel's Point|Die Nijelspitze|Combe de Nijel|Punta de Nijel|Posto do Nijel|Высота Найджела|나이젤의 야영지|尼耶尔前哨站|尼耶爾前哨站
+Nijel's Point, Desolace|Die Nijelspitze, Desolace|Combe de Nijel, Désolace|Punta de Nijel, Desolace|Posto do Nijel, Desolação|Высота Найджела, Пустоши|나이젤의 야영지 (잊혀진 땅)|尼耶尔前哨站，凄凉之地|尼耶爾前哨站，淒涼之地
 Northshire Valley|Nordhaintal|Vallée de Comté-du-Nord|Valle de Villanorte|Vale de Vila Norte|Долина Североземья|노스샤이어 계곡|北郡山谷|北郡山谷
 Northwatch Hold|Die Feste Northwatch|Fort de Guet-du-Nord|Fuerte del Norte|Fortaleza da Guardanorte|Крепость Северной Стражи|북부 전초기지|北方城堡|北方城堡
 Orange Dye|Oranger Farbstoff|Teinture orange|Tinte naranja|Pigmento Laranja|Оранжевая краска|주황색 염료|橙色染料|橙色染料
 Orgrimmar|||||Оргриммар|오그리마|奥格瑞玛|奧格瑪
+Orgrimmar, Durotar|||||Оргриммар, Дуротар|오그리마 (듀로타)|奥格瑞玛，杜隆塔尔|奧格瑪，杜洛塔
 Patterned Bronze Bracers|Gemusterte bronzene Armschienen|Brassards guillochés en bronze|Brazales de bronce estampados|Braçadeiras Decoradas de Bronze|Украшенные узором бронзовые наручи|청동 무늬 팔보호구|青铜花纹护腕|青銅花紋護腕
 Peacebloom|Friedensblume|Pacifique|Flor de paz|Botão-da-paz|Мироцвет|평온초|宁神花|寧神花
 Philosopher's Stone|Stein der Weisen|Pierre philosophale|Piedra de filósofo|Pedra Filosofal|Философский камень|현자의 돌|点金石|點金石
@@ -642,6 +683,7 @@ Raptor Flesh|Raptorfleisch|Chair de raptor|Carne de raptor|Carne de Raptor|Пл�
 Raptor Hide|Raptorbalg|Peau de raptor|Pellejo de raptor|Pelego de Raptor|Шкура ящера|랩터 통가죽|迅猛龙的外皮|迅猛龍的外皮
 Raptor Hide Harness|Raptorbalgharnisch|Harnais en peau de raptor|Arnés de pellejo de raptor|Arnês de Pelego de Raptor|Портупея из шкуры ящера|랩터 가죽 멜빵|迅猛龙皮背心|迅猛龍皮背心
 Ratchet||Cabestan|Trinquete|Vila Catraca|Кабестан|톱니항|棘齿城|棘齒城
+Ratchet, The Barrens|Ratchet, Brachland|Ratchet, les Tarides|Trinquete, Los Baldíos|Vila Catraca, Sertões|Кабестан, Степи|톱니항 (불모의 땅)|棘齿城，贫瘠之地|棘齒城，貧瘠之地
 Raw Brilliant Smallfish|Roher glänzender Kleinfisch|Goujon brillant cru|Pececito luminoso crudo|Peixinho Brilhante Cru|Сырая блестящая рыбка|비단잉어|新鲜的闪亮小鱼|新鮮的美味小魚
 Raw Bristle Whisker Catfish|Roher Stoppelfühlerwels|Poisson-chat moustachu cru|Siluro mostacherizo crudo|Bagre de Bigode Cerdoso Cru|Сырая зубатка ощетиненная|표범메기|新鲜的刺须鲶鱼|新鮮的刺鬚鯰魚
 Raw Longjaw Mud Snapper|Roher Langzahniger Matschschnapper|Lutjan à longue mâchoire cru|Pargo de loco boquilargo crudo|Pargo-da-lama Bocalonga Cru|Сырой илистый луциан|긴주둥이진흙퉁돔|新鲜的长颌泥鲷|新鮮的長嘴泥鰍
@@ -663,16 +705,21 @@ Red Power Crystal|Roter Machtkristall|Cristal de puissance rouge|Cristal de pode
 Redridge Mountains|Rotkammgebirge|Les Carmines|Montañas Crestagrana|Montanhas Cristarrubra|Красногорье|붉은마루 산맥|赤脊山|赤脊山
 Refreshing Spring Water|Erfrischendes Quellwasser|Eau de source|Agua de manantial refrescante|Água Refrescante da Fonte|Освежающая ключевая вода|맑은 샘물|清凉的泉水|清涼的泉水
 Refuge Pointe|Die Zuflucht|Refuge de l'Ornière|Refugio de la Zaga|Ponta do Refúgio|Опорный пункт|임시 주둔지|避难谷地|避難谷地
+Refuge Pointe, Arathi|Die Zuflucht, Arathi|Refuge de l'Ornière, Arathi|Refugio de la Zaga, Arathi|Ponta do Refúgio, Arathi|Опорный пункт, Арати|임시 주둔지 (아라시 고원)|避难谷地，阿拉希高地|避難谷地，阿拉希高地
 Render's Valley|Renders Tal|Vallée des Etripeurs|Valle de Render|Vale dos Laceradores|Долина Ренда|약탈의 계곡|撕裂者山谷|撕裂者山谷
 Resistance|Widerstand|Résistance|Resistencia|Resistência|Сопротивление|마법 저항|抗性|抗性
 Restoration|Wiederherstellung|Restauration|Restauración|Restauração|Восстановление|복원|恢复|恢復
 Retribution|Vergeltung|Vindicte|Reprensión|Retribuição|Воздаяние|징벌|惩戒|懲戒
 Retricutioner|Vergelter|Électrocution vengeresse|Retribucionismo|Re-talhação|Электровоздаяние|응징의 집행자|惩刑人|懲戒者
+Revantusk Village|Revantusk|Village des Revantusk|Poblado Sañadiente|Aldeia Revatusco|Деревня Сломанного Клыка|레반터스크 마을|恶齿村|惡齒村
+Revantusk Village, The Hinterlands|Revantusk, Hinterland|Village des Revantusk, les Hinterlands|Poblado Sañadiente, Tierras del Interior|Aldeia Revatusco, Terras Agrestes|Деревня Сломанного Клыка, Внутренние земли|레반터스크 마을 (동부 내륙지)|恶齿村，辛特兰|惡齒村，辛特蘭
 Revelation|Offenbarung|Révélation|Revelación|Revelação|Откровение|계시|启示|揭露
 Rip|Zerfetzen|Déchirure|Destripar|Rasgar|Разорвать|도려내기|撕扯|撕扯
 Riverglades|Flusslande|Rives Claires|Clarofluvial|Sendas do Rio|Лесоречье|강물터|河林|大河林地
 Roast Raptor|Gerösteter Raptor|Rôti de raptor|Raptor asado|Raptor Assado|Жареный ящер|랩터 숯불구이|烤迅猛龙肉|烤迅猛龍肉
 Roasted Boar Meat|Geröstetes Eberfleisch|Viande de sanglier rôtie|Carne de jabalí asado|Carne Assada de Porco|Жареная кабанина|멧돼지 숯불구이|烤野猪肉|烤野豬肉
+Rog'mar||Rog’mar|||Рог'мар|로그마|洛格玛|羅格瑪
+Rog'mar, Riverglades|Rog'mar, Flusslande|Rog’mar, rives Claires|Rog'mar, Clarofluvial|Rog'mar, Sendas do Rio|Рог'мар, Лесоречье|강물터 로그마|洛格玛，河林|大河林地，羅格瑪
 Rough Blasting Powder|Raues Sprengpulver|Poudre d'explosion basique|Pólvora férrea|Pó Explosivo Grosseiro|Грубое взрывчатое вещество|천연 화약|劣质火药|劣質火藥
 Rough Bronze Leggings|Raue bronzene Gamaschen|Jambières grossières en bronze|Leotardos de bronce férreos|Perneiras Rústicas de Bronze|Грубые бронзовые поножи|청동 다리보호구|劣质青铜护腿|劣質青銅護腿
 Rough Copper Bomb|Raue Kupferbombe|Bombe grossière en cuivre|Bomba de cobre férrea|Bomba Grosseira de Cobre|Грубая медная бомба|천연 구리 폭탄|劣质铜壳炸弹|劣質銅殼炸彈
@@ -695,6 +742,7 @@ Runed Silver Rod|Runenverzierte Silberrute|Bâtonnet runique en argent|Vara de p
 Runed Truesilver Rod|Runenverzierte Echtsilberrute|Bâtonnet runique en vrai-argent|Vara de veraplata con runas|Bastão Rúnico de Veraprata|Рунический жезл из истинного серебра|룬문자 진은마법막대|符文真银棒|符文真銀棒
 Runic Leather Headband|Runenverziertes Lederstirnband|Bandeau runique en cuir|Cinta de cuero rúnico|Bandana de Couro Rúnico|Руническая кожаная головная повязка|룬문자 가죽 머리띠|符文皮甲头环|符刻皮甲頭環
 Rut'theran Village|Rut'theran|Rut'theran|Aldea Rut'theran|Vila de Rut'theran|Деревня Рут'теран|루테란 마을|鲁瑟兰村|魯瑟蘭村
+Rut'theran Village, Teldrassil|Rut'theran, Teldrassil|Rut'theran, Teldrassil|Aldea Rut'theran, Teldrassil|Vila de Rut'theran, Teldrassil|Деревня Рут'теран, Тельдрассил|루테란 마을 (텔드랏실)|鲁瑟兰村，泰达希尔|魯瑟蘭村，泰達希爾
 SAF-T Ultra Precision Scope|SAF-T-Ultrapräzisionsfernrohr|Lunettes d’ultra-précision SUR-T|SECUR-mira de ultraprecisión|Mira de Ultraprecisão SGR-O|Сверхточный прицел "Б-ЗОП"|안전-제일 초정밀 조준경|安全型超级精确瞄准镜|SAF-T究極精確瞄準鏡
 Salt|Salz|Sel|Sal|Sal|Соль|소금|盐|鹽
 Sar'theris Strand|Sar'theris-Strand|Grève de Sar'theris|Playa de Sar'theris|Praia de Sar'theris|Побережье Сар'Терис|살데리스 해안|萨瑟里斯海岸|薩瑟里斯海岸
@@ -703,6 +751,8 @@ Savage Coast Blue Sailfin|Blauwimpel von der ungezähmten Küste|Sailfin bleu de
 Scarlet Monastery|Das Scharlachrote Kloster|Monastère écarlate|Monasterio Escarlata|Monastério Escarlate|Монастырь Алого ордена|붉은십자군 수도원|血色修道院|血色修道院
 Searing Gorge|Sengende Schlucht|Gorge des Vents brûlants|La Garganta de Fuego|Garganta Abrasadora|Тлеющее ущелье|이글거리는 협곡|灼热峡谷|灼熱峽谷
 Sen'jin Village|Sen'jin|Village de Sen'jin|Poblado Sen'jin|Aldeia Sen'jin|Деревня Сен'джин|센진 마을|森金村|森金村
+Sentinel Hill|Späherkuppe|Colline des sentinelles|Colina del Centinela|Morro da Sentinela|Сторожевой холм|감시의 언덕|哨兵岭|哨兵嶺
+Sentinel Hill, Westfall|Späherkuppe, Westfall|Colline des sentinelles, marche de l'Ouest|Colina del Centinela, Páramos de Poniente|Morro da Sentinela, Cerro Oeste|Сторожевой холм, Западный Край|감시의 언덕 (서부 몰락지대)|哨兵岭，西部荒野|哨兵嶺，西部荒野
 Shadow|Schatten|Ombre|Sombras|Sombra|Тень|어둠|暗影|暗影
 Shadow Power|Schattenmacht|Puissance de l'ombre|Poder de las Sombras|Poder Sombrio|Мощь темной магии|암흑 마법 강화|暗影强化|暗影強化
 Shadow Resistance|Schattenwiderstand|Résistance à l'Ombre|Resistencia a las Sombras|Resistência à Sombra|Сопротивление темной магии|암흑 마법 저항|暗影抗性|暗影抗性
@@ -711,6 +761,7 @@ Shadowgale Forest|Schattenwindwald|Forêt de Trombenoire|Bosque Ventosombra|Flor
 Shadowgem|Schattenedelstein|Oeil ténébreux|Gema de las Sombras|Tenebrita|Камень теней|음영석|暗影石|暗影石
 Shadowglen||Sombrevallon|Cañada Umbría|Umbravale|Тенистая долина|그늘 협곡|幽影谷|幽影谷
 Shadowprey Village|Shadowprey|Proie-de-l'Ombre|Aldea Cazasombras|Aldeia Pescassombra|Деревня Ночных Охотников|그늘수렵 마을|葬影村|葬影村
+Shadowprey Village, Desolace|Shadowprey, Desolace|Proie-de-l'Ombre, Désolace|Aldea Cazasombras, Desolace|Aldeia Pescassombra, Desolação|Деревня Ночных Охотников, Пустоши|그늘수렵 마을 (잊혀진 땅)|葬影村，凄凉之地|葬影村，淒涼之地
 Sharp Claw|Scharfe Klaue|Griffe aiguisée|Garra afilada|Garra Afiada|Острый коготь|날카로운 발톱|锋利的爪子|鋒利的爪子
 Shen'dar Village|Shen'dar|Shen’dar|Aldea Shen'dar|Aldeia de Shen'dar|Деревня Шен'дар|셴다르 마을|申达尔村|申德村
 Shield|Schild|Bouclier|Escudo|Escudo|Щит|방패|盾牌|盾牌
@@ -749,10 +800,13 @@ Solid Stone|Robuster Stein|Pierre solide|Piedra sólida|Pedra Maciça|Тверд
 Soothing Spices|Feine Gewürze|Epices apaisantes|Especias calmantes|Temperos Reconfortantes|Ароматные специи|독특한 양념|舒心草|舒心草
 Soul Dust|Seelenstaub|Poussière d'âme|Polvo de alma|Pó d'Alma|Пыль духа|영혼 가루|灵魂之尘|靈魂之塵
 Southshore||Austrivage|Costasur|Costa Sul|Южнобережье|사우스쇼어|南海镇|南海鎮
+Southshore, Hillsbrad||Austrivage, Hillsbrad|Costasur, Trabalomas|Costa Sul, Eira dos Montes|Южнобережье, Хилсбрад|사우스쇼어 (힐스브래드 구릉지)|南海镇，希尔斯布莱德|南海鎮，希爾斯布萊德
 Speed|Tempo|Vitesse|Velocidad|Velocidade|Скорость|신속|速度|速度
 Spell Power|Zaubermacht|Puissance des sorts|Poder con hechizos|Poder Mágico|Сила заклинаний|주문 강화|法术强权|法術能量
 Spirit|Willenskraft|Esprit|Espíritu|Espírito|Дух|정신력|精神|精神
 Spirit Rise|Die Anhöhe der Geister|Cime des Esprits|Alto de los Espíritus|Platô dos Espíritos|Вершина Духов|정기의 봉우리|灵魂高地|靈魂高地
+Splintertree Post|Splintertreeposten|Poste de Bois-brisé|Puesto del Hachazo|Posto Machadada|Застава Расщепленного Дерева|토막나무 주둔지|碎木岗哨|碎木崗哨
+Splintertree Post, Ashenvale|Splintertreeposten, Ashenvale|Poste de Bois-brisé, Ashenvale|Puesto del Hachazo, Vallefresno|Posto Machadada, Vale Gris|Застава Расщепленного Древа, Ясеневый лес|토막나무 주둔지 (잿빛 골짜기)|碎木岗哨，灰谷|碎木崗哨，梣谷
 Spotted Yellowtail|Tüpfelgelbschwanz|Jaune-queue tacheté|Serviola moteada|Rabo-amarelo Mosqueado|Пятнистый желтохвост|점박이놀래기 구이|斑点黄尾鱼|斑點黃尾魚
 Stamina|Ausdauer|Endurance|Aguante|Vigor|Выносливость|체력|耐力|耐力
 Standard Scope|Standardzielfernrohr|Lunette standard|Mira estándar|Mira Padrão|Обычный прицел|일반 조준경|普通瞄准镜|普通瞄準鏡
@@ -764,12 +818,16 @@ Steamwheedle Port|Steamwheedle|Port Gentepression|Puerto Bonvapor|Porto de Bonde
 Steel Bar|Stahlbarren|Barre d'acier|Lingote de acero|Barra de Aço|Стальной слиток|강철 주괴|钢锭|鋼錠
 Steelgrill's Depot|Steelgrills Depot|Dépôt de Steelgrill|Almacén de Brasacerada|Garagem do Gradaço|Поселок Сталежара|스틸그릴의 정비소|钢架补给站|鋼架補給站
 Stonard||Pierrêche|Rocal|Pedregal|Каменор|스토나드|斯通纳德|斯通納德
+Stonard, Swamp of Sorrows|Stonard, Sümpfe des Elends|Pierrêche, marais des Chagrins|Rocal, Pantano de las Penas|Pedregal, Pântano das Mágoas|Каменор, Болото Печали|스토나드 (슬픔의 늪)|斯通纳德，悲伤沼泽|斯通納德，悲傷沼澤
 Stonebull Lake|Stonebullsee|Lac Taureau-de-pierre|Lago Toro de Piedra|Lago da Ferradura|Озеро Каменного Быка|황소바위 호수|石牛湖|石牛湖
 Stonescale Eel|Steinschuppenaal|Anguille pierre-écaille|Anguila Escama Tormentosa|Enguia Petrescama|Каменный угорь|돌비늘뱀장어|石鳞鳗|石鱗鰻
 Stonescale Oil|Steinschuppenöl|Huile de pierre-écaille|Aceite de Escama Tormentosa|Óleo de Petrescama|Масло каменного угря|돌비늘 오일|石鳞鱼油|石鱗魚油
 Stonetalon Mountains|Steinkrallengebirge|Les Serres-Rocheuses|Sierra Espolón|Cordilheira das Torres de Pedra|Когтистые горы|돌발톱 산맥|石爪山脉|石爪山脈
+Stonetalon Peak|Der Steinkrallengipfel|Pic des Serres-Rocheuses|Cima del Espolón|Morro das Torres de Pedra|Пик Каменного Когтя|돌발톱 봉우리|石爪峰|石爪峰
+Stonetalon Peak, Stonetalon Mountains|Steinkrallengipfel, Steinkrallengebirge|Pic des Serres-Rocheuses, Serres-Rocheuses|Cima del Espolón, Sierra Espolón|Morro das Torres de Pedra, Cordilheira das Torres de Pedra|Пик Каменного Когтя, Когтистые горы|돌발톱 봉우리 (돌발톱 산맥)|石爪峰，石爪山|石爪峰，石爪山
 Stonewrought Dam|Der Stonewroughtdamm|Barrage de Formepierre|Presa de las Tres Cabezas|Dique Lapidado|Каменная Плотина|돌다지 댐|巨石水坝|巨石水壩
 Stormwind City|Sturmwind|Hurlevent|Ciudad de Ventormenta|Ventobravo|Штормград|스톰윈드|暴风城|暴風城
+Stormwind, Elwynn||Hurlevent, Elwynn|Ventormenta, Elwynn|Ventobravo, Elwynn|Штормград, Элвин|스톰윈드 (엘윈 숲)|暴风城，艾尔文森林|暴風城，艾爾文森林
 Strange Dust|Seltsamer Staub|Poussière étrange|Polvo extraño|Pó Estranho|Странная пыль|이상한 가루|奇异之尘|奇異之塵
 Stranglekelp|Würgetang|Etouffante|Alga estranguladora|Estrangulalga|Удавник|갈래물풀|荆棘藻|荊棘藻
 Stranglethorn Seed|Schlingendornsamenkorn|Graine de strangleronce|Semilla Tuercespina|Semente-do-espinhaço|Семя из Тернистой долины|가시덩굴 씨앗|荆棘种子|荊棘種子
@@ -780,7 +838,10 @@ Striking|Schlag|Frappe|Golpear|Ataque|Удар|공격력|疾攻|打擊
 Stromgarde Keep|Burg Stromgarde|Donjon de Stromgarde|Castillo de Stromgarde|Bastilha de Stromgarde|Крепость Стромгард|스트롬가드 요새|激流堡|激流堡
 Strong Flux|Starker Fluxus|Catalyseur puissant|Flujo fuerte|Catalisador Forte|Сильный плавень|강한 융해촉진제|强效助熔剂|強效助熔劑
 Subtlety|Feingefühl|Discrétion|Sutileza|Subterfúgio|Скрытность|미묘함|微妙|微妙
+Summit of Eternity|Gipfel der Ewigkeit|Sommet d’Éternité|Cima de la Eternidad|Pico da Eternidade|Вершина Вечности|영원의 정상|永恒之巅|永恆山峰
+Summit of Eternity, Mount Hyjal|Gipfel der Ewigkeit, Hyjal|Sommet d’Éternité, mont Hyjal|Cima de la Eternidad, Monte Hyjal|Pico da Eternidade, Monte Hyjal|Вершина Вечности, гора Хиджал|영원의 정상 - 하이잘 산|永恒之巅，海加尔山|永恆山峰，海加爾山
 Sun Rock Retreat|Sonnenfels|Retraite de Roche-Soleil|Refugio Roca del Sol|Retiro Rocha do Sol|Приют у Солнечного Камня|해바위 야영지|烈日石居|烈日石居
+Sun Rock Retreat, Stonetalon Mountains|Sonnenfels, Steinkrallengebirge|Retraite de Roche-Soleil, Serres-Rocheuses|Refugio Roca del sol, Sierra Espolón|Retiro Rocha do Sol, Cordilheira das Torres de Pedra|Приют у Солнечного Камня, Когтистые горы|해바위 야영지 (돌발톱 산맥)|烈日石居，石爪山|烈日石居，石爪山
 Sungrass|Sonnengras|Soleillette|Solea|Ervassol|Солнечник|태양풀|太阳草|太陽草
 Superior Agility|Überragende Beweglichkeit|Agilité excellente|Agilidad superior|Agilidade Superior|Высшая ловкость|최상급 민첩|超强敏捷|超強敏捷
 Superior Intellect|Überragende Intelligenz|Intelligence excellente|Intelecto excelente|Intelecto Superior|Высший интеллект|최상급 지능|超强智力|超強智力
@@ -792,25 +853,37 @@ Survival|Überleben|Survie|Supervivencia|Sobrevivência|Выживание|생�
 Swamp of Sorrows|Sümpfe des Elends|Marais des Chagrins|Pantano de las Penas|Pântano das Mágoas|Болото Печали|슬픔의 늪|悲伤沼泽|悲傷沼澤
 Swiftmend|Rasche Heilung|Prompte guérison|Arreglo rápido|Recomposição Rápida|Быстрое восстановление|신속한 치유|迅捷治愈|迅癒
 Tailoring|Schneiderei|Couture|Sastrería|Alfaiataria|Портняжное дело|재봉술|裁缝|裁縫
+Tainted Foothills|Besudeltes Vorgebirge|Contreforts Souillés|Laderas Máculas|Contraforte Maculado|Оскверненные предгорья|오염된 기슭|污染山麓|污化丘陵
+Tainted Foothills, Mount Hyjal|Besudeltes Vorgebirge, Hyjal|Contreforts Souillés, mont Hyjal|Laderas Máculas, Monte Hyjal|Contraforte Maculado, Monte Hyjal|Оскверненные предгорья, Гора Хиджал|오염된 기슭 - 하이잘 산|污染山麓，海加尔山|污化丘陵，海加爾山
+Talonbranch Glade, Felwood|Nachtlaublichtung, Teufelswald|Clairière de Griffebranche, Gangrebois|Claro Ramaespolón, Frondavil|Clareira da Galhaça, Selva Maleva|Поляна Когтистых Ветвей, Оскверненный лес|갈퀴가지 숲 (악령의 숲)|刺枝林地，费伍德森林|刺枝林地，費伍德森林
 Talons of Wrath|Klauen des Zorns|Serres de la colère|Garfas de Cólera|Garras da Ira|Когти гнева|천벌의 갈퀴발톱|愤怒之爪|憤怒利爪
+Talrendis Point|Talrendisspitze|Halte de Talrendis|Punta Talrendis|Campo Talrendis|Застава Талрендис|탈렌드리스 초소|塔伦迪斯营地|塔倫迪斯營地
+Talrendis Point, Azshara|Talrendisspitze, Azshara|Halte de Talrendis, Azshara|Punta Talrendis, Azshara|Campo Talrendis, Azshara|Застава Талрендис, Азшара|탈렌드리스 초소 (아즈샤라)|塔伦迪斯营地，艾萨拉|塔倫迪斯營地，艾薩拉
 Tanaris|||||Танарис|타나리스|塔纳利斯|塔納利斯
 Tangy Clam Meat|Würziges Muschelfleisch|Chair de palourde relevée|Carne de almeja ácida|Carne de Marisco Pungente|Пикантное мясо моллюска|톡 쏘는 조갯살|有腥味的蚌肉|有腥味的蚌肉
 Tarren Mill|Tarrens Mühle|Moulin-de-Tarren|Molino Tarren|Serraria Tarren|Мельница Таррен|타렌 밀농장|塔伦米尔|塔倫米爾
+Tarren Mill, Hillsbrad|Tarrens Mühle, Hillsbrad|Moulin-de-Tarren, Hillsbrad|Molino Tarren, Trabalomas|Serraria Tarren, Eira dos Montes|Мельница Таррен, Хилсбрад|타렌 밀농장 (힐스브래드 구릉지)|塔伦米尔，希尔斯布莱德|塔倫米爾，希爾斯布萊德
 Teldrassil|||||Тельдрассил|텔드랏실|泰达希尔|泰達希爾
 Tender Wolf Meat|Zartes Wolfsfleisch|Viande de loup tendre|Carne de lobo tierna|Carne Tenra de Lobo|Нежная волчатина|연한 늑대 고기|嫩狼肉|嫩狼肉
 Tender Wolf Steak|Zartes Wolfsteak|Steak de loup tendre|Chuleta de lobo tierno|Filé Macio de Lobo|Сочный стейк из волчатины|연한 늑대 스테이크|嫩狼肉排|嫩狼肉排
 Tenets of the Silver Hand|Grundsätze der Silbernen Hand|Doctrines de la Main d’argent|Principios de la Mano de Plata|Preceitos do Punho de Prata|Догматы Серебряной Длани|은빛 성기사단의 교리|白银之手的信条|白銀之手教義
+Thalanaar|||||Таланаар|탈라나르|萨兰纳尔|薩蘭納爾
+Thalanaar, Feralas|||||Таланаар, Фералас|탈라나르 (페랄라스)|萨兰纳尔，千针石林|薩蘭納爾，千針石林
 The Barrens|Brachland|Les Tarides|Los Baldíos|Sertões|Степи|불모의 땅|贫瘠之地|貧瘠之地
 The Crossroads|Crossroads|La Croisée|El Cruce|A Encruzilhada|Перекресток|크로스로드|十字路口|十字路口
 The Deadmines|Die Todesminen|Les Mortemines|Las Minas de la Muerte|Minas Mortas|Мертвые копи|죽음의 폐광|死亡矿井|死亡礦坑
+The Forgotten Coast|Die Vergessene Küste|La Côte oubliée|La Costa Olvidada|Costa Esquecida|Забытый берег|잊혀진 해안|被遗忘的海岸|被遺忘的海岸
 The Hinterlands|Hinterland|Les Hinterlands|Tierras del Interior|Terras Agrestes|Внутренние земли|동부 내륙지|辛特兰|辛特蘭
 The Loch|Der Loch|Le Loch|Loch Modan|Loch|Озеро Лок|대호수|洛克湖|洛克湖
 The Sepulcher|Das Grabmal|Le Sépulcre|El Sepulcro|O Sepulcro|Гробница|공동묘지|瑟伯切尔|瑟伯切爾
+The Sepulcher, Silverpine Forest|Das Grabmal, Silberwald|Le Sépulcre, forêt des Pins argentés|El Sepulcro, Bosque de Argénteos|O Sepulcro, Floresta de Pinhaprata|Гробница, Серебряный бор|공동묘지 (은빛소나무 숲)|瑟伯切尔，银松森林|瑟伯切爾，銀松森林
 The Shimmering Flats|Die Schimmernde Ebene|Les Salines|El Desierto de Sal|Chapada Cintilante|Мерцающая равнина|소금 평원|闪光平原|閃光平原
 The Stockade|Das Verlies|La Prison|Las Mazmorras|O Cárcere|Тюрьма|스톰윈드 지하감옥|监狱|監獄
 The Temple Gardens|Die Tempelgärten|Les Jardins du temple|Los Jardines del Templo|Jardins do Templo|Храмовые сады|신전 정원|神殿花园|神殿花園
 Thelsamar|||||Телсамар|텔사마|塞尔萨玛|塞爾薩瑪
+Thelsamar, Loch Modan|||||Телcамар, озеро Лок Модан|텔사마 (모단 호수)|塞尔萨玛，洛克莫丹|塞爾薩瑪，洛克莫丹
 Theramore Isle|Die Insel Theramore|Ile de Theramore|Isla de Theramore|Ilha Theramore|Остров Терамор|테라모어 섬|塞拉摩岛|塞拉摩島
+Theramore, Dustwallow Marsh|Theramore, Marschen von Dustwallow|Theramore, marécage d'Âprefange|Theramore, Marjal Revolcafango|Theramore, Pântano Vadeoso|Терамор, Пылевые топи|테라모어 섬 (먼지진흙 습지대)|塞拉摩，尘泥沼泽|塞拉摩，塵泥沼澤
 Thick Armor Kit|Dickes Rüstungsset|Renfort d'armure épais|Complemento grueso para armadura|Kit de Armadura Grossa|Накладки из плотной кожи|두꺼운 방어구 키트|厚重护甲片|厚重護甲片
 Thick Leather|Dickes Leder|Cuir épais|Cuero grueso|Couro Grosso|Плотная кожа|두꺼운 가죽|厚皮|厚皮
 Thick-shelled Clam|Dickschalige Muschel|Palourde à coque épaisse|Almeja de concha espesa|Marisco de Casca Grossa|Тонкостенный моллюск|큰 조개|厚蚌壳|厚蚌殼
@@ -820,6 +893,8 @@ Thorium Bracers|Thoriumarmschienen|Brassards en thorium|Brazales de torio|Braça
 Thorium Grenade|Thoriumgranate|Grenade en thorium|Granada de torio|Granada de Tório|Ториевая граната|토륨 수류탄|瑟银手榴弹|瑟銀手榴彈
 Thorium Leggings|Thoriumgamaschen|Jambières en thorium|Leotardos de torio|Perneiras de Tório|Ториевые поножи|토륨 다리보호구|瑟银护腿|瑟銀護腿
 Thorium Ore|Thoriumerz|Minerai de thorium|Torio|Minério de Tório|Ториевая руда|토륨 광석|瑟银矿石|瑟銀礦石
+Thorium Point|Thoriumspitze|Halte du Thorium|Puesto del Torio|Posto de Tório|Лагерь Братства Тория|토륨 조합 거점|瑟银哨塔|瑟銀哨塔
+Thorium Point, Searing Gorge|Thoriumspitze, sengende Schlucht|Halte du Thorium, Gorge des Vents brûlants|Puesto del Thorium, La Garganta de Fuego|Posto de Tório, Garganta Abrasadora|Лагерь Братства Тория, Тлеющее ущелье|토륨 조합 거점 (이글거리는 협곡)|瑟银哨塔，灼热峡谷|瑟銀哨塔，灼熱峽谷
 Thorium Shells|Thoriumpatronen|Obus en thorium|Proyectiles de torio|Cartuchos de Tório|Ториевые патроны|토륨 탄환|瑟银弹|瑟銀彈
 Thorium Tube|Thoriumröhre|Tube en thorium|Tubo de torio|Tubo de Tório|Ториевая труба|토륨관|瑟银管|瑟銀管
 Thorium Widget|Thoriumapparat|Rouage en thorium|Trastos wow de torio|Treco de Tório|Ториевое устройство|토륨 부품|瑟银零件|瑟銀零件
@@ -827,6 +902,7 @@ Thousand Needles|Tausend Nadeln|Mille pointes|Las Mil Agujas|Mil Agulhas|Тыс�
 Threat|Bedrohung|Menace|Amenaza|Ameaça|Угроза|위협|威胁|威脅
 Three Corners|Drei Ecken|Trois chemins|Tres Caminos|Três Caminhos|Три Угла|붉은마루 삼거리|三角路口|三角路口
 Thunder Bluff|||Cima del Trueno|Penhasco do Trovão|Громовой Утес|썬더 블러프|雷霆崖|雷霆崖
+Thunder Bluff, Mulgore|||Cima del Trueno, Mulgore|Penhasco do Trovão, Mulgore|Громовой Утес, Мулгор|썬더 블러프 (멀고어)|雷霆崖，莫高雷|雷霆崖，莫高雷
 Tigerseye|Tigerauge|Oeil de tigre|Ojo de tigre|Olho-de-tigre|Тигровый глаз|호안석|虎眼石|虎眼石
 Tin Bar|Zinnbarren|Barre d'étain|Lingote de estaño|Barra de Estanho|Оловянный слиток|주석 주괴|锡锭|錫錠
 Tin Ore|Zinnerz|Minerai d'étain|Mineral de estaño|Minério de Estanho|Оловянная руда|주석 광석|锡矿石|錫礦石
@@ -848,9 +924,12 @@ Tyr's Hand|Tyrs Hand|Main de Tyr|Mano de Tyr|Manopla de Tyr|Длань Тира|
 Uldaman|||||Ульдаман|울다만|奥达曼|奧達曼
 Un'Goro Crater|Un'Goro-Krater|Cratère d'Un'Goro|Cráter de Un'Goro|Cratera Un'Goro|Кратер Ун'Горо|운고로 분화구|安戈洛环形山|安戈洛環形山
 Undercity||Fossoyeuse|Entrañas|Cidade Baixa|Подгород|언더시티|幽暗城|幽暗城
+Undercity, Tirisfal||Fossoyeuse, Tirisfal|Entrañas, Tirisfal|Cidade Baixa, Tirisfal|Подгород, Тирисфаль|언더시티 (티리스팔 숲)|幽暗城，提瑞斯法林地|幽暗城，提里斯法林地
 Unstable Trigger|Instabiler Auslöser|Déclencheur instable|Disparador inestable|Gatilho Instável|Нестабильное пусковое устройство|유동성 제동장치|不牢固的扳机|不牢固的扳機
 Valanaar|||||Валанаар|발라나르|瓦拉纳尔|瓦拉納爾
 Valley of Trials|Das Tal der Prüfungen|Vallée des épreuves|Valle de los Retos|Vale das Provações|Долина Испытаний|시험의 골짜기|试炼谷|試煉谷
+Valormok|||||Храбростан|발로르모크|瓦罗莫克|瓦羅莫克
+Valormok, Azshara|||||Храбростан, Азшара|발로르모크 (아즈샤라)|瓦罗莫克，艾萨拉|瓦羅莫克，艾薩拉
 Verdantis River|Verdantis|La Verdantis|Río Verdantis|Rio Verdantis|Река Вердантис|베르단티스 강|沃丹提斯河|沃丹提斯河
 Vision Dust|Visionenstaub|Poussière de vision|Polvo de visión|Pó Visionário|Пыль провидения|환상 가루|幻象之尘|幻象之塵
 Wailing Caverns|Die Höhlen des Wehklagens|Cavernes des lamentations|Cuevas de los Lamentos|Caverna Ululante|Пещеры Стенаний|통곡의 동굴|哀嚎洞穴|哀嚎洞穴
@@ -877,4 +956,6 @@ Working Overtime|Überstunden machen|Heures supplémentaires|Horas extra|Hora Ex
 Wrath|Zorn|Colère|Cólera|Ira|Гнев|천벌|愤怒|憤怒
 Zephras Isle|Insel Zephras|Île de Zéphras|Isla de Zephras|Ilha de Zefras|Остров Зефрис|제프라스 섬|泽风岛|微風島
 Zesty Clam Meat|Scharfes Muschelfleisch|Chair de palourde piquante|Carne de almeja sabrosa|Carne de Marisco Condimentada|Острое мясо моллюска|고소한 조갯살|美味的蚌肉|美味的蚌肉
+Zoram'gar Outpost|Zoram'gar-Außenposten|Avant-poste de Zoram'gar|Avanzada de Zoram'gar|Assentamento Zoram'gar|Форт Зорам'гар|조람가르 전초기지|佐拉姆加前哨站|左拉姆加前哨站
+Zoram'gar Outpost, Ashenvale|Zoram'gar-Außenposten, Ashenvale|Avant-poste de Zoram'gar, Ashenvale|Avanzada de Zoram'gar, Vallefresno|Assentamento Zoram'gar, Vale Gris|Форт Зорам'гар, Ясеневый лес|조람가르 전초기지 (잿빛 골짜기)|佐拉姆加前哨站，灰谷|左拉姆加前哨站，梣谷
 ]==]

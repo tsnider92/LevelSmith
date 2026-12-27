@@ -54,6 +54,47 @@ end
 """
 
 
+# the whole world's maps (maps.json: the game's own UiMap and UiMapAssignment), a world map window, and lines that keep their ends
+WORLD = """
+do
+  local function V(x, y) return CreateVector2D(x, y) end
+  local M = C_Map
+  function M.GetMapInfo(m) local i = WORLDMAPS[m]; if i then return { mapID = m, name = i[1], mapType = i[2], parentMapID = i[3] } end end
+  function M.GetMapWorldSize(m) local i = WORLDMAPS[m]; if i then return i[8] - i[6], i[7] - i[5] end return 0, 0 end
+  function M.GetWorldPosFromMapPos(m, v)
+    local i = WORLDMAPS[m]; if not i then return end
+    local x, y = v:GetXY()
+    return i[4], V(i[7] - y * (i[7] - i[5]), i[8] - x * (i[8] - i[6]))
+  end
+  function M.GetMapPosFromWorldPos(c, v, m)
+    local i = WORLDMAPS[m]; if not i or i[4] ~= c then return end
+    local x, y = v:GetXY()
+    return m, V((i[8] - y) / (i[8] - i[6]), (i[7] - x) / (i[7] - i[5]))
+  end
+  function M.GetPlayerMapPosition(m)
+    if m == ME.map then return V(ME.x, ME.y) end
+    local c, w = M.GetWorldPosFromMapPos(ME.map, V(ME.x, ME.y))
+    local _, p = M.GetMapPosFromWorldPos(c, w, m)
+    return p
+  end
+  function UnitOnTaxi() return ME.flying or false end
+  function GetPlayerFacing() return ME.facing or 0 end
+  local canvas
+  WorldMapFrame = CreateFrame("Frame", "WorldMapFrame", UIParent); WorldMapFrame:SetSize(1002, 668); WorldMapFrame:SetPoint("CENTER"); WorldMapFrame:Hide()
+  canvas = CreateFrame("Frame", nil, WorldMapFrame); canvas:SetSize(1002, 668); canvas:SetPoint("TOPLEFT")
+  function WorldMapFrame.GetCanvas() return canvas end
+  function WorldMapFrame.GetCanvasScale() return 1 end
+  function WorldMapFrame.GetMapID() return WorldMapFrame.map or ME.map end
+  function WorldMapFrame.OnMapChanged() end
+  local mt = getmetatable(UIParent)
+  local index = mt.__index
+  local own = { SetStartPoint = function(self, _, _, x, y) self._.from = { x, y } end, SetEndPoint = function(self, _, _, x, y) self._.to = { x, y } end,
+                SetThickness = function(self, t) self._.thick = t end, SetColorTexture = nil }
+  mt.__index = function(t, k) return own[k] or index(t, k) end
+end
+"""
+
+
 def game_names(locale):
     """English name -> the game's own in another language (Locales/Names.lua). The few it lacks stay English."""
     col = {"deDE": 1, "frFR": 2, "esES": 3, "esMX": 3, "ptBR": 4, "ruRU": 5, "koKR": 6, "zhCN": 7, "zhTW": 8}.get(locale)
@@ -125,7 +166,8 @@ class Desktop(Thor):
                                     "makesN": (r.get("makes") or [None, 1])[1]})
                         for k, r in data["recipes"].items() if r.get("yellow") is not None and r.get("grey") is not None})
         self.lua.execute((ROOT / "tests" / "thor" / "world.lua").read_text(encoding="utf-8"))
-        self.lua.execute(GATHERING + LOOKS)
+        g.WORLDMAPS = to({int(k): to(v) for k, v in json.loads((ROOT / "tests" / "desktop" / "maps.json").read_text(encoding="utf-8")).items()})
+        self.lua.execute(GATHERING + LOOKS + WORLD)
         for k, v in me.items():
             g.ME[k] = v
         if prices:

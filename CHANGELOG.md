@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.32.0
+
+- New: the path. "Go there" now plans the way to a trainer or farming spot and draws it as a line on the world map and the minimap. When it's far, the way includes flights, boats, zeppelins, skyships and the Deeprun Tram, with a rough time. Walking parts are straight lines, not roads.
+- LevelSmith's own arrow now leads by default, also with TomTom installed. It takes you from one step to the next and says what to board. Prefer TomTom or the map pin? Choose it in Settings, under Arrow.
+- Flights count once you've opened a flight master's map on that character.
+- Settings can switch the path off.
+
 ## 1.31.1
 
 - Fixed: with TomTom installed, "Go there" could leave you with no arrow at all, for example when the trainer is on another continent. LevelSmith now checks that TomTom's arrow really appeared. If it didn't, LevelSmith's own arrow leads and a chat line says why. TomTom takes over again as soon as it can.

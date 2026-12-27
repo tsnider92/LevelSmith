@@ -20,7 +20,7 @@ function TomTom:RemoveWaypoint(uid) self.points[uid.key] = nil; if self.active =
 function TomTom:GetDistanceToWaypoint() if not FAR then return 500 end end
 C_Timer.NewTicker(0.1, function() if TomTom.active and FAR then TomTomCrazyArrow:Hide() end end)
 """
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.31.0" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.32.0", nav = "tomtom" }'
 
 
 class Way(unittest.TestCase):
@@ -57,7 +57,7 @@ class Way(unittest.TestCase):
         d.wait(2)
         self.assertEqual((self.shown(), self.points()), ((False, True), 1))
         self.assertEqual(d.LS.navTarget.name, target.name)
-        self.assertIsNone(d.LS.DB().nav)                                   # the player's own setting is left alone
+        self.assertEqual(d.LS.DB().nav, "tomtom")                                   # the player's own setting is left alone
         d.g.FAR = False                                                    # landed: TomTom brings its arrow back
         d.g.TomTomCrazyArrow.Show(d.g.TomTomCrazyArrow)
         d.wait(2)
@@ -65,6 +65,12 @@ class Way(unittest.TestCase):
         d.LS.NavStop()
         d.wait(2)
         self.assertEqual((self.shown(), self.points()), ((False, False), 0))
+
+    def test_arrow_under_another_name(self):
+        d = self.login("TomTomCrazyArrow = nil; TomTom.SetCrazyArrow = function() end")
+        d.LS.GoTrainer()
+        d.wait(2)
+        self.assertTrue(d.see("LevelSmithArrow"))
 
     def test_lost_on_the_way(self):
         d = self.login()

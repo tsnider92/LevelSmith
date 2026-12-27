@@ -41,6 +41,9 @@ Locales/zhTW.lua
 Locale.lua
 Nav.lua
 Way.lua
+Travel.lua
+Journey.lua
+Path.lua
 Learn.lua
 Open.lua
 Update.lua

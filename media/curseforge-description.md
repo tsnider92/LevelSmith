@@ -29,6 +29,14 @@ Press **Go there** and LevelSmith leads you to the trainer or farming spot. Its 
 
 When it's far, the way includes flights, boats, zeppelins, skyships and the Deeprun Tram, with a rough time. LevelSmith tells you what to board, and finds a new way if you wander off. You don't need another addon for any of it.
 
+### Press Farm and go
+
+![Press Farm and go](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/18-farm-now.png)
+
+Need herbs, ore or cloth? Press **Farm** next to a material and LevelSmith leads you to a farming round, then keeps leading you round it, stop by stop. The whole round is drawn on the world map and the minimap. Press again to stop.
+
+There are 128 rounds in 38 zones, and you're only offered the ones for your side, level and gathering skill. A round goes through the areas a material is known for, not to exact nodes, so look around on the way. Loot a material in five places in one zone and LevelSmith makes a round of your own spots.
+
 ### Pick a profession and go
 
 ![Pick a profession and go](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/08-choose-a-profession.png)
@@ -63,7 +71,7 @@ If your next recipe isn't one you know, the card says LEARN THIS FIRST, names a 
 
 ![Know exactly what to buy](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/03-shopping-list.png)
 
-Your shopping list is split into 1–75, 75–150, 150–225 and 225–300, and each part starts with the recipes to learn. It leaves out what you own and never double-counts what you craft along the way. Under the total: what selling your crafts brings back, and the **net cost** of leveling after that. One click sends the part you're looking at to Auctionator. Click a material and LevelSmith leads you to the nearest vendor who sells it, or else to the nearest auction house. Right-click for your best farming spot.
+Your shopping list is split into 1–75, 75–150, 150–225 and 225–300, and each part starts with the recipes to learn. It leaves out what you own and never double-counts what you craft along the way. Under the total: what selling your crafts brings back, and the **net cost** of leveling after that. One click sends the part you're looking at to Auctionator. Click a material and LevelSmith leads you to the nearest vendor who sells it, or else to the nearest auction house. Right-click it, or press Farm, to go and gather it.
 
 When a route step has an alternative recipe, LevelSmith prices both at your prices, counting what's already in your bags, and the craft card tells you when the alternative is clearly cheaper and by how much. For the later parts of Blacksmithing, Leatherworking, Tailoring and Engineering it can also name cheaper recipes you would have to buy first, with the recipe's price already counted.
 
@@ -157,6 +165,6 @@ A one-line view for handhelds and busy screens, and key bindings for controller 
 
 [Changelog](https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md) · [Source and issues](https://github.com/tsnider92/LevelSmith)
 
-**Sources:** vendor facts from [MetaBot.GG](https://metabot.gg/en/wow-forever/vendors/trade-goods). Trainer recipes from [Talents Forever](https://talentsforever.com/professions), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Sources:** vendor and [farming area](https://metabot.gg/en/wow-forever/map/farming) facts from [MetaBot.GG](https://metabot.gg/en/wow-forever/vendors/trade-goods), the areas counted in Classic's world data. Trainer recipes from [Talents Forever](https://talentsforever.com/professions), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 *LevelSmith is a fan-made add-on, not affiliated with or endorsed by Blizzard Entertainment. Pictures are drawn from LevelSmith's own windows with stand-in icons; prices and item stats in them are examples.*

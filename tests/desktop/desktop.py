@@ -49,7 +49,8 @@ do
   local mt = getmetatable(UIParent)
   local index = mt.__index
   local function Gradient(self, _, from, to) self._.vertex = { to.r, to.g, to.b, (from.a + to.a) / 2 } end
-  mt.__index = function(t, k) if k == "SetGradient" then return Gradient end return index(t, k) end
+  local function Coord(self, l, r, t, b) self._.coord = { l, r, t, b } end
+  mt.__index = function(t, k) if k == "SetGradient" then return Gradient elseif k == "SetTexCoord" then return Coord end return index(t, k) end
 end
 """
 

@@ -261,7 +261,7 @@ function OwnArrow()                                           -- our arrow shows
   local arrow = _G[LS.arrowName or "LevelSmithArrow"]
   if goal and arrow and nav.provider == "arrow" and arrow:GetScript("OnUpdate") ~= ArrowTick then
     arrow:SetScript("OnUpdate", ArrowTick)
-    arrow:SetWidth(300); arrow.dist:SetWidth(190); arrow.sub:SetWidth(224); arrow.hint:SetWidth(224)      -- room for what to board
+    LS.DressArrow()
   end
 end
 

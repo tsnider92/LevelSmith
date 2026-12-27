@@ -50,7 +50,7 @@ for i, l in ipairs(LS.LOOKS) do
 end
 y = y + 23 + 4
 S.lookName = T.Text(S, 10, C.dim); S.lookName:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y); S.lookName:SetWidth(SW - 28)
-y = y + 14 + 10
+y = y + 14 + 6
 
 local MODES = { "dock", "float" }
 Heading("LAYOUT")
@@ -126,6 +126,24 @@ y = y + 24 + 5
 S.navHint = T.Text(S, 10, C.faint)
 S.navHint:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y); S.navHint:SetWidth(SW - 28)
 y = y + 28
+S.arrows = {}
+for i, l in ipairs(LS.ARROWS) do
+  local b = CreateFrame("Button", nil, S, "BackdropTemplate")
+  b:SetSize(51, 44); b:SetPoint("TOPLEFT", S, "TOPLEFT", 14 + (i - 1) * 55, -y)
+  T.Skin(b, C.raised, C.border)
+  b.key = l.key
+  local p = LS.ArrowPicture(b, l.key, l.key == "forged" and 54 or 38)
+  p.Turn(-0.7); if p.Near then p.Near(0.6) end
+  b:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", l.name, l.tip) end)
+  b:SetScript("OnLeave", T.HideTip)
+  b:SetScript("OnClick", function(self)
+    T.Click()
+    LS.DB().nav = "arrow"
+    LS.SetArrowLook(self.key); LS.RefreshSettings()
+  end)
+  S.arrows[i] = b
+end
+y = y + 44 + 7
 S.path = T.Check(S, SW - 28, "Path on the map and minimap", function(v) LS.DB().path = v and true or false; if LS.DrawWay then LS.DrawWay() end end)
 S.path:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
 S.path.tipTitle = "Path on the map and minimap"
@@ -210,6 +228,12 @@ function LS.RefreshSettings()
   local idx = 1
   for i, n in ipairs(NAVS) do if n == nav then idx = i end end
   S.nav:Select(idx)
+  for i, l in ipairs(LS.ARROWS) do
+    local on = l.key == LS.ArrowLook()
+    local e = on and T.accent or C.border
+    S.arrows[i]:SetBackdropBorderColor(e[1], e[2], e[3], 1)
+    S.arrows[i]:SetAlpha(idx == 1 and 1 or 0.45)
+  end
   S.path:SetChecked(db.path ~= false)
   S.shortest:SetChecked(db.shortest ~= false)
   local have = {}
@@ -217,7 +241,8 @@ function LS.RefreshSettings()
   if prov:find("TomTom") then have[#have + 1] = "TomTom" end
   if prov:find("Blizzard") then have[#have + 1] = "map waypoint" end
   have[#have + 1] = "built-in arrow"
-  S.navHint:SetText("Available here: " .. table.concat(have, ", ") .. ".")
+  if idx == 1 and db.shortest ~= false and LS.HasShortest() then S.navHint:SetText("Shortest Path Forever leads with its own arrow.")
+  else S.navHint:SetText("Available here: " .. table.concat(have, ", ") .. ".") end
   S.scale:SetValue(Pct(db.scale or 1))
   S.alpha:SetValue(Pct(db.alpha or 1))
 end

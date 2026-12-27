@@ -37,13 +37,13 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.33.0",
+  version = "1.34.0",
   title = "What's new in LevelSmith",
-  sub = "Paths around hills and walls:",
+  sub = "A new arrow, in four looks:",
   lines = {
-    { "Walking paths", "install the free add-on Shortest Path Forever, and Go there uses its paths around hills, walls and water." },
-    { "Without it", "LevelSmith's own arrow leads, with a straight line on foot." },
-    { "Your choice", "switch it off in Settings, under Arrow." },
+    { "Forged", "a 3D arrow in steel and gold. This is the one you start with." },
+    { "Compass, Chevrons, Slim", "pick your favorite by its picture in Settings, under Arrow." },
+    { "Quick change", "right-click the arrow to open Settings. Drag it to move it." },
   },
 }
 LS.NEWS = NEWS

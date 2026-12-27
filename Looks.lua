@@ -69,7 +69,7 @@ function T.Skin(frame, bg, border, track)
     local t = frame:CreateTexture(nil, "BACKGROUND", nil, 1)
     t:SetColorTexture(1, 1, 1, 1)
     t:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -1); t:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -1, -1); t:SetHeight(46)
-    glows[#glows + 1] = t
+    glows[#glows + 1], frame.glow = t, t
     PaintGlow(t)
   end
 end

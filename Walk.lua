@@ -4,13 +4,15 @@
 -- by cell inside the blocks along it, a few milliseconds a frame.
 --   LS.WalkFlood(place)            what it costs to walk from a place { continent, x, y } to each region, or nil off the maps
 --   LS.WalkYards(flood, place)     yards on foot from there to a place; nil when unknown, math.huge when you can't walk there
---   LS.WalkPath(from, to, done)    finds the path in the background; done({ x, y, x, y, ... }, yards) or done(nil)
+--   LS.WalkPath(from, to, done)    finds the path in the background; done({ x, y, x, y, ... }, yards) or done(nil). path.jump = the point a
+--                                  portal takes you to; the yards leave that jump out
 --   LS.WalkHalt(), LS.WalkForget() drop the search under way, and the decoded maps too
 local _, LS = ...
 local CELL, MID = 25 / 3, 32 * 1600 / 3                       -- yards; world 0 is the middle of 64 tiles
 local COST = { [0] = 1.4, 1, 3.5 }                           -- open ground, road, water
 local DIAG, HUGE = math.sqrt(2), math.huge
 local LAYER, ROW = 2 ^ 24, 4096                               -- cell number = layer * LAYER + y * ROW + x
+local JUMP = 12                                               -- cells: a link longer than this is a portal
 local FIRST = 40                                              -- decoded cells are characters from here on: 0 nothing, else 1 + kind * 4 + open to the east (1) and south (2)
 local floor, abs, min, max, sqrt = math.floor, math.abs, math.min, math.max, math.sqrt
 local byte, sub, rep = string.byte, string.sub, string.rep
@@ -243,6 +245,15 @@ local function Regions(m, x, y)
   return next(out) and out or nil, start
 end
 
+local function Middle(id)                                     -- where a cell is in the world
+  local r = id % LAYER
+  return MID - (floor(r / ROW) + 0.5) * CELL, MID - (r % ROW + 0.5) * CELL
+end
+local function Jumps(a, b)
+  local ax, ay = Middle(a); local bx, by = Middle(b)
+  return max(abs(ax - bx), abs(ay - by)) > JUMP * CELL
+end
+
 function LS.WalkFlood(p)
   local m = Map(p[1])
   local start = m and Regions(m, p[2], p[3])
@@ -270,6 +281,14 @@ function LS.WalkYards(flood, p)
   if not p.near then return nil end
   local best = HUGE
   for r, w in pairs(p.near) do if flood.g[r] then best = min(best, flood.g[r] + w) end end
+  for _, e in ipairs(Map(p[1]).W.links or {}) do              -- by portal it can be nearer than the straight line
+    local ax, ay = Middle(e[1]); local bx, by = Middle(e[2])
+    if sqrt((ax - bx) ^ 2 + (ay - by) ^ 2) > JUMP * CELL then
+      local function To(x, y, q) return sqrt((x - q[1]) ^ 2 + (y - q[2]) ^ 2) end
+      local from, to = { flood.x, flood.y }, { p[2], p[3] }
+      straight = min(straight, To(ax, ay, from) + To(bx, by, to), To(bx, by, from) + To(ax, ay, to))
+    end
+  end
   return max(straight, best * CELL / 1.5)                    -- costs count open ground as 1.4 and follow the grid
 end
 
@@ -375,7 +394,9 @@ local function Find(from, to)
   local out, i, yards = { from[2], from[3] }, #cells, 0
   while i > 1 do
     local j, try = i - 1, i - 1
-    while try >= 1 and i - try <= 60 do
+    local jump = Jumps(cells[i], cells[try])
+    if jump then out.jump = #out / 2 + 1 end
+    while try >= 1 and i - try <= 60 and not jump do
       Breathe()
       local s = Straight(m, cells[i], cells[try])
       if s and s <= (g[cells[try]] - g[cells[i]]) * 1.01 + 0.3 then j = try end
@@ -384,13 +405,12 @@ local function Find(from, to)
     end
     i = j
     if i > 1 then
-      local r = cells[i] % LAYER
-      out[#out + 1] = MID - (floor(r / ROW) + 0.5) * CELL
-      out[#out + 1] = MID - (r % ROW + 0.5) * CELL
+      local x, y = Middle(cells[i])
+      out[#out + 1] = x; out[#out + 1] = y
     end
   end
   out[#out + 1] = to[2]; out[#out + 1] = to[3]
-  for k = 3, #out, 2 do yards = yards + sqrt((out[k] - out[k - 2]) ^ 2 + (out[k + 1] - out[k - 1]) ^ 2) end
+  for k = 3, #out, 2 do if (k + 1) / 2 ~= out.jump then yards = yards + sqrt((out[k] - out[k - 2]) ^ 2 + (out[k + 1] - out[k - 1]) ^ 2) end end
   return out, yards
 end
 

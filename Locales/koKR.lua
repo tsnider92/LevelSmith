@@ -1766,4 +1766,5 @@ LS.LOCALES.koKR = {
 ["open each profession's window once on every character."] = "캐릭터마다 각 전문 기술 창을 한 번씩 여세요.",
 ["no enchant yet"] = "아직 마법부여 없음",
 ["no scope yet"] = "아직 조준경 없음",
+["Take the portal to Darnassus"] = "[Darnassus] 차원문을 타세요",
 }

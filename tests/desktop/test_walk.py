@@ -13,6 +13,11 @@ def length(path):
     return sum(math.dist(path[i], path[i + 1]) for i in range(len(path) - 1))
 
 
+def points(path):
+    flat = [v for k, v in path.items() if k != "jump"]
+    return list(zip(flat[::2], flat[1::2]))
+
+
 class Walk(unittest.TestCase):
     move, lines = test_journey.Journey.move, test_journey.Journey.lines
 
@@ -37,9 +42,9 @@ class Walk(unittest.TestCase):
         r = self.d.LS.WalkFind(self.place(a), self.place(b))
         if not r:
             return None
-        flat = list(r[0].values())
-        path = list(zip(flat[::2], flat[1::2]))
-        self.assertAlmostEqual(r[1], length(path), delta=1)
+        path = points(r[0])
+        over = r[0].jump                                                              # a portal's jump isn't walked
+        self.assertAlmostEqual(r[1], length(path) - (math.dist(path[over - 2], path[over - 1]) if over else 0), delta=1)
         return path
 
     def go(self, map, x, y):
@@ -103,6 +108,70 @@ class Walk(unittest.TestCase):
         after = list(d.LS.wayLegs[1].path.values())
         self.assertNotEqual(before[:2], after[:2])
         self.assertLess(math.dist(after[:2], (-9260, 330)), 30)
+
+    def test_through_the_portal_to_darnassus(self):
+        """Off the boat, through the portal and to the trainer in the Craftsmen's Terrace: always the way the arrow shows."""
+        d = self.d
+        self.move(1, 8560, 1000)
+        self.go(1457, 64.4, 21.2)
+        d.wait(2)
+        leg = d.LS.wayLegs[d.LS.wayAt]
+        path = points(leg.path)
+        self.assertEqual(len(d.LS.wayLegs), 1)
+        self.assertLess(leg.rest[1], 1100)                                            # without the 2,000 yards the portal saves
+        gate, top = path[leg.path.jump - 2], path[leg.path.jump - 1]
+        self.assertLess(math.dist(top, (9947, 2617)), 20)
+        self.assertIn("Take the portal to Darnassus", d.see("LevelSmithArrow"))
+        d.g.WorldMapFrame.Show(d.g.WorldMapFrame)
+        d.g.WorldMapFrame.map = 1438
+        d.wait(1)
+        for x1, y1, x2, y2 in self.lines("world"):
+            self.assertLess(math.dist((x1, y1), (x2, y2)), 150)                       # no line across the sea
+        d.g.WorldMapFrame.Hide(d.g.WorldMapFrame)
+        for x, y in path[:leg.path.jump - 1]:
+            self.move(1, x, y)
+            d.wait(1)
+        self.assertEqual(points(leg.path)[leg.next - 1], gate)                        # at the portal the arrow stays on it
+        self.move(1, *top)
+        d.wait(1)
+        self.assertGreater(leg.next, leg.path.jump)
+        self.assertNotIn("portal", d.see("LevelSmithArrow"))
+        for x, y in path[leg.path.jump:]:
+            self.move(1, x, y)
+            d.wait(1)
+        self.assertIsNone(d.LS.navTarget)
+
+    def test_the_trainer_you_reach_first(self):
+        """The trainers outside Darnassus' far gate are nearer in a straight line, the ones inside are nearer on foot."""
+        d = self.d
+        for prof, inside in (("leatherworking", "Darianna"), ("skinning", "Eladriel")):
+            for x, y in ((8560, 1000), (6594, 760)):                                  # Rut'theran Village, Auberdine
+                with self.subTest(prof=prof, x=x):
+                    d.LS.SetProfession(prof)
+                    self.move(1, -2000, -3000)
+                    d.LS.PickTrainer("Apprentice")
+                    d.wait(8)
+                    self.move(1, x, y)
+                    d.wait(65)
+                    d.LS.SetProfession(prof)
+                    d.LS.PickTrainer("Apprentice")
+                    d.wait(8)
+                    d.LS.SetProfession(prof)
+                    self.assertEqual(d.LS.PickTrainer("Apprentice")[0].name, inside)
+        d.LS.SetProfession("leatherworking")
+        d.LS.NextTrainer("Apprentice")                                                # the player's own choice stays
+        chosen = d.LS.PDB().trainer["Apprentice"]
+        self.assertEqual(d.LS.PickTrainer("Apprentice")[1], chosen)
+        d.LS.PDB().trainer = None
+
+    def test_pressed_before_it_was_worked_out(self):
+        d = self.d
+        d.LS.SetProfession("skinning")
+        self.move(1, 1300, -4400)
+        d.LS.PickTrainer("Apprentice")
+        self.move(1, 8560, 1000)
+        d.LS.GoTrainer("apprentice")
+        self.assertEqual(d.LS.navTarget.name, "Eladriel")
 
     def test_drawn_with_its_bends(self):
         d = self.d

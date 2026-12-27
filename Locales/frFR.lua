@@ -1766,4 +1766,5 @@ LS.LOCALES.frFR = {
 ["open each profession's window once on every character."] = "ouvrez une fois la fenêtre de chaque métier sur chaque personnage.",
 ["no enchant yet"] = "pas encore d'enchantement",
 ["no scope yet"] = "pas encore de lunette",
+["Take the portal to Darnassus"] = "Prenez le portail vers [Darnassus]",
 }

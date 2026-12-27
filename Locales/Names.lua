@@ -71,6 +71,8 @@ Blue Dye|Blauer Farbstoff|Teinture bleue|Tinte azul|Pigmento Azul|Синяя к�
 Blue Light|Blaues Licht|Lumière bleue|Luz azul|Luz Azul|Синий свет|푸른색 빛|蓝光|藍光
 Blue Power Crystal|Blauer Machtkristall|Cristal de puissance bleu|Cristal de poder azul|Cristal de Poder Azul|Синий кристалл силы|푸른 마력의 수정|蓝色能量水晶|藍色能量水晶
 Blue Suede Shoes|Blaue Wildlederschuhe|Chaussures en suédine bleue|Zapatos de gamuza azul|Sapatos de Camurça Azul|Синие замшевые ботинки|푸른 고급가죽 신발|蓝色山羊皮软靴|藍色麂皮輕鞋
+Boar Ribs|Eberrippchen|Côtes de sanglier|Costillas de jabalí|Costelinhas de Javali|Ребра вепря|돼지 갈비|猪排|豬排
+Boiled Clams|Gekochte Muscheln|Palourdes bouillies|Almejas hervidas|Mariscos Fervidos|Отварные мидии|삶은 조개|水煮蚌肉|水煮蚌肉
 Bolt of Linen Cloth|Leinenstoffballen|Rouleau d'étoffe en lin|Madeja de paño de lino|Peça de Linho|Рулон льняной ткани|리넨 두루마리|亚麻布卷|亞麻布卷
 Bolt of Mageweave|Magiestoffballen|Rouleau de tisse-mage|Madeja de tejido mágico|Peça de Magitrama|Рулон магической ткани|마법 두루마리|魔纹布卷|魔紋布卷
 Bolt of Runecloth|Runenstoffballen|Rouleau d'étoffe runique|Madeja de paño rúnico|Peça de Runatrama|Рулон рунной ткани|룬무늬 두루마리|符文布卷|符文布卷
@@ -99,6 +101,7 @@ Camp Taurajo|||Campamento Taurajo|Acampamento Taurajo|Лагерь Таурах�
 Camp Taurajo, The Barrens|Camp Taurajo, Brachland|Camp Taurajo, les Tarides|Campamento Taurajo, Los Baldíos|Acampamento Taurajo, Sertões|Лагерь Таурахо, Степи|타우라조 야영지 (불모의 땅)|陶拉祖营地，贫瘠之地|陶拉祖營地，貧瘠之地
 Cenarion Hold|Burg Cenarius|Fort cénarien|Fuerte Cenarion|Forte Cenariano|Крепость Кенария|세나리온 요새|塞纳里奥要塞|塞納里奧城堡
 Cenarion Hold, Silithus|Burg Cenarius, Silithus|Fort cénarien, Silithus|Fuerte Cenarion, Silithus|Forte Cenariano, Silithus|Крепость Кенария, Силитус|세나리온 요새 (실리더스)|塞纳里奥要塞，希利苏斯|塞納里奧城堡，希利蘇斯
+Charred Wolf Meat|Verkohltes Wolfsfleisch|Viande de loup grillée|Carne de lobo carbonizada|Carne Tostada de Lobo|Волчатина на углях|늑대 숯불구이|烧烤狼肉|燒烤狼肉
 Chillwind Camp|Chillwind-Lager|Camp du Noroît|Campamento del Orvallo|Acampamento Ventogelante|Лагерь Промозглого Ветра|서리바람 야영지|寒风营地|冰風營地
 Chillwind Camp, Western Plaguelands|Chillwind-Lager, westliche Pestländer|Camp du Noroît, Maleterres de l'ouest|Campamento del Orvallo, Tierras de la Peste del Oeste|Acampamento Ventogelante, Terras Pestilentas Ocidentais|Лагерь Промозглого Ветра, Западные Чумные земли|서리바람 야영지 (서부 역병지대)|冰风岗，西瘟疫之地|冰風營地，西瘟疫之地
 Chimeric Boots|Schimärenstiefel|Bottes chimériques|Botas quiméricas|Botas Quiméricas|Химерические сапоги|키메라 장화|奇美拉长靴|奇美拉長靴
@@ -121,7 +124,9 @@ Copper Bar|Kupferbarren|Barre de cuivre|Lingote de cobre|Barra de Cobre|Медн
 Copper Ore|Kupfererz|Minerai de cuivre|Mineral de cobre|Minério de Cobre|Медная руда|구리 광석|铜矿石|銅礦石
 Copper Rod|Kupferrute|Bâtonnet en cuivre|Vara de cobre|Bastão de Cobre|Медный жезл|구리마법막대|铜棒|銅棒
 Coyote Steak|Kojotensteak|Steak de coyote|Filete de coyote|Bife de Coiote|Стейк из койота|코요테 스테이크|山狗肉排|山狗肉排
+Crab Cake|Krebsküchlein|Beignet de crabe|Pastel de cangrejo|Bolinho de Caranguejo|Пирожок с мясом краба|게살 케이크|蟹肉蛋糕|蟹肉蛋糕
 Craftsmen's Terrace|Die Terrasse der Handwerker|Terrasse des Artisans|Bancal del Artesano|Terraço dos Artesãos|Терраса Ремесленников|장인의 정원|工匠区|工匠區
+Crawler Meat|Kriecherfleisch|Chair de clampant|Carne de reptador|Carne de Rastejante|Крабовое мясо|게살|蟹肉|蟹肉
 Crimson Silk Pantaloons|Purpurrote Seidenpantalons|Culotte cramoisie en soie|Pantalones bombacho de seda carmesí|Pantalonas de Seda Carmesim|Багровые шелковые кюлоты|심홍색 비단 바지|深红丝质马裤|深紅絲質馬褲
 Crimson Silk Vest|Purpurrote Seidenweste|Gilet cramoisi en soie|Jubón de seda carmesí|Colete de Seda Carmesim|Багровый шелковый жилет|심홍색 비단 조끼|深红丝质外衣|深紅絲質外衣
 Critical Strike|Kritischer Treffer|Coup critique|Golpe crítico|Acerto Crítico|Критический удар|치명타|爆击|致命一擊
@@ -484,6 +489,7 @@ Heavy Silk Bandage|Schwerer Seidenverband|Bandage épais en soie|Venda de seda p
 Heavy Silken Thread|Schwerer Seidenfaden|Bobine de soie lourde|Hilo de seda pesada|Fio Grosso de Seda|Толстая шелковая нить|큰 비단 실타래|粗丝线|粗絲線
 Heavy Stone|Schwerer Stein|Pierre lourde|Piedra pesada|Pedra Pesada|Тяжелый камень|큰 암석|沉重的石头|沉重的石頭
 Heavy Wool Bandage|Schwerer Wollverband|Bandage épais en laine|Venda de lana pesada|Bandagem Grossa de Lã|Плотные шерстяные бинты|두꺼운 양모 붕대|厚绒线绷带|厚絨線繃帶
+Herb Baked Egg|Kräutergebackenes Ei|Oeufs aux herbes|Huevo cocido con hierbas|Ovo Assado com Ervas|Яйцо с травами|알 약초구이|草药烘蛋|草藥烘蛋
 Herbalism|Kräuterkunde|Herboristerie|Herboristería|Herborismo|Травничество|약초채집|草药学|草藥學
 Hi-Explosive Bomb|Hochexplosive Bombe|Bombe explosive|Bomba de gran carga|Bomba de Alto-explosivo|Фугасная бомба|고폭탄|高爆炸弹|高爆炸彈
 Hide|Verbergen|Se cacher|Ocultar|Esconder-se|Укрытие|은신|隐藏|隱藏
@@ -803,6 +809,7 @@ Southshore||Austrivage|Costasur|Costa Sul|Южнобережье|사우스쇼어
 Southshore, Hillsbrad||Austrivage, Hillsbrad|Costasur, Trabalomas|Costa Sul, Eira dos Montes|Южнобережье, Хилсбрад|사우스쇼어 (힐스브래드 구릉지)|南海镇，希尔斯布莱德|南海鎮，希爾斯布萊德
 Speed|Tempo|Vitesse|Velocidad|Velocidade|Скорость|신속|速度|速度
 Spell Power|Zaubermacht|Puissance des sorts|Poder con hechizos|Poder Mágico|Сила заклинаний|주문 강화|法术强权|法術能量
+Spider Sausage|Spinnenwurst|Saucisse d'araignée|Salchicha de araña|Linguiça de Aranha|Паучья колбаска|거미 소시지|蜘蛛肉肠|蜘蛛肉腸
 Spirit|Willenskraft|Esprit|Espíritu|Espírito|Дух|정신력|精神|精神
 Spirit Rise|Die Anhöhe der Geister|Cime des Esprits|Alto de los Espíritus|Platô dos Espíritos|Вершина Духов|정기의 봉우리|灵魂高地|靈魂高地
 Splintertree Post|Splintertreeposten|Poste de Bois-brisé|Puesto del Hachazo|Posto Machadada|Застава Расщепленного Дерева|토막나무 주둔지|碎木岗哨|碎木崗哨
@@ -941,6 +948,7 @@ Westfall||Marche de l'Ouest (Westfall)|Páramos de Poniente|Cerro Oeste|Запа
 Wetlands|Sumpfland|Les Paluns|Los Humedales|Pantanal|Болотина|저습지|湿地|濕地
 Whelgar's Excavation Site|Whelgars Ausgrabungsstätte|Excavations de Whelgar|Excavación de Whelgar|Sítio de Escavação de Whelgar|Раскопки Вельгара|웰가르의 발굴현장|维尔加挖掘场|維爾加挖掘場
 Whirring Bronze Gizmo|Surrendes bronzenes Dingsda|Bidule bourdonnant en bronze|Cacharros zumbones de bronce|Tranqueira Zumbidora de Bronze|Трещащий бронзовый механизм|청동 회전 장치|高速青铜齿轮|高速青銅齒輪
+White Spider Meat|Weißes Spinnenfleisch|Viande d'araignée blanche|Carne de araña blanca|Carne de Aranha Branca|Белое мясо паука|하얀 거미 고기|白蜘蛛肉|白蜘蛛肉
 Wicked Leather Gauntlets|Tückische Lederstulpen|Gantelets corrompus en cuir|Guanteletes de cuero maligno|Manoplas de Couro Maléfico|Гибельные кожаные рукавицы|악의의 가죽 건틀릿|邪恶皮甲护手|邪惡皮甲護手
 Wild Steelbloom|Wildstahlblume|Aciérite sauvage|Acérita salvaje|Ácera-agreste|Дикий сталецвет|야생 철쭉|野钢花|野鋼花
 Windshear Crag|Die Scherwindklippe|Combe des Cisailles|Risco Cortaviento|Rochedo Cortavento|Утес Ветрорезов|칼바람 바위산|狂风峭壁|狂風峭壁

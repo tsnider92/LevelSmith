@@ -37,12 +37,12 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.29.0",
+  version = "1.30.0",
   title = "What's new in LevelSmith",
-  sub = "Cheaper ways to level, checked at your prices:",
+  sub = "LevelSmith in your language:",
   lines = {
-    { "Cheaper", "the craft card names a better recipe while it saves you gold, even one you'd have to buy first. It counts the recipe's price and what vendors pay for the results." },
-    { "Where", "Blacksmithing, Leatherworking and Tailoring from the middle of the route on, and the end of Engineering. It needs Auctionator for prices." },
+    { "Languages", "the whole guide now also comes in Brazilian Portuguese and Russian, and follows your game's language." },
+    { "Help improve it", "the translations are machine-made. If a text reads wrong, tell us on the CurseForge page. Settings has a switch to English." },
   },
 }
 LS.NEWS = NEWS

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.30.0
+
+- LevelSmith now also speaks Brazilian Portuguese and Russian: the whole guide, every window and the tooltips, with the game's own names for items, recipes and zones. It follows your game's language, and Settings has a switch back to English.
+- That makes six languages: English, German, French, Spanish, Brazilian Portuguese and Russian. The translations are machine-made. If a text reads wrong, tell us on the CurseForge page.
+
 ## 1.29.0
 
 - The craft card's Cheaper line looks further: for Blacksmithing 235 to 300, Leatherworking 143 to 290, Tailoring 240 to 300 and the end of Engineering it checks other recipes at your own prices, including ones you'd have to buy first, and names the best one while it's clearly cheaper. At December 26's prices that saved about 48 gold in Blacksmithing 245 to 260 and 71 gold from 275 to 300.

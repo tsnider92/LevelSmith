@@ -1701,4 +1701,9 @@ LS.LOCALES.frFR = {
 ["Switch to {1} (Mage {#2})"] = "Passez à {1} (mage {2})",
 ["Switch to {1} (Warlock {#2})"] = "Passez à {1} (démoniste {2})",
 ["Switch to {1} (Druid {#2})"] = "Passez à {1} (druide {2})",
+
+-- 1.30.0
+["the whole guide now also comes in Brazilian Portuguese and Russian, and follows your game's language."] = "tout le guide existe maintenant aussi en portugais du Brésil et en russe, et suit la langue de votre jeu.",
+["Help improve it"] = "Aidez-nous",
+["the translations are machine-made. If a text reads wrong, tell us on the CurseForge page. Settings has a switch to English."] = "les traductions sont automatiques. Si un texte sonne faux, dites-le sur la page CurseForge. Les Réglages permettent de revenir à l'anglais.",
 }

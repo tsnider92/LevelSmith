@@ -33,6 +33,8 @@ Locales/Names.lua
 Locales/deDE.lua
 Locales/frFR.lua
 Locales/esES.lua
+Locales/ptBR.lua
+Locales/ruRU.lua
 Locale.lua
 Nav.lua
 Learn.lua

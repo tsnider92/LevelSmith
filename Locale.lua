@@ -21,11 +21,11 @@ L.language = text and text["@language"] or nil
 
 local names = {}                                              -- English name -> the game's name in this language
 do
-  local col = ({ deDE = 1, frFR = 2, esES = 3 })[code]
+  local col = ({ deDE = 1, frFR = 2, esES = 3, ptBR = 4, ruRU = 5 })[code]   -- as in LANGS, tools/build_names.py
   if text and col and LS.NAMES then
+    local want = "^([^|]*)" .. ("|[^|]*"):rep(col - 1) .. "|([^|]*)"
     for line in LS.NAMES:gmatch("[^\n]+") do
-      local en, a, b, c = line:match("^(.-)|(.-)|(.-)|(.*)$")
-      local v = en and ({ a, b, c })[col]
+      local en, v = line:match(want)
       if v and v ~= "" then names[en] = v end
     end
   end

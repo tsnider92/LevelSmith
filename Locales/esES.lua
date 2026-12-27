@@ -1766,4 +1766,6 @@ LS.LOCALES.esES = {
 ["open each profession's window once on every character."] = "abre una vez la ventana de cada profesión en cada personaje.",
 ["no enchant yet"] = "aún sin encantar",
 ["no scope yet"] = "aún sin mira",
+["Take the portal to Darnassus"] = "Toma el portal a [Darnassus]",
+["Take the portal to Rut'theran Village"] = "Toma el portal a [Rut'theran Village]",
 }

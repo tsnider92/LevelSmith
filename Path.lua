@@ -58,7 +58,11 @@ local function Ahead(here)
       local from = i == LS.wayAt and here or leg.from
       if leg.path then
         local l = { from[1], from[2], from[3], c = T.accent }
-        for k = i == LS.wayAt and leg.next * 2 - 1 or 3, #leg.path do l[#l + 1] = leg.path[k] end
+        for k = i == LS.wayAt and leg.next or 2, #leg.path / 2 do
+          local x, y = leg.path[k * 2 - 1], leg.path[k * 2]
+          if k == leg.path.jump then out[#out + 1] = l; l = { from[1], x, y, c = T.accent }           -- a portal: the line goes on at its other end
+          else l[#l + 1] = x; l[#l + 1] = y end
+        end
         out[#out + 1] = l
       elseif from[1] == leg.to[1] then out[#out + 1] = { from[1], from[2], from[3], leg.to[2], leg.to[3], c = T.accent } end
     else for _, l in ipairs(leg.lines) do l.c = RIDE; out[#out + 1] = l end end

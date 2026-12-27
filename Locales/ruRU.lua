@@ -1766,4 +1766,6 @@ LS.LOCALES.ruRU = {
 ["open each profession's window once on every character."] = "откройте по разу окно каждой профессии на каждом персонаже.",
 ["no enchant yet"] = "ещё не зачаровано",
 ["no scope yet"] = "ещё нет прицела",
+["Take the portal to Darnassus"] = "Войдите в портал в [Darnassus]",
+["Take the portal to Rut'theran Village"] = "Войдите в портал в [Rut'theran Village]",
 }

@@ -157,6 +157,10 @@ function LS.WayText()
   if not leg then return nil end
   if leg.kind == "walk" then
     local after = LS.wayLegs[LS.wayAt + 1]
+    local jump = leg.path and leg.path.jump
+    if jump and leg.next < jump then                          -- the only portal on foot, up into the tree or down to the dock
+      return leg.path[jump * 2 - 1] > 9400 and "Take the portal to Darnassus" or "Take the portal to Rut'theran Village"
+    end
     return after and BOARD[after.kind]:format(after.name) or goal.target.name
   end
   return BOARD[leg.kind]:format(leg.name)
@@ -190,7 +194,7 @@ function FindPaths()
         leg.path = path or false
         if path then
           leg.rest, leg.next = { [#path / 2] = 0 }, 2
-          for k = #path / 2 - 1, 1, -1 do leg.rest[k] = leg.rest[k + 1] + Dist(path[k * 2 - 1], path[k * 2], path[k * 2 + 1], path[k * 2 + 2]) end
+          for k = #path / 2 - 1, 1, -1 do leg.rest[k] = leg.rest[k + 1] + (k + 1 == path.jump and 0 or Dist(path[k * 2 - 1], path[k * 2], path[k * 2 + 1], path[k * 2 + 2])) end
         end
         FindPaths()
       end)
@@ -198,8 +202,10 @@ function FindPaths()
     end
   end
 end
+local choosing                                                -- a trainer being chosen in the background (below)
 local function SetLegs(legs)
   LS.WalkHalt()
+  choosing = nil
   LS.wayLegs, LS.wayAt = legs, legs and 1 or nil
   FindPaths()
 end
@@ -213,9 +219,9 @@ local function Follow(leg, p)
     local n = dx * dx + dy * dy
     local t = n > 0 and max(0, min(1, ((p[2] - ax) * dx + (p[3] - ay) * dy) / n)) or 0
     local d = Dist(p[2], p[3], ax + t * dx, ay + t * dy)
-    if d < best - 1 then best, leg.next = d, k end
+    if d < best - 1 and k ~= path.jump then best, leg.next = d, k end
   end
-  while leg.next < #path / 2 and Dist(p[2], p[3], path[leg.next * 2 - 1], path[leg.next * 2]) < BEND do leg.next = leg.next + 1 end
+  while leg.next < #path / 2 and leg.next + 1 ~= path.jump and Dist(p[2], p[3], path[leg.next * 2 - 1], path[leg.next * 2]) < BEND do leg.next = leg.next + 1 end
   return best
 end
 
@@ -366,6 +372,60 @@ function LS.NavStop()
   goal = nil; SetLegs(nil); LS.WalkForget()
   NavStop()
   if LS.DrawWay then LS.DrawWay() end
+end
+
+-- Which trainer ---------------------------------------------------------------
+-- The guide takes the trainer who is nearest in a straight line (State.lua). Here it is the one you get to first, by the way there: from
+-- Rut'theran Village the straight line ends outside Darnassus' far gate, while the trainers inside are much closer to the portal.
+-- The four nearest in a straight line are compared, in the background, and again once you are somewhere else.
+local PickTrainer, GoTrainer = LS.PickTrainer, LS.GoTrainer
+local AGAIN, PAUSE = 300, 60                                  -- yards from where it was worked out; seconds between two goes
+local picks, spots, atOnce = {}, {}, false
+local function Quickest(list, here)
+  local near = {}
+  for i, t in ipairs(list) do
+    if spots[t] == nil then spots[t] = World(t.map, t.x / 100, t.y / 100) or false end
+    local w = spots[t]
+    if w and w[1] == here[1] then near[#near + 1] = { i = i, w = w, d = Dist(here[2], here[3], w[2], w[3]) } end
+  end
+  table.sort(near, function(a, b) if a.d ~= b.d then return a.d < b.d end return a.i < b.i end)
+  local best, least
+  for k = 1, min(4, #near) do
+    local _, secs = LS.PlanWay(here, { near[k].w[1], near[k].w[2], near[k].w[3] })
+    if secs and (not least or secs < least) then best, least = near[k].i, secs end
+  end
+  return best
+end
+function LS.PickTrainer(rank)
+  local t, i, n = PickTrainer(rank)
+  local db = LS.PDB()
+  if n < 2 or (db.trainer and db.trainer[rank]) then return t, i, n end       -- the only one, or the player's own choice
+  local here = Here()
+  if not here then return t, i, n end
+  local key, list, now = LS.prof .. ":" .. rank, LS.TrainersFor(rank), GetTime()
+  local e = picks[key]
+  if e and e.c ~= here[1] then e = nil end
+  local far = not e or Dist(e.x, e.y, here[2], here[3]) > AGAIN
+  local function Keep(best) e = { c = here[1], x = here[2], y = here[3], at = now, i = best or i }; picks[key] = e end
+  if far and atOnce then Keep(Quickest(list, here))
+  elseif far and not goal and not choosing and not (e and now - e.at < PAUSE) and not (UnitOnTaxi and UnitOnTaxi("player"))
+      and not (InCombatLockdown and InCombatLockdown()) then
+    choosing = key
+    LS.WalkRun(function() return Quickest(list, here) end, function(best)
+      choosing = nil
+      LS.WalkForget()
+      Keep(best)
+      if LS.Refresh then LS.Refresh() end
+    end)
+  end
+  if e and list[e.i] then return list[e.i], e.i, n end
+  return t, i, n
+end
+function LS.GoTrainer(arg)                                    -- pressed before that was done: work it out now
+  atOnce = true
+  local ok, err = pcall(GoTrainer, arg)
+  atOnce = false
+  if not ok then error(err, 0) end
 end
 
 local ev = CreateFrame("Frame")

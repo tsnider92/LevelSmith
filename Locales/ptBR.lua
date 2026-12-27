@@ -1766,4 +1766,6 @@ LS.LOCALES.ptBR = {
 ["open each profession's window once on every character."] = "abra uma vez a janela de cada profissão em cada personagem.",
 ["no enchant yet"] = "ainda sem encantamento",
 ["no scope yet"] = "ainda sem mira",
+["Take the portal to Darnassus"] = "Pegue o portal para [Darnassus]",
+["Take the portal to Rut'theran Village"] = "Pegue o portal para [Rut'theran Village]",
 }

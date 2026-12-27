@@ -58,6 +58,9 @@ class Journey(unittest.TestCase):
         t = self.go()
         self.assertEqual(self.legs(), [("walk", None), ("boat", "Auberdine"), ("walk", None), ("boat", "Stormwind City"), ("walk", None)])
         self.assertEqual((d.LS.navTarget.name, d.LS.navTarget.map), (t.name, t.map))
+        self.assertIn("Take the portal to Rut'theran Village", d.see("LevelSmithArrow"))
+        self.move(1, 8790, 980)                                                       # not through the portal: planned again
+        d.wait(5)
         self.assertIn("Take the boat to Auberdine", d.see("LevelSmithArrow"))
 
     def test_sides(self):
@@ -210,7 +213,7 @@ class Journey(unittest.TestCase):
     def test_german(self):
         d = self.login(locale="deDE")
         self.go()
-        self.assertIn("Nimm das Schiff nach", d.see("LevelSmithArrow"))
+        self.assertIn("Nimm das Portal nach Rut'theran", d.see("LevelSmithArrow"))
         self.assertIn("Schritt 1 von 5", d.see("LevelSmithArrow"))
 
 

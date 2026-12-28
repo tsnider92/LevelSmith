@@ -335,6 +335,7 @@ tc.tname = T.Text(tc, 12, C.gold); tc.tname:SetWordWrap(false)
 tc.tcount = T.Text(tc, 10, C.faint); tc.tcount:SetJustifyH("RIGHT")
 tc.zone = T.Text(tc, 11, C.text)
 tc.note = T.Text(tc, 10, C.faint)
+tc.after = { T.Text(tc, 11, C.dim), T.Text(tc, 11, C.dim), T.Text(tc, 11, C.dim) }     -- not learned yet: what comes after the trainer
 tc.go = T.Button(tc, 136, 24, "Go there", "primary")
 tc.nxt = T.Button(tc, 100, 24, "Next trainer")
 T.OnAccent(function() tc.go:Restyle() end)
@@ -456,7 +457,8 @@ local function Paint(c, s) return T.Paint(c, s) end
 local function BuildNotes(st, s)
   local out = {}
   local e = st.learn
-  if e and not (e.get and s.formula) then out[#out + 1] = Paint(C.gold, "Learn") .. "   " .. Paint(C.text, LS.LearnText(e))
+  if st.peek then out[#out + 1] = Paint(C.gold, "Open") .. "   " .. Paint(C.text, "Open your " .. st.prof .. " window once, so LevelSmith can see which recipes you know.")
+  elseif e and not (e.get and s.formula) then out[#out + 1] = Paint(C.gold, "Learn") .. "   " .. Paint(C.text, LS.LearnText(e))
   elseif not e and not s.learned then out[#out + 1] = Paint(C.bad, "Not learned") .. "   " .. "Learn or buy this recipe first." end
   -- the recipes the next steps need, so one visit to the trainer covers them
   local soon = {}
@@ -529,14 +531,14 @@ local function LayoutCraft(st, y)
   end
 
   local s = st.step
-  if st.capped or st.unlearned then
+  if st.capped then
     local t = st.training
     card.bar:SetColorTexture(C.gold[1], C.gold[2], C.gold[3], 1)
     card:SetBackdropBorderColor(C.line[1], C.line[2], C.line[3], 1)
     local done = f.doneUntil and GetTime() < f.doneUntil
-    card.label:SetText(done and (Paint(C.good, "STEP DONE") .. Paint(C.faint, "   ·   now train")) or st.unlearned and "START HERE" or "TRAIN FIRST")
+    card.label:SetText(done and (Paint(C.good, "STEP DONE") .. Paint(C.faint, "   ·   now train")) or "TRAIN FIRST")
     T.Place(card.label, card, TX, cy, 170)
-    card.chip:Set(st.unlearned and "NOT LEARNED" or "SKILL CAP", C.gold); card.chip.diff = nil
+    card.chip:Set("SKILL CAP", C.gold); card.chip.diff = nil
     card.chip:ClearAllPoints(); card.chip:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -8); card.chip:Show()
     cy = cy + 18
     card.icon:ClearAllPoints(); card.icon:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy)
@@ -553,11 +555,6 @@ local function LayoutCraft(st, y)
     for i, n in ipairs(card.notes) do
       if i == 1 then
         n:SetText(Paint(C.info, "Then") .. "   " .. Paint(C.text, "Craft " .. s.craftsLeft .. " " .. s.name) .. " until skill " .. s.to .. ".")
-        n:Show(); cy = cy + T.Place(n, card, TX, cy, TW) + 5
-      elseif i == 2 and st.unlearned and #s.mats > 0 then
-        local list = {}
-        for _, m in ipairs(s.mats) do list[#list + 1] = T.Commas(m.need) .. " " .. m.name .. (m.missing == 0 and Paint(C.good, " (have)") or "") end
-        n:SetText(Paint(C.info, "Bring") .. "   " .. Paint(C.text, table.concat(list, ", ")) .. ".")
         n:Show(); cy = cy + T.Place(n, card, TX, cy, TW) + 5
       elseif i == 3 and LS.MoveNote(st) then
         n:SetText(Paint(C.gold, "Better now") .. "   " .. Paint(C.text, LS.MoveNote(st)))
@@ -578,7 +575,7 @@ local function LayoutCraft(st, y)
   if not st.learn and f.doneUntil and GetTime() < f.doneUntil then
     card.label:SetText(Paint(C.good, "STEP DONE") .. Paint(C.faint, "   ·   next up"))
   else
-    card.label:SetText(st.learn and "LEARN THIS FIRST" or s.estimated and "CRAFT NOW  " .. Paint(C.faint, "(colour estimated)") or "CRAFT NOW")
+    card.label:SetText(st.peek and "OPEN YOUR WINDOW FIRST" or st.learn and "LEARN THIS FIRST" or s.estimated and "CRAFT NOW  " .. Paint(C.faint, "(colour estimated)") or "CRAFT NOW")
   end
   T.Place(card.label, card, TX, cy, 170)
   if st.learn then card.chip:Set("NOT LEARNED", C.gold); card.chip.diff = nil
@@ -734,13 +731,28 @@ local function TrainingDesc(t)
   return d
 end
 
+-- Not learned yet: this is the only card, so it also says what comes after the trainer.
+local function AfterNotes(st)
+  local s, out = st.step, {}
+  if not st.unlearned or st.gather or not s then return out end
+  out[1] = Paint(C.info, "Then") .. "   " .. Paint(C.text, "Craft " .. s.craftsLeft .. " " .. s.name) .. " until skill " .. s.to .. "."
+  if #s.mats > 0 then
+    local list = {}
+    for _, m in ipairs(s.mats) do list[#list + 1] = T.Commas(m.need) .. " " .. m.name .. (m.missing == 0 and Paint(C.good, " (have)") or "") end
+    out[#out + 1] = Paint(C.info, "Bring") .. "   " .. Paint(C.text, table.concat(list, ", ")) .. "."
+  end
+  local move = LS.MoveNote(st)
+  if move then out[#out + 1] = Paint(C.gold, "Better now") .. "   " .. Paint(C.text, move) end
+  return out
+end
+
 local function LayoutTraining(st, y)
   local t = st.training
   local col = TrainingColor(t)
   tc:ClearAllPoints(); tc:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
   tc.bar:SetColorTexture(col[1], col[2], col[3], 1)
   local cy = 10
-  tc.label:SetText("TRAINING"); T.Place(tc.label, tc, TX, cy, 120)
+  tc.label:SetText(st.unlearned and "START HERE" or "TRAINING"); T.Place(tc.label, tc, TX, cy, 120)
   tc.chip:Set(TrainingChipText(t), col)
   tc.chip:ClearAllPoints(); tc.chip:SetPoint("TOPRIGHT", tc, "TOPRIGHT", -10, -8)
   cy = cy + 17
@@ -782,6 +794,13 @@ local function LayoutTraining(st, y)
     tc.zone:Show()
     cy = cy + T.Place(tc.zone, tc, TX, cy, TW) + 12
   end
+  local after = AfterNotes(st)
+  if #after > 0 then cy = cy - 4 end
+  for i, n in ipairs(tc.after) do
+    n:SetText(after[i] or ""); n:SetShown(after[i] ~= nil)
+    if after[i] then cy = cy + T.Place(n, tc, TX, cy, TW) + 5 end
+  end
+  if #after > 0 then cy = cy + 5 end
   tc:SetHeight(cy)
 
   -- when it becomes time to train: three gentle pulses, then a still glow. Never an endless animation: that redrew the panel
@@ -1099,6 +1118,14 @@ local function HideAllBody()
   card:Hide(); tc:Hide(); rt:Hide(); cp:Hide(); f.btnOpen:Hide(); f.btnShop:Hide(); f.btnOpts:Hide(); f.btnTrack:Hide()
 end
 
+local function Buttons(y)
+  local w2 = floor((CW - 6) / 2)
+  f.btnOpen:SetWidth(w2); f.btnOpts:SetWidth(CW - w2 - 6)
+  f.btnOpen:ClearAllPoints(); f.btnOpen:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y); f.btnOpen:Show()
+  f.btnOpts:ClearAllPoints(); f.btnOpts:SetPoint("LEFT", f.btnOpen, "RIGHT", 6, 0); f.btnOpts:Show()
+  return y + 26 + 12
+end
+
 -- mode: "full" | "slim" (no route list, used when the panel would be taller than the screen) | "compact"
 local function Layout(st, mode)
   HideAllBody()
@@ -1107,6 +1134,13 @@ local function Layout(st, mode)
     cp:Show()
     local h = (st.gather and LayoutGatherCompact or LayoutCompact)(st, y)
     return y + h + 12
+  end
+  if st.unlearned and st.training and not st.gather then
+    tc:Show()
+    y = y + LayoutTraining(st, y) + 8
+    T.Cancel("pulse"); tc.pulsing = false; tc.glow:SetColorTexture(0, 0, 0, 0)       -- nothing to stand out from
+    if mode == "full" then rt:Show(); y = y + LayoutRoute(st, y) + 8 end
+    return Buttons(y)
   end
   card:Show()
   y = y + (st.gather and LayoutGather or LayoutCraft)(st, y) + 8
@@ -1125,12 +1159,7 @@ local function Layout(st, mode)
     f.btnTrack:ClearAllPoints(); f.btnTrack:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y); f.btnTrack:Show()
     return y + 26 + 12
   end
-  local w2 = floor((CW - 6) / 2)
-  f.btnOpen:SetWidth(w2); f.btnOpts:SetWidth(CW - w2 - 6)
-  f.btnOpen:ClearAllPoints(); f.btnOpen:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y); f.btnOpen:Show()
-  f.btnOpts:ClearAllPoints(); f.btnOpts:SetPoint("LEFT", f.btnOpen, "RIGHT", 6, 0); f.btnOpts:Show()
-  y = y + 26 + 12
-  return y
+  return Buttons(y)
 end
 
 local function UpdateButtons(st)

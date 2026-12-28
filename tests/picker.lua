@@ -23,24 +23,25 @@ for _, side in ipairs({ "Alliance", "Horde" }) do
     local at = side .. " " .. key
     s.Slash("")
     Is(at .. ": /ls opens the picker", LS.pickerFrame:IsShown(), true)
-    Check(at .. ": tile says not learned", LS.pickerFrame.tiles[key].info.text:find("Not learned", 1, true), LS.pickerFrame.tiles[key].info.text)
+    local says = LS.pickerFrame.tiles[key].info.text                       -- the stand-in is a mage: two suit its class
+    Check(at .. ": tile", says:find((key == "tailoring" or key == "enchanting") and "Suits your class" or "Not learned", 1, true), says)
     Click(LS.pickerFrame.tiles[key])
     local st = s.Refresh()
     Is(at .. ": picker closes", LS.pickerFrame:IsShown(), false)
     Is(at .. ": guide on screen", LS.frame:IsShown(), true)
     Is(at .. ": its guide", st.key, key)
     Is(at .. ": not learned", st.unlearned, true)
-    Is(at .. ": card", LS.ui.card.label.text, "START HERE")
+    Is(at .. ": card", LS.ui.training.label.text, "START HERE")
     local t = st.training
     Is(at .. ": first rank", t.rank, "Apprentice")
     Check(at .. ": trainer for this side", t.trainer and (t.trainer.side == "both" or t.trainer.side == side:lower()), t.trainer and t.trainer.name)
-    Check(at .. ": says what to bring", LS.ui.card.notes[2].text:find("Bring", 1, true), LS.ui.card.notes[2].text)
+    Check(at .. ": says what to bring", LS.ui.training.after[2].text:find("Bring", 1, true), LS.ui.training.after[2].text)
     Click(LS.ui.training.go)
     Is(at .. ": Go there", LS.navTarget and LS.navTarget.name, t.trainer.name)
     -- trained: the first craft
     s.who.live[P.id] = { 1, 75 }; st = s.Refresh()
     Is(at .. ": learned", st.unlearned, nil)
-    Is(at .. ": crafts", LS.ui.card.label.text:sub(1, 9), "CRAFT NOW")
+    Is(at .. ": its window first", LS.ui.card.label.text, "OPEN YOUR WINDOW FIRST")
     Is(at .. ": still on screen", LS.frame:IsShown(), true)
   end
 end
@@ -83,7 +84,7 @@ Is("book open: the picker closes", s.LS.pickerFrame:IsShown(), false)
 Is("book open: the guide shows", s.LS.frame:IsShown(), true)
 Is("book open: the chosen guide", s.LS.state.key, "alchemy")
 Is("book open: not learned", s.LS.state.unlearned, true)
-Is("book open: card", s.LS.ui.card.label.text, "START HERE")
+Is("book open: card", s.LS.ui.training.label.text, "START HERE")
 s.who.live = { [171] = { 60, 75 }, [197] = { 30, 75 } }; book.shown = false
 Is("a profession opened from the book", s.Open(197).key, "tailoring")
 book.shown = true; book.scripts.OnShow(); Is("back to the book: the chosen guide again", s.Refresh().key, "alchemy")

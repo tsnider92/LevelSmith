@@ -4,7 +4,7 @@ import unittest
 
 from test_desktop import Desktop
 
-SAVED = """LevelSmithDB = { welcomed = "x", newsSeen = "1.39.0" }
+SAVED = """LevelSmithDB = { welcomed = "x", newsSeen = "1.39.1" }
 Minimap = CreateFrame("Frame", "Minimap", UIParent); Minimap:SetSize(140, 140); Minimap:SetPoint("TOPRIGHT", -20, -20)
 function Minimap:GetZoom() return 0 end"""
 DARKSHIRE = (1431, 77.6, 44.4)

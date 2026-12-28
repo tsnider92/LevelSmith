@@ -37,14 +37,14 @@ local LINES = {
 }
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.39.0",
+  version = "1.39.1",
   title = "What's new in LevelSmith",
-  sub = "Farm now: a round to follow, on both maps:",
+  sub = "Alt-click a material anywhere in the game:",
   lines = {
+    { "Alt-click", "the arrow leads to a vendor who sells it, or else to the auction house." },
+    { "Alt and right-click", "the arrow leads to a farming round, when one is known for you." },
+    { "Where it works", "your bags, the profession window, a vendor's goods and links in chat." },
     { "Press Farm", "next to a material, or right-click it: the arrow leads you round the areas it is known for." },
-    { "Your level and skill", "only rounds you can do are offered, and nearby ones come first." },
-    { "Your own spots", "loot a material in 5 places in a zone and you get a round of your own." },
-    { "Not every zone yet", "no Farm button means no round is known for you there." },
   },
 }
 LS.NEWS = NEWS

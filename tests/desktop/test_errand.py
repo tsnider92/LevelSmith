@@ -4,7 +4,7 @@ import unittest
 import test_journey
 from test_desktop import Desktop
 
-FLOUR, HOT, CLAM, VIAL = 30817, 2692, 5503, 3371
+FLOUR, HOT, CLAM, VIAL, WATER = 30817, 2692, 5503, 3371, 159
 
 
 class Errand(unittest.TestCase):
@@ -84,6 +84,76 @@ class Errand(unittest.TestCase):
         d.g.GameTooltip.ClearLines(d.g.GameTooltip)
         d.wait(9)
         self.assertRegex(text(), r"Click: the way to .*about \d+ min\)")
+
+    def hover(self, id):
+        self.d.lua.execute(f"""ALT = true
+            IsAltKeyDown = function() return ALT end
+            GameTooltip.GetItem = function() return "x", "|cffffffff|Hitem:{id}::::|h[x]|h|r" end
+            GameTooltip:ClearLines(); GameTooltip:SetOwner(UIParent); GameTooltip:Show()""")
+
+    def test_alt_click_anywhere(self):
+        for event, args in (("GLOBAL_MOUSE_DOWN", ()), ("GLOBAL_REGION_MOUSE_DOWN", (None,))):
+            d = self.start()
+            self.hover(HOT)
+            d.g.FIRE(event, *args, "LeftButton")
+            d.wait(9)
+            self.assertEqual(d.LS.navTarget.name, "Edna Mullby")
+            d.g.ALT = False                                                             # an ordinary click is the game's own
+            d.g.FIRE(event, *args, "LeftButton")
+            d.wait(9)
+            self.assertEqual(d.LS.navTarget.name, "Edna Mullby")
+
+    def test_alt_click_leaves_other_items(self):
+        d = self.start()
+        self.hover(6948)                                                               # the hearthstone
+        d.g.FIRE("GLOBAL_MOUSE_DOWN", "LeftButton")
+        d.wait(9)
+        self.assertIsNone(d.LS.navTarget)
+
+    def test_alt_click_on_our_row(self):
+        """The row answers itself: the way must not start and stop again."""
+        d = self.start()
+        d.LS.ShowMore("shop")
+        row = next(r for r in d.g.LevelSmithShopFrame.rows.values() if r.itemID and r.IsShown(r))
+        self.hover(row.itemID)
+        d.g.GameTooltip.SetOwner(d.g.GameTooltip, row)
+        row.GetScript(row, "OnEnter")(row)
+        d.g.GameTooltip.Show(d.g.GameTooltip)
+        d.g.FIRE("GLOBAL_MOUSE_DOWN", "LeftButton")
+        row.GetScript(row, "OnMouseUp")(row, "LeftButton")
+        d.wait(9)
+        self.assertIsNotNone(d.LS.navTarget)
+
+    def test_alt_tip(self):
+        d = self.start()
+        self.hover(HOT)
+        d.LS.AddMaterialLines(d.g.GameTooltip, "item:%d" % HOT)
+        self.assertIn("Alt-click: the way to a vendor who sells it.", list(d.g.GameTooltip._.lines.values()))
+
+    def test_trouble_is_said(self):
+        d = self.start()
+        d.lua.eval("function(LS) function LS.Nearest() error('broken') end end")(d.LS)
+        d.LS.ErrandClick("LeftButton", HOT, 5)
+        self.assertIn("broken", " ".join(d.g.CHAT.values()))
+        d.LS.lastError = None
+
+    def test_answers_soon(self):
+        """With a real clock: a word at once, the way within a few seconds of frames, also when the player clicks again and again."""
+        import time
+        for id in (VIAL, WATER):
+            d = self.start(map=1429, x=0.42, y=0.65)
+            d.g.CLOCK = lambda: time.process_time() * 1000
+            d.lua.execute("debugprofilestop = function() return CLOCK() end")
+            d.LS.ErrandClick("LeftButton", id, 5)
+            self.assertIn("looking for the nearest place", " ".join(d.g.CHAT.values()))
+            frames = 0
+            while not d.LS.navTarget and frames < 400:
+                d.wait(0.05)
+                frames += 1
+                if frames % 20 == 0:
+                    d.LS.ErrandClick("LeftButton", id, 5)
+            self.assertIsNotNone(d.LS.navTarget)
+            self.assertLess(frames, 150)
 
     def test_data(self):
         d = self.start()

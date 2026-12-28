@@ -20,7 +20,7 @@ function TomTom:RemoveWaypoint(uid) self.points[uid.key] = nil; if self.active =
 function TomTom:GetDistanceToWaypoint() if not FAR then return 500 end end
 C_Timer.NewTicker(0.1, function() if TomTom.active and FAR then TomTomCrazyArrow:Hide() end end)
 """
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.39.0", nav = "tomtom" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.39.1", nav = "tomtom" }'
 
 
 class Way(unittest.TestCase):

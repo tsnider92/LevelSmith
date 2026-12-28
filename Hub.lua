@@ -88,6 +88,7 @@ end
 
 local function Attach(w)
   if w == LS.settings and not w.page then return end               -- beside the panel: a small window of its own
+  if LS.IsNew() then return end                                   -- first a profession, then everything else
   R.on = w
   R:SetParent(w)
   R:SetFrameStrata(w:GetFrameStrata()); R:SetFrameLevel(w:GetFrameLevel() or 1)

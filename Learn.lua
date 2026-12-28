@@ -147,6 +147,8 @@ function LS.GetState()
   if not ok then error(st, 0) end
   if not crafting or st.complete or st.unlearned or not st.step then return st end
 
+  -- until its window was open once, nothing says which recipes this character knows: that comes first
+  st.peek = LS.Knows(st.step) == nil and not LS.PDB().looked and not ((LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen) or nil
   local list = LS.RouteRecipes(st.skill, LS.TOTAL)
   local top = LS.NextBracket(st.skill)
   if st.skill >= top - 15 and top < LS.TOTAL then top = LS.NextBracket(top) end           -- about to train: what comes after it

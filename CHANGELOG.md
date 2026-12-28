@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.40.0
+
+- New players get a start card at their first login that opens the profession picker, or continues a profession they already have.
+- The picker marks two professions that go well with your class while you have no main profession.
+- Before you learn a profession, the guide shows one card with one main button: the way to the trainer, then what to craft and what to bring.
+- Once you've learned it, the guide asks you to open its window once. Before, it said a recipe wasn't learned when it couldn't know yet.
+- Short tips, one at a time, replace the long welcome text for new players. They end after the first step, or when you close one.
+- Players who already use LevelSmith don't see the start card or the tips.
+
 ## 1.39.1
 
 - Alt-click a material anywhere in the game (your bags, the profession window, a vendor's goods, a link in chat) and LevelSmith shows the way to a vendor who sells it, or else to the auction house. Until now a click only worked on LevelSmith's own lists. Alt and right-click farms it.

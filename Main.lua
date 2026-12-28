@@ -126,6 +126,7 @@ function LS.OnWindowOpen() if LS.Mode() == "dock" then LS.DB().hidden = false en
 
 function LS.OnLogin()
   local db = LS.DB()
+  LS.OfferStart()
   if db.seenVersion == LS.version then return end
   db.seenVersion = LS.version
   LS.Say("v" .. LS.version .. " loaded. Click its icon on the minimap, or type /ls, to choose a profession and start its guide.")

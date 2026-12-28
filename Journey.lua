@@ -9,6 +9,7 @@ local _, LS = ...
 local nav = LS.nav
 local NavTo, NavStop = LS.NavTo, LS.NavStop
 LS.navAuto = "arrow"                                          -- our own arrow says what to board; TomTom and the map pin are a choice in Settings
+local FASTEST = 45                                            -- more than anything flies
 local WALK, RIDE, DETOUR = 7, 11.2, 1.3                       -- yards a second on foot and mounted; roads are longer than straight lines
 local STOP = 20                                               -- seconds to talk to a flight master
 local NEAR, DOCK, THERE = 25, 45, 250                         -- yards: a point reached, a dock reached, a ship's other end reached
@@ -504,6 +505,7 @@ local function Quickest(list, here, anywhere)
   table.sort(near, function(a, b) if a.d ~= b.d then return a.d < b.d end return a.i < b.i end)
   local best, least
   for k = 1, min(8, #near) do
+    if least and near[k].d / FASTEST > least then break end   -- even a straight flight there takes longer
     local _, secs = LS.PlanWay(here, { near[k].w[1], near[k].w[2], near[k].w[3] })
     if secs and (not least or secs < least) then best, least = near[k].i, secs end
   end
@@ -526,7 +528,7 @@ function LS.Nearest(lists, done, pressed)
     choosing = nil
     LS.WalkForget()
     done(out or {})
-  end)
+  end, pressed)
   return true
 end
 function LS.PickTrainer(rank)

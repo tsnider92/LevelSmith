@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.39.1
+
+- Alt-click a material anywhere in the game (your bags, the profession window, a vendor's goods, a link in chat) and LevelSmith shows the way to a vendor who sells it, or else to the auction house. Until now a click only worked on LevelSmith's own lists. Alt and right-click farms it.
+- The material's tooltip says so.
+- A material's tooltip in LevelSmith's own lists keeps its "Click: the way to..." line when the game loads the item's details late.
+- If a click or a material's tooltip hits an error, LevelSmith now says so in chat instead of doing nothing.
+- Fixed: a click on a material that many vendors sell, like Empty Vial or Refreshing Spring Water, could take many seconds without a word, and clicking again started the search over. It now answers in chat at once, searches much less, and a second click no longer restarts it.
+
 ## 1.39.0
 
 - New: Farm now. Press Farm next to a material in the guide or the shopping list (or right-click it) and LevelSmith leads you to a farming round and keeps leading you round it, stop by stop. The whole round is drawn on the world map and the minimap. Press again to stop.

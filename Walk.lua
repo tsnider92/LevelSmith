@@ -417,13 +417,13 @@ local function Find(from, to)
 end
 
 -- In the background ----------------------------------------------------------
-local SHARE = 4                                               -- milliseconds a frame
+local SHARE, HURRY = 4, 10                                    -- milliseconds a frame; when the player pressed something and waits
 local worker = CreateFrame("Frame")
 worker:Hide()
 worker:SetScript("OnUpdate", function(self)
   local job = running
   if not job then self:Hide() return end
-  job.till = debugprofilestop() + SHARE
+  job.till = debugprofilestop() + (job.hurry and HURRY or SHARE)
   local ok, err = coroutine.resume(job.co)
   if not ok then LS.walkError = err end
   if running ~= job then return end
@@ -435,9 +435,9 @@ worker:SetScript("OnUpdate", function(self)
 end)
 function LS.WalkHalt() running = nil; worker:Hide() end
 function LS.WalkForget() LS.WalkHalt(); maps = {} end          -- the way ended: the decoded maps can go
--- fn runs a few milliseconds a frame; done gets what it returns, or nothing after an error
-function LS.WalkRun(fn, done)
-  running = { failed = done, co = coroutine.create(function()
+-- fn runs a few milliseconds a frame (hurry: more of them); done gets what it returns, or nothing after an error
+function LS.WalkRun(fn, done, hurry)
+  running = { failed = done, hurry = hurry, co = coroutine.create(function()
     local a, b = fn()
     running = nil
     done(a, b)

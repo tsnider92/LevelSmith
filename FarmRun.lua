@@ -148,8 +148,7 @@ local function Nearest(r, here)
 end
 -- Is there a round for it that you can do? The zone it is in, or nil. Asked for every material on the screen, so kept for a few seconds
 local known, knownAt = {}, 0
-function LS.FarmNow(id)
-  if not id then return nil end
+local function FarmNow(id)
   if GetTime() - knownAt > 5 then known, knownAt = {}, GetTime() end
   if known[id] == nil then
     known[id] = false
@@ -165,7 +164,14 @@ function LS.FarmNow(id)
   end
   return known[id] or nil
 end
-local waiting
+function LS.FarmNow(id)                                       -- an error here must not keep a list from showing its materials
+  if not id then return nil end
+  local ok, zone = pcall(FarmNow, id)
+  if ok then return zone end
+  LS.Trouble(zone)
+  known[id] = false
+end
+local waiting, asked = nil, 0
 local GoFarm = LS.GoFarm
 function LS.GoFarm(id)
   if LS.FarmingNow() == id then LS.NavStop() return true end                       -- pressed again: stop
@@ -182,12 +188,14 @@ function LS.GoFarm(id)
       or ("no farming round for %s yet. Hover it for the usual spots. Loot it in %d places and LevelSmith makes a round of them."):format(name, OWN))
     return false
   end
+  if waiting == id and GetTime() - asked < 20 then return true end                -- pressed again while it's being worked out
   if LS.navTarget then LS.NavStop() end
+  LS.Say(("looking for the best farming round for %s..."):format(name))
   for _, r in ipairs(rounds) do r.at, r.d = Nearest(r, here) end
   table.sort(rounds, function(a, b) if a.d ~= b.d then return a.d < b.d end return a.zone < b.zone end)
   local lists = {}
   for i = 1, min(6, #rounds) do lists[i] = { rounds[i].stops[rounds[i].at] } end
-  waiting = id
+  waiting, asked = id, GetTime()
   local ok = LS.Nearest(lists, function(got)
     if waiting ~= id then return end
     waiting = nil

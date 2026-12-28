@@ -1,6 +1,7 @@
 -- Errands (desktop edition only): click a material and LevelSmith shows the way to where you get it.
 --   Click         to the vendor who sells it that you reach first, else to the auction house you reach first
 --   Right-click   to where you farm it
+--   Alt-click     the same on a material anywhere in the game: bags, the profession window, a vendor, a link in chat
 -- Nearby comes first: when going further would save coin, both ways are shown with what they cost and how long they take, and you pick.
 --   LS.GoBuy(id, n), LS.ErrandClick(button, id, n), LS.AddErrandTip(row)
 --   LS.AskWay(title, text, options)    the small window with the choice; an option = { title, text, go }, the nearby one first
@@ -118,7 +119,7 @@ local function About(secs, cost)
 end
 
 -- The vendor, your side's auction house and the goblins' one you reach first: { vendor, auction, goblin } = { place, secs }, kept for a minute
-local found, waiting = {}, nil
+local found, waiting, asked = {}, nil, 0
 function LS.ErrandForget() found = {} end
 local function Found(id)
   local e, p = found[id], LS.WorldHere()
@@ -127,11 +128,15 @@ end
 local function Look(id, done, pressed)
   local e, from = Found(id), LS.WorldHere()
   if e then done(e) return true end
-  local sellers = LS.Sellers(id)
-  return LS.Nearest({ LS.AuctionHouses(), LS.AuctionHouses(true), #sellers > 0 and sellers or nil }, function(r)
-    local got = { at = GetTime(), from = from, auction = r[1], goblin = r[2], vendor = r[3] }
-    found[id] = got
-    done(got)
+  local sellers, got = LS.Sellers(id), { from = from }
+  local function Done() got.at = GetTime(); found[id] = got; done(got) end
+  local function Auctions()
+    return LS.Nearest({ LS.AuctionHouses(), LS.AuctionHouses(true) }, function(r) got.auction, got.goblin = r[1], r[2]; Done() end, pressed)
+  end
+  if #sellers == 0 then return Auctions() end
+  return LS.Nearest({ sellers }, function(r)                  -- a vendor close by settles it: no need to look any further
+    got.vendor = r[1]
+    if got.vendor and got.vendor[2] and got.vendor[2] <= FAR or not Auctions() then Done() end
   end, pressed)
 end
 local function Option(what, e, title, id, cost)
@@ -140,9 +145,11 @@ end
 local function Decide(id, n, e)
   local name = LS.ItemName(id)
   local title, v, a, g = "Buy " .. name, e.vendor, e.auction, e.goblin
-  if not a then return end
-  local goblins = a[2] and g and g[2] and g[2] + FAR < a[2]
-  local near = goblins and g or a
+  if not (a or v) then
+    if LS.walkError then LS.Trouble(LS.walkError) end
+    LS.Say("the way can't be worked out here. Try again outside.") return end
+  local goblins = a and a[2] and g and g[2] and g[2] + FAR < a[2]
+  local near = goblins and g or a or {}
   if v and v[1] then
     -- a vendor's price is the best there is: only a long trip makes an auction house worth a thought
     if near[2] and v[2] and near[2] + FAR < v[2] then
@@ -164,21 +171,36 @@ local function Decide(id, n, e)
 end
 function LS.GoBuy(id, n)
   if LS.navTarget and heading and heading.target == LS.navTarget and heading.id == id then LS.NavStop() return end      -- clicked again
+  if waiting == id and GetTime() - asked < 20 then return end                       -- clicked again while it's being worked out
   if LS.navTarget then LS.NavStop() end
   F:Hide()
-  waiting = id
+  waiting, asked = id, GetTime()
+  if not Found(id) then LS.Say(("looking for the nearest place to buy %s..."):format(LS.ItemName(id))) end
   local ok = Look(id, function(e) if waiting == id then waiting = nil; Decide(id, n, e) end end, true)
   if not ok then waiting = nil; LS.Say("the way can't be worked out here. Try again outside.") end
 end
 
+-- The game hides errors, and then a click just does nothing. So say it, and keep it for the error report (once each)
+local told = {}
+local function Trouble(err)
+  err = tostring(err):match("^[^\n]*")
+  LS.lastError = err
+  if told[err] then return end
+  told[err] = true
+  LS.Say("something went wrong here. Please send us this line so we can fix it:")
+  LS.Say(err)
+end
 function LS.ErrandClick(button, id, n)
   if not id then return end
   if T.Click then T.Click() end
-  if button == "RightButton" then LS.GoFarm(id) elseif button == "LeftButton" then LS.GoBuy(id, n) end
+  local go = button == "RightButton" and LS.GoFarm or button == "LeftButton" and LS.GoBuy
+  if not go then return end
+  local ok, err = pcall(go, id, n)
+  if not ok then waiting = nil; Trouble(err) end
 end
 
 -- The tooltip says where a click leads. Who is nearest is worked out while you read it.
-function LS.AddErrandTip(row)
+local function AddErrandTip(row)
   local id = row.itemID
   row.errand = true
   local vendor = #LS.Sellers(id) > 0
@@ -190,7 +212,7 @@ function LS.AddErrandTip(row)
       text = vendor and ("Click: the way to %s, %s, who sells it (about %d min)."):format(p[1].name, p[1].zone, Minutes(p[2]))
         or ("Click: the way to the auction house, %s (about %d min)."):format(p[1].zone, Minutes(p[2]))
     end
-  elseif not waiting then
+  elseif not waiting or GetTime() - asked > 20 then
     Look(id, function()
       if row:IsVisible() and row.itemID == id and GameTooltip:IsShown() and GameTooltip:GetOwner() == row then row:GetScript("OnEnter")(row) end
     end)
@@ -199,6 +221,12 @@ function LS.AddErrandTip(row)
   local zone = LS.FarmNow(id)
   if zone then LS.Tip():AddLine(("Right-click: farm it now, a round in %s."):format(zone), C.info[1], C.info[2], C.info[3], true) end
 end
+
+function LS.AddErrandTip(row)
+  local ok, err = pcall(AddErrandTip, row)
+  if not ok then Trouble(err) end
+end
+LS.Trouble = Trouble
 
 local FarmLines = LS.FarmLines
 function LS.FarmLines(id, most)                               -- on these rows the left button buys
@@ -211,6 +239,65 @@ function LS.FarmLines(id, most)                               -- on these rows t
     end
   end
   return lines
+end
+
+-- Alt-click, anywhere the game shows a material's tooltip ----------------------------------------------------------------
+-- The click is only watched: nothing of the game's own is replaced, so using items stays untouched. Seen by the game's news of a click
+-- (its name differs between versions) or by the game's own handling of a click with a key held (links in chat).
+local function IsMaterial(id)
+  if not id then return false end
+  if LS.FARM[id] or LS.VENDOR_ITEMS[id] then return true end
+  local ok, needs = pcall(LS.MaterialNeeds)
+  return ok and needs[id] ~= nil
+end
+local function ItemOf(link)
+  if type(link) ~= "string" or (issecretvalue and issecretvalue(link)) then return nil end
+  return tonumber(link:match("item:(%d+)"))
+end
+local function Hovered()
+  local tt = GameTooltip
+  if not (tt and tt:IsShown()) then return nil end
+  local owner = tt:GetOwner()
+  if owner and owner.errand then return nil end               -- our own rows see the click themselves
+  local link
+  if tt.GetItem then link = select(2, tt:GetItem()) end
+  if not link and TooltipUtil and TooltipUtil.GetDisplayedItem then link = select(2, TooltipUtil.GetDisplayedItem(tt)) end
+  return ItemOf(link)
+end
+local last = 0                                                -- one click can be seen twice: when pressed and when let go
+local function AltClick(id, button)
+  if not (IsAltKeyDown and IsAltKeyDown()) or (IsShiftKeyDown and IsShiftKeyDown()) or (IsControlKeyDown and IsControlKeyDown()) then return end
+  if (AuctionHouseFrame and AuctionHouseFrame:IsShown()) or (AuctionFrame and AuctionFrame:IsShown()) then return end      -- there already
+  if GetTime() - last < 1.5 or not IsMaterial(id) then return end
+  last = GetTime()
+  local need = LS.MaterialNeeds()[id]
+  LS.ErrandClick(button == "RightButton" and button or "LeftButton", id, need and need.total or 1)
+end
+local mouse = CreateFrame("Frame")
+for _, e in ipairs({ "GLOBAL_MOUSE_DOWN", "GLOBAL_REGION_MOUSE_DOWN" }) do pcall(mouse.RegisterEvent, mouse, e) end
+mouse:SetScript("OnEvent", function(_, event, a, b)
+  if not (IsAltKeyDown and IsAltKeyDown()) then return end
+  local ok, id = pcall(Hovered)
+  if ok and id then AltClick(id, event == "GLOBAL_MOUSE_DOWN" and a or b) end
+end)
+if hooksecurefunc and type(HandleModifiedItemClick) == "function" then
+  hooksecurefunc("HandleModifiedItemClick", function(link) AltClick(ItemOf(link), GetMouseButtonClicked and GetMouseButtonClicked()) end)
+end
+
+local AddMaterialLines = LS.AddMaterialLines
+function LS.AddMaterialLines(tt, link)
+  if not (tt and tt.NumLines) then return AddMaterialLines(tt, link) end
+  local before = tt:NumLines()
+  AddMaterialLines(tt, link)
+  local id = tt:NumLines() > before and ItemOf(link)
+  if not id then return end
+  local owner = GameTooltip and GameTooltip:GetOwner()
+  if owner and owner.errand and owner.itemID == id then       -- the game wrote a row's tooltip anew, without the row's own lines
+    tt:AddLine(#LS.Sellers(id) > 0 and "Click: the way to the nearest vendor who sells it." or "Click: the way to the nearest auction house.", C.info[1], C.info[2], C.info[3], true)
+    return
+  end
+  tt:AddLine(#LS.Sellers(id) > 0 and "Alt-click: the way to a vendor who sells it." or "Alt-click: the way to the auction house.", C.info[1], C.info[2], C.info[3], true)
+  if LS.FarmNow(id) then tt:AddLine("Alt and right-click: farm it now.", C.info[1], C.info[2], C.info[3], true) end
 end
 
 local ev = CreateFrame("Frame")

@@ -13,7 +13,7 @@ Click the minimap icon, pick a profession, and LevelSmith tells you what to do n
 - **Crafting:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking and Tailoring.
 - **Gathering:** Mining, Herbalism, Skinning and Fishing, with what to gather at your skill and the best zones for your faction.
 
-**New to professions?** You don't need to have learned one yet. The guide starts with the nearest trainer and what to bring for your first crafts.
+**New to professions?** A start card at your first login opens the profession picker, which marks two professions that go well with your class. From there it's one card with one main button for each step: the way to the nearest trainer, then what to craft and what to bring. Short tips help until your first step is done.
 
 **In your language:** English, German (Deutsch), French (Français), Spanish (Español), Brazilian Portuguese (Português), Russian (Русский), Korean (한국어), Simplified Chinese (简体中文) and Traditional Chinese (繁體中文).
 
@@ -71,7 +71,7 @@ If your next recipe isn't one you know, the card says LEARN THIS FIRST, names a 
 
 ![Know exactly what to buy](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/03-shopping-list.png)
 
-Your shopping list is split into 1–75, 75–150, 150–225 and 225–300, and each part starts with the recipes to learn. It leaves out what you own and never double-counts what you craft along the way. Under the total: what selling your crafts brings back, and the **net cost** of leveling after that. One click sends the part you're looking at to Auctionator. Click a material and LevelSmith leads you to the nearest vendor who sells it, or else to the nearest auction house. Right-click it, or press Farm, to go and gather it.
+Your shopping list is split into 1–75, 75–150, 150–225 and 225–300, and each part starts with the recipes to learn. It leaves out what you own and never double-counts what you craft along the way. Under the total: what selling your crafts brings back, and the **net cost** of leveling after that. One click sends the part you're looking at to Auctionator. Click a material and LevelSmith leads you to the nearest vendor who sells it, or else to the nearest auction house. Right-click it, or press Farm, to go and gather it. Alt-click leads you to a seller for a material anywhere in the game: in your bags, at a vendor or in a chat link.
 
 When a route step has an alternative recipe, LevelSmith prices both at your prices, counting what's already in your bags, and the craft card tells you when the alternative is clearly cheaper and by how much. For the later parts of Blacksmithing, Leatherworking, Tailoring and Engineering it can also name cheaper recipes you would have to buy first, with the recipe's price already counted.
 
@@ -140,7 +140,7 @@ A one-line view for handhelds and busy screens, and key bindings for controller 
 ### Getting started
 
 1. Install LevelSmith. Auctionator is optional but recommended.
-2. Click the LevelSmith icon on the minimap and choose a profession. Its guide opens and stays on screen until you close it. It also appears beside your profession window (K).
+2. Press **Choose a profession** on the start card, or click the LevelSmith icon on the minimap any time. Its guide opens and stays on screen until you close it. It also appears beside your profession window (K).
 3. Follow the CRAFT NOW card. Press **More** for other recipes, shopping and gear.
 
 ### FAQ

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.41.0
+
+- New: a Route page with every step to 75, 150, 225 or 300: what to craft, how many, the materials, and what each step still costs you at your auction and vendor prices.
+- It shows the skill your gold reaches, and the net cost after selling what you make.
+- Steps show a cheaper recipe when one saves you gold today, the recipes to learn, and where training stops you. Click a recipe to learn or a training stop for the way to the trainer.
+- It warns you when Auctionator's prices are a day old or more.
+- Open it with Route in the menu, or click the step count on the panel.
+
 ## 1.40.0
 
 - New players get a start card at their first login that opens the profession picker, or continues a profession they already have.

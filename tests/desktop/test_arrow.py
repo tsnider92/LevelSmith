@@ -4,7 +4,7 @@ import unittest
 
 from desktop import ROOT, Desktop
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.39.1" } '
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.41.0" } '
 LOOKS = ("forged", "compass", "chevrons", "slim")
 REGIONS = """function(file) for _, f in ipairs(MADE) do if f:IsVisible() then for _, r in ipairs(f._.regs) do
   if r._.tex == "Interface\\\\AddOns\\\\LevelSmith\\\\Arrows\\\\" .. file then local p = f

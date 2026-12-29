@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.43.0
+
+- New: "Something wrong?" (type /ls report) shows a box with your version, step and last error to copy, and where to send it. It has no character or realm name. Errors in chat now point there.
+- New: auction prices from TradeSkillMaster where Auctionator has none.
+- New: quiet chat (/ls quiet) hides lines you didn't ask for, such as update notices and vendor tips.
+- "What's new" shows at most once a week.
+
 ## 1.42.0
 
 - New: at a vendor, a card lists what your route still needs and this vendor sells, with the amounts and the total. One click buys it all. Nothing is bought until you click.

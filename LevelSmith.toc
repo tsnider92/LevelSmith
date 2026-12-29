@@ -9,7 +9,7 @@
 ## Category: Professions
 ## IconTexture: Interface\AddOns\LevelSmith\Art\LevelSmith
 ## SavedVariables: LevelSmithDB
-## OptionalDeps: Auctionator, TomTom, ShortestPathForever
+## OptionalDeps: Auctionator, TradeSkillMaster, TomTom, ShortestPathForever
 ## X-License: All Rights Reserved
 ## X-Curse-Project-ID: 1840282
 
@@ -25,6 +25,7 @@ GatherRoutes.lua
 Apprentice.lua
 Data.lua
 State.lua
+Prices.lua
 RouteChoices.lua
 Gather.lua
 Theme.lua
@@ -81,3 +82,5 @@ Core.lua
 Commands.lua
 Main.lua
 Hub.lua
+Quiet.lua
+Report.lua

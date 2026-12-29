@@ -45,6 +45,7 @@ end
 # what the windows' looks use and world.lua leaves out: class colours, and all a texture keeps for tools that draw it (a gradient counts
 # as one flat colour, half as strong). Frames tell when their size changes, and may reach past the screen's edge or not.
 LOOKS = """
+SCREEN_W, SCREEN_H = 1920, 1080                              -- a full HD screen as the game measures it at its own size
 RAID_CLASS_COLORS = { ROGUE = { r = 1, g = 0.96, b = 0.41 }, MAGE = { r = 0.25, g = 0.78, b = 0.92 }, WARLOCK = { r = 0.53, g = 0.53, b = 0.93 } }
 do
   local mt = getmetatable(UIParent)
@@ -190,6 +191,12 @@ class Desktop(Thor):
         self.lua.execute((ROOT / "tests" / "thor" / "world.lua").read_text(encoding="utf-8"))
         g.WORLDMAPS = to({int(k): to(v) for k, v in json.loads((ROOT / "tests" / "desktop" / "maps.json").read_text(encoding="utf-8")).items()})
         self.lua.execute(GATHERING + LOOKS + WORLD)
+        self.lua.execute("""local make = CreateFrame
+          function CreateFrame(kind, ...)      -- a text box: what's selected in it doesn't show here
+            local f = make(kind, ...)
+            if kind == "EditBox" then f.HighlightText = function(s) s.selected = true end; f.SetFocus = function() end end
+            return f
+          end""")
         for k, v in me.items():
             g.ME[k] = v
         if prices:

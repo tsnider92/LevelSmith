@@ -181,14 +181,10 @@ function LS.GoBuy(id, n)
 end
 
 -- The game hides errors, and then a click just does nothing. So say it, and keep it for the error report (once each)
-local told = {}
 local function Trouble(err)
   err = tostring(err):match("^[^\n]*")
   LS.lastError = err
-  if told[err] then return end
-  told[err] = true
-  LS.Say("something went wrong here. Please send us this line so we can fix it:")
-  LS.Say(err)
+  LS.TellError(err)                                             -- Report.lua
 end
 function LS.ErrandClick(button, id, n)
   if not id then return end

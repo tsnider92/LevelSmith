@@ -1,6 +1,7 @@
 # The "What's new" picture on the CurseForge page. One line per version players will notice, newest first:
 #   version | date | what a player can do now, in at most 60 characters
 # Then run: python tools/whats_new/draw.py   The page loads the picture from main, so nothing needs pasting.
+1.42.0 | Dec 28 | Buy the materials you need at a vendor with one click
 1.41.0 | Dec 28 | See your whole route, its price and how far your gold goes
 1.40.0 | Dec 28 | An easier start for new players, one clear step at a time
 1.39.0 | Dec 27 | Press Farm and follow a round for herbs, ore or cloth

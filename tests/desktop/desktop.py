@@ -169,6 +169,12 @@ class Desktop(Thor):
         self.lua.execute((ROOT / "tests" / "thor" / "world.lua").read_text(encoding="utf-8"))
         g.WORLDMAPS = to({int(k): to(v) for k, v in json.loads((ROOT / "tests" / "desktop" / "maps.json").read_text(encoding="utf-8")).items()})
         self.lua.execute(GATHERING + LOOKS + WORLD)
+        self.lua.execute("""local make = CreateFrame
+          function CreateFrame(kind, ...)      -- a text box: what's selected in it doesn't show here
+            local f = make(kind, ...)
+            if kind == "EditBox" then f.HighlightText = function(s) s.selected = true end; f.SetFocus = function() end end
+            return f
+          end""")
         for k, v in me.items():
             g.ME[k] = v
         if prices:

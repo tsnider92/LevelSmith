@@ -252,5 +252,9 @@ function LS.MaybeWelcome()
   end
   if type(db.tips) == "table" then db.tips.chosen = true end
   TipUpdate(LS.state)
-  if not W:IsShown() and db.newsSeen ~= NEWS.version then LS.ShowNews() end
+  -- what's new: once per version, at most once a week, and not at all with quiet chat (/ls new shows it any time)
+  local now = GetServerTime and GetServerTime() or time and time() or 0
+  if W:IsShown() or db.newsSeen == NEWS.version or db.quiet or now - (db.newsAt or 0) < 7 * 86400 then return end
+  db.newsAt = now
+  LS.ShowNews()
 end

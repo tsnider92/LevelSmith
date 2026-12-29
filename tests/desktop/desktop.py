@@ -42,15 +42,36 @@ end
 """
 
 
-# what the windows' looks use and world.lua leaves out: class colours, and a gradient (drawn as one flat colour, half as strong)
+# what the windows' looks use and world.lua leaves out: class colours, and all a texture keeps for tools that draw it (a gradient counts
+# as one flat colour, half as strong). Frames tell when their size changes, and may reach past the screen's edge or not.
 LOOKS = """
 RAID_CLASS_COLORS = { ROGUE = { r = 1, g = 0.96, b = 0.41 }, MAGE = { r = 0.25, g = 0.78, b = 0.92 }, WARLOCK = { r = 0.53, g = 0.53, b = 0.93 } }
 do
   local mt = getmetatable(UIParent)
   local index = mt.__index
-  local function Gradient(self, _, from, to) self._.vertex = { to.r, to.g, to.b, (from.a + to.a) / 2 } end
-  local function Coord(self, l, r, t, b) self._.coord = { l, r, t, b } end
-  mt.__index = function(t, k) if k == "SetGradient" then return Gradient elseif k == "SetTexCoord" then return Coord end return index(t, k) end
+  local M = {}
+  function M.SetGradient(self, _, from, to)
+    self._.vertex = { to.r, to.g, to.b, (from.a + to.a) / 2 }
+    self._.grad = { { from.r, from.g, from.b, from.a }, { to.r, to.g, to.b, to.a } }
+  end
+  function M.SetVertexColor(self, r, g, b, a) self._.vertex, self._.grad = { r, g, b, a or 1 }, nil end
+  function M.SetTexCoord(self, l, r, t, b) self._.coord = { l, r, t, b } end
+  function M.SetTexture(self, t, h) self._.tex, self._.color, self._.rep, self._.grad = t, nil, h == "REPEAT", nil return true end
+  function M.CreateTexture(self, name, layer, template, sub) local t = index(self, "CreateTexture")(self, name, layer); t._.sub = sub return t end
+  function M.SetDrawLayer(self, l, sub) self._.layer, self._.sub = l, sub end
+  function M.AddMaskTexture(self, m) self._.mask = m end
+  function M.SetClipsChildren(self, on) self._.clips = on end
+  function M.SetShadowColor(self, r, g, b, a) self._.shadow = (a or 1) > 0 end
+  function M.SetClampRectInsets(self, l, r, t, b) self._.inset = { l, r, t, b } end
+  for _, k in ipairs({ "SetHeight", "SetWidth", "SetSize" }) do
+    local set = index(UIParent, k)
+    M[k] = function(self, a, b)
+      local w, h = self._.w, self._.h
+      set(self, a, b)
+      if self._.w ~= w or self._.h ~= h then for _, fn in ipairs(self._.hooks.OnSizeChanged or {}) do RUN(fn, self, self._.w, self._.h) end end
+    end
+  end
+  mt.__index = function(t, k) return M[k] or index(t, k) end
 end
 """
 
@@ -105,8 +126,8 @@ def game_names(locale):
     return {r[0]: r[col] for r in rows if r[col]}
 
 
-# Theme.lua uses the narrow font for Latin letters only; the game's own font for the others is about this much wider
-WIDE = {"ruRU": 1.15}
+# Styles.lua writes in the game's own font, Friz Quadrata: this much wider than the narrow one thor.py measures (measured on both fonts)
+FRIZ = 1.29
 
 
 # Korean and Chinese letters are as wide as the font is high. Chinese has no spaces: a line can end after any letter
@@ -116,7 +137,7 @@ EAST = {"koKR": False, "zhCN": True, "zhTW": True}
 def east_width(text, size):
     big = sum(unicodedata.east_asian_width(c) in "WF" for c in text)
     rest = "".join(c for c in text if unicodedata.east_asian_width(c) not in "WF")
-    return big * size + (measure(rest, size, None, False)[0] * 1.15 if rest else 0)
+    return big * size + (measure(rest, size, None, False)[0] * FRIZ if rest else 0)
 
 
 def measure_east(anywhere):
@@ -137,7 +158,7 @@ def measure_east(anywhere):
 def measure_in(locale):
     if locale in EAST:
         return measure_east(EAST[locale])
-    k = WIDE.get(locale, 1)
+    k = FRIZ
 
     def wide(text, size, w, wrap):
         width, height = measure(text, size, w and w / k, wrap)

@@ -77,9 +77,9 @@ class Route(unittest.TestCase):
         d.wait(1)
         text = d.see(PAGE)
         self.assertIn("40-56\n16x Elixir of Minor Defense", text)
-        self.assertIn("YOUR GOLD REACHES", text)
+        self.assertIn("Your gold reaches", text)
         d.tap("To 300")
-        self.assertIn("by 75\nTRAIN\nJourneyman Alchemy", d.see(PAGE))
+        self.assertIn("by 75\nTrain\nJourneyman Alchemy", d.see(PAGE))
         for r in d.LS.routeFrame.rows.values():
             if r.IsShown(r):
                 r._.scripts.OnEnter(r)

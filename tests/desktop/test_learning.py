@@ -28,20 +28,20 @@ class Learning(unittest.TestCase):
     def test_card_says_learn_before_craft(self):
         d = self.alchemy()
         card = d.see("LevelSmithFrame")
-        self.assertIn("LEARN THIS FIRST\nElixir of Minor Defense", card)
+        self.assertIn("Learn this first\nElixir of Minor Defense", card)
         self.assertIn("It's taught by", card)
         self.assertIn("Minor Mana Potion (by 56)", card)
         self.assertIn("Go learn it", card)
-        self.assertNotIn("CRAFT NOW", card)
+        self.assertNotIn("Craft now", card)
         d.LS.ShowMore("next")
-        self.assertIn("LEARN THIS FIRST\nElixir of Minor Defense", d.see("LevelSmithOptionsFrame"))
+        self.assertIn("Learn this first\nElixir of Minor Defense", d.see("LevelSmithOptionsFrame"))
 
     def test_following_the_advice_keeps_learning_first(self):
         d = self.alchemy()
         d.LS.DB().smart = True
         d.LS.Refresh()
         d.wait(1)
-        self.assertIn("LEARN THIS FIRST\nElixir of Minor Defense", d.see("LevelSmithFrame"))
+        self.assertIn("Learn this first\nElixir of Minor Defense", d.see("LevelSmithFrame"))
 
     def test_learning_it_turns_the_card_to_craft(self):
         d = self.alchemy()
@@ -49,13 +49,13 @@ class Learning(unittest.TestCase):
         d.g.FIRE("NEW_RECIPE_LEARNED", 7183)
         d.wait(3)
         card = d.see("LevelSmithFrame")
-        self.assertIn("CRAFT NOW\nElixir of Minor Defense", card)
-        self.assertNotIn("LEARN THIS FIRST", card)
+        self.assertIn("Craft now\nElixir of Minor Defense", card)
+        self.assertNotIn("Learn this first", card)
 
     def test_a_cap_still_says_train(self):
         card = self.alchemy(75, 75).see("LevelSmithFrame")
-        self.assertIn("TRAIN FIRST", card)
-        self.assertNotIn("LEARN THIS FIRST", card)
+        self.assertIn("Train first", card)
+        self.assertNotIn("Learn this first", card)
 
     def test_ranges_add_up_to_the_whole_route(self):
         for prof, line in LINES.items():
@@ -79,8 +79,8 @@ class Learning(unittest.TestCase):
         d.wait(1)
         shop = d.see("LevelSmithShopFrame")                      # opens on the range you're in
         self.assertIn("skill 15 to 75", shop)
-        self.assertIn("RECIPES TO LEARN\nElixir of Minor Defense\nnow  trainer\nMinor Mana Potion\nby skill 56", shop)
-        self.assertIn("MATERIALS\n", shop)
+        self.assertIn("Recipes to learn\nElixir of Minor Defense\nnow  trainer\nMinor Mana Potion\nby skill 56", shop)
+        self.assertIn("Materials\n", shop)
         d.tap("75-150")
         shop = d.see("LevelSmithShopFrame")
         self.assertIn("skill 75 to 150", shop)
@@ -98,7 +98,7 @@ class Learning(unittest.TestCase):
         d.tap("1-75")
         shop = d.see("LevelSmithShopFrame")
         self.assertIn("past this range", shop)
-        self.assertNotIn("RECIPES TO LEARN", shop)
+        self.assertNotIn("Recipes to learn", shop)
 
 
 if __name__ == "__main__":

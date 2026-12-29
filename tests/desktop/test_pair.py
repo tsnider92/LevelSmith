@@ -25,7 +25,7 @@ class Pair(unittest.TestCase):
         self.assertIn("Level Mining to 125 first", page)
         self.assertIn("Still out of reach: Silver Bar, Heavy Stone, Iron Bar.", page)
         self.assertIn("needs Mining 125", page)
-        self.assertIn("SKILL 90 TO 150", page)
+        self.assertIn("skill 90 to 150", page)
 
     def test_gathering_high_enough(self):
         self.assertIn("You can gather all of this", self.page([(MINING, 130, 150), (SMITHING, 90, 150)]))

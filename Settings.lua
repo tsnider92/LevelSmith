@@ -32,7 +32,7 @@ S.close:SetPoint("TOPRIGHT", S, "TOPRIGHT", -8, -y + 2)
 T.OnClick(S.close, function() S:Hide() end)
 y = y + 28
 
-Heading("LOOK")
+Heading("Look")
 S.looks = {}
 for i, l in ipairs(LS.LOOKS) do
   local b = CreateFrame("Button", nil, S, "BackdropTemplate")
@@ -53,7 +53,7 @@ S.lookName:SetPoint("TOPRIGHT", S, "TOPLEFT", SW - 14, -(y - 16)); S.lookName:Se
 y = y + 23 + 10
 
 local MODES = { "dock", "float" }
-Heading("LAYOUT")
+Heading("Layout")
 S.mode = T.Segmented(S, { "Docked to window", "Floating" }, SW - 28, 24, function(i)
   local db = LS.DB()
   db.mode = MODES[i]; db.hidden = false
@@ -127,7 +127,7 @@ end
 y = y + 22 + 12
 
 local NAVS = { "arrow", "tomtom", "blizzard" }                          -- not chosen yet: our own arrow (Journey.lua)
-Heading("ARROW")
+Heading("Arrow")
 S.nav = T.Segmented(S, { "LevelSmith", "TomTom", "Map pin" }, SW - 28, 24, function(i)
   LS.DB().nav = NAVS[i]
   LS.RefreshSettings()
@@ -166,7 +166,7 @@ S.shortest.tipTitle = "Use Shortest Path Forever"
 S.shortest.tipText = "With this free add-on installed, Go there uses its paths around hills, walls and water. It counts while Arrow is set to LevelSmith."
 y = y + 22 + 12
 
-Heading("SIZE")
+Heading("Size")
 S.scale = T.Stepper(S, SW - 28, 24, function(d)
   local db = LS.DB()
   local v = floor(((db.scale or 1) + d * 0.05) * 100 + 0.5) / 100
@@ -176,7 +176,7 @@ end)
 S.scale:SetPoint("TOPLEFT", S, "TOPLEFT", 14, -y)
 y = y + 24 + 8
 
-Heading("BACKGROUND OPACITY")
+Heading("Background opacity")
 S.alpha = T.Stepper(S, SW - 28, 24, function(d)
   local db = LS.DB()
   local v = floor(((db.alpha or 1) + d * 0.05) * 100 + 0.5) / 100

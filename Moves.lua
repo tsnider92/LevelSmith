@@ -453,8 +453,8 @@ F.close = T.IconButton(hdr, 20, "close", "Close"); F.close:SetPoint("TOPRIGHT", 
 T.OnClick(F.close, function() F:Hide() end)
 F.rule = T.Hairline(F); F.rule:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -HEAD); F.rule:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -HEAD)
 
-local WORD = { craft = "CRAFT", learn = "LEARN", train = "TRAIN", swap = "SELL AND SWITCH", sell = "SELL", send = "SEND", switch = "SWITCH CHARACTER",
-               buy = "BUY", start = "NEW PROFESSION", level = "WAIT" }
+local WORD = { craft = "Craft", learn = "Learn", train = "Train", swap = "Sell and switch", sell = "Sell", send = "Send", switch = "Switch character",
+               buy = "Buy", start = "New profession", level = "Wait" }
 local function Tint(m)
   local k = m.kind
   return (k == "craft" or k == "buy") and C.good or (k == "sell" or k == "swap" or k == "train" or k == "learn") and C.gold or k == "level" and C.faint or C.info
@@ -528,7 +528,7 @@ function LS.MovesUpdate()
   B.move = m
   local col = m and Tint(m) or C.faint
   B.bar:SetColorTexture(col[1], col[2], col[3], 1)
-  B.head:SetText(m and WORD[m.kind] or "NOTHING TO GO ON YET")
+  B.head:SetText(m and WORD[m.kind] or "Nothing to go on yet")
   B.gain:SetText(m and Gain(m) or "")
   B.icon:SetIcon(m and Icon(m) or nil)
   B.name:SetText(m and m.title or "Choose a profession to start")
@@ -545,7 +545,7 @@ function LS.MovesUpdate()
   h = max(h, 64) + 12
   B:ClearAllPoints(); B:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y); B:SetHeight(h)
   y = y + h + 14
-  F.label:SetText(#list > 1 and "ALSO WORTH DOING" or "")
+  F.label:SetText(#list > 1 and "Also worth doing" or "")
   y = y + T.Place(F.label, F, 16, y) + (#list > 1 and 4 or 0)
   for i, r in ipairs(F.rows) do
     local e = list[i + 1]

@@ -433,7 +433,7 @@ function LS.AltsUpdate()
   end
 
   local open = LS.OpenWindowFrame() and LS.ProfKey(LS.ProfInfo())
-  section(1, "MAKE AND SEND", #plan.alts == 0 and "LevelSmith has only seen this character so far. Log in on your others once each."
+  section(1, "Make and send", #plan.alts == 0 and "LevelSmith has only seen this character so far. Log in on your others once each."
     or not next(me.makes or {}) and "Open your profession windows once, so LevelSmith knows what you can make."
     or #plan.send == 0 and "Nothing you can make here beats what your alts wear.")
   for i = 1, math.min(SEND, #plan.send) do
@@ -446,7 +446,7 @@ function LS.AltsUpdate()
     r.rid = open == u.prof and open == LS.prof and u.rid or nil
   end
   y = y + 10
-  section(2, "YOUR ALTS CAN MAKE FOR YOU", #plan.alts == 0 and "Upgrades your other characters can craft for this one show here."
+  section(2, "Your alts can make for you", #plan.alts == 0 and "Upgrades your other characters can craft for this one show here."
     or #plan.ask == 0 and "Nothing your alts can make beats what you wear or can make yourself.")
   for i = 1, math.min(ASK, #plan.ask) do
     local u = plan.ask[i]
@@ -463,7 +463,7 @@ function LS.AltsUpdate()
     b.char = c
   end
   if #plan.alts > 0 then
-    section(3, "YOUR CHARACTERS  ·  CLICK TO LEAVE ONE OUT")
+    section(3, "Your characters  ·  click to leave one out")
     for i = 1, math.min(CHARS, #plan.alts) do
       local c, b = plan.alts[i], F.chars[i]
       b:ClearAllPoints(); b:SetPoint("TOPLEFT", F, "TOPLEFT", 16 + ((i - 1) % 3) * (CW + 6), -(y + math.floor((i - 1) / 3) * 30))

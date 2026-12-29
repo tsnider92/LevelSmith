@@ -188,7 +188,7 @@ function LS.PairUpdate()
   y = y + h + 16
   F.label:SetShown(#p.list > 0)
   if #p.list > 0 then
-    F.label:SetText("MATERIALS TO GATHER  ·  SKILL " .. p.from .. " TO " .. p.to)
+    F.label:SetText("Materials to gather  ·  skill " .. p.from .. " to " .. p.to)
     y = y + T.Place(F.label, F, 16, y) + 6
   end
   for i, r in ipairs(F.rows) do

@@ -73,7 +73,7 @@ class Locales(unittest.TestCase):
                     self.assertEqual(errors, [])
                     self.assertEqual(long, [])
                     self.assertNotIn("MISSING WINDOW", text)
-                    for english in ("CRAFT NOW", "TRAIN FIRST", "MATERIALS", "Shopping", "until skill", "Close"):
+                    for english in ("Craft now", "Train first", "Materials", "Shopping", "until skill", "Close"):
                         self.assertNotIn(english, text)
 
     def test_key_texts(self):

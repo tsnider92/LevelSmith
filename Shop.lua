@@ -133,13 +133,13 @@ F.empty:SetWidth(SW - 60)
 
 -- footer
 F.rule2 = T.Hairline(F)
-F.totalLabel = T.Text(F, 10, C.faint); F.totalLabel:SetText("ESTIMATED COST")
+F.totalLabel = T.Text(F, 10, C.faint); F.totalLabel:SetText("Estimated cost")
 F.total = T.Text(F, 16, C.gold); F.total:SetJustifyH("RIGHT")
 F.note = T.Text(F, 10, C.faint); F.note:SetWidth(SW - 32)
 -- what you get back by selling what you make, and the net
-F.backLabel = T.Text(F, 10, C.faint); F.backLabel:SetText("SELL WHAT YOU MAKE")
+F.backLabel = T.Text(F, 10, C.faint); F.backLabel:SetText("Sell what you make")
 F.back = T.Text(F, 12, C.good); F.back:SetJustifyH("RIGHT")
-F.netLabel = T.Text(F, 10, C.faint); F.netLabel:SetText("NET COST")
+F.netLabel = T.Text(F, 10, C.faint); F.netLabel:SetText("Net cost")
 F.net = T.Text(F, 14, C.text); F.net:SetJustifyH("RIGHT")
 F.backHit = CreateFrame("Frame", nil, F); F.backHit:EnableMouse(true)
 F.backHit:SetScript("OnEnter", function(self)
@@ -277,9 +277,9 @@ function LS.ShopUpdate()
   end
   F.list = list
   if #learn > 0 then
-    F.list = { { header = "RECIPES TO LEARN" } }
+    F.list = { { header = "Recipes to learn" } }
     for _, e in ipairs(learn) do F.list[#F.list + 1] = { recipe = e } end
-    if #list > 0 then F.list[#F.list + 1] = { header = "MATERIALS" } end
+    if #list > 0 then F.list[#F.list + 1] = { header = "Materials" } end
     for _, e in ipairs(list) do F.list[#F.list + 1] = e end
   end
   F.farmOK = {}                                                    -- materials you can farm yourself get a "farm" tag
@@ -300,10 +300,10 @@ function LS.ShopUpdate()
     F.net:SetText(LS.Net(totals.cost, b))
   end
   if #list == 0 then
-    F.total:SetText(""); F.totalLabel:SetText("ALL SET")
+    F.total:SetText(""); F.totalLabel:SetText("All set")
     F.note:SetText("")
   elseif totals.source or totals.vendor then
-    F.totalLabel:SetText(totals.unpriced > 0 and "ESTIMATED COST (PRICED ITEMS)" or "ESTIMATED COST")
+    F.totalLabel:SetText(totals.unpriced > 0 and "Estimated cost (priced items)" or "Estimated cost")
     F.total:SetText(totals.priced > 0 and T.Money(totals.cost) or T.Paint(C.faint, "no prices yet"))
     if totals.unpriced > 0 then
       F.note:SetText(totals.unpriced .. (totals.unpriced == 1 and " item has" or " items have") .. " no price yet and " .. (totals.unpriced == 1 and "is" or "are") .. " not in this total. "
@@ -314,7 +314,7 @@ function LS.ShopUpdate()
         .. (totals.vendor and "vendor prices" or "") .. ". Items marked vendor are usually sold by trade supply vendors.")
     end
   else
-    F.totalLabel:SetText("ESTIMATED COST")
+    F.totalLabel:SetText("Estimated cost")
     F.total:SetText(T.Paint(C.faint, "unknown"))
     F.note:SetText("Install Auctionator and scan the auction house to see real prices here. LevelSmith never guesses prices.")
   end

@@ -42,9 +42,9 @@ class Windows(unittest.TestCase):
                     rank = {75: "Journeyman", 150: "Expert", 225: "Artisan"}[cap]
                     d.type("/ls more")
                     text = d.see("LevelSmithOptionsFrame")
-                    self.assertIn("TRAIN FIRST\n" + rank, text)
-                    self.assertNotIn("DO THIS NEXT", text)
-                    self.assertNotIn("OTHER RECIPES THAT GIVE POINTS", text)
+                    self.assertIn("Train first\n" + rank, text)
+                    self.assertNotIn("Do this next", text)
+                    self.assertNotIn("Other recipes that give points", text)
                     self.fits("LevelSmithOptionsFrame")
                     self.assertEqual(d.errors, [])
 
@@ -53,8 +53,8 @@ class Windows(unittest.TestCase):
         d.type("/ls more")
         d.learn(171, 75, 150)
         text = d.see("LevelSmithOptionsFrame")
-        self.assertIn("DO THIS NEXT\nElixir of Minor Fortitude", text)
-        self.assertNotIn("TRAIN FIRST", text)
+        self.assertIn("Do this next\nElixir of Minor Fortitude", text)
+        self.assertNotIn("Train first", text)
 
     def test_next_level_too_low(self):
         d = self.at("engineering", 225, 225, level=30)
@@ -69,8 +69,8 @@ class Windows(unittest.TestCase):
             d.tap("Got it")
         d.type("/ls more")
         text = d.see("LevelSmithOptionsFrame")
-        self.assertIn("TRAIN FIRST\nApprentice Alchemy", text)
-        self.assertNotIn("OPEN YOUR", text)
+        self.assertIn("Train first\nApprentice Alchemy", text)
+        self.assertNotIn("Open your", text)
         use = d.LS.optionsFrame.best.use                         # the panel has a Go there of its own: this is More's
         use.Click(use)
         d.wait(1)

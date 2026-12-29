@@ -1,21 +1,25 @@
--- UI only: draws whatever LS.GetState() returns. Layout is computed top to bottom, so every block grows with its text.
+-- The guide: draws whatever LS.GetState() returns. On top the road (Road.lua), under it what to do now on the left and your next stop with
+-- its map on the right, and a small view with only the step. Layout is computed top to bottom, so every block grows with its text.
 local _, LS = ...
 local T = LS.T
 local C = T.C
 local TS = C_TradeSkillUI
 local floor, max, min = math.floor, math.max, math.min
 
-local W, PAD = 304, 10
-local CW = W - PAD * 2            -- card width
-local TX = 15                     -- text inset inside a card (after the accent bar)
-local TW = CW - TX - 10           -- text width inside a card
-local MAXMATS, MAXNOTES, ROUTEROWS, MAXOPTS = 5, 7, 3, 4
-local BODY_Y = 66
+local W, SMALL, PAD = 640, 256, 14
+local LW, RW = 340, 264           -- the two cards
+local TX, TW = 18, LW - 36        -- text inset and width inside the left card
+local HX, HW = TX + 68, TW - 68   -- beside the big icon
+local RT = RW - 36                -- text width inside the right card
+local MAXMATS, MAXNOTES, MAXOPTS = 5, 7, 4
+local BODY_Y, CARDH = 122, 282
+local SW, SX, ST = SMALL - 20, 14, SMALL - 20 - 28   -- the small view: its card, inset and text width
 
 -- Main frame --------------------------------------------------------------------------------------------------
 local f = T.Box(UIParent, "LevelSmithFrame")
 LS.frame = f
 f:SetWidth(W)
+f.surface = "dark"
 f:SetFrameStrata("MEDIUM")
 f:SetClampedToScreen(true)
 T.Skin(f, C.bg, C.border, true)
@@ -62,7 +66,7 @@ function LS.ApplyPosition()
     -- the profession tabs hang off the right edge, so sit past them (adjust with /ls dockx N)
     f:SetFrameStrata(anchor:GetFrameStrata() or "HIGH")
     f:SetFrameLevel((anchor:GetFrameLevel() or 1) + 30)
-    f:SetPoint("TOPLEFT", anchor, "TOPRIGHT", (db.dockX or 50) / s, -20 / s)
+    f:SetPoint("TOPLEFT", anchor, "TOPRIGHT", ((db.dockX or 50) + T.OUT) / s, -T.STRIP / s)
   else
     f:SetFrameStrata("MEDIUM")
     if db.left and db.top then
@@ -77,36 +81,35 @@ end
 local hdr = CreateFrame("Frame", nil, f)
 hdr:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
 hdr:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, 0)
-hdr:SetHeight(48)
+hdr:SetHeight(38)
 hdr:EnableMouse(true); hdr:RegisterForDrag("LeftButton")
 hdr:SetScript("OnDragStart", StartDrag)
 hdr:SetScript("OnDragStop", StopDrag)
 hdr:SetScript("OnMouseUp", function(_, btn) if btn == "RightButton" then ToggleCompact() end end)
 
 f.picon = T.Icon(hdr, 28)
-f.picon:SetPoint("TOPLEFT", hdr, "TOPLEFT", PAD, -9)
-f.title = T.Text(hdr, 15, C.text)
-f.title:SetPoint("TOPLEFT", hdr, "TOPLEFT", 46, -8)
-f.title:SetWidth(154); f.title:SetWordWrap(false)
-f.sub = T.Text(hdr, 11, C.dim)
-f.sub:SetPoint("TOPLEFT", hdr, "TOPLEFT", 46, -27)
-f.sub:SetWidth(154); f.sub:SetWordWrap(false)
+f.picon:SetPoint("TOPLEFT", hdr, "TOPLEFT", PAD + 2, -7)
+f.title = T.Text(hdr, 17, C.text)
+f.title:SetPoint("LEFT", f.picon, "RIGHT", 9, 0); f.title:SetWordWrap(false)
+f.sub = T.Text(hdr, 13, C.dim)
+f.sub:SetPoint("LEFT", f.title, "RIGHT", 10, 0); f.sub:SetWordWrap(false)
 
-f.bClose = T.IconButton(hdr, 20, "close", "Hide", "Type /ls to choose a profession again.")
-f.bClose:SetPoint("TOPRIGHT", hdr, "TOPRIGHT", -8, -9)
+local strip = f.grip                                           -- the window's own buttons sit on its top strip
+f.bClose = T.IconButton(strip, 20, "close", "Hide", "Type /ls to choose a profession again.")
+f.bClose:SetPoint("RIGHT", strip, "RIGHT", -7, 0)
 T.OnClick(f.bClose, function() LS.Hide() end)
-f.bCompact = T.IconButton(hdr, 20, "min", "Compact view", "Or right-click the panel.")
-f.bCompact:SetPoint("TOPRIGHT", f.bClose, "TOPLEFT", -2, 0)
+f.bCompact = T.IconButton(strip, 20, "min", "Compact view", "Or right-click the panel.")
+f.bCompact:SetPoint("RIGHT", f.bClose, "LEFT", -4, 0)
 T.OnClick(f.bCompact, ToggleCompact)
-f.bExpand = T.IconButton(hdr, 20, "max", "Full view", "Or right-click the panel.")
-f.bExpand:SetPoint("TOPRIGHT", f.bClose, "TOPLEFT", -2, 0)
+f.bExpand = T.IconButton(strip, 20, "max", "Full view", "Or right-click the panel.")
+f.bExpand:SetPoint("RIGHT", f.bClose, "LEFT", -4, 0)
 T.OnClick(f.bExpand, ToggleCompact)
 f.bExpand:Hide()
-f.bCog = T.IconButton(hdr, 20, "cog", "Settings")
-f.bCog:SetPoint("TOPRIGHT", f.bCompact, "TOPLEFT", -2, 0)
+f.bCog = T.IconButton(strip, 20, "cog", "Settings")            -- the small view has no tabs, so it keeps these two
+f.bCog:SetPoint("LEFT", strip, "LEFT", 7, 0)
 T.OnClick(f.bCog, function() if LS.ToggleSettings then LS.ToggleSettings() end end)
-f.bPick = T.IconButton(hdr, 20, "grid", "Change profession")
-f.bPick:SetPoint("TOPRIGHT", f.bCog, "TOPLEFT", -2, 0)
+f.bPick = T.IconButton(strip, 20, "grid", "Change profession")
+f.bPick:SetPoint("LEFT", f.bCog, "RIGHT", 2, 0)
 T.OnClick(f.bPick, function() LS.TogglePicker() end)
 f.iconHit = CreateFrame("Button", nil, hdr)
 f.iconHit:SetAllPoints(f.picon)
@@ -114,10 +117,13 @@ f.iconHit:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", "Cha
 f.iconHit:SetScript("OnLeave", T.HideTip)
 f.iconHit:SetScript("OnClick", function() T.Click(); LS.TogglePicker() end)
 
--- Progress bar: one segment per rank (the gaps sit on the training gates).
+local road = LS.NewRoad(f, W - PAD * 2)
+road:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -36)
+
+-- The small view's progress bar: one segment per rank (the gaps sit on the training gates).
 local bar = CreateFrame("Frame", nil, f)
-bar:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -52)
-bar:SetSize(CW, 6)
+bar:SetPoint("TOPLEFT", f, "TOPLEFT", 10, -40)
+bar:SetSize(SW, 8)
 bar:EnableMouse(true)
 bar.bg = bar:CreateTexture(nil, "BACKGROUND"); bar.bg:SetAllPoints()
 T.Fill(bar.bg, C.line)
@@ -127,9 +133,9 @@ bar.fill:SetWidth(1)
 bar.gaps = {}
 for i, gate in ipairs({ 75, 150, 225 }) do
   local g = bar:CreateTexture(nil, "OVERLAY")
-  T.Fill(g, C.bg)
-  g:SetSize(2, 6)
-  g:SetPoint("TOPLEFT", bar, "TOPLEFT", floor(CW * gate / 300) - 1, 0)
+  T.Fill(g, C.border)
+  g:SetSize(2, 8)
+  g:SetPoint("TOPLEFT", bar, "TOPLEFT", floor(SW * gate / 300) - 1, 0)
   bar.gaps[i] = g
 end
 bar:SetScript("OnEnter", function(self)
@@ -143,7 +149,7 @@ end)
 bar:SetScript("OnLeave", T.HideTip)
 
 local function SetBar(frac)
-  local target = max(0, min(1, frac)) * CW
+  local target = max(0, min(1, frac)) * SW
   if bar.cur == nil or not f:IsVisible() then
     bar.cur = target; bar.fill:SetWidth(max(1, target)); return
   end
@@ -157,13 +163,9 @@ local function SetBar(frac)
 end
 
 -- Cards ---------------------------------------------------------------------------------------------------------------
-local function NewCard()
-  local c = T.Box(f)
-  c:SetWidth(CW)
-  T.Skin(c, C.panel, C.line, true)
-  c.bar = c:CreateTexture(nil, "ARTWORK")
-  c.bar:SetPoint("TOPLEFT", c, "TOPLEFT", 1, -1); c.bar:SetPoint("BOTTOMLEFT", c, "BOTTOMLEFT", 1, 1)
-  c.bar:SetWidth(3)
+local function NewCard(w)
+  local c = T.Card(f)
+  c:SetWidth(w)
   c.flash = c:CreateTexture(nil, "OVERLAY"); c.flash:SetAllPoints(); c.flash:SetColorTexture(1, 1, 1, 0)
   return c
 end
@@ -176,7 +178,7 @@ end
 local function PlaceRule(h, card, y)
   h:ClearAllPoints()
   h:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -y)
-  h:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -y)
+  h:SetPoint("TOPRIGHT", card, "TOPRIGHT", -TX, -y)
   h:Show()
 end
 
@@ -206,21 +208,30 @@ function LS.FarmButton(row)
 end
 local function NewMatRow(card)
   local r = CreateFrame("Frame", nil, card)
-  r:SetSize(TW, 20)
+  r:SetSize(TW, 38)
   r:EnableMouse(true)
-  r.hl = r:CreateTexture(nil, "BACKGROUND"); r.hl:SetAllPoints(); r.hl:SetColorTexture(1, 1, 1, 0.05); r.hl:Hide()
-  r.icon = T.Icon(r, 16); r.icon:SetPoint("LEFT", r, "LEFT", 0, 0)
-  r.name = T.Text(r, 11, C.text); r.name:SetJustifyV("MIDDLE"); r.name:SetWordWrap(false)
-  r.name:SetPoint("LEFT", r.icon, "RIGHT", 7, 0); r.name:SetWidth(TW - 23 - 76)
-  r.count = T.Text(r, 11, C.text); r.count:SetJustifyH("RIGHT"); r.count:SetJustifyV("MIDDLE")
-  r.count:SetPoint("RIGHT", r, "RIGHT", -2, 0); r.count:SetWidth(72)
+  r.hl = r:CreateTexture(nil, "BACKGROUND"); r.hl:SetAllPoints(); r.hl:SetColorTexture(1, 1, 1, 0.07); r.hl:Hide()
+  r.icon = T.Icon(r, 36); r.icon:SetPoint("LEFT", r, "LEFT", 0, 0)
+  r.name = T.Text(r, 12, C.text); r.name:SetWordWrap(false); r.name:SetPoint("TOPLEFT", r, "TOPLEFT", 45, -4)
+  r.count = T.Text(r, 12, C.text); r.count:SetWordWrap(false); r.count:SetPoint("TOPLEFT", r, "TOPLEFT", 45, -20)
   r:SetScript("OnEnter", function(self) self.hl:Show(); ShowMatTip(self) end)
   r:SetScript("OnLeave", function(self) self.hl:Hide(); T.HideTip() end)
   r:SetScript("OnMouseUp", function(self, button) LS.ErrandClick(button, self.itemID, (self.need or 0) - (self.have or 0)) end)
-  r.farm = LS.FarmButton(r); r.farm:SetPoint("RIGHT", r, "RIGHT", -78, 0)
+  r.farm = LS.FarmButton(r); r.farm:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", -2, 2)
   r:Hide()
   return r
 end
+-- One below the other, or in two columns when there are many
+local card
+local function PlaceRow(r, i, n, cy)
+  local two = n > 3
+  local w = two and floor((TW - 8) / 2) or TW
+  r:SetWidth(w); r.name:SetWidth(w - 47); r.count:SetWidth(w - 47 - (r.farm:IsShown() and 46 or 0))
+  r:ClearAllPoints()
+  if two then r:SetPoint("TOPLEFT", card, "TOPLEFT", TX + ((i - 1) % 2) * (w + 8), -(cy + floor((i - 1) / 2) * 42))
+  else r:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -(cy + (i - 1) * 42)) end
+end
+local function RowsHeight(n) return (n > 3 and math.ceil(n / 2) or n) * 42 end
 
 -- Other recipes that give points: a colored dot, the name, and a short status; the tooltip explains, a click puts it on the card.
 local OPTWORD = { sure = "sure", likely = "likely", low = "rarely" }
@@ -244,24 +255,25 @@ local function NewOptRow(card)
 end
 
 -- Craft card
-local card = NewCard()
-card.label = T.Text(card, 10, C.faint)
+card = NewCard(LW)
+card.label = T.Text(card, 12, C.head); card.label:SetWordWrap(false)
 card.chip = T.Chip(card)
-card.icon = T.Icon(card, 36)
-card.name = T.Text(card, 14, C.text)
-card.sub = T.Text(card, 11, C.dim)
+card.icon = T.Icon(card, 56)
+card.name = T.Text(card, 20, C.text)
+card.sub = T.Text(card, 12, C.dim)
 card.rule1, card.rule2 = Rule(card), Rule(card)
-card.mlabel = T.Text(card, 10, C.faint); card.mlabel:SetText("MATERIALS")
-card.price = T.Text(card, 11, C.dim); card.price:SetJustifyH("RIGHT")
+card.mlabel = T.Text(card, 12, C.head); card.mlabel:SetText("Materials")
+card.price = T.Text(card, 12, C.text); card.price:SetJustifyH("RIGHT")
+card.buy = T.Text(card, 12, C.text); card.buy:SetWordWrap(false); card.rule4 = Rule(card)
 card.rows = {}
 for i = 1, MAXMATS do card.rows[i] = NewMatRow(card) end
 card.more = T.Text(card, 10, C.faint)
 card.notes = {}
 for i = 1, MAXNOTES do card.notes[i] = T.Text(card, 11, C.dim) end
 card.rule3 = Rule(card)
-card.olabel = T.Text(card, 10, C.faint); card.olabel:SetText("OTHER OPTIONS")
+card.olabel = T.Text(card, 12, C.head); card.olabel:SetText("Other options")
 card.oall = CreateFrame("Button", nil, card)
-card.oall:SetSize(96, 14)
+card.oall:SetSize(130, 16)
 card.oall.text = T.Text(card.oall, 10, C.info); card.oall.text:SetJustifyH("RIGHT"); card.oall.text:SetAllPoints()
 card.oall:SetScript("OnClick", function() if T.Click then T.Click() end; if LS.ShowMore then LS.ShowMore("next") end end)
 card.oall:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", "More recipes", "Every other recipe that still gives you points, with what each earns or costs. Opens More.") end)
@@ -323,21 +335,21 @@ card.hit:SetScript("OnClick", function(self)
   if st and st.step and not st.complete then OpenFrom(self, st.step.spell, st.step.name) end
 end)
 
--- Training card
-local tc = NewCard()
+-- Your next stop: a trainer, with the way to them on the map
+local tc = NewCard(RW)
 tc.glow = tc:CreateTexture(nil, "OVERLAY"); tc.glow:SetAllPoints(); tc.glow:SetColorTexture(0, 0, 0, 0)
-tc.label = T.Text(tc, 10, C.faint)
+tc.label = T.Text(tc, 12, C.head); tc.label:SetWordWrap(false)
 tc.chip = T.Chip(tc)
-tc.title = T.Text(tc, 14, C.text)
+tc.title = T.Text(tc, 16, C.text)
 tc.desc = T.Text(tc, 11, C.dim)
-tc.rule = Rule(tc)
-tc.tname = T.Text(tc, 12, C.gold); tc.tname:SetWordWrap(false)
+tc.map = LS.NewMapView(tc, RT, 142)
+tc.tname = T.Text(tc, 13, C.text); tc.tname:SetWordWrap(false)
 tc.tcount = T.Text(tc, 10, C.faint); tc.tcount:SetJustifyH("RIGHT")
-tc.zone = T.Text(tc, 11, C.text)
+tc.zone = T.Text(tc, 12, C.dim)
 tc.note = T.Text(tc, 10, C.faint)
 tc.after = { T.Text(tc, 11, C.dim), T.Text(tc, 11, C.dim), T.Text(tc, 11, C.dim) }     -- not learned yet: what comes after the trainer
-tc.go = T.Button(tc, 136, 24, "Go there", "primary")
-tc.nxt = T.Button(tc, 100, 24, "Next trainer")
+tc.go = T.Button(tc, 112, 26, "Go there")
+tc.nxt = T.Button(tc, 112, 26, "Next trainer")
 T.OnAccent(function() tc.go:Restyle() end)
 
 -- hiding the panel ends the pulse and closes the settings popup
@@ -347,73 +359,53 @@ f:SetScript("OnHide", function()
 end)
 
 T.OnClick(tc.go, function()
-  if LS.navTarget then LS.NavStop() else LS.GoTrainer() end
+  if LS.navTarget then LS.NavStop() elseif tc.learn then LS.GoLearn(tc.learn) else LS.GoTrainer(tc.rank) end
 end)
 T.OnClick(tc.nxt, function()
-  local t = LS.state and LS.state.training
-  if not t then return end
+  if not tc.rank then return end
   if LS.navTarget then LS.NavStop() end
-  LS.NextTrainer(t.rank); LS.Refresh()
+  LS.NextTrainer(tc.rank); LS.Refresh()
 end)
 
--- Route timeline
-local rt = CreateFrame("Frame", nil, f)
-rt:SetWidth(CW)
-rt.label = T.Text(rt, 10, C.faint); rt.label:SetText("ROUTE")
-rt.count = T.Text(rt, 10, C.faint); rt.count:SetJustifyH("RIGHT")
--- the step count opens the whole route with its costs
-rt.all = CreateFrame("Button", nil, rt); rt.all:SetSize(120, 16); rt.all:SetPoint("TOPRIGHT", rt, "TOPRIGHT", 0, 2)
-rt.all:SetScript("OnEnter", function(self) T.Color(rt.count, C.text); T.ShowTip(self, "ANCHOR_TOP", "Your route", "Every step ahead, what it costs you and the skill your gold reaches.") end)
-rt.all:SetScript("OnLeave", function() T.Color(rt.count, C.info); T.HideTip() end)
-rt.all:SetScript("OnClick", function() T.Click(); LS.ToggleRoute() end)
--- whether the route matches this game (LS.RouteCheck): hover for what it means, click for the list in chat
-rt.check = CreateFrame("Button", nil, rt)
-rt.check:SetHeight(14)
-rt.check.text = T.Text(rt.check, 10, C.faint); rt.check.text:SetWordWrap(false)
-rt.check.text:SetPoint("LEFT", rt.check, "LEFT", 0, 0)
-rt.check:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_RIGHT", "Route check", self.tip) end)
-rt.check:SetScript("OnLeave", function() T.HideTip() end)
-rt.check:SetScript("OnClick", function() if SlashCmdList and SlashCmdList.LEVELSMITH then SlashCmdList.LEVELSMITH("check") end end)
-rt.line = rt:CreateTexture(nil, "BACKGROUND"); T.Fill(rt.line, C.line); rt.line:SetWidth(1)
-rt.rows = {}
-for i = 1, ROUTEROWS do
-  local r = CreateFrame("Button", nil, rt)
-  r:SetSize(CW, 22)
-  r:RegisterForClicks("LeftButtonUp")
-  r:RegisterForDrag("LeftButton")
-  r:SetScript("OnDragStart", StartDrag)
-  r:SetScript("OnDragStop", StopDrag)
-  r:SetScript("OnMouseUp", RightClickCompact)
-  r.hl = r:CreateTexture(nil, "BACKGROUND"); r.hl:SetAllPoints(); r.hl:SetColorTexture(1, 1, 1, 0)
-  r.over = r:CreateTexture(nil, "BACKGROUND", nil, 1); r.over:SetAllPoints(); r.over:SetColorTexture(1, 1, 1, 0)
-  r.flash = r:CreateTexture(nil, "OVERLAY"); r.flash:SetAllPoints(); r.flash:SetColorTexture(1, 1, 1, 0)
-  r.dot = r:CreateTexture(nil, "ARTWORK"); r.dot:SetColorTexture(1, 1, 1, 1)
-  r.dot:SetPoint("LEFT", r, "LEFT", 9, 0)
-  r.range = T.Text(r, 11, C.dim); r.range:SetJustifyV("MIDDLE"); r.range:SetWordWrap(false)
-  r.range:SetPoint("LEFT", r, "LEFT", 24, 0); r.range:SetWidth(54)
-  r.name = T.Text(r, 11, C.text); r.name:SetJustifyV("MIDDLE"); r.name:SetWordWrap(false)
-  r.name:SetPoint("LEFT", r, "LEFT", 80, 0)
-  r.tag = T.Text(r, 9, C.info); r.tag:SetJustifyH("RIGHT"); r.tag:SetJustifyV("MIDDLE")
-  r.tag:SetPoint("RIGHT", r, "RIGHT", -6, 0); r.tag:SetWidth(40)
-  r:SetScript("OnEnter", function(self)
-    self.over:SetColorTexture(1, 1, 1, 0.06)
-    T.ShowTip(self, "ANCHOR_RIGHT", self.recipeName or "Recipe", self.tip)
-  end)
-  r:SetScript("OnLeave", function(self) self.over:SetColorTexture(1, 1, 1, 0); T.HideTip() end)
-  r:SetScript("OnClick", function(self)
-    if LS.IsGather() then return end
-    T.Click()
-    OpenFrom(self, self.spell, self.recipeName)
-  end)
-  rt.rows[i] = r
+-- With no trainer left to visit, the right card says what comes after this step
+local nx = NewCard(RW)
+nx.label = T.Text(nx, 12, C.head); nx.label:SetText("After this")
+nx.rows = {}
+for i = 1, 5 do
+  local r = CreateFrame("Frame", nil, nx); r:SetSize(RT, 38)
+  r.icon = T.Icon(r, 36); r.icon:SetPoint("LEFT", r, "LEFT", 0, 0)
+  r.name = T.Text(r, 12, C.text); r.name:SetWordWrap(false); r.name:SetWidth(RT - 47); r.name:SetPoint("TOPLEFT", r, "TOPLEFT", 45, -4)
+  r.info = T.Text(r, 12, C.dim); r.info:SetWordWrap(false); r.info:SetWidth(RT - 47); r.info:SetPoint("TOPLEFT", r, "TOPLEFT", 45, -20)
+  r:SetPoint("TOPLEFT", nx, "TOPLEFT", TX, -(36 + (i - 1) * 43))
+  nx.rows[i] = r
 end
 
-f.btnOpen = T.Button(f, floor((CW - 12) / 3), 26, "Open recipe")
-f.btnOpts = T.Button(f, floor((CW - 12) / 3), 26, "More")
-f.btnShop = T.Button(f, floor((CW - 12) / 3), 26, "Shopping list")
+-- The step count in the header, and what the rest costs at the bottom: both open the whole route
+local rt = CreateFrame("Frame", nil, f)
+rt:SetAllPoints(f)
+local function RouteLink(b)
+  b:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", "Your route", "Every step ahead, what it costs you and the skill your gold reaches.") end)
+  b:SetScript("OnLeave", T.HideTip)
+  b:SetScript("OnClick", function() T.Click(); LS.OpenPage("route") end)
+end
+rt.all = CreateFrame("Button", nil, rt); rt.all:SetSize(150, 20); rt.all:SetPoint("TOPRIGHT", rt, "TOPRIGHT", -PAD - 2, -11)
+rt.count = T.Text(rt.all, 12, C.dim); rt.count:SetJustifyH("RIGHT"); rt.count:SetJustifyV("MIDDLE"); rt.count:SetWordWrap(false); rt.count:SetAllPoints()
+RouteLink(rt.all)
+rt.cost = CreateFrame("Button", nil, rt); rt.cost:SetSize(330, 24)
+rt.cost.text = T.Text(rt.cost, 13, C.text); rt.cost.text:SetWordWrap(false); rt.cost.text:SetJustifyV("MIDDLE"); rt.cost.text:SetAllPoints()
+RouteLink(rt.cost)
+-- when the route and the game disagree (LS.RouteCheck): hover for what it means, click for the list in chat
+rt.check = CreateFrame("Button", nil, rt); rt.check:SetSize(130, 16); rt.check:SetPoint("RIGHT", rt.all, "LEFT", -6, 0)
+rt.check.text = T.Text(rt.check, 12, C.warn); rt.check.text:SetWordWrap(false); rt.check.text:SetJustifyH("RIGHT"); rt.check.text:SetAllPoints()
+rt.check:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", "Route check", self.tip) end)
+rt.check:SetScript("OnLeave", function() T.HideTip() end)
+rt.check:SetScript("OnClick", function() if SlashCmdList and SlashCmdList.LEVELSMITH then SlashCmdList.LEVELSMITH("check") end end)
+
+f.btnOpen = T.Button(f, 170, 28, "Open recipe")
+f.btnOpts = T.Button(f, 84, 28, "More")
 f.btnOpts.tipTitle = "More"
-f.btnOpts.tipText = "Next: other recipes, farming and what to sell. Shopping: everything to buy. The menu beside it has every other page."
-T.OnClick(f.btnOpts, function() if LS.ToggleMore then LS.ToggleMore() end end)
+f.btnOpts.tipText = "Next: other recipes, farming and what to sell. Shopping: everything to buy. The tabs beside it have every other page."
+T.OnClick(f.btnOpts, function() LS.OpenPage("next") end)
 -- The button is dimmed when the recipe cannot be shown right now, but a click is never silent: it says why.
 f.btnOpen.flash = f.btnOpen:CreateTexture(nil, "OVERLAY"); f.btnOpen.flash:SetAllPoints(); f.btnOpen.flash:SetColorTexture(1, 1, 1, 0)
 f.btnOpen:SetScript("OnClick", function(self)
@@ -429,32 +421,45 @@ f.btnOpen:SetScript("OnClick", function(self)
   local st = LS.state
   if st and st.step and not st.complete then OpenFrom(self, st.step.spell, st.step.name) else LS.OpenCurrent() end
 end)
-T.OnClick(f.btnShop, function() if LS.ToggleShop then LS.ToggleShop() end end)
 
 -- Gathering professions: one button that keeps the panel up (or stops) in place of Open recipe and More
-f.btnTrack = T.Button(f, CW, 26, "Keep on screen", "primary")
+f.btnTrack = T.Button(f, 170, 28, "Keep on screen", "primary")
 T.OnClick(f.btnTrack, function()
   if LS.TrackKey() == LS.prof then LS.Track(nil) else LS.Track(LS.prof) end
 end)
 T.OnAccent(function() f.btnTrack:Restyle() end)
 
--- Compact view
-local cp = CreateFrame("Frame", nil, f)
-cp:SetWidth(CW)
-cp.icon = T.Icon(cp, 22)
-cp.name = T.Text(cp, 13, C.text); cp.name:SetWordWrap(false)
-cp.left = T.Text(cp, 11, C.dim); cp.left:SetJustifyH("RIGHT")
-cp.mats = T.Text(cp, 10, C.dim)
-cp.train = T.Text(cp, 11, C.text); cp.train:SetWordWrap(false)
-cp.go = T.Button(cp, 64, 20, "Go there", "primary")
-T.OnClick(cp.go, function() if LS.navTarget then LS.NavStop() else LS.GoTrainer() end end)
+-- The small view: the step, what it needs, and where to go next
+local cp = T.Card(f)
+cp:SetWidth(SW)
+cp.label = T.Text(cp, 12, C.head); cp.label:SetWordWrap(false)
+cp.icon = T.Icon(cp, 40)
+cp.name = T.Text(cp, 15, C.text)
+cp.left = T.Text(cp, 12, C.dim); cp.left:SetWordWrap(false)
+cp.mats = T.Text(cp, 12, C.dim)
+cp.rows = {}
+for i = 1, MAXMATS do
+  local r = CreateFrame("Frame", nil, cp); r:SetSize(ST, 26); r:EnableMouse(true)
+  r.icon = T.Icon(r, 24); r.icon:SetPoint("LEFT", r, "LEFT", 0, 0)
+  r.count = T.Text(r, 12, C.text); r.count:SetJustifyH("RIGHT"); r.count:SetWordWrap(false); r.count:SetPoint("RIGHT", r, "RIGHT", 0, 0)
+  r.name = T.Text(r, 12, C.text); r.name:SetWordWrap(false); r.name:SetPoint("LEFT", r, "LEFT", 31, 0); r.name:SetPoint("RIGHT", r.count, "LEFT", -6, 0)
+  r:SetScript("OnEnter", ShowMatTip); r:SetScript("OnLeave", T.HideTip)
+  r:SetScript("OnMouseUp", function(self, button) LS.ErrandClick(button, self.itemID, (self.need or 0) - (self.have or 0)) end)
+  cp.rows[i] = r
+end
+cp.rule = Rule(cp)
+cp.train = T.Text(cp, 12, C.text)
+cp.go = T.Button(cp, 86, 22, "Go there")
+T.OnClick(cp.go, function() if LS.navTarget then LS.NavStop() else LS.GoTrainer(tc.rank) end end)
+f.btnGuide = T.Button(f, 80, 28, "Guide")
+f.btnGuide.tipTitle = "Full view"
+T.OnClick(f.btnGuide, ToggleCompact)
 cp.hit = NewHit(cp)
 cp.hit:SetScript("OnClick", function(self)
   T.Click()
   local st = LS.state
   if st and st.step and not st.complete then OpenFrom(self, st.step.spell, st.step.name) end
 end)
-T.OnAccent(function() cp.go:Restyle() end)
 
 -- Rendering ------------------------------------------------------------------------------------------------------------
 local function Paint(c, s) return T.Paint(c, s) end
@@ -504,221 +509,148 @@ local function CappedText(t)
   return "No skill points from crafting at " .. t.capSkill .. " until you learn " .. t.rank .. "."
 end
 
--- returns the card height
+local GATHER_NOW = { mine = "Mine now", pick = "Pick now", skin = "Skin now", fish = "Fish now" }
+-- The top of the card: the big icon, and beside it what this is, its name and what to do. Returns the height after it
+local function Head(icon, color, label, name, sub)
+  card.icon:ClearAllPoints(); card.icon:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -16)
+  card.icon:SetIcon(icon); card.icon:SetBorder(color); card.icon:Show()
+  card.label:SetText(label)
+  card.name:SetText(name); T.Color(card.name, color)
+  card.sub:SetText(sub)
+  T.Place(card.label, card, HX, 15, HW - (card.chip:IsShown() and card.chip:GetWidth() or 0))
+  local nh = T.Place(card.name, card, HX, 31, HW)
+  local sh = T.Place(card.sub, card, HX, 31 + nh + 3, HW)
+  return max(16 + 56, 31 + nh + 3 + sh) + 12
+end
+local function Chip(word, color, diff)
+  card.chip:SetShown(word ~= nil)
+  if not word then return end
+  card.chip:Set(word, color); card.chip.diff = diff
+  card.chip:ClearAllPoints(); card.chip:SetPoint("TOPRIGHT", card, "TOPRIGHT", -TX + 6, -13)
+end
+local function HideMats()
+  card.rule1:Hide(); card.mlabel:Hide(); card.price:Hide(); card.buy:Hide(); card.rule4:Hide(); card.more:Hide(); card.hit:Hide()
+  for _, r in ipairs(card.rows) do r:Hide() end
+end
+-- the notes from cy down; returns the height after them
+local function Notes(list, cy, plain)
+  if #list > 0 and not plain then PlaceRule(card.rule2, card, cy); cy = cy + 9 else card.rule2:Hide() end
+  for i = 1, MAXNOTES do
+    local n = card.notes[i]
+    n:SetText(list[i] or ""); n:SetShown(list[i] ~= nil)
+    if list[i] then cy = cy + T.Place(n, card, TX, cy, TW) + 6 end
+  end
+  return cy
+end
+local function MoveNote(st)
+  local move = LS.MoveNote(st)
+  return move and (Paint(C.gold, "Better now") .. "   " .. Paint(C.text, move)) or nil
+end
+
+-- returns the card's height
 local function LayoutCraft(st, y)
   card:ClearAllPoints(); card:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
-  local acc = T.accent
-  local cy = 10
+  local done = f.doneUntil and GetTime() < f.doneUntil
 
   if st.complete then
-    card.bar:SetColorTexture(C.good[1], C.good[2], C.good[3], 1)
-    card.label:SetText("DONE"); T.Place(card.label, card, TX, cy, 140)
-    card.chip:Set("COMPLETE", C.good); card.chip:ClearAllPoints(); card.chip:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -8); card.chip:Show()
-    card.chip.diff = nil
-    cy = cy + 18
-    card.icon:ClearAllPoints(); card.icon:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy); card.icon:SetIcon(st.icon); card.icon:SetBorder(C.good); card.icon:Show()
-    card.name:SetText("Route complete")
-    local nh = T.Place(card.name, card, TX + 45, cy + 1, TW - 45)
-    card.sub:SetText((st.prof or "This profession") .. " is maxed at " .. st.total .. ".")
-    local sh = T.Place(card.sub, card, TX + 45, cy + 1 + nh + 2, TW - 45)
-    cy = cy + max(36, nh + sh + 3) + 12
-    card.rule1:Hide(); card.rule2:Hide(); card.mlabel:Hide(); card.price:Hide(); card.more:Hide(); card.hit:Hide()
-    for _, r in ipairs(card.rows) do r:Hide() end
-    local move = LS.MoveNote(st)
-    for i, n in ipairs(card.notes) do
-      n:SetText(i == 1 and move and (Paint(C.gold, "Better now") .. "   " .. Paint(C.text, move)) or ""); n:SetShown(i == 1 and move ~= nil)
-      if i == 1 then cy = cy + T.Place(n, card, TX, cy, TW) + (move and 8 or 0) end
-    end
-    HideOptions()
-    card:SetBackdropBorderColor(C.good[1], C.good[2], C.good[3], 0.6)
-    card:SetHeight(cy)
-    return cy
+    Chip("Complete", C.good)
+    HideMats(); HideOptions()
+    local cy = Head(st.icon, C.good, "Done", "Route complete", (st.prof or "This profession") .. " is maxed at " .. st.total .. ".")
+    return Notes({ MoveNote(st) }, cy, true) + 10
   end
 
   local s = st.step
   if st.capped then
     local t = st.training
-    card.bar:SetColorTexture(C.gold[1], C.gold[2], C.gold[3], 1)
-    card:SetBackdropBorderColor(C.line[1], C.line[2], C.line[3], 1)
-    local done = f.doneUntil and GetTime() < f.doneUntil
-    card.label:SetText(done and (Paint(C.good, "STEP DONE") .. Paint(C.faint, "   ·   now train")) or "TRAIN FIRST")
-    T.Place(card.label, card, TX, cy, 170)
-    card.chip:Set("SKILL CAP", C.gold); card.chip.diff = nil
-    card.chip:ClearAllPoints(); card.chip:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -8); card.chip:Show()
-    cy = cy + 18
-    card.icon:ClearAllPoints(); card.icon:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy)
-    card.icon:SetIcon(st.icon); card.icon:SetBorder(C.gold); card.icon:Show()
-    card.name:SetText(t.rank .. " " .. (st.prof or "")); card.name:SetTextColor(C.text[1], C.text[2], C.text[3], 1)
-    local nh = T.Place(card.name, card, TX + 45, cy + 1, TW - 45)
-    card.sub:SetText(CappedText(t))
-    local sh = T.Place(card.sub, card, TX + 45, cy + 1 + nh + 3, TW - 45)
-    cy = cy + max(36, nh + sh + 4) + 10
-    card.rule1:Hide(); card.mlabel:Hide(); card.price:Hide(); card.more:Hide(); card.hit:Hide()
-    for _, r in ipairs(card.rows) do r:Hide() end
-    HideOptions()
-    PlaceRule(card.rule2, card, cy); cy = cy + 9
-    for i, n in ipairs(card.notes) do
-      if i == 1 then
-        n:SetText(Paint(C.info, "Then") .. "   " .. Paint(C.text, "Craft " .. s.craftsLeft .. " " .. s.name) .. " until skill " .. s.to .. ".")
-        n:Show(); cy = cy + T.Place(n, card, TX, cy, TW) + 5
-      elseif i == 3 and LS.MoveNote(st) then
-        n:SetText(Paint(C.gold, "Better now") .. "   " .. Paint(C.text, LS.MoveNote(st)))
-        n:Show(); cy = cy + T.Place(n, card, TX, cy, TW) + 5
-      else
-        n:SetText(""); n:Hide()
-      end
-    end
-    cy = cy + 5
-    card:SetHeight(cy)
-    return cy
+    Chip("Skill cap", C.gold)
+    HideMats(); HideOptions()
+    local cy = Head(st.icon, C.text, done and (Paint(C.good, "Step done") .. Paint(C.faint, "   ·   now train")) or "Train first", t.rank .. " " .. (st.prof or ""), CappedText(t))
+    return Notes({ Paint(C.info, "Then") .. "   " .. Paint(C.text, "Craft " .. s.craftsLeft .. " " .. s.name) .. " until skill " .. s.to .. ".", MoveNote(st) }, cy) + 10
   end
 
   local D = T.DIFF[s.difficulty] or T.DIFF.medium
-  card.bar:SetColorTexture(D[1], D[2], D[3], 1)
-  card:SetBackdropBorderColor(C.line[1], C.line[2], C.line[3], 1)
-
-  if not st.learn and f.doneUntil and GetTime() < f.doneUntil then
-    card.label:SetText(Paint(C.good, "STEP DONE") .. Paint(C.faint, "   ·   next up"))
-  else
-    card.label:SetText(st.peek and "OPEN YOUR WINDOW FIRST" or st.learn and "LEARN THIS FIRST" or s.estimated and "CRAFT NOW  " .. Paint(C.faint, "(colour estimated)") or "CRAFT NOW")
-  end
-  T.Place(card.label, card, TX, cy, 170)
-  if st.learn then card.chip:Set("NOT LEARNED", C.gold); card.chip.diff = nil
-  else card.chip:Set(D.name:upper(), D); card.chip.diff = D end
-  card.chip:ClearAllPoints(); card.chip:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -8); card.chip:Show()
-  cy = cy + 18
-
-  card.icon:ClearAllPoints(); card.icon:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy)
-  card.icon:SetIcon(s.icon or (s.makes and T.ItemIcon(s.makes)) or st.icon); card.icon:SetBorder(D); card.icon:Show()
-  card.name:SetText(s.name); card.name:SetTextColor(D[1], D[2], D[3], 1)
-  local nh = T.Place(card.name, card, TX + 45, cy + 1, TW - 45)
-  local sub = st.learn and (Paint(C.text, "Then craft " .. s.craftsLeft) .. Paint(C.dim, "   ·   until skill " .. s.to))
-    or Paint(C.text, s.craftsLeft .. (s.craftsLeft == 1 and " craft" or " crafts") .. " left") .. Paint(C.dim, "   ·   until skill " .. s.to)
-  card.sub:SetText(sub)
-  local sh = T.Place(card.sub, card, TX + 45, cy + 1 + nh + 3, TW - 45)
+  local label
+  if not st.learn and done then label = Paint(C.good, "Step done") .. Paint(C.faint, "   ·   next up")
+  else label = st.peek and "Open your window first" or st.learn and "Learn this first" or s.estimated and "Craft now  " .. Paint(C.faint, "(colour estimated)") or "Craft now" end
+  if st.learn then Chip("Not learned", C.gold) else Chip(D.name, D, D) end
+  local cy = Head(s.icon or (s.makes and T.ItemIcon(s.makes)) or st.icon, D, label, s.name,
+    st.learn and (Paint(C.text, "Then craft " .. s.craftsLeft) .. Paint(C.dim, "   ·   until skill " .. s.to))
+      or Paint(C.text, s.craftsLeft .. (s.craftsLeft == 1 and " craft" or " crafts") .. " left") .. Paint(C.dim, "   ·   until skill " .. s.to))
   -- the icon and name together are one click target: it shows this recipe in the profession window
   card.hit:ClearAllPoints()
-  card.hit:SetPoint("TOPLEFT", card, "TOPLEFT", TX - 4, -(cy - 3))
-  card.hit:SetSize(TW + 4, max(36, nh + sh + 4) + 6)
+  card.hit:SetPoint("TOPLEFT", card, "TOPLEFT", TX - 4, -10)
+  card.hit:SetSize(TW + 8, cy - 16)
   card.hit.tipTitle = s.name
   card.hit.tipText = s.spell and ("Click to show this recipe in your profession window." .. (s.learned and "" or " You haven't learned it yet."))
     or "Open your profession window so I can match this recipe by name."
   card.hit:Show()
-  cy = cy + max(36, nh + sh + 4) + 10
-
-  PlaceRule(card.rule1, card, cy); cy = cy + 9
 
   -- materials
-  card.mlabel:SetText("MATERIALS"); card.mlabel:Show(); T.Place(card.mlabel, card, TX, cy, 100)
-  local missingCount = 0
-  for _, m in ipairs(s.mats) do if m.missing > 0 then missingCount = missingCount + 1 end end
-  card.price:SetWidth(TW - 90)
-  card.price:ClearAllPoints(); card.price:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -(cy - 1))
-  if #s.mats == 0 then card.price:SetText("")
-  elseif missingCount == 0 then card.price:SetText(Paint(C.good, "All in bags"))
-  elseif s.gold then card.price:SetText(Paint(C.dim, "to buy  ") .. T.Money(s.gold))
-  else card.price:SetText(Paint(C.dim, missingCount .. (missingCount == 1 and " item" or " items") .. " to get")) end
-  card.price:Show()
-  cy = cy + 16
-
-  local shown = min(#s.mats, MAXMATS)
+  card.rule1:Hide()
+  card.mlabel:SetText("Materials"); card.mlabel:Show(); T.Place(card.mlabel, card, TX, cy, 150)
+  cy = cy + 19
+  local missing, last = 0, nil
+  for _, m in ipairs(s.mats) do if m.missing > 0 then missing, last = missing + 1, m end end
+  local n = min(#s.mats, MAXMATS)
   for i = 1, MAXMATS do
     local row, m = card.rows[i], s.mats[i]
-    if m and i <= shown then
+    if m then
       row.itemID, row.need, row.have = m.id, m.need, m.have
-      row:ClearAllPoints(); row:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy)
-      row.icon:SetIcon(T.ItemIcon(m.id))
+      row.icon:SetIcon(T.ItemIcon(m.id)); row.icon:SetShort(m.have < m.need)
+      row.icon:SetBorder(m.have >= m.need and C.border or T.Mix(C.border, CountColor(m), 0.5))
       row.name:SetText(m.name)
-      local cc = CountColor(m)
-      row.icon:SetBorder(m.have >= m.need and C.border or T.Mix(C.border, cc, 0.5))
-      row.count:SetText(Paint(cc, T.Commas(m.have)) .. Paint(C.faint, " / ") .. Paint(C.text, T.Commas(m.need)))
-      row.name:SetWidth(TW - 23 - 76 - (row.farm.Show_(m.have < m.need) and 50 or 0))
+      row.count:SetText(Paint(CountColor(m), T.Commas(m.have) .. " / " .. T.Commas(m.need)))
+      row.farm.Show_(m.have < m.need)
+      PlaceRow(row, i, n, cy)
       row:Show()
-      cy = cy + 21
     else
       row:Hide()
     end
   end
-  if #s.mats > shown then
-    card.more:SetText("+ " .. (#s.mats - shown) .. " more in the shopping list")
+  cy = cy + RowsHeight(n)
+  if #s.mats > n then
+    card.more:SetText("+ " .. (#s.mats - n) .. " more in the shopping list")
     cy = cy + 1 + T.Place(card.more, card, TX, cy, TW) + 3
     card.more:Show()
   else
     card.more:SetText(""); card.more:Hide()
   end
-  cy = cy + 3
+  -- what's still to buy, on one line
+  card.buy:SetShown(#s.mats > 0); card.price:SetShown(#s.mats > 0); card.rule4:Hide()
+  if #s.mats > 0 then
+    PlaceRule(card.rule4, card, cy + 2); cy = cy + 10
+    card.buy:SetText(missing == 0 and Paint(C.good, "All in bags") or missing == 1 and "Buy " .. T.Commas(last.missing) .. " " .. last.name or missing .. " items to get")
+    card.price:SetText(missing > 0 and s.gold and T.Money(s.gold) or "")
+    card.price:ClearAllPoints(); card.price:SetPoint("TOPRIGHT", card, "TOPRIGHT", -TX, -cy); card.price:SetWidth(90)
+    T.Place(card.buy, card, TX, cy, TW - (missing > 0 and s.gold and 94 or 0))
+    cy = cy + 21
+  end
 
   -- other recipes that give points (only while the profession window is open: that's when the game says what gives points)
   local opts = s.options
   if opts and #opts > 0 and optRows >= 0 then
-    PlaceRule(card.rule3, card, cy); cy = cy + 9
-    card.olabel:SetText("OTHER OPTIONS"); card.olabel:Show(); T.Place(card.olabel, card, TX, cy, 140)
+    PlaceRule(card.rule3, card, cy); cy = cy + 8
+    card.olabel:SetText("Other options"); card.olabel:Show(); T.Place(card.olabel, card, TX, cy, 150)
     card.oall.text:SetText(#opts .. (#opts == 1 and " more recipe" or " more recipes") .. "  ›")
-    card.oall:ClearAllPoints(); card.oall:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -(cy - 2)); card.oall:Show()
-    cy = cy + 15
-    for i = 1, MAXOPTS do
-      local r, c = card.opts[i], (i <= optRows) and opts[i] or nil
-      if c then
-        local o = c.o
-        local DC = T.DIFF[(c.kind == "sure" and "optimal") or (c.kind == "likely" and "medium") or "easy"] or T.DIFF.medium
-        r.dot:SetColorTexture(DC[1], DC[2], DC[3], 1)
-        local best = o.id == s.bestOption
-        r.name:SetText((c.upgrade and Paint(C.good, "+ ") or "") .. (best and Paint(T.accent, o.name) or o.name))
-        local tail = c.free and ("make " .. o.can) or (c.buy and T.Money(c.buy)) or "no price yet"
-        r.info:SetText(Paint(DC, OPTWORD[c.kind] or "") .. Paint(C.dim, " · " .. tail))
-        r.name:SetWidth(TW - 16 - 112); r.info:SetWidth(110)
-        r.zone, r.rid, r.guide = nil, o.id, (o.id == s.guideSpell) or nil
-        r.tipTitle = o.name
-        local money = ""
-        if o.net then
-          money = o.net <= 0 and (" At today's prices it sells for about " .. T.Money(-o.net) .. " more than its materials.")
-            or (" At today's prices its materials cost about " .. T.Money(o.net) .. " more than it sells for.")
-        end
-        r.tip = (best and "What next's pick for your next point. " or "") .. (c.why or c.tag or "") .. money
-          .. (c.upgrade and (" It's also gear for you (+): " .. c.upgrade) or "")
-          .. (r.guide and " It's the guide's recipe: click to go back to it." or " Click to craft this instead (the card shows its materials).")
-        r:ClearAllPoints(); r:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy); r:Show()
-        cy = cy + 19
-      else
-        r:Hide(); r.rid, r.guide = nil, nil
-      end
-    end
-    cy = cy + 3
+    card.oall:ClearAllPoints(); card.oall:SetPoint("TOPRIGHT", card, "TOPRIGHT", -TX, -cy); card.oall:Show()
+    for _, r in ipairs(card.opts) do r:Hide(); r.rid, r.guide = nil, nil end
+    cy = cy + 22
   else
     HideOptions()
   end
-
-  -- notes
-  local notes = BuildNotes(st, s)
-  if #notes > 0 then
-    PlaceRule(card.rule2, card, cy); cy = cy + 9
-  else
-    card.rule2:Hide()
-  end
-  for i = 1, MAXNOTES do
-    local n = card.notes[i]
-    if notes[i] then
-      n:SetText(notes[i]); n:Show()
-      cy = cy + T.Place(n, card, TX, cy, TW) + 5
-    else
-      n:SetText(""); n:Hide()
-    end
-  end
-  cy = cy + 5
-  card:SetHeight(cy)
-  return cy
+  return Notes(BuildNotes(st, s), cy) + 8
 end
 
 local function TrainingColor(t)
   if t.status == "ready" then return C.good end
   if t.status == "level" then return C.bad end
-  return C.info
+  return C.dim
 end
 
 local function TrainingChipText(t)
-  if t.status == "ready" then return "READY NOW" end
-  if t.status == "level" then return "NEEDS LEVEL " .. t.minLevel end
-  return "AT SKILL " .. t.minSkill
+  if t.status == "ready" then return "Ready now" end
+  if t.status == "level" then return "Needs level " .. t.minLevel end
+  return "At skill " .. t.minSkill
 end
 
 -- t.how: what to do when it is not a plain trainer visit ("Buy and read the Expert Cookbook", "Do the Triage quest").
@@ -736,7 +668,21 @@ local function TrainingDesc(t)
   return d
 end
 
--- Not learned yet: this is the only card, so it also says what comes after the trainer.
+-- The next rank to train, however far away: the guide always shows where the road leads (LS.TrainingStatus only speaks up shortly before)
+local function NextRank(st)
+  if st.training then return st.training end
+  local cap = LS.PDB().maxSkill
+  local level = UnitLevel and UnitLevel("player") or 1
+  for _, t in ipairs(LS.TRAINING) do
+    if (cap and cap <= t.capSkill) or (not cap and st.skill <= t.capSkill) then
+      local out = { rank = t.rank, minSkill = t.minSkill, capSkill = t.capSkill, minLevel = t.minLevel, level = level, how = t.how, status = "later", away = max(0, t.minSkill - st.skill), verb = st.gather }
+      out.trainer, out.pick, out.count = LS.PickTrainer(t.rank)
+      return out
+    end
+  end
+end
+
+-- Not learned yet: what comes after the trainer.
 local function AfterNotes(st)
   local s, out = st.step, {}
   if not st.unlearned or st.gather or not s then return out end
@@ -746,78 +692,81 @@ local function AfterNotes(st)
     for _, m in ipairs(s.mats) do list[#list + 1] = T.Commas(m.need) .. " " .. m.name .. (m.missing == 0 and Paint(C.good, " (have)") or "") end
     out[#out + 1] = Paint(C.info, "Bring") .. "   " .. Paint(C.text, table.concat(list, ", ")) .. "."
   end
-  local move = LS.MoveNote(st)
-  if move then out[#out + 1] = Paint(C.gold, "Better now") .. "   " .. Paint(C.text, move) end
+  out[#out + 1] = MoveNote(st)
   return out
 end
 
-local function LayoutTraining(st, y)
-  local t = st.training
-  local col = TrainingColor(t)
-  tc:ClearAllPoints(); tc:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
-  tc.bar:SetColorTexture(col[1], col[2], col[3], 1)
-  local cy = 10
-  tc.label:SetText(st.unlearned and "START HERE" or "TRAINING"); T.Place(tc.label, tc, TX, cy, 120)
-  tc.chip:Set(TrainingChipText(t), col)
-  tc.chip:ClearAllPoints(); tc.chip:SetPoint("TOPRIGHT", tc, "TOPRIGHT", -10, -8)
+-- The right card: a trainer and the way there. wide: the profession isn't learned, so it is the only card and as wide as both
+local function LayoutTraining(st, t, y, wide)
+  local learn = not st.unlearned and not st.capped and st.learn and st.learn.trainer and st.learn or nil
+  tc.learn, tc.rank = learn, t and t.rank
+  local tr = learn and learn.trainer or t.trainer
+  local count = learn and 1 or t.count or 1
+  local w = wide and (LW + 8 + RW) or RW
+  local tw = wide and LW - 36 or RT
+  tc:SetWidth(w)
+  tc:ClearAllPoints()
+  if wide then tc:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y) else tc:SetPoint("TOPRIGHT", f, "TOPRIGHT", -PAD, -y) end
+  local cy = 15
+  local col = learn and C.gold or TrainingColor(t)
+  tc.chip:Set(learn and "Learn" or TrainingChipText(t), col)
+  tc.chip:ClearAllPoints(); tc.chip:SetPoint("TOPRIGHT", tc, "TOPLEFT", TX + tw + 6, -13)
+  tc.label:SetText(st.unlearned and "Start here" or learn and "Your next stop" or st.capped and "Training" or "Before skill " .. t.capSkill)
+  T.Place(tc.label, tc, TX, cy, tw - tc.chip:GetWidth() + 4)
   cy = cy + 17
-  tc.title:SetText(t.rank .. " " .. (LS.PROFNAME or ""))
-  cy = cy + T.Place(tc.title, tc, TX, cy, TW) + 3
-  tc.desc:SetText(TrainingDesc(t))
-  cy = cy + T.Place(tc.desc, tc, TX, cy, TW) + 9
+  tc.title:SetText(learn and learn.name or t.rank .. " " .. (LS.PROFNAME or ""))
+  cy = cy + T.Place(tc.title, tc, TX, cy, tw) + 4
+  -- plain visits need no more words; books, quests and a level that's too low do
+  local say = not learn and (wide or t.how or t.desc or t.status == "level" or t.level < t.minLevel)
+  tc.desc:SetText(say and TrainingDesc(t) or ""); tc.desc:SetShown(say and true or false)
+  if say then cy = cy + T.Place(tc.desc, tc, TX, cy, tw) + 5 end
+  cy = cy + 3
 
-  local tr = t.trainer
   if tr then
-    PlaceRule(tc.rule, tc, cy); cy = cy + 9
-    tc.tname:SetText(tr.name)
-    tc.tname:ClearAllPoints(); tc.tname:SetPoint("TOPLEFT", tc, "TOPLEFT", TX, -cy)
-    tc.tname:SetWidth(TW - (t.count > 1 and 46 or 0))
-    tc.tcount:SetText(t.count > 1 and (t.pick .. " of " .. t.count) or "")
-    tc.tcount:ClearAllPoints(); tc.tcount:SetPoint("TOPRIGHT", tc, "TOPRIGHT", -10, -(cy + 2)); tc.tcount:SetWidth(44)
+    tc.map:ClearAllPoints()
+    if wide then tc.map:SetPoint("TOPRIGHT", tc, "TOPRIGHT", -TX, -20)
+    else tc.map:SetPoint("TOPLEFT", tc, "TOPLEFT", TX, -cy); cy = cy + 142 + 8 end
+    tc.map:Show(); tc.map:Go(tr, LS.P.icon)
+    tc.tname:SetText(tr.name); tc.tname:ClearAllPoints(); tc.tname:SetPoint("TOPLEFT", tc, "TOPLEFT", TX, -cy)
+    tc.tname:SetWidth(tw - (count > 1 and 52 or 0))
+    tc.tcount:SetText(count > 1 and (t.pick .. " of " .. count) or "")
+    tc.tcount:ClearAllPoints(); tc.tcount:SetPoint("TOPRIGHT", tc, "TOPLEFT", TX + tw, -(cy + 1)); tc.tcount:SetWidth(50)
     cy = cy + 17
     tc.zone:SetText(tr.zone)
-    cy = cy + T.Place(tc.zone, tc, TX, cy, TW) + 2
-    if tr.note then
-      tc.note:SetText(tr.note); cy = cy + T.Place(tc.note, tc, TX, cy, TW) + 2
-    else
-      tc.note:SetText("")
-    end
-    tc.rule:Show(); tc.tname:Show(); tc.zone:Show(); tc.note:SetShown(tr.note ~= nil)
-    tc.tcount:SetShown(t.count > 1)
-    cy = cy + 8
+    cy = cy + T.Place(tc.zone, tc, TX, cy, tw) + 2
+    tc.note:SetText(tr.note or ""); tc.note:SetShown(tr.note ~= nil)
+    if tr.note then cy = cy + T.Place(tc.note, tc, TX, cy, tw) + 2 end
+    tc.tname:Show(); tc.zone:Show(); tc.tcount:SetShown(count > 1)
+    cy = cy + 7
     tc.go:ClearAllPoints(); tc.go:SetPoint("TOPLEFT", tc, "TOPLEFT", TX, -cy)
-    tc.go:SetLabel(LS.navTarget and "Stop navigation" or "Go there")
-    tc.go:SetStyle(LS.navTarget and "danger" or "primary")
+    tc.go:SetLabel(LS.navTarget and "Stop" or "Go there")
+    tc.go:SetStyle(LS.navTarget and "danger" or wide and "primary" or nil)
     tc.go:Show()
-    tc.nxt:ClearAllPoints(); tc.nxt:SetPoint("LEFT", tc.go, "RIGHT", 6, 0)
-    tc.nxt:SetShown(t.count > 1)
-    cy = cy + 24 + 12
+    tc.nxt:ClearAllPoints(); tc.nxt:SetPoint("LEFT", tc.go, "RIGHT", 4, 0)
+    tc.nxt:SetShown(count > 1)
+    cy = cy + 26 + 14
   else
-    tc.tname:Hide(); tc.tcount:Hide(); tc.note:Hide(); tc.go:Hide(); tc.nxt:Hide()
-    PlaceRule(tc.rule, tc, cy); cy = cy + 9
+    tc.map:Hide(); tc.tname:Hide(); tc.tcount:Hide(); tc.note:Hide(); tc.go:Hide(); tc.nxt:Hide()
     tc.zone:SetText("No trainer data for your faction.")
     tc.zone:Show()
-    cy = cy + T.Place(tc.zone, tc, TX, cy, TW) + 12
+    cy = cy + T.Place(tc.zone, tc, TX, cy, tw) + 14
   end
   local after = AfterNotes(st)
-  if #after > 0 then cy = cy - 4 end
   for i, n in ipairs(tc.after) do
     n:SetText(after[i] or ""); n:SetShown(after[i] ~= nil)
-    if after[i] then cy = cy + T.Place(n, tc, TX, cy, TW) + 5 end
+    if after[i] then cy = cy + T.Place(n, tc, TX, cy, tw) + 6 end
   end
-  if #after > 0 then cy = cy + 5 end
-  tc:SetHeight(cy)
+  if #after > 0 then cy = cy + 6 end
 
   -- when it becomes time to train: three gentle pulses, then a still glow. Never an endless animation: that redrew the panel
   -- every frame for as long as training was due, which a handheld (the AYN Thor) feels as heat
-  if t.status == "ready" then
+  if not learn and not wide and t.status == "ready" then
     if not tc.pulsing then
       tc.pulsing = true
       T.Tween("pulse", 5.4, function(p)
         if not tc:IsVisible() then return end
-        local a = 0.03 + 0.07 * (0.5 - 0.5 * math.cos(p * 3 * 2 * math.pi))
-        tc.glow:SetColorTexture(C.good[1], C.good[2], C.good[3], a)
-      end, function() tc.glow:SetColorTexture(C.good[1], C.good[2], C.good[3], 0.06) end)
+        tc.glow:SetColorTexture(1, 0.75, 0.25, 0.02 + 0.08 * (0.5 - 0.5 * math.cos(p * 3 * 2 * math.pi)))
+      end, function() tc.glow:SetColorTexture(1, 0.75, 0.25, 0.04) end)
     end
   else
     T.Cancel("pulse"); tc.pulsing = false
@@ -826,152 +775,129 @@ local function LayoutTraining(st, y)
   return cy
 end
 
-local function LayoutRoute(st, y)
-  rt:ClearAllPoints(); rt:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
-  rt.label:ClearAllPoints(); rt.label:SetPoint("TOPLEFT", rt, "TOPLEFT", 2, 0)
-  rt.count:SetText(st.stepNo and ("Step " .. st.stepNo .. " of " .. st.stepTotal .. (st.gather and "" or "  ›")) or "")
-  T.Color(rt.count, st.gather and C.faint or C.info); rt.all:SetShown(not st.gather)
-  rt.count:ClearAllPoints(); rt.count:SetPoint("TOPRIGHT", rt, "TOPRIGHT", -2, 0); rt.count:SetWidth(120)
-  local ck = st.check
-  if ck then
-    local txt, tip
-    if ck.grey > 0 then
-      txt = T.Paint(C.warn, ck.grey .. (ck.grey == 1 and " step differs" or " steps differ"))
-      tip = ck.grey .. " step" .. (ck.grey == 1 and "" or "s") .. " of this route go grey earlier in your game than the guide expects. "
-        .. "The craft card follows your game there. Click for the list (send it in and the route gets fixed)."
-    elseif (ck.greyKnown or 0) == 0 then
-      txt = T.Paint(C.dim, "recipes found in your game")
-      tip = "Every recipe this route uses is in your game's recipe list. Your game doesn't say where recipes go grey, so that part "
-        .. "can't be checked ahead: the craft card warns you the moment a recipe actually turns grey, and names what to make instead."
-        .. " Click for details."
-    else
-      txt = T.Paint(C.good, "matches your game")
-      tip = "Every step of this route was checked against your game's own recipe list: none goes grey before it ends."
-        .. (ck.missing > 0 and (" " .. ck.missing .. " recipe" .. (ck.missing == 1 and " isn't" or "s aren't") .. " in your list yet, which is normal before you learn them.") or "")
-        .. " Click for details."
+-- The right card when no trainer is left to visit
+local function LayoutAfter(st, y)
+  nx:ClearAllPoints(); nx:SetPoint("TOPRIGHT", f, "TOPRIGHT", -PAD, -y)
+  T.Place(nx.label, nx, TX, 15, RT)
+  local list, now = LS.RoadPlaces(st)
+  local n = 0
+  for i = now + 1, #list do
+    local p, r = list[i], nx.rows[n + 1]
+    if not r then break end
+    if not p.train then
+      n = n + 1
+      r.icon:SetIcon(p.icon); r.name:SetText(p.name); r.info:SetText("Skill " .. p.at .. " to " .. p.to)
+      r:Show()
     end
-    rt.check.text:SetText(txt); rt.check.tip = tip
-    rt.check:ClearAllPoints(); rt.check:SetPoint("TOPLEFT", rt, "TOPLEFT", 52, 1)
-    rt.check:SetWidth(CW - 52 - 124); rt.check.text:SetWidth(CW - 52 - 124); rt.check.text:SetJustifyH("LEFT")
+  end
+  for i = n + 1, #nx.rows do nx.rows[i]:Hide() end
+  nx:SetShown(n > 0)
+  return 36 + n * 43 + 12
+end
+
+-- What the rest costs and how far your gold goes. Worked out again only when the guide draws, and at most every other second
+local function CostLine(st)
+  if st.gather or st.complete then return "" end
+  local key = tostring(LS.prof) .. floor(st.skill)
+  if rt.costKey == key and GetTime() - rt.costAt < 2 then return rt.costText end
+  local target = LS.NextBracket(st.skill)
+  if target < LS.TOTAL and (LS.PDB().maxSkill or 0) > target then target = min(LS.TOTAL, target + 75) end
+  local ok, R = pcall(LS.RouteTo, target)
+  local text = ""
+  if ok and R and not R.past then
+    text = Paint(C.head, "Cost to " .. target) .. "  " .. (R.cost > 0 and T.Money(R.cost) or R.unpriced > 0 and Paint(C.dim, "no prices yet") or Paint(C.good, "nothing to buy"))
+    if R.cost > 0 then text = text .. "     " .. Paint(C.head, "Your gold reaches") .. " " .. (R.reach or R.skill) end
+  end
+  rt.costKey, rt.costAt, rt.costText = key, GetTime(), text
+  return text
+end
+local function LayoutHeader(st)
+  rt.count:SetText(st.stepNo and not st.complete and ("Step " .. st.stepNo .. " of " .. st.stepTotal .. (st.gather and "" or "  ›")) or "")
+  rt.all:EnableMouse(not st.gather)
+  local ck = st.check
+  if ck and ck.grey > 0 then
+    rt.check.text:SetText(ck.grey .. (ck.grey == 1 and " step differs" or " steps differ"))
+    rt.check.tip = ck.grey .. " step" .. (ck.grey == 1 and "" or "s") .. " of this route go grey earlier in your game than the guide expects. "
+      .. "The craft card follows your game there. Click for the list (send it in and the route gets fixed)."
     rt.check:Show()
   else
     rt.check:Hide()
   end
-  local ry = 16
-  local first, last
-  local D = st.step and (T.DIFF[st.step.difficulty] or T.DIFF.medium) or { T.accent[1], T.accent[2], T.accent[3] }
-  for i = 1, ROUTEROWS do
-    local r, e = rt.rows[i], st.ladder[i]
-    if e then
-      r:ClearAllPoints(); r:SetPoint("TOPLEFT", rt, "TOPLEFT", 0, -ry)
-      r.spell, r.recipeName = e.spell, e.name
-      r.tip = e.tip or "Skill " .. e.from .. " to " .. e.to .. ". "
-        .. (e.spell and "Click to show this recipe in your profession window." or "Open your profession window so I can match this recipe by name.")
-      r.range:SetText(e.range)
-      r.name:SetText(e.name)
-      local tagW = (e.train or e.learn) and 40 or 0
-      r.name:SetWidth(CW - 80 - 6 - tagW)
-      r.tag:SetText(e.learn and "LEARN" or e.train and "TRAIN" or "")
-      r.dot:ClearAllPoints()
-      if e.status == "done" then
-        r.dot:SetSize(5, 5); r.dot:SetPoint("LEFT", r, "LEFT", 9, 0); r.dot:SetRotation(math.pi / 4)
-        r.dot:SetColorTexture(C.faint[1], C.faint[2], C.faint[3], 1)
-        T.Color(r.range, C.faint); T.Color(r.name, C.faint)
-        r.hl:SetColorTexture(1, 1, 1, 0)
-      elseif e.status == "now" then
-        r.dot:SetSize(8, 8); r.dot:SetPoint("LEFT", r, "LEFT", 7.5, 0); r.dot:SetRotation(math.pi / 4)
-        r.dot:SetColorTexture(D[1], D[2], D[3], 1)
-        T.Color(r.range, C.text); T.Color(r.name, C.text)
-        r.hl:SetColorTexture(D[1], D[2], D[3], 0.10)
-      else
-        r.dot:SetSize(5, 5); r.dot:SetPoint("LEFT", r, "LEFT", 9, 0); r.dot:SetRotation(math.pi / 4)
-        r.dot:SetColorTexture(C.border[1], C.border[2], C.border[3], 1)
-        T.Color(r.range, C.dim); T.Color(r.name, C.dim)
-        r.hl:SetColorTexture(1, 1, 1, 0)
-      end
-      r:Show()
-      first = first or ry; last = ry
-      ry = ry + 22
-    else
-      r:Hide()
-    end
-  end
-  if first then
-    rt.line:ClearAllPoints()
-    rt.line:SetPoint("TOPLEFT", rt, "TOPLEFT", 11, -(first + 11))
-    rt.line:SetHeight(max(1, last - first))
-    rt.line:Show()
-  else
-    rt.line:Hide()
-  end
-  rt:SetHeight(ry)
-  return ry
 end
 
--- the compact view's training line; returns the height after it
-local function CompactTraining(st, cy)
-  local t = st.training
-  if t then
-    local col = TrainingColor(t)
-    local word = t.status == "ready" and "ready" or (t.status == "level" and ("level " .. t.minLevel) or ("skill " .. t.minSkill))
-    cp.train:SetText(Paint(col, "Train ") .. t.rank .. Paint(C.dim, "  ·  " .. word))
-    cp.train:ClearAllPoints(); cp.train:SetPoint("TOPLEFT", cp, "TOPLEFT", 0, -(cy + 3)); cp.train:SetWidth(CW - 70)
-    cp.train:Show()
-    cp.go:ClearAllPoints(); cp.go:SetPoint("TOPRIGHT", cp, "TOPRIGHT", 0, -cy)
-    cp.go:SetLabel(LS.navTarget and "Stop" or "Go there")
-    cp.go:SetStyle(LS.navTarget and "danger" or "primary")
-    cp.go:SetShown(t.trainer ~= nil)
-    cy = cy + 24
-  else
-    cp.train:Hide(); cp.go:Hide()
-  end
-  return cy
-end
-
-local function LayoutCompact(st, y)
-  local cy = y
-  cp:ClearAllPoints(); cp:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
-  if st.complete then
-    cp.icon:ClearAllPoints(); cp.icon:SetPoint("TOPLEFT", cp, "TOPLEFT", 0, 0); cp.icon:SetIcon(st.icon); cp.icon:SetBorder(C.good)
-    cp.name:SetText("Route complete"); cp.name:SetTextColor(C.good[1], C.good[2], C.good[3], 1)
-    cp.name:ClearAllPoints(); cp.name:SetPoint("TOPLEFT", cp, "TOPLEFT", 30, -3); cp.name:SetWidth(CW - 30)
-    cp.left:SetText(""); cp.mats:SetText("")
-    cp.hit:Hide()
+-- The small view
+local function LayoutCompact(st)
+  local y = 56
+  cp:ClearAllPoints(); cp:SetPoint("TOPLEFT", f, "TOPLEFT", 10, -y)
+  local s = st.step
+  local icon, color, label, name, left, note = st.icon, C.gold, nil, nil, "", nil
+  local mats = {}
+  if st.complete then color, label, name = C.good, "Done", "Route complete"
   elseif st.capped or st.unlearned then
-    cp.icon:ClearAllPoints(); cp.icon:SetPoint("TOPLEFT", cp, "TOPLEFT", 0, 0); cp.icon:SetIcon(st.icon); cp.icon:SetBorder(C.gold)
-    cp.name:SetText(st.unlearned and "Learn it first" or "Train first"); cp.name:SetTextColor(C.gold[1], C.gold[2], C.gold[3], 1)
-    cp.name:ClearAllPoints(); cp.name:SetPoint("TOPLEFT", cp, "TOPLEFT", 30, -3); cp.name:SetWidth(CW - 30)
-    cp.left:SetText(""); cp.mats:SetText(CappedText(st.training))
-    cp.hit:Hide()
+    label, name, note = st.unlearned and "Start here" or "Train first", st.training.rank .. " " .. (st.prof or ""), CappedText(st.training)
+  elseif st.gather then
+    local first = s.chip and s.targets[1]
+    icon, color, label, name, left = first and T.ItemIcon(first.id) or icon, s.chip and T.DIFF[s.difficulty] or C.text, GATHER_NOW[st.gather], s.name, "until skill " .. s.to
+    local zones = {}
+    for i = 1, min(3, #s.zones) do zones[i] = s.zones[i].zone end
+    note = table.concat(zones, ", ")
   else
-    local s = st.step
-    local D = T.DIFF[s.difficulty] or T.DIFF.medium
-    cp.icon:ClearAllPoints(); cp.icon:SetPoint("TOPLEFT", cp, "TOPLEFT", 0, 0)
-    cp.icon:SetIcon(s.icon or (s.makes and T.ItemIcon(s.makes)) or st.icon); cp.icon:SetBorder(D)
-    cp.name:SetText(s.name); cp.name:SetTextColor(D[1], D[2], D[3], 1)
-    cp.name:ClearAllPoints(); cp.name:SetPoint("TOPLEFT", cp, "TOPLEFT", 30, -3); cp.name:SetWidth(CW - 30 - 62)
-    cp.left:SetText(s.craftsLeft .. " left")
-    cp.left:ClearAllPoints(); cp.left:SetPoint("TOPRIGHT", cp, "TOPRIGHT", 0, -4); cp.left:SetWidth(60)
-    cp.hit:ClearAllPoints(); cp.hit:SetPoint("TOPLEFT", cp, "TOPLEFT", -2, 2); cp.hit:SetSize(CW - 62, 26)
+    icon, color = s.icon or (s.makes and T.ItemIcon(s.makes)) or icon, T.DIFF[s.difficulty] or T.DIFF.medium
+    label, name = st.learn and "Learn this first" or "Craft now", s.name
+    left = Paint(C.text, s.craftsLeft .. " left") .. "   ·   until skill " .. s.to
+    note = st.learn and Paint(C.gold, LS.LearnFrom(st.learn)) or nil
+    mats = s.mats
+  end
+  cp.icon:SetIcon(icon); cp.icon:SetBorder(color); cp.icon:ClearAllPoints(); cp.icon:SetPoint("TOPLEFT", cp, "TOPLEFT", SX, -14)
+  cp.label:SetText(label); T.Place(cp.label, cp, SX + 50, 13, ST - 50)
+  cp.name:SetText(name); T.Color(cp.name, color)
+  local cy = 28 + T.Place(cp.name, cp, SX + 50, 28, ST - 50)
+  cp.left:SetText(left)
+  if left ~= "" then cy = cy + 2 + T.Place(cp.left, cp, SX + 50, cy + 2, ST - 50) end
+  cy = max(cy, 56) + 8
+  cp.hit:SetShown(not (st.complete or st.capped or st.unlearned or st.gather))
+  if cp.hit:IsShown() then
+    cp.hit:ClearAllPoints(); cp.hit:SetPoint("TOPLEFT", cp, "TOPLEFT", SX - 4, -9); cp.hit:SetSize(ST + 8, cy - 12)
     cp.hit.tipTitle = s.name
     cp.hit.tipText = s.spell and ("Click to show this recipe in your profession window." .. (s.learned and "" or " You haven't learned it yet."))
       or "Open your profession window so I can match this recipe by name."
-    cp.hit:Show()
-    local parts = {}
-    for _, m in ipairs(s.mats) do
-      if m.missing > 0 then parts[#parts + 1] = T.Commas(m.missing) .. " " .. m.name end
-    end
-    cp.mats:SetText(st.learn and Paint(C.gold, "Learn this recipe first: ") .. LS.LearnFrom(st.learn) or #parts > 0 and ("Need " .. table.concat(parts, ", ")) or Paint(C.good, "Materials in bags"))
   end
-  cy = 26
-  cy = cy + T.Place(cp.mats, cp, 0, cy, CW) + 8
-  cy = CompactTraining(st, cy)
+  cp.mats:SetText(note or ""); cp.mats:SetShown(note ~= nil)
+  if note then cy = cy + T.Place(cp.mats, cp, SX, cy, ST) + 6 end
+  for i, r in ipairs(cp.rows) do
+    local m = mats[i]
+    r:SetShown(m ~= nil)
+    if m then
+      r.itemID, r.need, r.have = m.id, m.need, m.have
+      r.icon:SetIcon(T.ItemIcon(m.id)); r.icon:SetShort(m.have < m.need); r.name:SetText(m.name)
+      r.count:SetText(Paint(CountColor(m), T.Commas(m.have) .. " / " .. T.Commas(m.need)))
+      r:ClearAllPoints(); r:SetPoint("TOPLEFT", cp, "TOPLEFT", SX, -cy)
+      cy = cy + 29
+    end
+  end
+  local t = not st.complete and NextRank(st) or nil
+  tc.rank = t and t.rank
+  cp.rule:Hide(); cp.train:SetShown(t ~= nil); cp.go:SetShown(t ~= nil and t.trainer ~= nil)
+  if t then
+    cp.rule:ClearAllPoints(); cp.rule:SetPoint("TOPLEFT", cp, "TOPLEFT", SX, -(cy + 1)); cp.rule:SetPoint("TOPRIGHT", cp, "TOPRIGHT", -SX, -(cy + 1)); cp.rule:Show()
+    cy = cy + 9
+    cp.train:SetText(Paint(C.head, "Before skill " .. t.capSkill) .. "\n" .. t.rank)
+    local h = T.Place(cp.train, cp, SX, cy, ST - 92)
+    cp.go:ClearAllPoints(); cp.go:SetPoint("TOPRIGHT", cp, "TOPRIGHT", -SX, -(cy + 3))
+    cp.go:SetLabel(LS.navTarget and "Stop" or "Go there"); cp.go:SetStyle(LS.navTarget and "danger" or nil)
+    cy = cy + max(h, 28)
+  end
+  cy = cy + 14
   cp:SetHeight(cy)
-  return cy
+  y = y + cy + 9
+  local b = st.gather and f.btnTrack or f.btnOpen
+  b:SetShown(not st.complete or st.gather and true or false)
+  b:SetWidth(SW - 86); b.label:SetWidth(SW - 94); b:ClearAllPoints(); b:SetPoint("TOPLEFT", f, "TOPLEFT", 10, -y); b:Restyle()
+  f.btnGuide:ClearAllPoints(); f.btnGuide:SetPoint("TOPRIGHT", f, "TOPRIGHT", -10, -y); f.btnGuide:Show()
+  return y + 28 + 9
 end
 
 -- Gathering card: what to gather now (in the game's own difficulty colours), where, and what helps. Same card, other rows.
-local GATHER_NOW = { mine = "MINE NOW", pick = "PICK NOW", skin = "SKIN NOW", fish = "FISH NOW" }
 local GATHER_HINT = { optimal = "Every one should give you a point.", medium = "Most give you a point.", easy = "Points are getting rare.",
   trivial = "No more points from these." }
 local function GatherCapped(t) return "No skill points past " .. t.capSkill .. " until you learn " .. t.rank .. "." end
@@ -1007,108 +933,56 @@ local function LayoutGather(st, y)
   if st.complete then return LayoutCraft(st, y) end
   local s = st.step
   local D = GatherColor(s)
-  local cy = 10
   card:ClearAllPoints(); card:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
-  card.bar:SetColorTexture(D[1], D[2], D[3], 1)
-  card:SetBackdropBorderColor(C.line[1], C.line[2], C.line[3], 1)
-  card.hit:Hide(); card.price:Hide(); card.more:Hide(); card.oall:Hide()
+  HideMats(); card.oall:Hide()
   local done = f.doneUntil and GetTime() < f.doneUntil
-  card.label:SetText(st.unlearned and "START HERE" or s.capped and "TRAIN FIRST"
-    or done and (Paint(C.good, "STEP DONE") .. Paint(C.faint, "   ·   next up")) or GATHER_NOW[st.gather])
-  T.Place(card.label, card, TX, cy, 170)
-  card.chip.diff = (s.chip and not s.capped) and { title = D.name .. " at your skill", hint = GATHER_HINT[s.difficulty] } or nil
-  if s.capped then card.chip:Set("SKILL CAP", C.gold) elseif s.chip then card.chip:Set(D.name:upper(), D) end
-  card.chip:ClearAllPoints(); card.chip:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -8)
-  card.chip:SetShown((s.capped or s.chip) and true or false)
-  cy = cy + 18
-
+  if s.capped then Chip("Skill cap", C.gold)
+  elseif s.chip then Chip(D.name, D, { title = D.name .. " at your skill", hint = GATHER_HINT[s.difficulty] }) else Chip() end
   local first = s.chip and s.targets[1]
-  card.icon:ClearAllPoints(); card.icon:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy)
-  card.icon:SetIcon(first and T.ItemIcon(first.id) or st.icon); card.icon:SetBorder(D); card.icon:Show()
-  card.name:SetText(s.name); card.name:SetTextColor(D[1], D[2], D[3], 1)
-  local nh = T.Place(card.name, card, TX + 45, cy + 1, TW - 45)
-  card.sub:SetText(s.capped and GatherCapped(st.training)
-    or (Paint(C.text, s.points .. (s.points == 1 and " point" or " points") .. " to go") .. Paint(C.dim, "   ·   until skill " .. s.to)))
-  local sh = T.Place(card.sub, card, TX + 45, cy + 1 + nh + 3, TW - 45)
-  cy = cy + max(36, nh + sh + 4) + 10
+  local cy = Head(first and T.ItemIcon(first.id) or st.icon, (s.capped or s.chip) and D or C.text,
+    st.unlearned and "Start here" or s.capped and "Train first" or done and (Paint(C.good, "Step done") .. Paint(C.faint, "   ·   next up")) or GATHER_NOW[st.gather], s.name,
+    s.capped and GatherCapped(st.training) or (Paint(C.text, s.points .. (s.points == 1 and " point" or " points") .. " to go") .. Paint(C.dim, "   ·   until skill " .. s.to)))
 
   -- what to gather (for Fishing: the lures you can use)
-  if #s.targets > 0 then
-    PlaceRule(card.rule1, card, cy); cy = cy + 9
-    card.mlabel:SetText(st.gather == "fish" and "LURES" or "WHAT TO GATHER"); card.mlabel:Show(); T.Place(card.mlabel, card, TX, cy, 160)
-    cy = cy + 16
-  else
-    card.rule1:Hide(); card.mlabel:Hide()
+  local n = min(#s.targets, MAXMATS)
+  if n > 0 then
+    card.mlabel:SetText(st.gather == "fish" and "Lures" or "What to gather"); card.mlabel:Show(); T.Place(card.mlabel, card, TX, cy, 200)
+    cy = cy + 19
   end
-  for i = 1, MAXMATS do
+  for i = 1, n do
     local row, g = card.rows[i], s.targets[i]
-    if g then
-      local col = g.have and (g.best and C.good or C.dim) or (g.diff and T.DIFF[g.diff]) or C.faint
-      row.itemID, row.need, row.have = g.id, nil, nil
-      row:ClearAllPoints(); row:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy)
-      row.icon:SetIcon(T.ItemIcon(g.id)); row.icon:SetBorder(T.Mix(C.border, col, 0.5))
-      row.name:SetText((g.diff or g.have) and g.name or Paint(C.faint, g.name))
-      row.count:SetText(Paint(col, g.have and ("have " .. T.Commas(g.have)) or g.word))
-      row:Show()
-      cy = cy + 21
-    else
-      row:Hide()
-    end
+    local col = g.have and (g.best and C.good or C.dim) or (g.diff and T.DIFF[g.diff]) or C.faint
+    row.itemID, row.need, row.have = g.id, nil, nil
+    row.icon:SetIcon(T.ItemIcon(g.id)); row.icon:SetBorder(T.Mix(C.border, col, 0.5)); row.icon:SetShort(false)
+    row.name:SetText((g.diff or g.have) and g.name or Paint(C.faint, g.name))
+    row.count:SetText(Paint(col, g.have and ("have " .. T.Commas(g.have)) or g.word))
+    row.farm:Hide()
+    PlaceRow(row, i, n, cy)
+    row:Show()
   end
-  if #s.targets > 0 then cy = cy + 3 end
+  cy = cy + RowsHeight(n) + 2
 
-  PlaceRule(card.rule3, card, cy); cy = cy + 9
-  card.olabel:SetText("WHERE TO GO"); card.olabel:Show(); T.Place(card.olabel, card, TX, cy, 160)
-  cy = cy + 15
+  PlaceRule(card.rule3, card, cy); cy = cy + 8
+  card.olabel:SetText("Where to go"); card.olabel:Show(); T.Place(card.olabel, card, TX, cy, 200)
+  cy = cy + 18
   for i = 1, MAXOPTS do
     local r, z = card.opts[i], s.zones[i]
     if z then
       local col = z.here and C.good or z.spot and C.info or T.accent
       r.dot:SetColorTexture(col[1], col[2], col[3], 1)
-      r.name:SetWidth(110); r.info:SetWidth(TW - 16 - 114)
+      r.name:SetWidth(130); r.info:SetWidth(TW - 16 - 134)
       r.name:SetText(z.zone)
       r.info:SetText(z.here and Paint(C.good, "you're here") or z.one and Paint(C.warn, "one guide only") or z.spot and Paint(C.info, "your spot")
         or z.text or z.levels and ("levels " .. z.levels[1] .. "-" .. z.levels[2]) or "")
       r.rid, r.guide, r.zone = nil, nil, z
       r.tipTitle, r.tip = z.zone, ZoneTip(z)
       r:ClearAllPoints(); r:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy); r:Show()
-      cy = cy + 19
+      cy = cy + 20
     else
       r:Hide(); r.zone = nil
     end
   end
-  cy = cy + 3
-
-  local notes = GatherNotes(st, s)
-  if #notes > 0 then PlaceRule(card.rule2, card, cy); cy = cy + 9 else card.rule2:Hide() end
-  for i = 1, MAXNOTES do
-    local n = card.notes[i]
-    if notes[i] then n:SetText(notes[i]); n:Show(); cy = cy + T.Place(n, card, TX, cy, TW) + 5
-    else n:SetText(""); n:Hide() end
-  end
-  cy = cy + 5
-  card:SetHeight(cy)
-  return cy
-end
-
-local function LayoutGatherCompact(st, y)
-  if st.complete then return LayoutCompact(st, y) end
-  local s = st.step
-  local D = GatherColor(s)
-  cp:ClearAllPoints(); cp:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
-  cp.hit:Hide()
-  local first = s.chip and s.targets[1]
-  cp.icon:ClearAllPoints(); cp.icon:SetPoint("TOPLEFT", cp, "TOPLEFT", 0, 0)
-  cp.icon:SetIcon(first and T.ItemIcon(first.id) or st.icon); cp.icon:SetBorder(D)
-  cp.name:SetText(s.capped and "Train first" or s.name); cp.name:SetTextColor(D[1], D[2], D[3], 1)
-  cp.name:ClearAllPoints(); cp.name:SetPoint("TOPLEFT", cp, "TOPLEFT", 30, -3); cp.name:SetWidth(CW - 30 - 62)
-  cp.left:SetText("to " .. s.to); cp.left:ClearAllPoints(); cp.left:SetPoint("TOPRIGHT", cp, "TOPRIGHT", 0, -4); cp.left:SetWidth(60)
-  local zones = {}
-  for i = 1, min(3, #s.zones) do zones[i] = s.zones[i].zone end
-  cp.mats:SetText(s.capped and GatherCapped(st.training) or table.concat(zones, ", "))
-  local cy = CompactTraining(st, 26 + T.Place(cp.mats, cp, 0, 26, CW) + 8)
-  cp:SetHeight(cy)
-  return cy
+  return Notes(GatherNotes(st, s), cy + 3) + 8
 end
 
 local function UpdateTrackButton()
@@ -1121,51 +995,43 @@ local function UpdateTrackButton()
 end
 
 local function HideAllBody()
-  card:Hide(); tc:Hide(); rt:Hide(); cp:Hide(); f.btnOpen:Hide(); f.btnShop:Hide(); f.btnOpts:Hide(); f.btnTrack:Hide()
+  card:Hide(); tc:Hide(); nx:Hide(); rt:Hide(); cp:Hide(); road:Hide(); bar:Hide()
+  f.btnOpen:Hide(); f.btnOpts:Hide(); f.btnTrack:Hide(); f.btnGuide:Hide()
 end
 
-local function Buttons(y)
-  local w2 = floor((CW - 6) / 2)
-  f.btnOpen:SetWidth(w2); f.btnOpts:SetWidth(CW - w2 - 6)
-  f.btnOpen:ClearAllPoints(); f.btnOpen:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y); f.btnOpen:Show()
-  f.btnOpts:ClearAllPoints(); f.btnOpts:SetPoint("LEFT", f.btnOpen, "RIGHT", 6, 0); f.btnOpts:Show()
-  return y + 26 + 12
-end
-
--- mode: "full" | "slim" (no route list, used when the panel would be taller than the screen) | "compact"
+-- mode: "full" | "slim" (no other options, when the window would be taller than the screen) | "compact"
 local function Layout(st, mode)
   HideAllBody()
-  local y = BODY_Y
-  if mode == "compact" then
-    cp:Show()
-    local h = (st.gather and LayoutGatherCompact or LayoutCompact)(st, y)
-    return y + h + 12
+  local small = mode == "compact"
+  f:SetWidth(small and SMALL or W)
+  f.bCog:SetShown(small); f.bPick:SetShown(small)
+  if small then
+    T.Cancel("pulse"); tc.pulsing = false
+    cp:Show(); bar:Show()
+    return LayoutCompact(st)
   end
-  if st.unlearned and st.training and not st.gather then
-    tc:Show()
-    y = y + LayoutTraining(st, y) + 8
-    T.Cancel("pulse"); tc.pulsing = false; tc.glow:SetColorTexture(0, 0, 0, 0)       -- nothing to stand out from
-    if mode == "full" then rt:Show(); y = y + LayoutRoute(st, y) + 8 end
-    return Buttons(y)
-  end
-  card:Show()
-  y = y + (st.gather and LayoutGather or LayoutCraft)(st, y) + 8
-  if st.complete then return y + 4 end
-  if st.training then
-    tc:Show()
-    y = y + LayoutTraining(st, y) + 8
+  road:Show(); road:Update(st); rt:Show(); LayoutHeader(st)
+  local y, left, right = BODY_Y, 0, 0
+  local t = not st.complete and NextRank(st) or nil
+  local wide = st.unlearned and st.training and not st.gather
+  if not wide then card:Show(); left = (st.gather and LayoutGather or LayoutCraft)(st, y) end
+  if t then tc:Show(); right = LayoutTraining(st, t, y, wide)
   else
     T.Cancel("pulse"); tc.pulsing = false
+    if not st.complete then right = LayoutAfter(st, y) end
   end
-  if mode == "full" then
-    rt:Show()
-    y = y + LayoutRoute(st, y) + 8
+  local h = max(CARDH, left, right)
+  card:SetHeight(h); tc:SetHeight(h); nx:SetHeight(h)
+  y = y + h + 8
+  -- the bottom: what the rest costs, and the one thing to press
+  rt.cost.text:SetText(CostLine(st))
+  rt.cost:ClearAllPoints(); rt.cost:SetPoint("TOPLEFT", f, "TOPLEFT", PAD + 4, -(y + 2)); rt.cost:SetShown(not st.gather)
+  local b = st.gather and f.btnTrack or f.btnOpen
+  if not st.complete or st.gather then
+    b:SetWidth(170); b.label:SetWidth(162); b:ClearAllPoints(); b:SetPoint("TOPRIGHT", f, "TOPRIGHT", -PAD - 2, -y); b:Restyle(); b:Show()
+    if not st.gather then f.btnOpts:ClearAllPoints(); f.btnOpts:SetPoint("RIGHT", b, "LEFT", -6, 0); f.btnOpts:Show() end
   end
-  if st.gather then
-    f.btnTrack:ClearAllPoints(); f.btnTrack:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y); f.btnTrack:Show()
-    return y + 26 + 12
-  end
-  return Buttons(y)
+  return y + 28 + 10
 end
 
 local function UpdateButtons(st)
@@ -1258,14 +1124,17 @@ function LS.Render(st)
   end
   f.lastProf, f.lastStepNo = st.key, st.stepNo
   local mode = db.compact and "compact" or "full"
-  optRows = 0                                          -- other options: one line; the list is in More
+  optRows = 0
   local h = Layout(st, mode)
-  local limit = (UIParent:GetHeight() or 1080) * 0.94
-  local function over() return h * (f:GetScale() or 1) > limit end
-  -- a short screen: first fold the other options into one line, then drop them, then the route list, then go compact
+  local scale = f:GetScale() or 1
+  local tall, wide = (UIParent:GetHeight() or 1080) * 0.97, UIParent:GetWidth() or 1920
+  local function over() return (h + T.STRIP + T.OUT) * scale > tall end
+  -- a short screen: first without the other options, then the small view; that one too where the guide has no room beside the profession window
   if mode == "full" and over() then optRows = -1; h = Layout(st, mode) end
-  if mode == "full" and over() then mode = "slim"; h = Layout(st, mode) end
-  if mode ~= "compact" and over() then mode = "compact"; h = Layout(st, mode) end
+  local room = LS.Mode() == "dock" and not LS.dockTarget and LS.OpenWindowFrame()
+  local right = room and room.GetRight and room:GetRight()
+  local narrow = type(right) == "number" and right + (db.dockX or 50) + (W + 60) * scale > wide + 40
+  if mode ~= "compact" and (over() or narrow) then mode = "compact"; h = Layout(st, mode) end
   f.layoutMode = mode
   f:SetHeight(h)
 
@@ -1287,4 +1156,4 @@ f:SetScript("OnShow", function()
 end)
 
 -- Handles for the settings window, tests and tools.
-LS.ui = { card = card, training = tc, route = rt, compact = cp, bar = bar, header = hdr, cardHit = card.hit, compactHit = cp.hit }
+LS.ui = { card = card, training = tc, after = nx, route = rt, road = road, compact = cp, bar = bar, header = hdr, cardHit = card.hit, compactHit = cp.hit }

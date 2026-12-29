@@ -55,6 +55,7 @@ Update.lua
 UI.lua
 Settings.lua
 Shop.lua
+Buy.lua
 RoutePage.lua
 Vendors.lua
 Advisor.lua

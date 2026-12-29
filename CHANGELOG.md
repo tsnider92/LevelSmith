@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.42.0
+
+- New: at a vendor, a card lists what your route still needs and this vendor sells, with the amounts and the total. One click buys it all. Nothing is bought until you click.
+- Choose between the step you're on and everything up to your next training. Click a material to leave it out.
+- It takes off what's in your bags and bank, and stops at your gold, your bag space and the vendor's stock. Materials that are cheaper at auction are left out unless you click them.
+
 ## 1.41.0
 
 - New: a Route page with every step to 75, 150, 225 or 300: what to craft, how many, the materials, and what each step still costs you at your auction and vendor prices.

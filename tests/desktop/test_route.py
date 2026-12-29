@@ -4,7 +4,7 @@ import unittest
 from desktop import Desktop
 from test_desktop import LINES
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.41.0" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.42.0" }'
 PAGE = "LevelSmithRouteFrame"
 
 

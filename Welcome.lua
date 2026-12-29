@@ -28,14 +28,14 @@ W.sub = T.Text(W, 11, C.dim); W.sub:SetWidth(WW - 32)
 W.sub:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -36)
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.41.0",
+  version = "1.42.0",
   title = "What's new in LevelSmith",
-  sub = "Your whole route on one page:",
+  sub = "Buy your materials at the vendor with one click:",
   lines = {
-    { "Every step", "to 75, 150, 225 or 300, with what it still costs you at your prices." },
-    { "Your gold", "see the skill it reaches before you buy anything." },
-    { "Cheaper recipes", "shown on the step where they save you gold today." },
-    { "Open it", "with Route in the menu, or click the step count on the panel." },
+    { "At a vendor", "a card lists what your route still needs and this vendor sells." },
+    { "You decide", "amounts and total come first, and nothing is bought until you click." },
+    { "Only what you need", "less what's in your bags and bank, and within your gold." },
+    { "What's cheaper at auction", "stays out unless you click it." },
   },
 }
 LS.NEWS = NEWS

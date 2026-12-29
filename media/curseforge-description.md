@@ -68,6 +68,8 @@ LevelSmith lists the upgrades you can craft for your other characters, and what 
 
 **Languages:** English, Deutsch, Français, Español, Português (Brasil), Русский, 한국어, 简体中文, 繁體中文
 
+**What should we add or fix next?** Tell us in the comments. Your profession, your skill and what got in your way is all we need.
+
 ## Questions
 
 **Do I need Auctionator?** No. Without it you still get the full route, the materials and the trainers, but only vendor items have prices.

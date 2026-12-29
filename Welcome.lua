@@ -28,14 +28,14 @@ W.sub = T.Text(W, 11, C.dim); W.sub:SetWidth(WW - 32)
 W.sub:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -36)
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.39.1",
+  version = "1.41.0",
   title = "What's new in LevelSmith",
-  sub = "Alt-click a material anywhere in the game:",
+  sub = "Your whole route on one page:",
   lines = {
-    { "Alt-click", "the arrow leads to a vendor who sells it, or else to the auction house." },
-    { "Alt and right-click", "the arrow leads to a farming round, when one is known for you." },
-    { "Where it works", "your bags, the profession window, a vendor's goods and links in chat." },
-    { "Press Farm", "next to a material, or right-click it: the arrow leads you round the areas it is known for." },
+    { "Every step", "to 75, 150, 225 or 300, with what it still costs you at your prices." },
+    { "Your gold", "see the skill it reaches before you buy anything." },
+    { "Cheaper recipes", "shown on the step where they save you gold today." },
+    { "Open it", "with Route in the menu, or click the step count on the panel." },
   },
 }
 LS.NEWS = NEWS

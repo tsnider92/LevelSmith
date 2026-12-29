@@ -4,11 +4,12 @@ local _, LS = ...
 local T = LS.T
 local C = T.C
 
-local RW, BH, TOP = 78, 48, 56
+local RW, BH, TOP = 78, 43, 56
 local ITEMS = {
   { key = "picker",   label = "Professions", icon = "INV_Misc_Book_09",      frame = LS.pickerFrame,  tip = "Choose the profession you want to level." },
   { key = "moves",    label = "Best move",   icon = "INV_Misc_Map_01",       frame = LS.movesFrame,   tip = "What to do now: craft, sell, train, or switch character, from what you have." },
   { key = "next",     label = "Next",        icon = "INV_Hammer_20",         frame = LS.optionsFrame, recipes = true, tip = "What to craft, farm and sell for your next points." },
+  { key = "route",    label = "Route",       icon = "INV_Misc_Note_01",      frame = LS.routeFrame,   recipes = true, tip = "Every step ahead, what it costs you and the skill your gold reaches." },
   { key = "shop",     label = "Shopping",    icon = "INV_Misc_Bag_08",       frame = LS.shopFrame,    recipes = true, tip = "The recipes to learn and the materials to buy, by skill range." },
   { key = "pair",     label = "Pair",        icon = "Trade_Mining",          frame = LS.pairFrame,    tip = "Two professions side by side: what to gather for the one you craft with." },
   { key = "gear",     label = "Gear",        icon = "INV_Chest_Chain_05",    frame = LS.gearFrame,    tip = "Gear and enchants your professions can make for you and your alts." },
@@ -16,7 +17,7 @@ local ITEMS = {
   { key = "planner",  label = "Costs",       icon = "INV_Misc_Coin_02",      frame = LS.plannerFrame, tip = "What leveling each profession to 300 would cost you at today's prices." },
   { key = "settings", label = "Settings",    icon = "INV_Misc_Gear_01",      frame = LS.settings,     tip = "Look, layout, size and navigation." },
 }
-local MINH = TOP + #ITEMS * BH + 10
+local MINH = TOP + #ITEMS * BH + 12
 
 local R = T.Box(UIParent, "LevelSmithMenu")
 LS.menu = R
@@ -54,10 +55,10 @@ for i, it in ipairs(ITEMS) do
   b.key, b.recipes = it.key, it.recipes
   b.bg = b:CreateTexture(nil, "BACKGROUND"); b.bg:SetAllPoints(); b.bg:SetColorTexture(1, 1, 1, 0)
   b.line = b:CreateTexture(nil, "ARTWORK"); b.line:SetPoint("TOPLEFT", b, "TOPLEFT", 0, 0); b.line:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 0); b.line:SetWidth(3)
-  b.icon = b:CreateTexture(nil, "ARTWORK"); b.icon:SetSize(22, 22); b.icon:SetPoint("TOP", b, "TOP", 0, -7)
+  b.icon = b:CreateTexture(nil, "ARTWORK"); b.icon:SetSize(22, 22); b.icon:SetPoint("TOP", b, "TOP", 0, -5)
   b.icon:SetTexture("Interface\\Icons\\" .. it.icon); b.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
   b.label = T.Text(b, 10, C.dim); b.label:SetJustifyH("CENTER"); b.label:SetWordWrap(false); b.label:SetWidth(RW - 6)
-  b.label:SetPoint("TOP", b, "TOP", 0, -33); b.label:SetText(it.label)
+  b.label:SetPoint("TOP", b, "TOP", 0, -30); b.label:SetText(it.label)
   b:SetScript("OnEnter", function(self)
     self.hover = true; Paint(self)
     T.ShowTip(self, "ANCHOR_LEFT", it.label, self.off and "Gathering has nothing to craft or buy. Choose a crafting profession for this page." or it.tip)
@@ -76,6 +77,7 @@ function LS.OpenPage(key)
   local to
   if key == "picker" then to = LS.pickerFrame; LS.TogglePicker(true)
   elseif key == "planner" then to = LS.plannerFrame; if not to:IsShown() then LS.TogglePlanner() end
+  elseif key == "route" then to = LS.routeFrame; LS.ToggleRoute(true)
   elseif key == "pair" then to = LS.pairFrame; LS.TogglePair(true)
   elseif key == "moves" then to = LS.movesFrame; LS.ToggleMoves(true)
   elseif key == "gear" then to = LS.gearFrame; LS.ToggleGear(true)

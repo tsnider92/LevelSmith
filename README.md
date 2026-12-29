@@ -13,7 +13,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 - **Gathering routes.** For Mining, Herbalism, Skinning and Fishing the card shows what to gather at your skill, in the game's difficulty colors, and the zones for your faction. Mining names the smelting that still gives points, Skinning the highest beast level you can skin, and Fishing the lure that stops fish getting away. `/ls prof mining` or "Keep on screen" keeps the panel up while you gather. Click a zone you've gathered in before to go back to your best spot.
 - **Real prices only.** Costs come from Auctionator's auction data and from what vendors you visit actually ask, whichever is cheaper. Materials vendors usually sell (thread, dye, vials, flux) are marked "vendor". An item with no price shows "no price" and is left out of the total. LevelSmith never guesses a price.
 - **Route check.** When you open a profession, LevelSmith checks every step of its route against your game's own recipe list. The ROUTE line says "matches your game", or how many steps differ (click it for the list, or type `/ls check`). Where they differ, the craft card follows your game.
-- **One menu.** Every window has a menu at its left: Professions, Best move, Next, Shopping, Pair, Alts, Gear, Costs and Settings. The next page opens where the last one was.
+- **One menu.** Every window has a menu at its left: Professions, Best move, Next, Route, Shopping, Pair, Alts, Gear, Costs and Settings. The next page opens where the last one was.
 - **Pair.** Two professions side by side (Mining with Blacksmithing or Engineering, Herbalism with Alchemy, Skinning with Leatherworking, Fishing with Cooking): what to gather for each skill range of the one you craft with, and whether your gathering skill is high enough yet.
 - **Best move.** What to do now, from what you have: craft from your materials, train, sell what nobody needs, sell and make something cheaper, send materials to an alt, switch to an alt, or buy for your cheapest profession, each with the points or gold it brings.
 - **Alts.** Gear your characters can make for each other: what to craft here and which alt to send it to, and which alt can craft an upgrade for the character you are on. Each character is remembered as you last left it (log in once, and open its profession windows once).
@@ -29,6 +29,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 - **Craft in one press.** With the materials in your bags, the first panel button becomes "Craft N" and crafts the step.
 - **Material tooltips anywhere.** Hover a material your professions use, in your bags, the auction house or a link, for how many you need, how to get it, the best place and what else to farm on the same trip. Hold Shift for every spot.
 - **Farm together.** Materials you can farm in the same zone are grouped into one trip on the craft card and in More › Next.
+- **Your whole route on one page.** Route in the menu lists every step to 75, 150, 225 or 300: the craft, its materials and what it still costs at your prices, less what you already have. It says the skill your gold reaches, marks where to train, and shows a cheaper recipe on the step where one would save you gold today.
 - **Net cost.** The Shopping tab and the planner show what selling the route's crafts brings back (vendor price, up to the auction price) and the net cost; the planner ranks professions by it.
 - **Cheaper alternatives.** Where a route step has an alternative recipe, LevelSmith prices both at your prices and the craft card says when the alternative is clearly cheaper.
 - **Your bags.** At a vendor, one line says what to sell at auction, disenchant or vendor; `/ls bags` lists each item.
@@ -77,7 +78,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | `/ls mat [on\|off]` | Farming help in material tooltips |
 | `/ls new` | What's new in this version |
 | `/ls check` | Check the open profession's route against your game's recipe list |
-| `/ls welcome` | The 30-second tour of the panel again |
+| `/ls welcome` | The start card for new players again |
 | `/ls craft [n\|all]` | Craft the craft-now recipe without clicking (good for a macro or a controller) |
 | `/ls go [rank]` | Walk to a trainer: apprentice, journeyman, expert or artisan |
 | `/ls next`, `/ls stop` | Other trainer, cancel navigation |

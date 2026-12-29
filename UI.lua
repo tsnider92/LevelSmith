@@ -361,6 +361,11 @@ local rt = CreateFrame("Frame", nil, f)
 rt:SetWidth(CW)
 rt.label = T.Text(rt, 10, C.faint); rt.label:SetText("ROUTE")
 rt.count = T.Text(rt, 10, C.faint); rt.count:SetJustifyH("RIGHT")
+-- the step count opens the whole route with its costs
+rt.all = CreateFrame("Button", nil, rt); rt.all:SetSize(120, 16); rt.all:SetPoint("TOPRIGHT", rt, "TOPRIGHT", 0, 2)
+rt.all:SetScript("OnEnter", function(self) T.Color(rt.count, C.text); T.ShowTip(self, "ANCHOR_TOP", "Your route", "Every step ahead, what it costs you and the skill your gold reaches.") end)
+rt.all:SetScript("OnLeave", function() T.Color(rt.count, C.info); T.HideTip() end)
+rt.all:SetScript("OnClick", function() T.Click(); LS.ToggleRoute() end)
 -- whether the route matches this game (LS.RouteCheck): hover for what it means, click for the list in chat
 rt.check = CreateFrame("Button", nil, rt)
 rt.check:SetHeight(14)
@@ -824,7 +829,8 @@ end
 local function LayoutRoute(st, y)
   rt:ClearAllPoints(); rt:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
   rt.label:ClearAllPoints(); rt.label:SetPoint("TOPLEFT", rt, "TOPLEFT", 2, 0)
-  rt.count:SetText(st.stepNo and ("Step " .. st.stepNo .. " of " .. st.stepTotal) or "")
+  rt.count:SetText(st.stepNo and ("Step " .. st.stepNo .. " of " .. st.stepTotal .. (st.gather and "" or "  ›")) or "")
+  T.Color(rt.count, st.gather and C.faint or C.info); rt.all:SetShown(not st.gather)
   rt.count:ClearAllPoints(); rt.count:SetPoint("TOPRIGHT", rt, "TOPRIGHT", -2, 0); rt.count:SetWidth(120)
   local ck = st.check
   if ck then

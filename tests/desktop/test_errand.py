@@ -134,7 +134,7 @@ class Errand(unittest.TestCase):
         d = self.start()
         d.lua.eval("function(LS) function LS.Nearest() error('broken') end end")(d.LS)
         d.LS.ErrandClick("LeftButton", HOT, 5)
-        self.assertIn("broken", " ".join(d.g.CHAT.values()))
+        self.assertIn("broken", d.LS.ReportText())       # the box that chat points to has the error
         d.LS.lastError = None
 
     def test_answers_soon(self):

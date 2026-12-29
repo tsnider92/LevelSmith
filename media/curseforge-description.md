@@ -8,6 +8,10 @@ Click the minimap icon, pick a profession, and LevelSmith tells you what to do n
 
 [**Watch LevelSmith in 20 seconds on YouTube**](https://www.youtube.com/shorts/GEyrv9IZt6s)
 
+![The latest LevelSmith versions and what each one added](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/whats-new.png)
+
+[Every change in every version](https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md)
+
 **All 12 professions:**
 
 - **Crafting:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking and Tailoring.
@@ -74,6 +78,10 @@ If your next recipe isn't one you know, the card says LEARN THIS FIRST, names a 
 Your shopping list is split into 1–75, 75–150, 150–225 and 225–300, and each part starts with the recipes to learn. It leaves out what you own and never double-counts what you craft along the way. Under the total: what selling your crafts brings back, and the **net cost** of leveling after that. One click sends the part you're looking at to Auctionator. Click a material and LevelSmith leads you to the nearest vendor who sells it, or else to the nearest auction house. Right-click it, or press Farm, to go and gather it. Alt-click leads you to a seller for a material anywhere in the game: in your bags, at a vendor or in a chat link.
 
 When a route step has an alternative recipe, LevelSmith prices both at your prices, counting what's already in your bags, and the craft card tells you when the alternative is clearly cheaper and by how much. For the later parts of Blacksmithing, Leatherworking, Tailoring and Engineering it can also name cheaper recipes you would have to buy first, with the recipe's price already counted.
+
+### See your whole route with the price
+
+The **Route** page lists every step to 75, 150, 225 or 300: what to craft, how many, the materials, and what each step still costs you after what you already have. It shows the skill your gold reaches, the recipes to learn, where training stops you, and a cheaper recipe when one saves you gold. Prices come from Auctionator and vendors; trainer fees aren't counted.
 
 ### Level two professions together
 

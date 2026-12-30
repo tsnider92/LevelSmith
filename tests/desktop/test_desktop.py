@@ -42,9 +42,9 @@ class Windows(unittest.TestCase):
                     rank = {75: "Journeyman", 150: "Expert", 225: "Artisan"}[cap]
                     d.type("/ls more")
                     text = d.see("LevelSmithOptionsFrame")
-                    self.assertIn("TRAIN FIRST\n" + rank, text)
-                    self.assertNotIn("DO THIS NEXT", text)
-                    self.assertNotIn("OTHER RECIPES THAT GIVE POINTS", text)
+                    self.assertIn("Train first\n" + rank, text)
+                    self.assertNotIn("Do this next", text)
+                    self.assertNotIn("Other recipes that give points", text)
                     self.fits("LevelSmithOptionsFrame")
                     self.assertEqual(d.errors, [])
 
@@ -53,8 +53,8 @@ class Windows(unittest.TestCase):
         d.type("/ls more")
         d.learn(171, 75, 150)
         text = d.see("LevelSmithOptionsFrame")
-        self.assertIn("DO THIS NEXT\nElixir of Minor Fortitude", text)
-        self.assertNotIn("TRAIN FIRST", text)
+        self.assertIn("Do this next\nElixir of Minor Fortitude", text)
+        self.assertNotIn("Train first", text)
 
     def test_next_level_too_low(self):
         d = self.at("engineering", 225, 225, level=30)
@@ -69,8 +69,8 @@ class Windows(unittest.TestCase):
             d.tap("Got it")
         d.type("/ls more")
         text = d.see("LevelSmithOptionsFrame")
-        self.assertIn("TRAIN FIRST\nApprentice Alchemy", text)
-        self.assertNotIn("OPEN YOUR", text)
+        self.assertIn("Train first\nApprentice Alchemy", text)
+        self.assertNotIn("Open your", text)
         use = d.LS.optionsFrame.best.use                         # the panel has a Go there of its own: this is More's
         use.Click(use)
         d.wait(1)
@@ -90,13 +90,22 @@ class Windows(unittest.TestCase):
         d.type("/ls plan")
         d.type("/ls settings")                                   # no panel: it opens in the middle too
         self.assertIsNone(d.see("LevelSmithPlannerFrame"))
-        d.tap("Profession planner")
-        self.assertIsNone(d.see("LevelSmithSettings"))
-        self.assertIsNotNone(d.see("LevelSmithPlannerFrame"))
-        d = self.at("alchemy", 40, 75, level=12)
-        d.type("/ls settings")                                   # beside the panel: it stays
-        d.type("/ls more")
         self.assertIsNotNone(d.see("LevelSmithSettings"))
+        d = self.at("alchemy", 40, 75, level=12)
+        d.type("/ls settings")                                   # it takes the guide's place, and one page is open at a time
+        self.assertIsNone(d.see("LevelSmithFrame"))
+        self.fits("LevelSmithSettings")
+        d.type("/ls more")
+        self.assertIsNone(d.see("LevelSmithSettings"))
+        self.fits("LevelSmithOptionsFrame")
+
+    def test_room_beside_the_window(self):
+        """At the game's own size on a full HD screen there is less room beside the profession window than the guide is wide."""
+        d = self.at("alchemy", 40, 75, level=12)
+        self.assertNotEqual(d.LS.frame.layoutMode, "compact")
+        self.assertGreaterEqual(d.LS.frame.fit, 0.72)
+        self.fits("LevelSmithFrame")
+        self.fits("LevelSmithMenu")
 
 
 if __name__ == "__main__":

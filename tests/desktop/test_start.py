@@ -3,7 +3,7 @@ import unittest
 
 from desktop import Desktop
 
-OLD = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.42.0" }'
+OLD = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.43.0" }'
 CARD, PICKER, PANEL, TIP, MENU = "LevelSmithWelcome", "LevelSmithPickerFrame", "LevelSmithFrame", "LevelSmithTip", "LevelSmithMenu"
 
 
@@ -43,11 +43,11 @@ class Start(unittest.TestCase):
         self.tip("Follow the arrow")
         d.learn(171, 1, 75)
         self.tip("open its window once")
-        self.assertIn("OPEN YOUR WINDOW FIRST", d.see(PANEL))
+        self.assertIn("Open your window first", d.see(PANEL))
         self.assertNotIn("Learn or buy this recipe", d.see(PANEL))
         d.open(171)
         self.tip("You need this recipe first")
-        self.assertIn("LEARN THIS FIRST", d.see(PANEL))
+        self.assertIn("Learn this first", d.see(PANEL))
         d.know("alchemy", 20)
         d.learn(171, 2, 75)
         self.tip("Click a material")
@@ -91,7 +91,7 @@ class Start(unittest.TestCase):
         d.wait(4)
         self.assertIn("Continue Alchemy", d.see(CARD))
         d.tap("Continue Alchemy")
-        self.assertIn("OPEN YOUR WINDOW FIRST", d.see(PANEL))
+        self.assertIn("Open your window first", d.see(PANEL))
         self.assertIsNone(d.see(PICKER))
 
     def test_opens_a_profession_window_first(self):

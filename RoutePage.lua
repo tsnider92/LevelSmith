@@ -6,7 +6,7 @@ local T = LS.T
 local C = T.C
 local floor, max, min = math.floor, math.max, math.min
 
-local SW, HEAD, ROWH, VIS = 460, 144, 38, 9
+local SW, HEAD, ROWH, VIS = 640, 144, 38, 9
 local ENDS = { 75, 150, 225, 300 }
 
 -- The numbers ---------------------------------------------------------------------------------------------------------
@@ -125,9 +125,9 @@ F.close = T.IconButton(hdr, 20, "close", "Close"); F.close:SetPoint("TOPRIGHT", 
 T.OnClick(F.close, function() F:Hide() end)
 F.pick = T.Segmented(hdr, { "To 75", "To 150", "To 225", "To 300" }, SW - 32, 22, function(i) F.target = i; F.offset = 0; LS.RouteUpdate() end)
 F.pick:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -56)
-F.costLabel = T.Text(hdr, 10, C.faint); F.costLabel:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -90)
+F.costLabel = T.Text(hdr, 12, C.head); F.costLabel:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -90)
 F.cost = T.Text(hdr, 15, C.gold); F.cost:SetWordWrap(false); F.cost:SetWidth(210); F.cost:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -104)
-F.goldLabel = T.Text(hdr, 10, C.faint); F.goldLabel:SetPoint("TOPLEFT", hdr, "TOPLEFT", 236, -90); F.goldLabel:SetText("YOUR GOLD REACHES")
+F.goldLabel = T.Text(hdr, 12, C.head); F.goldLabel:SetPoint("TOPLEFT", hdr, "TOPLEFT", 236, -90); F.goldLabel:SetText("Your gold reaches")
 F.reach = T.Text(hdr, 15, C.text); F.reach:SetWordWrap(false); F.reach:SetWidth(SW - 252); F.reach:SetPoint("TOPLEFT", hdr, "TOPLEFT", 236, -104)
 F.net = T.Text(hdr, 10, C.dim); F.net:SetWordWrap(false); F.net:SetWidth(SW - 32); F.net:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -125)
 F.rule = T.Hairline(F)
@@ -166,8 +166,8 @@ for i = 1, VIS do
   r.icon = T.Icon(r, 22); r.icon:SetPoint("LEFT", r, "LEFT", 66, 0)
   r.range = T.Text(r, 11, C.dim); r.range:SetWordWrap(false); r.range:SetWidth(56); r.range:SetPoint("TOPLEFT", r, "TOPLEFT", 6, -6)
   r.tag = T.Text(r, 9, C.gold); r.tag:SetWordWrap(false); r.tag:SetWidth(58); r.tag:SetPoint("TOPLEFT", r, "TOPLEFT", 6, -21)
-  r.name = T.Text(r, 12, C.text); r.name:SetWordWrap(false); r.name:SetWidth(220); r.name:SetPoint("TOPLEFT", r, "TOPLEFT", 96, -5)
-  r.info = T.Text(r, 10, C.dim); r.info:SetWordWrap(false); r.info:SetWidth(236); r.info:SetPoint("TOPLEFT", r, "TOPLEFT", 96, -21)
+  r.name = T.Text(r, 12, C.text); r.name:SetWordWrap(false); r.name:SetWidth(390); r.name:SetPoint("TOPLEFT", r, "TOPLEFT", 96, -5)
+  r.info = T.Text(r, 10, C.dim); r.info:SetWordWrap(false); r.info:SetWidth(400); r.info:SetPoint("TOPLEFT", r, "TOPLEFT", 96, -21)
   r.cost = T.Text(r, 12, C.dim); r.cost:SetWordWrap(false); r.cost:SetJustifyH("RIGHT"); r.cost:SetWidth(110); r.cost:SetPoint("TOPRIGHT", r, "TOPRIGHT", -8, -5)
   r.sum = T.Text(r, 10, C.faint); r.sum:SetWordWrap(false); r.sum:SetJustifyH("RIGHT"); r.sum:SetWidth(96); r.sum:SetPoint("TOPRIGHT", r, "TOPRIGHT", -8, -21)
   r:SetScript("OnEnter", function(self) self.bg:SetColorTexture(1, 1, 1, 0.07); Tip(self) end)
@@ -209,7 +209,7 @@ local function PaintRow(r, x)
   if x.train then
     r.shade = 0.05
     r.icon:SetIcon(LS.P.icon); r.icon:SetBorder(C.gold)
-    r.range:SetText("by " .. x.at); r.tag:SetText("TRAIN")
+    r.range:SetText("by " .. x.at); r.tag:SetText("Train")
     r.name:SetText(T.Paint(C.gold, x.train .. " " .. LS.PROFNAME))
     local low, who = x.low and T.Paint(C.bad, "needs character level " .. x.minLevel), x.trainer and (x.trainer.name .. ", " .. x.trainer.zone)
     Fit(r.info, { (low and who) and (low .. "  ·  " .. who) or low or who or "", low or who and x.trainer.name or "" })
@@ -219,7 +219,7 @@ local function PaintRow(r, x)
     r.icon:SetIcon((x.makes and T.ItemIcon(x.makes)) or (x.spell and C_Spell and C_Spell.GetSpellTexture and C_Spell.GetSpellTexture(x.spell)) or LS.P.icon)
     r.icon:SetBorder(C.border)
     r.range:SetText(x.from .. "-" .. x.to)
-    r.tag:SetText(x.learn and "LEARN" or x.short and T.Paint(C.bad, "GOLD ENDS") or "")
+    r.tag:SetText(x.learn and "Learn" or x.short and T.Paint(C.bad, "Gold ends") or "")
     r.name:SetText(T.Paint(C.dim, x.crafts .. "x ") .. x.name)
     if x.cheaper then r.info:SetText(T.Paint(C.good, "Cheaper: " .. x.cheaper.name .. ", saves " .. T.Money(x.cheaper.saves)))
     else
@@ -269,7 +269,7 @@ function LS.RouteUpdate()
   local prices = LS.PriceSource()
   F.empty:SetText(R.past and "You're past this range already." or "")
   F.empty:SetShown(R.past and true or false)
-  F.costLabel:SetText("STILL TO BUY")
+  F.costLabel:SetText("Still to buy")
   F.cost:SetText(R.past and "" or R.cost > 0 and ((R.unpriced > 0 and T.Paint(C.faint, "at least ") or "") .. T.Money(R.cost)) or T.Paint(C.faint, R.unpriced > 0 and "no prices yet" or "nothing to buy"))
   local all = R.reach and R.reach >= R.to
   local can = not R.past and R.cost > 0

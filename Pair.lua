@@ -73,7 +73,7 @@ function LS.PairPlan(i, r)
 end
 
 -- The window ----------------------------------------------------------------------------------------------------------------------
-local SW, HEAD, ROWH, ROWS = 440, 130, 26, 10
+local SW, HEAD, ROWH, ROWS = 640, 130, 26, 10
 local F = T.Box(UIParent, "LevelSmithPairFrame")
 LS.pairFrame = F
 F:SetWidth(SW)
@@ -116,7 +116,7 @@ F.rule = T.Hairline(F); F.rule:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -HEAD); F.r
 F.bar = F:CreateTexture(nil, "ARTWORK"); F.bar:SetWidth(3)
 F.verdict = T.Text(F, 14, C.text); F.verdict:SetWidth(SW - 56)
 F.why = T.Text(F, 11, C.dim); F.why:SetWidth(SW - 56)
-F.label = T.Text(F, 10, C.faint)
+F.label = T.Text(F, 12, C.head)
 
 F.rows = {}
 for i = 1, ROWS do
@@ -188,7 +188,7 @@ function LS.PairUpdate()
   y = y + h + 16
   F.label:SetShown(#p.list > 0)
   if #p.list > 0 then
-    F.label:SetText("MATERIALS TO GATHER  ·  SKILL " .. p.from .. " TO " .. p.to)
+    F.label:SetText("Materials to gather  ·  skill " .. p.from .. " to " .. p.to)
     y = y + T.Place(F.label, F, 16, y) + 6
   end
   for i, r in ipairs(F.rows) do

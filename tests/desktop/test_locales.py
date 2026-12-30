@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 from desktop import ROOT, Desktop, game_names
 
 LANGS = ["deDE", "frFR", "esES", "ptBR", "ruRU", "koKR", "zhCN", "zhTW"]
-SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.42.0" }'
+SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.43.0" }'
 LINE = re.compile(r'^\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",$')
 CRAFTS = {"alchemy": 171, "blacksmithing": 164, "cooking": 185, "enchanting": 333, "engineering": 202, "firstaid": 129,
           "leatherworking": 165, "tailoring": 197}
@@ -73,7 +73,7 @@ class Locales(unittest.TestCase):
                     self.assertEqual(errors, [])
                     self.assertEqual(long, [])
                     self.assertNotIn("MISSING WINDOW", text)
-                    for english in ("CRAFT NOW", "TRAIN FIRST", "MATERIALS", "Shopping", "until skill", "Close"):
+                    for english in ("Craft now", "Train first", "Materials\n", "Shopping", "until skill", "Close"):
                         self.assertNotIn(english, text)
 
     def test_key_texts(self):

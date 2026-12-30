@@ -429,7 +429,7 @@ function LS.SmartPick(idx, guide, name, skill)
 end
 
 -- The window ----------------------------------------------------------------------------------------------------------------------
-local SW, HEAD, ROWH, ROWS = 440, 62, 46, 6
+local SW, HEAD, ROWH, ROWS = 640, 62, 46, 6
 local F = T.Box(UIParent, "LevelSmithMovesFrame")
 LS.movesFrame = F
 F:SetWidth(SW)
@@ -453,8 +453,8 @@ F.close = T.IconButton(hdr, 20, "close", "Close"); F.close:SetPoint("TOPRIGHT", 
 T.OnClick(F.close, function() F:Hide() end)
 F.rule = T.Hairline(F); F.rule:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -HEAD); F.rule:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -HEAD)
 
-local WORD = { craft = "CRAFT", learn = "LEARN", train = "TRAIN", swap = "SELL AND SWITCH", sell = "SELL", send = "SEND", switch = "SWITCH CHARACTER",
-               buy = "BUY", start = "NEW PROFESSION", level = "WAIT" }
+local WORD = { craft = "Craft", learn = "Learn", train = "Train", swap = "Sell and switch", sell = "Sell", send = "Send", switch = "Switch character",
+               buy = "Buy", start = "New profession", level = "Wait" }
 local function Tint(m)
   local k = m.kind
   return (k == "craft" or k == "buy") and C.good or (k == "sell" or k == "swap" or k == "train" or k == "learn") and C.gold or k == "level" and C.faint or C.info
@@ -490,7 +490,7 @@ F.best = B
 B:SetWidth(SW - 24)
 B.bg = B:CreateTexture(nil, "BACKGROUND"); B.bg:SetAllPoints(); B.bg:SetColorTexture(1, 1, 1, 0.05)
 B.bar = B:CreateTexture(nil, "ARTWORK"); B.bar:SetPoint("TOPLEFT"); B.bar:SetPoint("BOTTOMLEFT"); B.bar:SetWidth(3)
-B.head = T.Text(B, 10, C.faint); B.head:SetPoint("TOPLEFT", B, "TOPLEFT", 14, -10); B.head:SetWidth(200)
+B.head = T.Text(B, 12, C.head); B.head:SetPoint("TOPLEFT", B, "TOPLEFT", 14, -10); B.head:SetWidth(200)
 B.gain = T.Text(B, 12, C.gold); B.gain:SetJustifyH("RIGHT"); B.gain:SetPoint("TOPRIGHT", B, "TOPRIGHT", -12, -9); B.gain:SetWidth(160)
 B.icon = T.Icon(B, 34); B.icon:SetPoint("TOPLEFT", B, "TOPLEFT", 14, -30)
 B.name = T.Text(B, 14, C.text); B.why = T.Text(B, 11, C.dim)
@@ -498,7 +498,7 @@ B.use = T.Button(B, 150, 22, "", "primary")
 T.OnClick(B.use, function() if B.move then Do(B.move) end end)
 T.OnAccent(function() B.use:Restyle() end)
 
-F.label = T.Text(F, 10, C.faint)
+F.label = T.Text(F, 12, C.head)
 F.rows = {}
 for i = 1, ROWS do
   local r = CreateFrame("Button", nil, F)
@@ -528,7 +528,7 @@ function LS.MovesUpdate()
   B.move = m
   local col = m and Tint(m) or C.faint
   B.bar:SetColorTexture(col[1], col[2], col[3], 1)
-  B.head:SetText(m and WORD[m.kind] or "NOTHING TO GO ON YET")
+  B.head:SetText(m and WORD[m.kind] or "Nothing to go on yet")
   B.gain:SetText(m and Gain(m) or "")
   B.icon:SetIcon(m and Icon(m) or nil)
   B.name:SetText(m and m.title or "Choose a profession to start")
@@ -545,7 +545,7 @@ function LS.MovesUpdate()
   h = max(h, 64) + 12
   B:ClearAllPoints(); B:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y); B:SetHeight(h)
   y = y + h + 14
-  F.label:SetText(#list > 1 and "ALSO WORTH DOING" or "")
+  F.label:SetText(#list > 1 and "Also worth doing" or "")
   y = y + T.Place(F.label, F, 16, y) + (#list > 1 and 4 or 0)
   for i, r in ipairs(F.rows) do
     local e = list[i + 1]

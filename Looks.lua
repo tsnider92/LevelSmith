@@ -1,4 +1,4 @@
--- Looks (desktop only): the colour of LevelSmith's windows, chosen in Settings. Every look is dark, so the texts and the game's
+-- Looks (desktop only): the colour of LevelSmith's windows, chosen in Settings for the style Plain (Styles.lua). Every look is dark, so the texts and the game's
 -- skill colours keep their meaning and stay readable; only the surfaces change. "Your class" also takes the class colour for buttons.
 -- Loaded right after Theme.lua, before any window is made: it notes which surface colour each frame uses, so a new look repaints them.
 local _, LS = ...
@@ -44,7 +44,7 @@ function LS.LookColor(key) return Surface(BYKEY[key], "border") end
 -- Who uses what ---------------------------------------------------------------------------------------------------------------
 local NAMED = {}
 for _, k in ipairs(SURFACES) do NAMED[C[k]] = true end
-local frames, textures, widgets, glows = {}, {}, {}, {}
+local frames, textures, glows = {}, {}, {}
 
 local function Note(frame, bg, border)
   local u = frames[frame] or {}
@@ -58,10 +58,10 @@ local function PaintGlow(t)
   local a = T.accent
   local ok = t.SetGradient and CreateColor
     and pcall(t.SetGradient, t, "VERTICAL", CreateColor(a[1], a[2], a[3], 0), CreateColor(a[1], a[2], a[3], 0.13))
-  t:SetShown(ok and true or false)
+  t:SetShown(ok and (not LS.style or LS.style == "plain") and true or false)
 end
 
-local skin, recolor, hairline, button, check = T.Skin, T.Recolor, T.Hairline, T.Button, T.Check
+local skin, recolor, hairline = T.Skin, T.Recolor, T.Hairline
 function T.Skin(frame, bg, border, track)
   skin(frame, bg, border, track)
   Note(frame, bg, border or bg)
@@ -77,37 +77,37 @@ function T.Recolor(frame, bg, border) recolor(frame, bg, border); Note(frame, bg
 -- a plain texture in one of the surface colours
 function T.Fill(tex, c) tex:SetColorTexture(c[1], c[2], c[3], 1); textures[tex] = c end
 function T.Hairline(...) local t = hairline(...); textures[t] = C.line; return t end
-function T.Button(...) local b = button(...); widgets[#widgets + 1] = b; return b end
-function T.Check(...) local b = check(...); widgets[#widgets + 1] = b; return b end
 
 -- The buttons' colour: the profession's, or the class colour in that look
 local setAccent, profAccent = T.SetAccent, nil
 function T.SetAccent(c)
   profAccent = c or profAccent
-  if LS.look == "class" then c = T.Mix(ClassColor(), { 1, 1, 1 }, 0.12) end
+  if LS.look == "class" and T.IsPlain() then c = T.Mix(ClassColor(), { 1, 1, 1 }, 0.12) end
   setAccent(c)
 end
 T.OnAccent(function() for _, t in ipairs(glows) do PaintGlow(t) end end)
 
 -- Choosing one ------------------------------------------------------------------------------------------------------------------
-function LS.SetLook(key)
-  if not BYKEY[key] then key = "slate" end
-  LS.look = key
+-- paints every surface: in these colours (a style's, Styles.lua), or in those of the chosen look
+function LS.PaintSurfaces(own)
+  local look = BYKEY[LS.look] or BYKEY.slate
   for _, k in ipairs(SURFACES) do
-    local s = Surface(BYKEY[key], k)
+    local s = own and own[k] or Surface(look, k)
     for i = 1, 4 do C[k][i] = s[i] end                             -- the same tables: whoever holds one sees the new colour
   end
-  T.SetAccent(profAccent or T.accent)
   for f, u in pairs(frames) do
     if u.bg and f.SetBackdropColor then f:SetBackdropColor(u.bg[1], u.bg[2], u.bg[3], math.min(1, (u.bg[4] or 1) * T.opacity)) end
     if u.border and f.SetBackdropBorderColor then f:SetBackdropBorderColor(u.border[1], u.border[2], u.border[3], u.border[4] or 1) end
   end
   for t, c in pairs(textures) do t:SetColorTexture(c[1], c[2], c[3], 1) end
   for _, b in ipairs(LS.pickerFrame and LS.pickerFrame.tiles or {}) do b.track:SetColorTexture(C.raised[1], C.raised[2], C.raised[3], 1) end
-  for _, b in ipairs(widgets) do b:Restyle() end
-  LS.lastSig = nil                                                 -- the panel draws again although nothing in the guide changed
+end
+-- a look is a colour of the Plain style, so choosing one chooses Plain
+function LS.SetLook(key)
+  LS.look = BYKEY[key] and key or "slate"
+  LS.SetStyle("plain")
 end
 
 local ev = CreateFrame("Frame")
-ev:RegisterEvent("PLAYER_LOGIN")                                   -- the saved choice and the class are known by now
-ev:SetScript("OnEvent", function() if LS.DB().look then LS.SetLook(LS.DB().look) end end)
+ev:RegisterEvent("PLAYER_LOGIN")                                   -- the saved choice and the class are known by now (Styles.lua reads the style after this)
+ev:SetScript("OnEvent", function() LS.look = BYKEY[LS.DB().look] and LS.DB().look or LS.look end)

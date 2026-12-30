@@ -1,117 +1,223 @@
--- The menu at the left of LevelSmith's windows (desktop only): professions, next, shopping, gear, costs and settings are one click
--- apart, and the next page opens where the last one was. Each page is still its own window under the hood; the menu moves along.
+-- The tabs beside LevelSmith's windows (desktop only): guide, professions, shopping, gear and settings are one click apart, and the pages
+-- that belong together are words along the top of the window. Each page is still its own window under the hood: it takes the place of the
+-- one before it, the guide included, which comes back when you close the page.
 local _, LS = ...
 local T = LS.T
 local C = T.C
+local max = math.max
+local f = LS.frame
 
-local RW, BH, TOP = 78, 43, 56
-local ITEMS = {
-  { key = "picker",   label = "Professions", icon = "INV_Misc_Book_09",      frame = LS.pickerFrame,  tip = "Choose the profession you want to level." },
-  { key = "moves",    label = "Best move",   icon = "INV_Misc_Map_01",       frame = LS.movesFrame,   tip = "What to do now: craft, sell, train, or switch character, from what you have." },
-  { key = "next",     label = "Next",        icon = "INV_Hammer_20",         frame = LS.optionsFrame, recipes = true, tip = "What to craft, farm and sell for your next points." },
-  { key = "route",    label = "Route",       icon = "INV_Misc_Note_01",      frame = LS.routeFrame,   recipes = true, tip = "Every step ahead, what it costs you and the skill your gold reaches." },
-  { key = "shop",     label = "Shopping",    icon = "INV_Misc_Bag_08",       frame = LS.shopFrame,    recipes = true, tip = "The recipes to learn and the materials to buy, by skill range." },
-  { key = "pair",     label = "Pair",        icon = "Trade_Mining",          frame = LS.pairFrame,    tip = "Two professions side by side: what to gather for the one you craft with." },
-  { key = "gear",     label = "Gear",        icon = "INV_Chest_Chain_05",    frame = LS.gearFrame,    tip = "Gear and enchants your professions can make for you and your alts." },
-  { key = "alts",     label = "Alts",        icon = "INV_Letter_15",         frame = LS.altsFrame,    tip = "Gear to make here and send to your other characters, and what they can make for this one." },
-  { key = "planner",  label = "Costs",       icon = "INV_Misc_Coin_02",      frame = LS.plannerFrame, tip = "What leveling each profession to 300 would cost you at today's prices." },
-  { key = "settings", label = "Settings",    icon = "INV_Misc_Gear_01",      frame = LS.settings,     tip = "Look, layout, size and navigation." },
+local TW, TH, GAP, TOP = 46, 50, 7, 34
+local PAGES = {
+  { key = "guide",    label = "Guide",       frame = f,               tip = "What to craft now, what it needs and where to go next." },
+  { key = "moves",    label = "Best move",   frame = LS.movesFrame,   tip = "What to do now: craft, sell, train, or switch character, from what you have." },
+  { key = "next",     label = "Next",        frame = LS.optionsFrame, recipes = true, tip = "What to craft, farm and sell for your next points." },
+  { key = "route",    label = "Route",       frame = LS.routeFrame,   recipes = true, tip = "Every step ahead, what it costs you and the skill your gold reaches." },
+  { key = "picker",   label = "Professions", frame = LS.pickerFrame,  tip = "Choose the profession you want to level." },
+  { key = "pair",     label = "Pair",        frame = LS.pairFrame,    tip = "Two professions side by side: what to gather for the one you craft with." },
+  { key = "planner",  label = "Costs",       frame = LS.plannerFrame, tip = "What leveling each profession to 300 would cost you at today's prices." },
+  { key = "shop",     label = "Shopping",    frame = LS.shopFrame,    recipes = true, tip = "The recipes to learn and the materials to buy, by skill range." },
+  { key = "gear",     label = "Gear",        frame = LS.gearFrame,    tip = "Gear and enchants your professions can make for you and your alts." },
+  { key = "alts",     label = "Alts",        frame = LS.altsFrame,    tip = "Gear to make here and send to your other characters, and what they can make for this one." },
+  { key = "settings", label = "Settings",    frame = LS.settings,     tip = "Style, layout, size and navigation." },
 }
-local MINH = TOP + #ITEMS * BH + 12
+local PAGE = {}
+for _, p in ipairs(PAGES) do PAGE[p.key] = p end
+local TABS = {
+  { icon = "INV_Hammer_20",      "guide", "moves", "next", "route" },
+  { icon = "INV_Misc_Book_09",   "picker", "pair", "planner" },
+  { icon = "INV_Misc_Bag_08",    "shop" },
+  { icon = "INV_Chest_Chain_05", "gear", "alts" },
+  { icon = "INV_Misc_Gear_01",   "settings" },
+}
+local MINH = TOP + #TABS * (TH + GAP) + 10
 
 local R = T.Box(UIParent, "LevelSmithMenu")
 LS.menu = R
-R:SetSize(RW, MINH)
-R:EnableMouse(true)
+R:SetSize(TW, #TABS * (TH + GAP) - GAP)
+R.surface = "dark"
 R:Hide()
-T.Skin(R, C.bg, C.border, true)
-R.logo = R:CreateTexture(nil, "ARTWORK"); R.logo:SetSize(34, 34); R.logo:SetPoint("TOP", R, "TOP", 0, -12)
-R.logo:SetTexture("Interface\\AddOns\\LevelSmith\\Art\\LevelSmith")
+R.items, R.tabs = {}, {}
 
-R.items = {}
 local function Active()
-  local w = R.on
-  for _, it in ipairs(ITEMS) do if it.frame == w then return it.key end end
+  for _, p in ipairs(PAGES) do if p.frame == R.on then return p.key end end
 end
-local function Paint(b)
-  local on = b.key == R.active
-  local c = b.off and C.faint or ((on or b.hover) and C.text or C.dim)
-  b.label:SetTextColor(c[1], c[2], c[3], 1)
-  b.bg:SetColorTexture(1, 1, 1, on and 0.08 or (b.hover and not b.off and 0.05 or 0))
-  b.line:SetColorTexture(T.accent[1], T.accent[2], T.accent[3], 1); b.line:SetShown(on)
-  b.icon:SetDesaturated(b.off and true or false)
-  b.icon:SetAlpha((on or b.hover) and 1 or 0.75)
+local function Off(key) return PAGE[key].recipes and LS.IsGather() or false end
+local GATHER = "Gathering has nothing to craft or buy. Choose a crafting profession for this page."
+
+-- the words on the window's top strip
+local words = CreateFrame("Frame", nil, R)
+words.surface = "dark"
+for i, p in ipairs(PAGES) do
+  local b = CreateFrame("Button", nil, words)
+  b.key = p.key
+  b.label = T.Text(b, 13, C.dim); b.label:SetWordWrap(false); b.label:SetPoint("CENTER", b, "CENTER", 0, 0); b.label:SetText(p.label)
+  b.line = b:CreateTexture(nil, "ARTWORK"); b.line:SetHeight(2)
+  b.line:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 8, 2); b.line:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -8, 2)
+  function b:Paint()
+    self.off = Off(self.key)
+    local on = R.active == self.key
+    T.Color(self.label, on and C.head or self.off and C.faint or self.hover and C.text or C.dim)
+    self:SetAlpha(self.off and 0.5 or 1)
+    local a = T.accent
+    self.line:SetColorTexture(a[1], a[2], a[3], 1); self.line:SetShown(on)
+  end
+  b:SetScript("OnEnter", function(self) self.hover = true; self:Paint(); T.ShowTip(self, "ANCHOR_TOP", p.label, self.off and GATHER or p.tip) end)
+  b:SetScript("OnLeave", function(self) self.hover = false; self:Paint(); T.HideTip() end)
+  b:SetScript("OnClick", function(self) if Off(self.key) then return end; T.Click(); LS.OpenPage(self.key) end)
+  R.items[i] = b
 end
+
+-- the tabs on the right edge
+for i, g in ipairs(TABS) do
+  local b = CreateFrame("Button", nil, R)
+  b:SetSize(TW, TH); b:SetPoint("TOPLEFT", R, "TOPLEFT", 0, -(i - 1) * (TH + GAP))
+  b.group = g
+  b.bg = b:CreateTexture(nil, "BACKGROUND"); b.bg:SetAllPoints()
+  b.icon = b:CreateTexture(nil, "ARTWORK"); b.icon:SetSize(30, 30); b.icon:SetPoint("CENTER", b, "CENTER", -3, 0)
+  b.icon:SetTexture("Interface\\Icons\\" .. g.icon); b.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+  function b:Paint()
+    local on = false
+    for _, k in ipairs(g) do if k == R.active then on = true end end
+    self.on, self.off = on, Off(g[1])
+    if T.IsPlain() then
+      local c = on and T.Mix(C.panel, T.accent, 0.35) or self.hover and C.hover or C.panel
+      self.bg:SetTexCoord(0, 1, 0, 1); self.bg:SetColorTexture(c[1], c[2], c[3], 1)
+    else T.Art(self.bg, on and "common-sidetab-selected-c60-2x" or "common-sidetab-c60-2x") end
+    self.bg:SetDesaturated(LS.style == "forge" and not on)
+    self.icon:SetDesaturated(self.off)
+    local v = self.off and 0.45 or (on or self.hover) and 1 or 0.8
+    self.icon:SetVertexColor(v, v, v, 1)
+  end
+  b:SetScript("OnEnter", function(self)
+    self.hover = true; self:Paint()
+    local p = PAGE[g[1]]
+    T.ShowTip(self, "ANCHOR_RIGHT", p.label, self.off and GATHER or p.tip)
+  end)
+  b:SetScript("OnLeave", function(self) self.hover = false; self:Paint(); T.HideTip() end)
+  b:SetScript("OnClick", function(self) if Off(g[1]) then return end; T.Click(); LS.OpenPage(g[1]) end)
+  R.tabs[i] = b
+end
+
 function LS.MenuUpdate()
   if not R:IsVisible() then return end
   R.active = Active()
-  for _, b in ipairs(R.items) do b.off = b.recipes and LS.IsGather(); Paint(b) end
+  for _, b in ipairs(R.tabs) do b:Paint() end
+  local group
+  for _, g in ipairs(TABS) do for _, k in ipairs(g) do if k == R.active then group = g end end end
+  local x = 0
+  for _, b in ipairs(R.items) do
+    local mine = false
+    if group then for _, k in ipairs(group) do if k == b.key then mine = true end end end
+    b:SetShown(mine)
+    if mine then
+      local w = (b.label:GetStringWidth() or 40) + 20
+      b:SetSize(w, T.STRIP); b:ClearAllPoints(); b:SetPoint("LEFT", words, "LEFT", x, 0)
+      x = x + w
+      b:Paint()
+    end
+  end
+  words:SetSize(max(1, x), T.STRIP)
+  local w = R.on
+  if w and w.cover then w.named = x > 0; w.cover.name:SetShown(not w.named) end
 end
 
-for i, it in ipairs(ITEMS) do
-  local b = CreateFrame("Button", nil, R)
-  b:SetSize(RW - 2, BH)
-  b:SetPoint("TOPLEFT", R, "TOPLEFT", 1, -(TOP + (i - 1) * BH))
-  b.key, b.recipes = it.key, it.recipes
-  b.bg = b:CreateTexture(nil, "BACKGROUND"); b.bg:SetAllPoints(); b.bg:SetColorTexture(1, 1, 1, 0)
-  b.line = b:CreateTexture(nil, "ARTWORK"); b.line:SetPoint("TOPLEFT", b, "TOPLEFT", 0, 0); b.line:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 0); b.line:SetWidth(3)
-  b.icon = b:CreateTexture(nil, "ARTWORK"); b.icon:SetSize(22, 22); b.icon:SetPoint("TOP", b, "TOP", 0, -5)
-  b.icon:SetTexture("Interface\\Icons\\" .. it.icon); b.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-  b.label = T.Text(b, 10, C.dim); b.label:SetJustifyH("CENTER"); b.label:SetWordWrap(false); b.label:SetWidth(RW - 6)
-  b.label:SetPoint("TOP", b, "TOP", 0, -30); b.label:SetText(it.label)
-  b:SetScript("OnEnter", function(self)
-    self.hover = true; Paint(self)
-    T.ShowTip(self, "ANCHOR_LEFT", it.label, self.off and "Gathering has nothing to craft or buy. Choose a crafting profession for this page." or it.tip)
-  end)
-  b:SetScript("OnLeave", function(self) self.hover = false; Paint(self); T.HideTip() end)
-  b:SetScript("OnClick", function(self) if self.off then return end; T.Click(); LS.OpenPage(self.key) end)
-  R.items[i] = b
+local function Leave(w) if w and w.cover then w.named = nil; w.cover.name:Show() end end
+local function Attach(w)
+  if R.on ~= w then Leave(R.on) end
+  R.on = w
+  R:SetParent(w)
+  R:SetFrameStrata(w:GetFrameStrata()); R:SetFrameLevel(w:GetFrameLevel() or 1)
+  words:SetFrameLevel((w.grip:GetFrameLevel() or 1) + 2)
+  for _, b in ipairs(R.items) do b:SetFrameLevel((words:GetFrameLevel() or 1) + 1) end
+  R:ClearAllPoints(); R:SetPoint("TOPLEFT", w, "TOPRIGHT", T.OUT - 1, -TOP)
+  words:ClearAllPoints(); words:SetPoint("CENTER", w.grip, "CENTER", 0, 0)
+  R:Show()
+  LS.MenuUpdate()
+end
+-- Where the tabs belong now: at the page that is open, else at the guide. First a profession, then everything else; and the small view
+-- stays small.
+function LS.MenuPlace()
+  local on
+  for _, p in ipairs(PAGES) do if p.frame ~= f and p.frame:IsShown() then on = p.frame end end
+  if not on and f.layoutMode and f.layoutMode ~= "compact" then on = f end
+  if on and not LS.IsNew() then Attach(on) else Leave(R.on); R.on = nil; R:Hide() end
+end
+
+-- The guide gives its place to a page (LS.covered) and takes it back when the page closes or is dragged away.
+local function Uncover()
+  if not LS.covered then return end
+  LS.covered = nil
+  LS.lastSig = nil
+  LS.DoRefresh()
 end
 
 -- Opens a page where the last one is.
 function LS.OpenPage(key)
+  if key == "guide" then
+    local was = LS.covered
+    LS.CloseWindows(); LS.settings:Hide()
+    if not was and not f:IsShown() and LS.prof then LS.Choose(LS.prof) end      -- docked, and no window open
+    LS.MenuPlace()
+    return
+  end
   local from = R:IsVisible() and R.on
-  if from and R.active == key then return end
+  if from and PAGE[key].frame == from then return end
   local l, t
-  if from then l, t = from:GetLeft(), from:GetTop() end
-  local to
-  if key == "picker" then to = LS.pickerFrame; LS.TogglePicker(true)
-  elseif key == "planner" then to = LS.plannerFrame; if not to:IsShown() then LS.TogglePlanner() end
-  elseif key == "route" then to = LS.routeFrame; LS.ToggleRoute(true)
-  elseif key == "pair" then to = LS.pairFrame; LS.TogglePair(true)
-  elseif key == "moves" then to = LS.movesFrame; LS.ToggleMoves(true)
-  elseif key == "gear" then to = LS.gearFrame; LS.ToggleGear(true)
-  elseif key == "alts" then to = LS.altsFrame; LS.ToggleAlts(true)
-  elseif key == "settings" then to = LS.settings; LS.CloseWindows(to); LS.ToggleSettings(true)
-  else to = key == "shop" and LS.shopFrame or LS.optionsFrame; LS.ShowMore(key) end
-  if l and t then to:ClearAllPoints(); to:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l, t) end
-  LS.MenuUpdate()
+  if from and from ~= f then l, t = from:GetLeft(), from:GetTop() end
+  LS.moving = LS.covered or true                               -- pages closing now make way for the next one
+  local to = PAGE[key].frame
+  if key == "picker" then LS.TogglePicker(true)
+  elseif key == "planner" then if not to:IsShown() then LS.TogglePlanner() end
+  elseif key == "route" then LS.ToggleRoute(true)
+  elseif key == "pair" then LS.TogglePair(true)
+  elseif key == "moves" then LS.ToggleMoves(true)
+  elseif key == "gear" then LS.ToggleGear(true)
+  elseif key == "alts" then LS.ToggleAlts(true)
+  elseif key == "settings" then LS.ToggleSettings(true)
+  else LS.ShowMore(key) end
+  LS.moving = nil
+  if to:IsShown() then
+    if LS.covered then LS.covered = to end
+    if from then to:SetScale(from:GetScale()) end
+    if l and t then to:ClearAllPoints(); to:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l, t) end
+  end
+  LS.MenuPlace()
 end
 
-local function Attach(w)
-  if w == LS.settings and not w.page then return end               -- beside the panel: a small window of its own
-  if LS.IsNew() then return end                                   -- first a profession, then everything else
-  R.on = w
-  R:SetParent(w)
-  R:SetFrameStrata(w:GetFrameStrata()); R:SetFrameLevel(w:GetFrameLevel() or 1)
-  R:ClearAllPoints()
-  R:SetPoint("TOPRIGHT", w, "TOPLEFT", 1, 0); R:SetPoint("BOTTOMRIGHT", w, "BOTTOMLEFT", 1, 0)
-  R:Show()
-  LS.MenuUpdate()
+-- A page that opens while the guide shows takes the guide's place
+local function Cover(w)
+  if LS.IsNew() or not f:IsShown() or f.layoutMode == "compact" then return end
+  local l, t = f:GetLeft(), f:GetTop()
+  if not (l and t) then return end
+  LS.covered = w
+  w:SetScale(f:GetScale())
+  f:Hide()
+  w:ClearAllPoints(); w:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l, t)
 end
 
-local seen = {}
-for _, it in ipairs(ITEMS) do
-  local w = it.frame
-  if not seen[w] then
-    seen[w] = true
-    if w ~= LS.settings then w:SetClampRectInsets(-RW, 0, 0, 0) end   -- the menu stays on the screen too
-    w:HookScript("OnShow", Attach)
-    -- a page is never shorter than the menu beside it
+for _, p in ipairs(PAGES) do
+  local w = p.frame
+  w:SetClampRectInsets(-T.OUT, T.OUT + TW, T.STRIP, -T.OUT)    -- the tabs stay on the screen too
+  if w ~= f then
+    w:HookScript("OnShow", function() w:SetScale(LS.DB().scale or 1); Cover(w); LS.MenuPlace() end)
+    w:HookScript("OnHide", function()
+      if LS.moving then return end
+      if LS.covered == w then Uncover() end
+      LS.MenuPlace()
+    end)
+    local move = w.StartMoving
+    function w:StartMoving(...) if LS.covered == self then Uncover() end; return move(self, ...) end
+    -- a page is never shorter than the tabs beside it
     local set = w.SetHeight
-    function w:SetHeight(h) set(self, (self ~= LS.settings or self.page) and math.max(h, MINH) or h) end
+    function w:SetHeight(h) set(self, max(h, MINH)) end
     if w:GetHeight() > 0 then w:SetHeight(w:GetHeight()) end
+    -- the cross sits in the strip's corner, as on every window of the game
+    if w.close then
+      w.close:SetParent(w.grip); w.close:SetFrameLevel((w.grip:GetFrameLevel() or 1) + 3)
+      w.close:ClearAllPoints(); w.close:SetPoint("RIGHT", w.grip, "RIGHT", -5, 0)
+    end
   end
 end
 LS.RegisterCallback(LS.MenuUpdate)
-T.OnAccent(LS.MenuUpdate)
+T.OnAccent(LS.MenuUpdate); T.OnStyle(LS.MenuUpdate)

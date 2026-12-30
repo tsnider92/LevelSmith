@@ -28,14 +28,14 @@ W.sub = T.Text(W, 11, C.dim); W.sub:SetWidth(WW - 32)
 W.sub:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -36)
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.42.0",
+  version = "1.43.0",
   title = "What's new in LevelSmith",
-  sub = "Buy your materials at the vendor with one click:",
+  sub = "A new look, and you choose the style:",
   lines = {
-    { "At a vendor", "a card lists what your route still needs and this vendor sells." },
-    { "You decide", "amounts and total come first, and nothing is bought until you click." },
-    { "Only what you need", "less what's in your bags and bank, and within your gold." },
-    { "What's cheaper at auction", "stays out unless you click it." },
+    { "Your route", "is a road of icons: what's done, what to craft now and where to train." },
+    { "Beside it", "a map shows the way to your next trainer." },
+    { "Tabs", "on the right edge open shopping, gear and settings." },
+    { "Four styles", "are in Settings: Forge, Recipe Book, Classic and Plain." },
   },
 }
 LS.NEWS = NEWS
@@ -143,10 +143,11 @@ function LS.PlaceCard()
   local f = LS.frame
   local right = f and f:IsShown() and f.GetRight and f:GetRight()
   local sw = UIParent and UIParent:GetWidth() or 1920
-  if right and right + 8 + WW <= sw then
-    W:SetPoint("TOPLEFT", f, "TOPRIGHT", 8, 0)
-  elseif f and f:IsShown() and f.GetLeft and (f:GetLeft() or 0) >= WW + 8 then
-    W:SetPoint("TOPRIGHT", f, "TOPLEFT", -8, 0)
+  local gap = T.OUT * 2 + 4
+  if right and right + gap + 46 + WW <= sw then
+    W:SetPoint("TOPLEFT", f, "TOPRIGHT", gap + 46, 0)
+  elseif f and f:IsShown() and f.GetLeft and (f:GetLeft() or 0) >= WW + gap then
+    W:SetPoint("TOPRIGHT", f, "TOPLEFT", -gap, 0)
   else
     W:SetPoint("CENTER", UIParent, "CENTER", 0, 60)
   end
@@ -197,6 +198,7 @@ local TIPS = {
 }
 local B = T.Box(LS.frame, "LevelSmithTip")
 LS.tipFrame = B
+B.bare = true
 T.Skin(B, C.bg, C.border, true)
 B:EnableMouse(true)
 B.text = T.Text(B, 11, C.text)
@@ -229,12 +231,13 @@ local function TipUpdate(st)
     B.text:SetText(TIPS[key])
     B:SetHeight(T.Place(B.text, B, 14, 10, f:GetWidth() - 14 - 28) + 20)
   end
-  local h, w, s = B:GetHeight() + 8, B:GetWidth() + 8, f:GetScale() or 1
+  local top, side = T.STRIP + 4, T.OUT + 4                      -- the guide's edge, its strip and its tabs reach past it
+  local h, w, s = B:GetHeight() + top + 4, B:GetWidth() + side + 46, f:GetScale() or 1
   B:ClearAllPoints()
-  if (f:GetBottom() or 0) >= h then B:SetPoint("TOPLEFT", f, "BOTTOMLEFT", 0, -6)
-  elseif UIParent:GetHeight() / s - (f:GetTop() or 0) >= h then B:SetPoint("BOTTOMLEFT", f, "TOPLEFT", 0, 6)
-  elseif UIParent:GetWidth() / s - (f:GetRight() or 0) >= w then B:SetPoint("BOTTOMLEFT", f, "BOTTOMRIGHT", 6, 0)
-  else B:SetPoint("BOTTOMRIGHT", f, "BOTTOMLEFT", -6, 0) end
+  if (f:GetBottom() or 0) >= h then B:SetPoint("TOPLEFT", f, "BOTTOMLEFT", 0, -side)
+  elseif UIParent:GetHeight() / s - (f:GetTop() or 0) >= h then B:SetPoint("BOTTOMLEFT", f, "TOPLEFT", 0, top)
+  elseif UIParent:GetWidth() / s - (f:GetRight() or 0) >= w then B:SetPoint("BOTTOMLEFT", f, "BOTTOMRIGHT", side + 46, 0)
+  else B:SetPoint("BOTTOMRIGHT", f, "BOTTOMLEFT", -side, 0) end
   B:Show()
 end
 -- the last tip stays until the panel closes

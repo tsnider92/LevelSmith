@@ -5,9 +5,11 @@ local T = LS.T
 local C = T.C
 local floor, max, min = math.floor, math.max, math.min
 
-local ROWH, VIS, MINROWS = 26, 14, 4
-local SW = 440
-local HEAD = 92
+local ROWH, VIS = 34, 9
+local SW, PAD = 640, 14
+local LW, RW = 340, 264                                         -- what to get on the left; what you make or have on the right
+local HEAD = 166                                                -- the cards start here
+local TOPY, CARDH = 14, VIS * ROWH + 24                        -- as high as the lists need, from six rows to nine
 
 local F = T.Box(UIParent, "LevelSmithShopFrame")
 LS.shopFrame = F
@@ -15,6 +17,7 @@ F:SetWidth(SW)
 F:SetFrameStrata("DIALOG")
 F:SetClampedToScreen(true)
 F:SetMovable(true); F:EnableMouse(true); F:EnableMouseWheel(true)
+F.surface = "dark"                                              -- its cards are the pages
 T.Skin(F, C.bg, C.border, true)
 F:SetPoint("CENTER", UIParent, "CENTER", -120, 40)
 F:Hide()
@@ -28,22 +31,24 @@ hdr:SetPoint("TOPLEFT", F, "TOPLEFT", 0, 0); hdr:SetPoint("TOPRIGHT", F, "TOPRIG
 hdr:EnableMouse(true); hdr:RegisterForDrag("LeftButton")
 hdr:SetScript("OnDragStart", function() F:StartMoving() end)
 hdr:SetScript("OnDragStop", function() F:StopMovingOrSizing() end)
-F.title = T.Text(hdr, 15, C.text); F.title:SetText("Shopping list")
-F.title:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -13)
-F.sub = T.Text(hdr, 11, C.dim); F.sub:SetWordWrap(false)
-F.sub:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -33); F.sub:SetWidth(SW - 32)
+F.title = T.Text(hdr, 16, C.text); F.title:SetText("Shopping list"); F.title:SetWordWrap(false)
+F.title:SetPoint("TOPLEFT", hdr, "TOPLEFT", 18, -11)
+F.sub = T.Text(hdr, 12, C.dim); F.sub:SetWordWrap(false); F.sub:SetJustifyH("RIGHT")
+F.sub:SetPoint("TOPRIGHT", hdr, "TOPRIGHT", -18, -14); F.sub:SetPoint("LEFT", F.title, "RIGHT", 14, 0)
 F.close = T.IconButton(hdr, 20, "close", "Close")
 F.close:SetPoint("TOPRIGHT", hdr, "TOPRIGHT", -10, -12)
 T.OnClick(F.close, function() F:Hide() end)
+F.road = LS.NewRoad(F, SW - PAD * 2)
+F.road:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -34)
 -- F.range: the range shown, 5 = all of them; nil = the one your skill is in, which moves on with you
 local ALL = 5
-F.scope = T.Segmented(hdr, { "1-75", "75-150", "150-225", "225-300", "All" }, SW - 32, 22, function(i)
+F.scope = T.Segmented(hdr, { "1-75", "75-150", "150-225", "225-300", "All" }, SW - PAD * 2, 24, function(i)
   F.range = i
   LS.DB().shopScope = (i == ALL) and "all" or "rank"              -- material tooltips and farming follow it (Farm.lua)
   F.offset = 0
   LS.ShopUpdate()
 end)
-F.scope:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -56)
+F.scope:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -128)
 local function Range() return F.range or LS.RangeOf(LS.ReadSkill() or 1) end
 -- list, from, to, totals of the range shown; no list when your skill is past it
 local function RangeList()
@@ -57,8 +62,9 @@ for _, b in ipairs(F.scope.items) do
   b.tipText = "The recipes to learn and the materials to buy for this range of your route. What's in your bags goes to the first ranges "
     .. "first. Send to Auctionator follows this choice."
 end
-F.rule = T.Hairline(F)
-F.rule:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -HEAD); F.rule:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -HEAD)
+
+F.card = T.Card(F); F.card:SetSize(LW, CARDH); F.card:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -HEAD)
+F.side = T.Card(F); F.side:SetSize(RW, CARDH); F.side:SetPoint("TOPRIGHT", F, "TOPRIGHT", -PAD, -HEAD)
 
 -- rows
 local function ShowTip(row)
@@ -98,21 +104,19 @@ end
 
 F.rows = {}
 for i = 1, VIS do
-  local r = CreateFrame("Frame", nil, F)
-  r:SetSize(SW - 24, ROWH)
+  local r = CreateFrame("Frame", nil, F.card)
+  r:SetSize(LW - 32, ROWH); r:SetPoint("TOPLEFT", F.card, "TOPLEFT", 14, -(TOPY - 2 + (i - 1) * ROWH))
   r:EnableMouse(true)
-  r.bg = r:CreateTexture(nil, "BACKGROUND"); r.bg:SetAllPoints()
-  r.bg:SetColorTexture(1, 1, 1, (i % 2 == 0) and 0.035 or 0)
-  r.hl = r:CreateTexture(nil, "BACKGROUND"); r.hl:SetAllPoints(); r.hl:SetColorTexture(1, 1, 1, 0.06); r.hl:Hide()
-  r.icon = T.Icon(r, 18); r.icon:SetPoint("LEFT", r, "LEFT", 6, 0)
-  r.name = T.Text(r, 12, C.text); r.name:SetJustifyV("MIDDLE"); r.name:SetWordWrap(false)
-  r.name:SetPoint("LEFT", r, "LEFT", 32, 0); r.name:SetWidth(176)
-  r.qty = T.Text(r, 12, C.text); r.qty:SetJustifyH("RIGHT"); r.qty:SetJustifyV("MIDDLE")
-  r.qty:SetPoint("LEFT", r, "LEFT", 212, 0); r.qty:SetWidth(54)
-  r.head = T.Text(r, 10, C.faint); r.head:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", 6, 5); r.head:SetWidth(SW - 60)
-  r.cost = T.Text(r, 12, C.dim); r.cost:SetJustifyH("RIGHT"); r.cost:SetJustifyV("MIDDLE")
-  r.cost:SetPoint("RIGHT", r, "RIGHT", -8, 0); r.cost:SetWidth(96)
-  r.farm = LS.FarmButton(r); r.farm:SetPoint("LEFT", r, "LEFT", 164, 0)
+  r.hl = r:CreateTexture(nil, "BACKGROUND"); r.hl:SetAllPoints(); r.hl:SetColorTexture(1, 1, 1, 0.07); r.hl:Hide()
+  r.icon = T.Icon(r, 30); r.icon:SetPoint("LEFT", r, "LEFT", 2, 0)
+  r.name = T.Text(r, 13, C.text); r.name:SetJustifyV("MIDDLE"); r.name:SetWordWrap(false)
+  r.name:SetPoint("LEFT", r, "LEFT", 40, 0)
+  r.qty = T.Text(r, 13, C.text); r.qty:SetJustifyH("RIGHT"); r.qty:SetJustifyV("MIDDLE"); r.qty:SetWordWrap(false)
+  r.head = T.Text(r, 12, C.head); r.head:SetPoint("LEFT", r, "LEFT", 4, 0); r.head:SetWidth(200); r.head:SetWordWrap(false)
+  r.cost = T.Text(r, 12, C.dim); r.cost:SetJustifyH("RIGHT"); r.cost:SetJustifyV("MIDDLE"); r.cost:SetWordWrap(false)
+  r.cost:SetPoint("RIGHT", r, "RIGHT", -2, 0)
+  r.qty:SetPoint("RIGHT", r.cost, "LEFT", -6, 0); r.qty:SetWidth(46)
+  r.farm = LS.FarmButton(r); r.farm:SetPoint("RIGHT", r.qty, "LEFT", -2, 0)
   r:SetScript("OnEnter", function(self) if self.header then return end; self.hl:Show(); ShowTip(self) end)
   r:SetScript("OnMouseUp", function(self, button)
     if self.recipe then if button == "LeftButton" and self.recipe.trainer then LS.GoLearn(self.recipe) end return end
@@ -124,23 +128,87 @@ for i = 1, VIS do
 end
 
 -- scroll bar
-F.track = F:CreateTexture(nil, "ARTWORK"); T.Fill(F.track, C.line); F.track:SetWidth(3)
-F.thumb = F:CreateTexture(nil, "OVERLAY"); F.thumb:SetWidth(3)
+F.track = F.card:CreateTexture(nil, "ARTWORK"); F.track:SetWidth(4)
+F.thumb = F.card:CreateTexture(nil, "OVERLAY"); F.thumb:SetWidth(4)
 
 -- empty state
-F.empty = T.Text(F, 12, C.dim); F.empty:SetJustifyH("CENTER")
-F.empty:SetWidth(SW - 60)
+F.empty = T.Text(F.card, 13, C.dim); F.empty:SetJustifyH("CENTER"); F.empty:SetWidth(LW - 60); F.empty:SetPoint("TOP", F.card, "TOP", 0, -50)
+
+-- the right card: what you don't have to buy
+local SIDE = 9
+F.makeHead = T.Text(F.side, 12, C.head); F.makeHead:SetText("You make these yourself")
+F.haveHead = T.Text(F.side, 12, C.head); F.haveHead:SetText("Already in your bags")
+F.sideNone = T.Text(F.side, 12, C.dim); F.sideNone:SetWidth(RW - 36); F.sideNone:SetText("What you make on the way and what your bags already hold shows here.")
+F.sideNone:SetPoint("TOPLEFT", F.side, "TOPLEFT", 18, -TOPY)
+F.others = {}
+for i = 1, SIDE do
+  local r = CreateFrame("Frame", nil, F.side); r:SetSize(RW - 32, ROWH - 1); r:EnableMouse(true)
+  r.icon = T.Icon(r, 28); r.icon:SetPoint("LEFT", r, "LEFT", 2, 0)
+  r.qty = T.Text(r, 13, C.text); r.qty:SetPoint("RIGHT", r, "RIGHT", -2, 0); r.qty:SetJustifyH("RIGHT"); r.qty:SetWordWrap(false)
+  r.name = T.Text(r, 13, C.text); r.name:SetPoint("LEFT", r, "LEFT", 38, 0); r.name:SetPoint("RIGHT", r.qty, "LEFT", -6, 0); r.name:SetWordWrap(false)
+  r:SetScript("OnEnter", function(self) if self.itemID and GameTooltip then GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); pcall(GameTooltip.SetItemByID, GameTooltip, self.itemID); GameTooltip:Show() end end)
+  r:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+  F.others[i] = r
+end
+-- { id, n } for what the route crafts and uses itself in this range, and for what your bags hold of its materials
+local function Others(from, to)
+  local make, have, seen, uses = {}, {}, {}, {}
+  local maker = {}
+  for _, st in ipairs(LS.route) do if st.makes then maker[st.makes] = true end end
+  local function Mats(st, crafts)
+    for _, m in ipairs(st.m or {}) do
+      if not seen[m[1]] then seen[m[1]] = true; uses[#uses + 1] = { id = m[1], n = 0 } end
+      for _, u in ipairs(uses) do if u.id == m[1] then u.n = u.n + crafts * m[2] end end
+    end
+  end
+  for _, st in ipairs(LS.route) do
+    if from < st[2] and st[1] < to then
+      local part = (min(to, st[2]) - max(from, st[1])) / (st[2] - st[1])
+      Mats(st, max(1, math.ceil(st[4] * part)))
+      for _, a in ipairs(st.also or {}) do Mats(a, 0) end
+    end
+  end
+  for _, u in ipairs(uses) do
+    local h = LS.Have(u.id)
+    if h > 0 then have[#have + 1] = { id = u.id, n = h } end
+    if maker[u.id] and u.n - h > 0 then make[#make + 1] = { id = u.id, n = u.n - h } end
+  end
+  return make, have
+end
+local function PaintSide(from, to)
+  local make, have = {}, {}
+  if from then make, have = Others(from, to) end
+  local y, used = TOPY, 0
+  local function Block(head, list, most)
+    head:SetShown(#list > 0)
+    if #list == 0 then return end
+    head:ClearAllPoints(); head:SetPoint("TOPLEFT", F.side, "TOPLEFT", 18, -y); y = y + 19
+    for i = 1, min(#list, most) do
+      used = used + 1
+      local r, e = F.others[used], list[i]
+      r.itemID = e.id
+      r.icon:SetIcon(T.ItemIcon(e.id)); r.name:SetText(LS.ItemName(e.id)); r.qty:SetText(T.Commas(e.n))
+      r:ClearAllPoints(); r:SetPoint("TOPLEFT", F.side, "TOPLEFT", 16, -y); r:Show()
+      y = y + ROWH - 1
+    end
+    y = y + 8
+  end
+  Block(F.makeHead, make, 4)
+  Block(F.haveHead, have, SIDE - 1 - min(4, #make))
+  for i = used + 1, SIDE do F.others[i]:Hide() end
+  F.sideNone:SetShown(used == 0)
+  F.sideH = y
+end
 
 -- footer
-F.rule2 = T.Hairline(F)
-F.totalLabel = T.Text(F, 10, C.faint); F.totalLabel:SetText("Estimated cost")
-F.total = T.Text(F, 16, C.gold); F.total:SetJustifyH("RIGHT")
-F.note = T.Text(F, 10, C.faint); F.note:SetWidth(SW - 32)
+F.totalLabel = T.Text(F, 13, C.head); F.totalLabel:SetText("Estimated cost"); F.totalLabel:SetWordWrap(false)
+F.total = T.Text(F, 14, C.gold); F.total:SetWordWrap(false)
+F.note = T.Text(F, 11, C.faint); F.note:SetWidth(SW - PAD * 2 - 8)
 -- what you get back by selling what you make, and the net
-F.backLabel = T.Text(F, 10, C.faint); F.backLabel:SetText("Sell what you make")
-F.back = T.Text(F, 12, C.good); F.back:SetJustifyH("RIGHT")
-F.netLabel = T.Text(F, 10, C.faint); F.netLabel:SetText("Net cost")
-F.net = T.Text(F, 14, C.text); F.net:SetJustifyH("RIGHT")
+F.backLabel = T.Text(F, 12, C.head); F.backLabel:SetText("Sell what you make"); F.backLabel:SetWordWrap(false)
+F.back = T.Text(F, 12, C.good); F.back:SetWordWrap(false)
+F.netLabel = T.Text(F, 12, C.head); F.netLabel:SetText("Net cost"); F.netLabel:SetWordWrap(false)
+F.net = T.Text(F, 13, C.text); F.net:SetWordWrap(false)
 F.backHit = CreateFrame("Frame", nil, F); F.backHit:EnableMouse(true)
 F.backHit:SetScript("OnEnter", function(self)
   local b = F.backInfo
@@ -161,86 +229,74 @@ F.backHit:SetScript("OnEnter", function(self)
   GameTooltip:Show()
 end)
 F.backHit:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
-F.print = T.Button(F, 100, 24, "Print to chat")
-T.OnClick(F.print, function() LS.PrintShop() end)
-F.auc = T.Button(F, 150, 24, "Send to Auctionator", "primary")
+F.auc = T.Button(F, 190, 28, "Send to Auctionator", "primary")
 F.auc.tipTitle = "Send to Auctionator"
 F.auc.tipText = "Makes an Auctionator shopping list of everything here you'd buy at auction, with the amounts. "
   .. "Open the auction house and pick the list in Auctionator's Shopping tab. Items a vendor sells cheaper are left out."
 T.OnClick(F.auc, function() LS.SendToAuctionator() end)
-F.done = T.Button(F, 90, 24, "Close")
-T.OnClick(F.done, function() F:Hide() end)
 T.OnAccent(function() F.auc:Restyle(); F.scope:Restyle() end)
 
 local function Layout()
-  local n = #F.list
-  local rowsShown = max(MINROWS, min(VIS, n))
-  if n == 0 then rowsShown = 3 end
-  local listH = rowsShown * ROWH
-  local fy = HEAD + listH + 8
-  F.rule2:ClearAllPoints()
-  F.rule2:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -fy); F.rule2:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -fy)
-  F.totalLabel:ClearAllPoints(); F.totalLabel:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(fy + 12))
-  F.total:ClearAllPoints(); F.total:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -(fy + 8))
-  local ny = fy + 36
+  CARDH = max(6 * ROWH, min(VIS, #F.list) * ROWH, F.sideH or 0) + 24
+  F.card:SetHeight(CARDH); F.side:SetHeight(CARDH)
+  local y = HEAD + CARDH + 10
+  local x = PAD + 4
+  F.auc:ClearAllPoints(); F.auc:SetPoint("TOPRIGHT", F, "TOPRIGHT", -PAD - 2, -y)
+  T.Place(F.totalLabel, F, x, y + 6, 0); F.totalLabel:SetWidth(min(230, F.totalLabel:GetStringWidth() + 2))
+  F.total:ClearAllPoints(); F.total:SetPoint("LEFT", F.totalLabel, "RIGHT", 10, 0)
+  y = y + 32
   local showBack = F.backInfo ~= nil
   F.backLabel:SetShown(showBack); F.back:SetShown(showBack); F.netLabel:SetShown(showBack); F.net:SetShown(showBack)
   F.backHit:SetShown(showBack)
   if showBack then
-    F.backLabel:ClearAllPoints(); F.backLabel:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(fy + 36))
-    F.back:ClearAllPoints(); F.back:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -(fy + 34))
-    F.netLabel:ClearAllPoints(); F.netLabel:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(fy + 58))
-    F.net:ClearAllPoints(); F.net:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -(fy + 55))
-    F.backHit:ClearAllPoints(); F.backHit:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -(fy + 30)); F.backHit:SetSize(SW - 24, 22)
-    ny = fy + 82
+    for i, p in ipairs({ { F.backLabel, F.back }, { F.netLabel, F.net } }) do
+      p[1]:ClearAllPoints(); p[1]:SetPoint("TOPLEFT", F, "TOPLEFT", x, -y); p[1]:SetWidth(150)
+      p[2]:ClearAllPoints(); p[2]:SetPoint("LEFT", p[1], "RIGHT", 6, 0); p[2]:SetWidth(SW - 210)
+      if i == 1 then F.backHit:ClearAllPoints(); F.backHit:SetPoint("TOPLEFT", F, "TOPLEFT", x, -y); F.backHit:SetSize(SW - PAD * 2 - 8, 16) end
+      y = y + 18
+    end
+    y = y + 2
   end
-  F.note:ClearAllPoints(); F.note:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -ny)
-  local noteH = (F.note:GetText() ~= "") and F.note:GetStringHeight() or 0
-  local by = ny + noteH + (noteH > 0 and 10 or 2)
-  F.print:Hide()                                                   -- the list lives here; chat printing stays a command
-  F.auc:ClearAllPoints(); F.auc:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -by)
-  F.done:ClearAllPoints(); F.done:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -by)
-  F:SetHeight(by + 24 + 16)
-  F.empty:ClearAllPoints(); F.empty:SetPoint("TOP", F, "TOP", 0, -(HEAD + 28))
-  return rowsShown
+  if F.note:GetText() ~= "" then y = y + T.Place(F.note, F, x, y, SW - PAD * 2 - 8) end
+  F:SetHeight(y + 12)
 end
 
-local function Scrollbar(rowsShown)
+local function Scrollbar()
   local n = #F.list
-  if n <= rowsShown then F.track:Hide(); F.thumb:Hide() return end
-  local h = rowsShown * ROWH
-  F.track:ClearAllPoints(); F.track:SetPoint("TOPRIGHT", F, "TOPRIGHT", -5, -(HEAD + 2)); F.track:SetHeight(h - 4); F.track:Show()
-  local th = max(18, (h - 4) * rowsShown / n)
-  local travel = (h - 4) - th
-  local pos = (n - rowsShown > 0) and (F.offset / (n - rowsShown)) or 0
-  F.thumb:ClearAllPoints(); F.thumb:SetPoint("TOPRIGHT", F, "TOPRIGHT", -5, -(HEAD + 2 + travel * pos)); F.thumb:SetHeight(th)
+  if n <= VIS then F.track:Hide(); F.thumb:Hide() return end
+  local h = CARDH - 36
+  F.track:ClearAllPoints(); F.track:SetPoint("TOPRIGHT", F.card, "TOPRIGHT", -9, -18); F.track:SetHeight(h); F.track:Show()
+  F.track:SetColorTexture(C.line[1], C.line[2], C.line[3], 0.8)
+  local th = max(18, h * VIS / n)
+  F.thumb:ClearAllPoints(); F.thumb:SetPoint("TOPRIGHT", F.card, "TOPRIGHT", -9, -(18 + (h - th) * F.offset / (n - VIS))); F.thumb:SetHeight(th)
   local a = T.accent
   F.thumb:SetColorTexture(a[1], a[2], a[3], 0.9); F.thumb:Show()
 end
 
 local function Paint()
-  local rowsShown = Layout()
+  Layout()
   local n = #F.list
-  F.offset = max(0, min(F.offset, max(0, n - rowsShown)))
+  F.offset = max(0, min(F.offset, max(0, n - VIS)))
   for i = 1, VIS do
     local r = F.rows[i]
-    local e = (i <= rowsShown) and F.list[F.offset + i] or nil
+    local e = F.list[F.offset + i]
     if e then
-      r:ClearAllPoints(); r:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -(HEAD + (i - 1) * ROWH))
       r.itemID, r.need, r.have, r.price, r.src, r.vendor = e.id, e.need, e.have, e.price, e.src, e.vendor
       r.gross, r.made, r.extras, r.recipe, r.header = e.gross, e.made, e.extras, e.recipe, e.header
       r.head:SetText(e.header or ""); r.icon:SetShown(not e.header)
       local farm = r.farm.Show_(not e.header and not e.recipe and not e.vendor)
-      r.name:SetWidth(e.recipe and 230 or farm and 128 or 176); r.cost:SetWidth(e.recipe and 150 or 96)
+      r.cost:SetWidth(e.recipe and 118 or 92); r.qty:SetShown(not e.header and not e.recipe)
+      r.name:SetWidth(e.recipe and 140 or farm and 72 or 120)
       if e.header then
-        r.name:SetText(""); r.qty:SetText(""); r.cost:SetText("")
+        r.name:SetText(""); r.qty:SetText("")
+        r.cost:SetText(e.sum and e.sum > 0 and T.Money(e.sum) or "")
       elseif e.recipe then
         r.icon:SetIcon((e.recipe.makes and T.ItemIcon(e.recipe.makes)) or LS.P.icon)
         r.name:SetText(e.recipe.name); r.qty:SetText("")
         r.cost:SetText(T.Paint(C.gold, e.recipe.now and "now" or ("by skill " .. e.recipe.by)) .. T.Paint(C.faint, e.recipe.get and "  recipe item" or "  trainer"))
       else
         r.icon:SetIcon(T.ItemIcon(e.id))
-        r.name:SetText(e.name .. (e.vendor and T.Paint(C.faint, "  vendor") or ((F.farmOK or {})[e.id] and not farm and T.Paint(C.good, "  farm") or "")))
+        r.name:SetText(e.name)
         r.qty:SetText("x" .. T.Commas(e.missing))
         r.cost:SetText(e.cost and T.Money(e.cost) or T.Paint(C.faint, "no price"))
       end
@@ -250,16 +306,10 @@ local function Paint()
     end
   end
   F.empty:SetShown(n == 0)
-  Scrollbar(rowsShown)
+  Scrollbar()
 end
 
-local function Scroll(delta)
-  local n = #F.list
-  local rowsShown = max(MINROWS, min(VIS, n))
-  F.offset = max(0, min(max(0, n - rowsShown), F.offset - delta))
-  Paint()
-end
-F:SetScript("OnMouseWheel", function(_, delta) Scroll(delta) end)
+F:SetScript("OnMouseWheel", function(_, delta) F.offset = max(0, min(max(0, #F.list - VIS), F.offset - delta)); Paint() end)
 
 -- Recompute from bags and the current route position.
 function LS.ShopUpdate()
@@ -275,16 +325,23 @@ function LS.ShopUpdate()
   for _, e in ipairs(past and {} or LS.RouteRecipes(from, to)) do
     if not e.known and not sooner[e.key] then learn[#learn + 1] = e; e.now = e.by <= skill end
   end
-  F.list = list
-  if #learn > 0 then
-    F.list = { { header = "Recipes to learn" } }
-    for _, e in ipairs(learn) do F.list[#F.list + 1] = { recipe = e } end
-    if #list > 0 then F.list[#F.list + 1] = { header = "Materials" } end
-    for _, e in ipairs(list) do F.list[#F.list + 1] = e end
+  -- then what the auction house has, then what a vendor sells
+  F.list = {}
+  local function Add(header, rows, sum)
+    if #rows == 0 then return end
+    F.list[#F.list + 1] = { header = header, sum = sum }
+    for _, e in ipairs(rows) do F.list[#F.list + 1] = e end
   end
-  F.farmOK = {}                                                    -- materials you can farm yourself get a "farm" tag
-  for _, m in ipairs(LS.FarmPlan and LS.FarmPlan(nil, list) or {}) do if m.ok then F.farmOK[m.id] = true end end
+  local recipes, ah, vendor, ahSum, vSum = {}, {}, {}, 0, 0
+  for _, e in ipairs(learn) do recipes[#recipes + 1] = { recipe = e } end
+  for _, e in ipairs(list) do
+    if e.src == "vendor" or e.vendor and e.src ~= "auction" and not e.price then vendor[#vendor + 1] = e; vSum = vSum + (e.cost or 0)
+    else ah[#ah + 1] = e; ahSum = ahSum + (e.cost or 0) end
+  end
+  Add("Recipes to learn", recipes); Add("Auction house", ah, ahSum); Add("Trade supply vendor", vendor, vSum)
+  PaintSide(not past and from, to)
   F.sub:SetText((LS.PROFNAME or "") .. "   ·   skill " .. floor(from) .. " to " .. to .. "   ·   minus bags and bank")
+  if LS.state and not LS.state.gather then F.road:Update(LS.state) end
   F.scope:Select(Range())
   F.empty:SetText(past and "You're past this range already." or "Nothing to buy.\nYou already own every material for this range.")
   local api = Auctionator and Auctionator.API and Auctionator.API.v1
@@ -311,7 +368,7 @@ function LS.ShopUpdate()
     else
       F.note:SetText("Prices: " .. (totals.source and (totals.source .. " (your latest scan)") or "")
         .. ((totals.source and totals.vendor) and ", and " or "")
-        .. (totals.vendor and "vendor prices" or "") .. ". Items marked vendor are usually sold by trade supply vendors.")
+        .. (totals.vendor and "vendor prices" or "") .. ".")
     end
   else
     F.totalLabel:SetText("Estimated cost")

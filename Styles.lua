@@ -100,9 +100,9 @@ end
 T.Shade = Shade
 
 -- nine pieces of an atlas picture around a frame: m = the corner's size on the picture (0 to 1 of it), s = its size on the screen
-local function Nine(owner, name, layer, sub, mx, my, sx, sy, out, flip)
+local function Nine(owner, name, layer, sub, mx, my, sx, sy, out, flip, low)   -- low: the bottom's part of the picture, where it isn't my
   local p = {}
-  local X, Y = { 0, mx, 1 - mx, 1 }, { 0, my, 1 - my, 1 }
+  local X, Y = { 0, mx, 1 - mx, 1 }, { 0, my, 1 - (low or my), 1 }
   for row = 1, 3 do for col = 1, 3 do
     local t = owner:CreateTexture(nil, layer, nil, sub)
     if flip then T.Art(t, name, X[col], 1 - Y[row], X[col + 1], 1 - Y[row + 1]) else T.Art(t, name, X[col], Y[row], X[col + 1], Y[row + 1]) end
@@ -175,6 +175,7 @@ local function Light(fs)
   end
   return true
 end
+local SENTENCE = { ["MAIN PROFESSIONS"] = "Main professions", ["EXTRA PROFESSIONS"] = "Extra professions" }   -- Picker.lua is shared with DS
 local texts = setmetatable({}, { __mode = "k" })
 local text = T.Text
 function T.Text(parent, size, color, ...)
@@ -189,6 +190,7 @@ function T.Text(parent, size, color, ...)
     setColor(self, x, y, z, a or 1)
   end
   function fs:SetText(s)
+    s = SENTENCE[s] or s
     self.lsText = s
     if type(s) == "string" and s:find("|cff", 1, true) then
       local light = Light(self)
@@ -238,7 +240,7 @@ local function Build(w, key)                                   -- the art of one
     local hide = New("BACKGROUND", -8); hide:SetAllPoints(ch); hide:SetTexture(7950592); hide:SetVertexColor(1, 0.80, 0.60, 1)
     local dark = New("BACKGROUND", -7); dark:SetAllPoints(ch); Shade(dark, nil, 0.08, 0.03, 0, 0.45, 0.08, 0.03, 0, 0.12)
     if w.surface ~= "dark" then                                -- a page fills the window
-      list.sheet = Nine(w, "ui-frame-neutral-cardparchmentwider", "BACKGROUND", -8, 0.07, 0.08, 26, 26, 2, true)
+      list.sheet = Nine(w, "ui-frame-neutral-cardparchmentwider", "BACKGROUND", -8, 0.07, 0.08, 24, 22, 6, true, 0.27)
       for _, t in ipairs(list.sheet) do list[#list + 1] = t end
     end
   elseif key == "classic" then
@@ -338,7 +340,7 @@ local function DressCard(c)
   local list = c.art[LS.style]
   if not list then
     list = {}
-    if LS.style == "book" then list = Nine(c, "ui-frame-neutral-cardparchmentwider", "BACKGROUND", -8, 0.07, 0.08, 20, 20, 3, true)
+    if LS.style == "book" then list = Nine(c, "ui-frame-neutral-cardparchmentwider", "BACKGROUND", -8, 0.07, 0.08, 20, 20, 3, true, 0.27)
     elseif LS.style == "classic" then list = Nine(c, "common-insideframe-c60", "BORDER", 1, 0.15, 0.15, 16, 16, 0)
     elseif LS.style == "forge" then
       local hot = c:CreateTexture(nil, "BACKGROUND", nil, 2)
@@ -421,6 +423,7 @@ local function Restyle(b)
     Shade(b.grad, nil, min(1, lo[1] * k), min(1, lo[2] * k), min(1, lo[3] * k), 1, min(1, hi[1] * k), min(1, hi[2] * k), min(1, hi[3] * k), 1)
   end
   b.label:SetTextColor(tx[1], tx[2], tx[3], 1)
+  if b.label.SetShadowColor then b.label:SetShadowColor(0, 0, 0, tx[1] < 0.5 and 0 or 0.9) end
   b.label:ClearAllPoints()
   b.label:SetPoint("CENTER", b, "CENTER", 0, (b.down and not b.off) and -1 or 0)
 end
@@ -471,6 +474,15 @@ function T.IconButton(parent, size, kind, ...)
   return b
 end
 
+-- a soft light around something square: the game's own glow for action buttons
+function T.Glow(owner, around, layer, sub)
+  local t = owner:CreateTexture(nil, layer or "OVERLAY", nil, sub or 6)
+  t:SetTexture("Interface\\Buttons\\UI-ActionButton-Border"); t:SetBlendMode("ADD")
+  function t:Fit(s) self:ClearAllPoints(); self:SetPoint("CENTER", around, "CENTER", 0, 0); self:SetSize(s * 1.78, s * 1.78) end
+  t:Hide()
+  return t
+end
+
 -- Icons sit in the game's own slots. SetShort: you don't have enough of it yet
 local icon = T.Icon
 local icons = {}
@@ -494,13 +506,12 @@ local function DressIcon(f)
     local c = f.edge or C.border
     f:SetBackdropColor(0, 0, 0, f.isRound and 0 or 1); f:SetBackdropBorderColor(c[1], c[2], c[3], f.isRound and 0 or c[4] or 1)
   end
-  f.halo:SetShown(f.short and not plain and true or false)
+  f.halo:Hide()
 end
 function T.Icon(parent, size)
   local f = icon(parent, size)
   f.slot = f:CreateTexture(nil, "OVERLAY"); f.slot:SetAllPoints(f)
-  f.halo = f:CreateTexture(nil, "BACKGROUND", nil, -1); f.halo:SetPoint("TOPLEFT", f, "TOPLEFT", -2, 2); f.halo:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 2, -2)
-  f.halo:SetColorTexture(1, 0.22, 0.10, 0.55)
+  f.halo = T.Glow(f, f); f.halo:SetVertexColor(1, 0.20, 0.08, 1)
   function f:SetBorder(c) self.edge = { c[1], c[2], c[3], c[4] }; if T.IsPlain() and not self.isRound then self:SetBackdropBorderColor(c[1], c[2], c[3], c[4] or 1) end end
   function f:SetShort(on) on = on and true or false; if self.short ~= on then self.short = on; DressIcon(self) end end
   function f:SetRound(on) on = on and true or false; if self.isRound ~= on then self.isRound = on; DressIcon(self) end end

@@ -6,7 +6,7 @@ local T = LS.T
 local C = T.C
 local floor, max, min = math.floor, math.max, math.min
 
-local SW, HEAD, ROWH, VIS = 460, 144, 38, 9
+local SW, HEAD, ROWH, VIS = 640, 144, 38, 9
 local ENDS = { 75, 150, 225, 300 }
 
 -- The numbers ---------------------------------------------------------------------------------------------------------
@@ -125,9 +125,9 @@ F.close = T.IconButton(hdr, 20, "close", "Close"); F.close:SetPoint("TOPRIGHT", 
 T.OnClick(F.close, function() F:Hide() end)
 F.pick = T.Segmented(hdr, { "To 75", "To 150", "To 225", "To 300" }, SW - 32, 22, function(i) F.target = i; F.offset = 0; LS.RouteUpdate() end)
 F.pick:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -56)
-F.costLabel = T.Text(hdr, 10, C.faint); F.costLabel:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -90)
+F.costLabel = T.Text(hdr, 12, C.head); F.costLabel:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -90)
 F.cost = T.Text(hdr, 15, C.gold); F.cost:SetWordWrap(false); F.cost:SetWidth(210); F.cost:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -104)
-F.goldLabel = T.Text(hdr, 10, C.faint); F.goldLabel:SetPoint("TOPLEFT", hdr, "TOPLEFT", 236, -90); F.goldLabel:SetText("Your gold reaches")
+F.goldLabel = T.Text(hdr, 12, C.head); F.goldLabel:SetPoint("TOPLEFT", hdr, "TOPLEFT", 236, -90); F.goldLabel:SetText("Your gold reaches")
 F.reach = T.Text(hdr, 15, C.text); F.reach:SetWordWrap(false); F.reach:SetWidth(SW - 252); F.reach:SetPoint("TOPLEFT", hdr, "TOPLEFT", 236, -104)
 F.net = T.Text(hdr, 10, C.dim); F.net:SetWordWrap(false); F.net:SetWidth(SW - 32); F.net:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -125)
 F.rule = T.Hairline(F)

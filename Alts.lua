@@ -350,7 +350,7 @@ do
 end
 
 -- The window ----------------------------------------------------------------------------------------------------------------------
-local SW, HEAD, ROWH, SEND, ASK, CHARS = 440, 62, 40, 6, 4, 9
+local SW, HEAD, ROWH, SEND, ASK, CHARS = 640, 62, 40, 6, 4, 9
 local F = T.Box(UIParent, "LevelSmithAltsFrame")
 LS.altsFrame = F
 F:SetWidth(SW)
@@ -375,7 +375,7 @@ T.OnClick(F.close, function() F:Hide() end)
 F.rule = T.Hairline(F); F.rule:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -HEAD); F.rule:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -HEAD)
 
 F.heads, F.empty = {}, {}
-for i = 1, 3 do F.heads[i] = T.Text(F, 10, C.faint); F.empty[i] = T.Text(F, 11, C.dim) end
+for i = 1, 3 do F.heads[i] = T.Text(F, 12, C.head); F.empty[i] = T.Text(F, 11, C.dim) end
 F.rows = {}
 for i = 1, SEND + ASK do
   local r = CreateFrame("Button", nil, F)

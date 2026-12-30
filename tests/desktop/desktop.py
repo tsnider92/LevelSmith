@@ -61,6 +61,7 @@ do
   function M.CreateTexture(self, name, layer, template, sub) local t = index(self, "CreateTexture")(self, name, layer); t._.sub = sub return t end
   function M.SetDrawLayer(self, l, sub) self._.layer, self._.sub = l, sub end
   function M.AddMaskTexture(self, m) self._.mask = m end
+  function M.SetBlendMode(self, b) self._.blend = b end
   function M.SetClipsChildren(self, on) self._.clips = on end
   function M.SetShadowColor(self, r, g, b, a) self._.shadow = (a or 1) > 0 end
   function M.SetClampRectInsets(self, l, r, t, b) self._.inset = { l, r, t, b } end

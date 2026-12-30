@@ -64,8 +64,8 @@ end
 local function Place(road, i)
   local b = CreateFrame("Button", nil, road)
   b:SetSize(56, 78)
-  b.halo = b:CreateTexture(nil, "BACKGROUND", nil, 1)
   b.icon = T.Icon(b, 36)
+  b.halo = T.Glow(b.icon, b.icon)
   b.round = b.icon:CreateTexture(nil, "ARTWORK", nil, 3); b.round:SetAllPoints(b.icon.tex); b.round:SetTexCoord(0.08, 0.92, 0.08, 0.92)
   T.Round(b.round, b.icon)
   b.ring = b.icon:CreateTexture(nil, "OVERLAY", nil, 3); T.Art(b.ring, "profession-ring-frame-c60-2x")
@@ -138,9 +138,9 @@ function LS.NewRoad(parent, width)
         b.check:SetShown(done)
         b.halo:SetShown(on)
         if on then
-          b.halo:ClearAllPoints(); b.halo:SetPoint("TOPLEFT", b.icon, "TOPLEFT", -3, 3); b.halo:SetPoint("BOTTOMRIGHT", b.icon, "BOTTOMRIGHT", 3, -3)
+          b.halo:Fit(size)
           local a = style == "forge" and { 1, 0.45, 0.10 } or style == "plain" and T.accent or { 1, 0.80, 0.15 }
-          b.halo:SetColorTexture(a[1], a[2], a[3], 0.85)
+          b.halo:SetVertexColor(a[1], a[2], a[3], 1)
         end
         b.word:SetText(on and not train and "Now" or train and not done and "Train" or "")
         b.word:ClearAllPoints(); b.word:SetPoint("BOTTOM", b, "TOP", 0, on and -18 or -24)

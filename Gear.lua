@@ -173,7 +173,7 @@ local function Show(prof, rid, name)
 end
 
 -- The window -----------------------------------------------------------------------------------------------------------------------
-local SW, HEAD, ROWH = 440, 62, 38
+local SW, HEAD, ROWH = 640, 62, 38
 local SHOW = { gear = 4, enchants = 3, send = 3, ask = 2 }            -- at most: the page has to fit a small screen
 local F = T.Box(UIParent, "LevelSmithGearFrame")
 LS.gearFrame = F
@@ -209,7 +209,7 @@ end
 T.OnAccent(function() for _, b in ipairs(F.crafts) do b:Restyle() end end)
 
 F.heads, F.empty, F.rows = {}, {}, {}
-for i = 1, 4 do F.heads[i] = T.Text(F, 10, C.faint); F.empty[i] = T.Text(F, 11, C.dim) end
+for i = 1, 4 do F.heads[i] = T.Text(F, 12, C.head); F.empty[i] = T.Text(F, 11, C.dim) end
 for i = 1, SHOW.gear + SHOW.enchants + SHOW.send + SHOW.ask do
   local r = CreateFrame("Button", nil, F)
   r:SetSize(SW - 24, ROWH)

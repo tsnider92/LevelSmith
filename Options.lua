@@ -10,7 +10,7 @@ local T = LS.T
 local C = T.C
 local floor = math.floor
 
-local SW, HEAD, ROWH = 440, 62, 40
+local SW, HEAD, ROWH = 640, 62, 40
 local NROWS = 30
 
 local F = T.Box(UIParent, "LevelSmithOptionsFrame")
@@ -45,7 +45,7 @@ F.best = B
 B:SetWidth(SW - 24)
 B.bg = B:CreateTexture(nil, "BACKGROUND"); B.bg:SetAllPoints(); B.bg:SetColorTexture(1, 1, 1, 0.05)
 B.bar = B:CreateTexture(nil, "ARTWORK"); B.bar:SetPoint("TOPLEFT"); B.bar:SetPoint("BOTTOMLEFT"); B.bar:SetWidth(3)
-B.head = T.Text(B, 10, C.faint); B.head:SetPoint("TOPLEFT", B, "TOPLEFT", 14, -10); B.head:SetText("Do this next")
+B.head = T.Text(B, 12, C.head); B.head:SetPoint("TOPLEFT", B, "TOPLEFT", 14, -10); B.head:SetText("Do this next")
 B.icon = T.Icon(B, 34); B.icon:SetPoint("TOPLEFT", B, "TOPLEFT", 14, -28)
 B.name = T.Text(B, 14, C.text); B.name:SetWordWrap(false); B.name:SetWidth(SW - 90)
 B.name:SetPoint("TOPLEFT", B, "TOPLEFT", 58, -28)
@@ -63,7 +63,7 @@ T.OnAccent(function() B.use:Restyle() end)
 -- Section headings and rows, laid out each update
 local heads = {}
 local function Head(i)
-  if not heads[i] then heads[i] = T.Text(F, 10, C.faint) end
+  if not heads[i] then heads[i] = T.Text(F, 12, C.head) end
   return heads[i]
 end
 F.heads = heads

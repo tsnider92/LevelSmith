@@ -49,6 +49,15 @@ function LS.DoRefresh()
   else show = true end
   if st.complete and not open and not LS.Tracking() then show = false end
   LS.lastShow = { show = show, open = open, hidden = db.hidden and true or false, mode = LS.Mode(), at = GetTime and GetTime() or 0 }
+  -- a page has the guide's place (Hub.lua): the guide waits under it
+  if LS.covered then
+    if LS.covered:IsShown() then
+      if LS.ShopUpdate then LS.ShopUpdate() end
+      if LS.OptionsUpdate then LS.OptionsUpdate() end
+      return
+    end
+    LS.covered = nil
+  end
   if not show then
     f:Hide()
     return
@@ -65,6 +74,7 @@ function LS.DoRefresh()
   end
   if f.snag then f.snag:Hide() end
   f:Show()
+  LS.MenuPlace()
   if LS.MaybeWelcome then pcall(LS.MaybeWelcome) end
   if LS.T and LS.T.IsTweening and not LS.T.IsTweening("fadein") and f:GetAlpha() < 1 then f:SetAlpha(1) end
   if LS.ShopUpdate then LS.ShopUpdate() end
@@ -92,18 +102,18 @@ function LS.RenderSig(st)
   local db = LS.DB()
   local out = {}
   Sig(st, out)
-  Sig({ db.alpha, db.compact, db.scale, db.mode, db.dockX, db.locked, db.nav, LS.navTarget and LS.navTarget.name,
+  Sig({ db.alpha, db.compact, db.scale, db.mode, db.dockX, db.locked, db.nav, LS.style, LS.navTarget and LS.navTarget.name,
         LS.OpenWindowFrame() ~= nil, LS.windowOpen, UIParent and UIParent:GetHeight(), f:GetScale(), LS.PriceSource and LS.PriceSource(),
         (f.doneUntil and GetTime() < f.doneUntil) and "done" or "" }, out)
   return table.concat(out)
 end
 
 -- The windows in the middle of the screen share one layer, and two of them at once draw through each other: opening one puts the
--- others away. Settings joins them only when it opened there itself (beside the panel it is out of the way).
+-- others away.
 local MIDDLE = { LS.pickerFrame, LS.movesFrame, LS.pairFrame, LS.altsFrame, LS.gearFrame, LS.plannerFrame, LS.optionsFrame, LS.shopFrame, LS.routeFrame }
 function LS.CloseWindows(except)
   for _, w in ipairs(MIDDLE) do if w ~= except and w:IsShown() then w:Hide() end end
-  if except ~= LS.settings and LS.settings.page and LS.settings:IsShown() then LS.settings:Hide() end
+  if except ~= LS.settings and LS.settings:IsShown() then LS.settings:Hide() end
 end
 for _, w in ipairs(MIDDLE) do w:HookScript("OnShow", function(self) LS.CloseWindows(self) end) end
 

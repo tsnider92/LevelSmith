@@ -352,10 +352,10 @@ tc.go = T.Button(tc, 112, 26, "Go there")
 tc.nxt = T.Button(tc, 112, 26, "Next trainer")
 T.OnAccent(function() tc.go:Restyle() end)
 
--- hiding the panel ends the pulse and closes the settings popup
+-- hiding the panel ends the pulse
 f:SetScript("OnHide", function()
   T.Cancel("pulse"); tc.pulsing = false
-  if LS.CloseSettings then LS.CloseSettings() end
+  if LS.MenuPlace and not LS.covered then LS.MenuPlace() end
 end)
 
 T.OnClick(tc.go, function()

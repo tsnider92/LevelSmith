@@ -90,8 +90,8 @@ local function Stage(where)
   local db, W, H = LevelSmithDB, UIParent:GetWidth(), High()
   local f = _G.LevelSmithFrame
   if db and f then
-    local s = where == "film" and Fit(f:GetWidth(), 1.25) or math.min(1, H / 768)
-    db.scale = s
+    local s = where == "film" and Fit(f:GetWidth(), 1.25) or math.min(H / 768, ((W - Strip()) / 2 - 24) / f:GetWidth())
+    db.scale = s / (f.fit or 1)
     db.left = where == "film" and (W - f:GetWidth() * s) / 2 or (W + Strip()) / 2 + 12
     db.top = H * 0.7
     LevelSmithAPI.Refresh()

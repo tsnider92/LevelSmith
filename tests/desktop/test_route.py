@@ -4,7 +4,7 @@ import unittest
 from desktop import Desktop
 from test_desktop import LINES
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.42.0" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.43.0" }'
 PAGE = "LevelSmithRouteFrame"
 
 
@@ -85,7 +85,7 @@ class Route(unittest.TestCase):
                 r._.scripts.OnEnter(r)
                 r._.scripts.OnLeave(r)
         x, y, w, h = d.rect(PAGE)
-        self.assertTrue(x >= 78 and y >= 0 and y + h <= 769)
+        self.assertTrue(x >= 0 and x + w <= 1366 and y >= 0 and y + h <= 769)
         d.tap("Compare professions")
         self.assertIsNone(d.see(PAGE))
         self.assertIn("Profession planner", d.see("LevelSmithPlannerFrame"))

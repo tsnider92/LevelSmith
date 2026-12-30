@@ -2,6 +2,12 @@
 
 ## 1.43.0
 
+- A new look, in four styles you choose in Settings: Forge (what you see first), Recipe Book, Classic with the game's own bronze frame, and Plain, which has the eight colors from before.
+- The guide shows your route as a road of icons: what's done, what to craft now and where to train. Below it, one job with its materials, and a map with the way to your next trainer.
+- Five tabs on the right edge replace the ten menu buttons. Pages that belong together are words along the top. A page takes the guide's place, and the guide comes back when you close it.
+- Shopping is sorted by where to get things, with a total for each, and shows what you make yourself and what's already in your bags.
+- The small view has the craft, its materials and your next trainer. Text is larger everywhere, and in the game's own font.
+- Beside a profession window with little room, the guide draws itself a little smaller to fit.
 - New: "Something wrong?" (type /ls report) shows a box with your version, step and last error to copy, and where to send it. It has no character or realm name. Errors in chat now point there.
 - New: auction prices from TradeSkillMaster where Auctionator has none.
 - New: quiet chat (/ls quiet) hides lines you didn't ask for, such as update notices and vendor tips.

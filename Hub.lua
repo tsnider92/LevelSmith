@@ -108,7 +108,7 @@ function LS.MenuUpdate()
   local x = 0
   for _, b in ipairs(R.items) do
     local mine = false
-    if group and #group > 1 then for _, k in ipairs(group) do if k == b.key then mine = true end end end
+    if group then for _, k in ipairs(group) do if k == b.key then mine = true end end end
     b:SetShown(mine)
     if mine then
       local w = (b.label:GetStringWidth() or 40) + 20
@@ -179,6 +179,7 @@ function LS.OpenPage(key)
   LS.moving = nil
   if to:IsShown() then
     if LS.covered then LS.covered = to end
+    if from then to:SetScale(from:GetScale()) end
     if l and t then to:ClearAllPoints(); to:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l, t) end
   end
   LS.MenuPlace()
@@ -190,6 +191,7 @@ local function Cover(w)
   local l, t = f:GetLeft(), f:GetTop()
   if not (l and t) then return end
   LS.covered = w
+  w:SetScale(f:GetScale())
   f:Hide()
   w:ClearAllPoints(); w:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l, t)
 end

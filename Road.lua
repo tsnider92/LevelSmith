@@ -126,7 +126,7 @@ function LS.NewRoad(parent, width)
       b:SetShown(p ~= nil)
       if p then
         local on, done, train = p.state == "now", p.state == "done", p.train ~= nil
-        local size = on and 48 or train and 32 or 36
+        local size = train and (on and 38 or 32) or on and 48 or 36
         b.icon:SetSize(size, size); b.icon:ClearAllPoints(); b.icon:SetPoint("CENTER", b, "TOP", 0, -44)
         b.icon:SetIcon(p.icon); b.icon:SetBorder(on and T.accent or C.border)
         b.icon:SetRound(train)
@@ -143,7 +143,7 @@ function LS.NewRoad(parent, width)
           b.halo:SetVertexColor(a[1], a[2], a[3], 1)
         end
         b.word:SetText(on and not train and "Now" or train and not done and "Train" or "")
-        b.word:ClearAllPoints(); b.word:SetPoint("BOTTOM", b, "TOP", 0, on and -18 or -24)
+        b.word:ClearAllPoints(); b.word:SetPoint("BOTTOM", b, "TOP", 0, on and not train and -18 or -24)
         b.num:SetText(tostring(p.at)); T.Color(b.num, on and C.head or C.text)
         if on or done then last = i end
       end

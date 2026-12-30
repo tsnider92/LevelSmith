@@ -52,7 +52,7 @@ f:SetScript("OnMouseUp", function(_, btn) if btn == "RightButton" then ToggleCom
 function LS.ApplyPosition()
   if f.isMoving then return end
   local db = LS.DB()
-  local s = db.scale or 1
+  local s = (db.scale or 1) * (f.fit or 1)
   f:SetScale(s)
   f:ClearAllPoints()
   local anchor = LS.OpenWindowFrame and LS.OpenWindowFrame()
@@ -374,7 +374,7 @@ nx.rows = {}
 for i = 1, 5 do
   local r = CreateFrame("Frame", nil, nx); r:SetSize(RT, 38)
   r.icon = T.Icon(r, 36); r.icon:SetPoint("LEFT", r, "LEFT", 0, 0)
-  r.name = T.Text(r, 12, C.text); r.name:SetWordWrap(false); r.name:SetWidth(RT - 47); r.name:SetPoint("TOPLEFT", r, "TOPLEFT", 45, -4)
+  r.name = T.Text(r, 12, C.text); r.name:SetWidth(RT - 47); r.name:SetPoint("TOPLEFT", r, "TOPLEFT", 45, -4)
   r.info = T.Text(r, 12, C.dim); r.info:SetWordWrap(false); r.info:SetWidth(RT - 47); r.info:SetPoint("TOPLEFT", r, "TOPLEFT", 45, -20)
   r:SetPoint("TOPLEFT", nx, "TOPLEFT", TX, -(36 + (i - 1) * 43))
   nx.rows[i] = r
@@ -550,6 +550,7 @@ end
 -- returns the card's height
 local function LayoutCraft(st, y)
   card:ClearAllPoints(); card:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
+  card:SetWidth(st.complete and W - PAD * 2 or LW)
   local done = f.doneUntil and GetTime() < f.doneUntil
 
   if st.complete then
@@ -786,7 +787,7 @@ local function LayoutAfter(st, y)
     if not r then break end
     if not p.train then
       n = n + 1
-      r.icon:SetIcon(p.icon); r.name:SetText(p.name); r.info:SetText("Skill " .. p.at .. " to " .. p.to)
+      r.icon:SetIcon(p.icon); r.name:SetText(p.name); r.info:SetText("Skill " .. p.at .. " to " .. p.to); r.info:SetShown((r.name:GetStringHeight() or 0) < 20)   -- a long name takes both lines
       r:Show()
     end
   end
@@ -881,7 +882,7 @@ local function LayoutCompact(st)
   if t then
     cp.rule:ClearAllPoints(); cp.rule:SetPoint("TOPLEFT", cp, "TOPLEFT", SX, -(cy + 1)); cp.rule:SetPoint("TOPRIGHT", cp, "TOPRIGHT", -SX, -(cy + 1)); cp.rule:Show()
     cy = cy + 9
-    cp.train:SetText(Paint(C.head, "Before skill " .. t.capSkill) .. "\n" .. t.rank)
+    cp.train:SetText(Paint(C.head, "Before skill " .. t.capSkill) .. "\n" .. t.rank .. " " .. (LS.PROFNAME or ""))
     local h = T.Place(cp.train, cp, SX, cy, ST - 92)
     cp.go:ClearAllPoints(); cp.go:SetPoint("TOPRIGHT", cp, "TOPRIGHT", -SX, -(cy + 3))
     cp.go:SetLabel(LS.navTarget and "Stop" or "Go there"); cp.go:SetStyle(LS.navTarget and "danger" or nil)
@@ -934,6 +935,7 @@ local function LayoutGather(st, y)
   local s = st.step
   local D = GatherColor(s)
   card:ClearAllPoints(); card:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
+  card:SetWidth(LW)
   HideMats(); card.oall:Hide()
   local done = f.doneUntil and GetTime() < f.doneUntil
   if s.capped then Chip("Skill cap", C.gold)
@@ -1106,7 +1108,6 @@ function LS.Render(st)
   -- header
   f.title:SetText(st.prof or "")
   local sub = Paint(C.text, floor(st.skill)) .. Paint(C.dim, " / " .. st.total)
-  if st.rank then sub = sub .. Paint(C.faint, "   ·   " .. st.rank) end
   if st.unlearned then sub = Paint(C.dim, "Not learned yet") end
   f.sub:SetText(sub)
   f.picon:SetIcon(st.icon); f.picon:SetBorder(acc)
@@ -1126,16 +1127,25 @@ function LS.Render(st)
   local mode = db.compact and "compact" or "full"
   optRows = 0
   local h = Layout(st, mode)
-  local scale = f:GetScale() or 1
+  local scale = db.scale or 1
   local tall, wide = (UIParent:GetHeight() or 1080) * 0.97, UIParent:GetWidth() or 1920
-  local function over() return (h + T.STRIP + T.OUT) * scale > tall end
-  -- a short screen: first without the other options, then the small view; that one too where the guide has no room beside the profession window
-  if mode == "full" and over() then optRows = -1; h = Layout(st, mode) end
+  -- beside the profession window there may be less room than the guide is wide: then it is drawn a little smaller, and where even that
+  -- doesn't do (or the screen is too low), it is the small view
   local room = LS.Mode() == "dock" and not LS.dockTarget and LS.OpenWindowFrame()
   local right = room and room.GetRight and room:GetRight()
-  local narrow = type(right) == "number" and right + (db.dockX or 50) + (W + 60) * scale > wide + 40
-  if mode ~= "compact" and (over() or narrow) then mode = "compact"; h = Layout(st, mode) end
+  if type(right) ~= "number" then right = nil end
+  local fit = 1
+  local function Fit()
+    fit = 1
+    if mode ~= "compact" and right then fit = min(1, (wide - right - (db.dockX or 50) - T.OUT) / ((W + T.OUT + 46) * scale)) end
+    if mode ~= "compact" then fit = min(fit, tall / ((h + T.STRIP + T.OUT) * scale)) end
+    return fit
+  end
+  if Fit() < 0.85 and mode == "full" and tall / ((h + T.STRIP + T.OUT) * scale) < 0.85 then optRows = -1; h = Layout(st, mode); Fit() end
+  if fit < 0.72 then mode = "compact"; h = Layout(st, mode); Fit() end
+  if fit ~= f.fit then f.fit = fit; LS.ApplyPosition() end
   f.layoutMode = mode
+  if mode ~= "compact" and st.rank and not st.unlearned then f.sub:SetText(sub .. Paint(C.faint, "   ·   " .. st.rank)) end
   f:SetHeight(h)
 
   f.bCompact:SetShown(mode ~= "compact")

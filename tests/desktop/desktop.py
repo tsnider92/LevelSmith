@@ -45,7 +45,6 @@ end
 # what the windows' looks use and world.lua leaves out: class colours, and all a texture keeps for tools that draw it (a gradient counts
 # as one flat colour, half as strong). Frames tell when their size changes, and may reach past the screen's edge or not.
 LOOKS = """
-SCREEN_W, SCREEN_H = 1920, 1080                              -- a full HD screen as the game measures it at its own size
 RAID_CLASS_COLORS = { ROGUE = { r = 1, g = 0.96, b = 0.41 }, MAGE = { r = 0.25, g = 0.78, b = 0.92 }, WARLOCK = { r = 0.53, g = 0.53, b = 0.93 } }
 do
   local mt = getmetatable(UIParent)
@@ -61,6 +60,14 @@ do
   function M.CreateTexture(self, name, layer, template, sub) local t = index(self, "CreateTexture")(self, name, layer); t._.sub = sub return t end
   function M.SetDrawLayer(self, l, sub) self._.layer, self._.sub = l, sub end
   function M.AddMaskTexture(self, m) self._.mask = m end
+  -- as in the game, what lies on a window rises and sinks with it
+  function M.SetFrameLevel(self, n)
+    local by = n - (self._.level or 0)
+    local function Move(f) f._.level = (f._.level or 0) + by; for _, k in ipairs(f._.kids) do Move(k) end end
+    Move(self)
+  end
+  local parent = index(UIParent, "SetParent")
+  function M.SetParent(self, p) parent(self, p); if p and p._ and self._.kids then self:SetFrameLevel((p._.level or 0) + 1) end end
   function M.SetBlendMode(self, b) self._.blend = b end
   function M.SetClipsChildren(self, on) self._.clips = on end
   function M.SetShadowColor(self, r, g, b, a) self._.shadow = (a or 1) > 0 end

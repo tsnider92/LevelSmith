@@ -90,13 +90,22 @@ class Windows(unittest.TestCase):
         d.type("/ls plan")
         d.type("/ls settings")                                   # no panel: it opens in the middle too
         self.assertIsNone(d.see("LevelSmithPlannerFrame"))
-        d.tap("Profession planner")
-        self.assertIsNone(d.see("LevelSmithSettings"))
-        self.assertIsNotNone(d.see("LevelSmithPlannerFrame"))
-        d = self.at("alchemy", 40, 75, level=12)
-        d.type("/ls settings")                                   # beside the panel: it stays
-        d.type("/ls more")
         self.assertIsNotNone(d.see("LevelSmithSettings"))
+        d = self.at("alchemy", 40, 75, level=12)
+        d.type("/ls settings")                                   # it takes the guide's place, and one page is open at a time
+        self.assertIsNone(d.see("LevelSmithFrame"))
+        self.fits("LevelSmithSettings")
+        d.type("/ls more")
+        self.assertIsNone(d.see("LevelSmithSettings"))
+        self.fits("LevelSmithOptionsFrame")
+
+    def test_room_beside_the_window(self):
+        """At the game's own size on a full HD screen there is less room beside the profession window than the guide is wide."""
+        d = self.at("alchemy", 40, 75, level=12)
+        self.assertNotEqual(d.LS.frame.layoutMode, "compact")
+        self.assertGreaterEqual(d.LS.frame.fit, 0.72)
+        self.fits("LevelSmithFrame")
+        self.fits("LevelSmithMenu")
 
 
 if __name__ == "__main__":

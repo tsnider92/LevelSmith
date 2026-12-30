@@ -318,8 +318,10 @@ local function Cover(w)
 end
 local skin, opacity = T.Skin, T.SetOpacity
 function T.Skin(frame, bg, border, track)
+  local bare = frame.bare or frame.GetName and frame:GetName() == "LevelSmithArrow"      -- a small thing on the screen, not a window
+  if bg == C.bg and bare then bg = C.panel end
   skin(frame, bg, border, track)
-  if bg == C.bg and track and not frame.cover and not frame.bare then Cover(frame) end
+  if bg == C.bg and track and not frame.cover then Cover(frame) end
 end
 function T.SetOpacity(o)
   local was = T.opacity
@@ -559,6 +561,7 @@ end
 function T.Round(tex, owner)
   if not (owner.CreateMaskTexture and tex.AddMaskTexture) then return end
   local m = owner:CreateMaskTexture()
+  if not m then return end
   m:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
   m:SetAllPoints(tex)
   tex:AddMaskTexture(m)

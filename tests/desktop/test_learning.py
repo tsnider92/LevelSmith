@@ -80,11 +80,11 @@ class Learning(unittest.TestCase):
         shop = d.see("LevelSmithShopFrame")                      # opens on the range you're in
         self.assertIn("skill 15 to 75", shop)
         self.assertIn("Recipes to learn\nElixir of Minor Defense\nnow  trainer\nMinor Mana Potion\nby skill 56", shop)
-        self.assertIn("Materials\n", shop)
+        self.assertIn("Auction house\n", shop)
         d.tap("75-150")
         shop = d.see("LevelSmithShopFrame")
         self.assertIn("skill 75 to 150", shop)
-        self.assertIn("Briarthorn\nx60", shop)
+        self.assertIn("x60\nBriarthorn", shop)
         self.assertIn("Elixir of Wisdom\nby skill 90", shop)
         self.assertNotIn("Elixir of Minor Fortitude", shop)      # already listed under 1-75
         d.tap("All")

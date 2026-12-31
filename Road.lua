@@ -151,7 +151,8 @@ function LS.NewRoad(parent, width)
     -- the bar behind the icons is filled up to where you are
     local W = self.rail:GetWidth()
     local w = 0
-    if now >= self.from + SEEN then w = W elseif last > 0 then w = 10 + step * (last - 0.5) end
+    local final = list[#list]
+    if now >= self.from + SEEN or final.state == "done" and self.from + SEEN > #list then w = W elseif last > 0 then w = 10 + step * (last - 0.5) end
     self.fill:SetWidth(max(1, min(W, w))); self.fill:SetShown(w > 0); self.gleam:SetShown(w > 0 and w < W and style == "forge")
     self.back:SetAlpha(self.from > 1 and 1 or 0.35); self.on:SetAlpha(self.from + SEEN <= #list and 1 or 0.35)
     self.back:SetShown(#list > SEEN); self.on:SetShown(#list > SEEN)

@@ -91,6 +91,7 @@ Core.lua
 Commands.lua
 Fixes.lua
 Main.lua
+Pages.lua
 Hub.lua
 Quiet.lua
 Report.lua

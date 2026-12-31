@@ -226,7 +226,12 @@ local card
 local function PlaceRow(r, i, n, cy)
   local two = n > 3
   local w = two and floor((TW - 8) / 2) or TW
-  r:SetWidth(w); r.name:SetWidth(w - 47); r.count:SetWidth(w - 47 - (r.farm:IsShown() and 46 or 0))
+  local x = two and 35 or 45                                   -- two columns: smaller icons leave more room for the names
+  r.icon:SetSize(two and 28 or 36, two and 28 or 36)
+  r.name:ClearAllPoints(); r.name:SetPoint("TOPLEFT", r, "TOPLEFT", x, -4)
+  r.count:ClearAllPoints(); r.count:SetPoint("TOPLEFT", r, "TOPLEFT", x, -20)
+  r:SetWidth(w); r.name:SetWidth(w - x); r.count:SetWidth(w - x - 2 - (r.farm:IsShown() and 46 or 0))
+  T.Shrink(r.name, 12, 10)
   r:ClearAllPoints()
   if two then r:SetPoint("TOPLEFT", card, "TOPLEFT", TX + ((i - 1) % 2) * (w + 8), -(cy + floor((i - 1) / 2) * 42))
   else r:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -(cy + (i - 1) * 42)) end
@@ -276,7 +281,7 @@ card.oall = CreateFrame("Button", nil, card)
 card.oall:SetSize(130, 16)
 card.oall.text = T.Text(card.oall, 10, C.info); card.oall.text:SetJustifyH("RIGHT"); card.oall.text:SetAllPoints()
 card.oall:SetScript("OnClick", function() if T.Click then T.Click() end; if LS.ShowMore then LS.ShowMore("next") end end)
-card.oall:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", "More recipes", "Every other recipe that still gives you points, with what each earns or costs. Opens More.") end)
+card.oall:SetScript("OnEnter", function(self) T.ShowTip(self, "ANCHOR_TOP", "More recipes", "Every other recipe that still gives you points, with what each earns or costs.") end)
 card.oall:SetScript("OnLeave", T.HideTip)
 card.opts = {}
 for i = 1, MAXOPTS do card.opts[i] = NewOptRow(card) end
@@ -292,6 +297,16 @@ card.chip:SetScript("OnLeave", T.HideTip)
 card.chip:EnableMouse(true)
 
 -- Clicking a recipe shows it in the profession window. A soft highlight on hover says it can be clicked, a flash confirms it.
+-- Route complete: where to go from here
+card.again = T.Button(card, 190, 28, "Choose a profession", "primary")
+T.OnClick(card.again, function() LS.OpenPage("picker") end)
+card.gear = T.Button(card, 110, 28, "Gear")
+card.gear.tipTitle, card.gear.tipText = "Gear", "Gear and enchants your professions can make for you and your alts."
+T.OnClick(card.gear, function() LS.OpenPage("gear") end)
+card.earn = T.Button(card, 170, 28, "Earn gold with it")
+T.OnClick(card.earn, function() LS.OpenPage("earn") end)
+T.OnAccent(function() card.again:Restyle() end)
+
 local function RightClickCompact(_, btn) if btn == "RightButton" then ToggleCompact() end end
 
 local function FlashHit(hit)
@@ -391,7 +406,7 @@ end
 rt.all = CreateFrame("Button", nil, rt); rt.all:SetSize(150, 20); rt.all:SetPoint("TOPRIGHT", rt, "TOPRIGHT", -PAD - 2, -11)
 rt.count = T.Text(rt.all, 12, C.dim); rt.count:SetJustifyH("RIGHT"); rt.count:SetJustifyV("MIDDLE"); rt.count:SetWordWrap(false); rt.count:SetAllPoints()
 RouteLink(rt.all)
-rt.cost = CreateFrame("Button", nil, rt); rt.cost:SetSize(330, 24)
+rt.cost = CreateFrame("Button", nil, rt); rt.cost:SetSize(316, 24)
 rt.cost.text = T.Text(rt.cost, 13, C.text); rt.cost.text:SetWordWrap(false); rt.cost.text:SetJustifyV("MIDDLE"); rt.cost.text:SetAllPoints()
 RouteLink(rt.cost)
 -- when the route and the game disagree (LS.RouteCheck): hover for what it means, click for the list in chat
@@ -402,10 +417,10 @@ rt.check:SetScript("OnLeave", function() T.HideTip() end)
 rt.check:SetScript("OnClick", function() if SlashCmdList and SlashCmdList.LEVELSMITH then SlashCmdList.LEVELSMITH("check") end end)
 
 f.btnOpen = T.Button(f, 170, 28, "Open recipe")
-f.btnOpts = T.Button(f, 84, 28, "More")
-f.btnOpts.tipTitle = "More"
-f.btnOpts.tipText = "Next: other recipes, farming and what to sell. Shopping: everything to buy. The tabs beside it have every other page."
-T.OnClick(f.btnOpts, function() LS.OpenPage("next") end)
+f.btnOpts = T.Button(f, 100, 28, "Shopping")
+f.btnOpts.tipTitle = "Shopping list"
+f.btnOpts.tipText = "The recipes to learn and the materials to buy, by skill range."
+T.OnClick(f.btnOpts, function() LS.OpenPage("shop") end)
 -- The button is dimmed when the recipe cannot be shown right now, but a click is never silent: it says why.
 f.btnOpen.flash = f.btnOpen:CreateTexture(nil, "OVERLAY"); f.btnOpen.flash:SetAllPoints(); f.btnOpen.flash:SetColorTexture(1, 1, 1, 0)
 f.btnOpen:SetScript("OnClick", function(self)
@@ -552,23 +567,18 @@ local function LayoutCraft(st, y)
   card:ClearAllPoints(); card:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
   card:SetWidth(st.complete and W - PAD * 2 or LW)
   local done = f.doneUntil and GetTime() < f.doneUntil
+  card.again:SetShown(st.complete and true or false); card.gear:SetShown(st.complete and not st.gather and true or false); card.earn:SetShown(st.complete and not st.gather and true or false)
 
   if st.complete then
     Chip("Complete", C.good)
     HideMats(); HideOptions()
     local cy = Head(st.icon, C.good, "Done", "Route complete", (st.prof or "This profession") .. " is maxed at " .. st.total .. ".")
-    if LS.OpenPage and not st.gather then
-      if not card.earn then
-        card.earn = T.Button(card, 190, 26, "Earn gold with it", "primary")
-        T.OnClick(card.earn, function() LS.OpenPage("earn") end)
-        T.OnAccent(function() card.earn:Restyle() end)
-      end
-      card.earn:ClearAllPoints(); card.earn:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy); card.earn:Show()
-      cy = cy + 34
-    end
-    return Notes({ MoveNote(st) }, cy, true) + 10
+    cy = Notes({ MoveNote(st) }, cy, true) + 4
+    card.again:ClearAllPoints(); card.again:SetPoint("TOPLEFT", card, "TOPLEFT", HX, -cy)
+    card.earn:ClearAllPoints(); card.earn:SetPoint("LEFT", card.again, "RIGHT", 8, 0)
+    card.gear:ClearAllPoints(); card.gear:SetPoint("LEFT", card.earn, "RIGHT", 8, 0)
+    return cy + 28 + 18
   end
-  if card.earn then card.earn:Hide() end
 
   local s = st.step
   if st.capped then
@@ -752,8 +762,10 @@ local function LayoutTraining(st, t, y, wide)
     tc.go:ClearAllPoints(); tc.go:SetPoint("TOPLEFT", tc, "TOPLEFT", TX, -cy)
     tc.go:SetLabel(LS.navTarget and "Stop" or "Go there")
     tc.go:SetStyle(LS.navTarget and "danger" or wide and "primary" or nil)
-    tc.go:Show()
-    tc.nxt:ClearAllPoints(); tc.nxt:SetPoint("LEFT", tc.go, "RIGHT", 4, 0)
+    local below = st.capped and not st.gather                  -- the button under the cards leads there
+    tc.go:SetShown(not below)
+    tc.nxt:ClearAllPoints()
+    if below then tc.nxt:SetPoint("TOPLEFT", tc, "TOPLEFT", TX, -cy) else tc.nxt:SetPoint("LEFT", tc.go, "RIGHT", 4, 0) end
     tc.nxt:SetShown(count > 1)
     cy = cy + 26 + 14
   else
@@ -816,8 +828,8 @@ local function CostLine(st)
   local ok, R = pcall(LS.RouteTo, target)
   local text = ""
   if ok and R and not R.past then
-    text = Paint(C.head, "Cost to " .. target) .. "  " .. (R.cost > 0 and T.Money(R.cost) or R.unpriced > 0 and Paint(C.dim, "no prices yet") or Paint(C.good, "nothing to buy"))
-    if R.cost > 0 then text = text .. "     " .. Paint(C.head, "Your gold reaches") .. " " .. (R.reach or R.skill) end
+    text = Paint(C.head, "Cost to " .. target) .. "  " .. (R.cost > 0 and (R.unpriced > 0 and Paint(C.dim, "at least ") or "") .. T.Money(R.cost) or R.unpriced > 0 and Paint(C.dim, "no prices yet") or Paint(C.good, "nothing to buy"))
+    if R.cost > 0 and R.unpriced == 0 then text = text .. "     " .. Paint(C.head, "Your gold reaches") .. " " .. (R.reach or R.skill) end
   end
   rt.costKey, rt.costAt, rt.costText = key, GetTime(), text
   return text
@@ -864,7 +876,7 @@ local function LayoutCompact(st)
   cp.name:SetText(name); T.Color(cp.name, color)
   local cy = 28 + T.Place(cp.name, cp, SX + 50, 28, ST - 50)
   cp.left:SetText(left)
-  if left ~= "" then cy = cy + 2 + T.Place(cp.left, cp, SX + 50, cy + 2, ST - 50) end
+  if left ~= "" then cp.left:SetWidth(ST - 50); T.Shrink(cp.left, 12, 10); cy = cy + 2 + T.Place(cp.left, cp, SX + 50, cy + 2, ST - 50) end
   cy = max(cy, 56) + 8
   cp.hit:SetShown(not (st.complete or st.capped or st.unlearned or st.gather))
   if cp.hit:IsShown() then
@@ -888,6 +900,7 @@ local function LayoutCompact(st)
   end
   local t = not st.complete and NextRank(st) or nil
   tc.rank = t and t.rank
+  if st.capped and not st.gather then t = nil end              -- the card is about the trainer already, and the button below leads there
   cp.rule:Hide(); cp.train:SetShown(t ~= nil); cp.go:SetShown(t ~= nil and t.trainer ~= nil)
   if t then
     cp.rule:ClearAllPoints(); cp.rule:SetPoint("TOPLEFT", cp, "TOPLEFT", SX, -(cy + 1)); cp.rule:SetPoint("TOPRIGHT", cp, "TOPRIGHT", -SX, -(cy + 1)); cp.rule:Show()
@@ -1017,6 +1030,7 @@ local function Layout(st, mode)
   local small = mode == "compact"
   f:SetWidth(small and SMALL or W)
   f.bCog:SetShown(small); f.bPick:SetShown(small)
+  f.picon:ClearAllPoints(); f.picon:SetPoint("TOPLEFT", hdr, "TOPLEFT", small and 10 or PAD + 2, -7)
   if small then
     T.Cancel("pulse"); tc.pulsing = false
     cp:Show(); bar:Show()
@@ -1032,18 +1046,18 @@ local function Layout(st, mode)
     T.Cancel("pulse"); tc.pulsing = false
     if not st.complete then right = LayoutAfter(st, y) end
   end
-  local h = max(CARDH, left, right)
+  local h = max(st.complete and 176 or CARDH, left, right)
   card:SetHeight(h); tc:SetHeight(h); nx:SetHeight(h)
   y = y + h + 8
   -- the bottom: what the rest costs, and the one thing to press
-  rt.cost.text:SetText(CostLine(st))
+  rt.cost.text:SetText(CostLine(st)); T.Shrink(rt.cost.text, 13, 10)
   rt.cost:ClearAllPoints(); rt.cost:SetPoint("TOPLEFT", f, "TOPLEFT", PAD + 4, -(y + 2)); rt.cost:SetShown(not st.gather)
   local b = st.gather and f.btnTrack or f.btnOpen
   if not st.complete or st.gather then
     b:SetWidth(170); b.label:SetWidth(162); b:ClearAllPoints(); b:SetPoint("TOPRIGHT", f, "TOPRIGHT", -PAD - 2, -y); b:Restyle(); b:Show()
     if not st.gather then f.btnOpts:ClearAllPoints(); f.btnOpts:SetPoint("RIGHT", b, "LEFT", -6, 0); f.btnOpts:Show() end
   end
-  return y + 28 + 10
+  return st.complete and not st.gather and y + 8 or y + 28 + 10
 end
 
 local function UpdateButtons(st)
@@ -1058,7 +1072,7 @@ local function UpdateButtons(st)
   if st.capped then
     local t = st.training
     f.btnOpen.craft = nil
-    f.btnOpen:SetLabel(LS.navTarget and "Stop navigation" or "Train first")
+    f.btnOpen:SetLabel(LS.navTarget and "Stop navigation" or t.trainer and "Go to the trainer" or "Train first")
     f.btnOpen:SetStyle(LS.navTarget and "danger" or (t.status == "ready" and "primary" or nil))
     f.btnOpen:SetOff(not (t.trainer or LS.navTarget))
     f.btnOpen.tipTitle = "Train " .. t.rank .. " first"

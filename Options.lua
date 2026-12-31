@@ -29,7 +29,7 @@ hdr:SetPoint("TOPLEFT", F, "TOPLEFT", 0, 0); hdr:SetPoint("TOPRIGHT", F, "TOPRIG
 hdr:EnableMouse(true); hdr:RegisterForDrag("LeftButton")
 hdr:SetScript("OnDragStart", function() F:StartMoving() end)
 hdr:SetScript("OnDragStop", function() F:StopMovingOrSizing() end)
-F.title = T.Text(hdr, 15, C.text); F.title:SetText("Next")
+F.title = T.Text(hdr, 15, C.text); F.title:SetText("What to do next")
 F.title:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -13)
 F.sub = T.Text(hdr, 11, C.dim); F.sub:SetWordWrap(false); F.sub:SetWidth(SW - 60)
 F.sub:SetPoint("TOPLEFT", hdr, "TOPLEFT", 16, -33)
@@ -54,6 +54,7 @@ B.why:SetPoint("TOPLEFT", B, "TOPLEFT", 58, -48)
 B.use = T.Button(B, 190, 22, "Put it on the craft card", "primary")
 B.use:SetPoint("BOTTOMLEFT", B, "BOTTOMLEFT", 58, 10)
 T.OnClick(B.use, function()
+  if B.act then return B.act() end
   if B.learn then LS.GoLearn(B.learn)
   elseif B.train then if LS.navTarget then LS.NavStop() else LS.GoTrainer() end
   elseif B.rid then LS.PickOption(B.rid) end
@@ -103,17 +104,14 @@ F.more:Hide()
 
 F.rule2 = T.Hairline(F)
 F.note = T.Text(F, 10, C.faint); F.note:SetWidth(SW - 32)
-F.auto = T.Button(F, SW - 32, 24, "Let the craft card follow this advice: off")
+F.auto = T.Check(F, 390, "Let the craft card follow this advice", function(on) LS.SetSmart(on); LS.OptionsUpdate() end)
 F.auto.tipTitle = "Follow this advice"
 F.auto.tipText = "On: when the guide's recipe would cost you gold or isn't a sure point, the craft card switches to the recipe in Do this next. "
   .. "It never picks green, and it uses your own materials first."
-T.OnClick(F.auto, function() LS.SetSmart(not LS.SmartOn()); LS.OptionsUpdate() end)
 F.guide = T.Button(F, 200, 24, "Use the guide's recipe")
 F.guide.tipTitle = "Use the guide's recipe"
 F.guide.tipText = "Undo your pick for this step: the craft card goes back to the guide's recipe."
 T.OnClick(F.guide, function() LS.PickOption(nil) end)
-F.done = T.Button(F, 90, 24, "Close")
-T.OnClick(F.done, function() F:Hide() end)
 
 local function DiffRGB(kind)
   local d = T.DIFF and T.DIFF[kind == "sure" and "optimal" or "medium"]
@@ -155,6 +153,15 @@ local function LearnBox(st)
   B.use:SetShown(e.trainer ~= nil)
 end
 
+-- A box for when there is no recipe to name: what to do about it, and the button that does it
+local function Say(icon, head, name, why, color, label, act)
+  B.rid, B.act = nil, act
+  B.head:SetText(head); B.icon:SetIcon(icon); B.name:SetText(name); B.why:SetText(why)
+  B.bar:SetColorTexture(color[1], color[2], color[3], 1)
+  B.use:SetShown(act ~= nil)
+  if act then B.use:SetLabel(label); B.use:SetStyle("primary"); B.use.tipTitle, B.use.tipText = nil, nil end
+end
+
 function LS.OptionsUpdate()
   if not F:IsShown() then return end
   local st = LS.state
@@ -166,6 +173,7 @@ function LS.OptionsUpdate()
   local y = HEAD + 10
   local ri, hi = 0, 0
   local function heading(text)
+    if hi > 0 then y = y + 4 end
     hi = hi + 1
     local h = Head(hi)
     h:SetText(text); h:ClearAllPoints(); h:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -y); h:Show()
@@ -183,14 +191,28 @@ function LS.OptionsUpdate()
 
   local train = st and (st.capped or st.unlearned) and st.training
   local learn = st and not train and st.learn or nil
-  B.train, B.learn = train and true or nil, learn
+  local function Box(button)
+    B:ClearAllPoints(); B:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y)
+    B:SetHeight(52 + (B.why:GetStringHeight() or 14) + (button and 36 or 6))
+    B:Show()
+    y = y + B:GetHeight() + 10
+  end
+  local complete = st and st.complete
+  B.train, B.learn, B.act = train and true or nil, learn, nil
   if train or learn then
     B.rid = nil
     if learn then LearnBox(st) else TrainBox(st) end
-    B:ClearAllPoints(); B:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y)
-    B:SetHeight(52 + (B.why:GetStringHeight() or 14) + ((learn or st.training).trainer and 36 or 6))
-    B:Show()
-    y = y + B:GetHeight() + 10
+    Box((learn or st.training).trainer)
+  elseif complete then
+    Say(LS.P.icon, "Done", LS.PROFNAME .. " is at " .. LS.TOTAL, "No recipe gives you points any more. Choose the next profession to level.", C.good,
+      "Choose a profession", function() LS.OpenPage("picker") end)
+    Box(true)
+  elseif not adv then
+    local can = LS.CanOpenProfession()
+    Say(LS.P.icon, "One thing first", "Open your " .. LS.PROFNAME .. " window",
+      "Then this page shows every recipe that gives you points, from the recipes you know, your bags and today's prices.", C.gold,
+      "Open " .. LS.PROFNAME, can and function() LS.OpenProfession() end or nil)
+    Box(can)
   end
 
   if not adv and learn then
@@ -199,13 +221,11 @@ function LS.OptionsUpdate()
     F.note:SetText(st.unlearned and "Once you've learned it, open its window to see every recipe that gives you points here."
       or "Open your profession window to see which recipes give you points after that.")
   elseif not adv then
-    B:Hide()
-    heading("Open your " .. string.upper(LS.PROFNAME or "PROFESSION") .. " WINDOW")
-    F.note:SetText("What next reads your recipes, bags and gear from the open profession window.")
+    F.note:SetText("")
   else
     local np = adv.next
     local best = np.best
-    if not (train or learn) then
+    if not (train or learn or complete) then
     B:ClearAllPoints(); B:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y)
     local onCard
     B.head:SetText("Do this next")
@@ -225,14 +245,12 @@ function LS.OptionsUpdate()
       B.rid = nil
       B.icon:SetIcon(st and st.step and st.step.icon)
       B.name:SetText("No sure point right now")
-      B.why:SetText("Nothing you know is orange, and no yellow recipe can be made from your own materials. Follow the guide's recipe and buy its materials, or train your next rank if it's ready.")
+      B.why:SetText("Nothing you know is a sure point with what you have. Follow the guide's recipe and buy its materials.")
       B.bar:SetColorTexture(0.5, 0.5, 0.55, 1)
       B.use:Hide()
       onCard = true
     end
-    B:SetHeight(52 + (B.why:GetStringHeight() or 14) + (onCard and 6 or 36))
-    B:Show()
-    y = y + B:GetHeight() + 10
+    Box(not onCard)
     end
 
     if #(adv.writs or {}) > 0 then
@@ -251,7 +269,7 @@ function LS.OptionsUpdate()
     -- at a cap the best one isn't in the box, so it leads the list
     local others = np.others
     if (train or learn) and best then others = { best }; for _, c in ipairs(np.others) do others[#others + 1] = c end end
-    if #others > 0 then
+    if #others > 0 and not complete then
       heading(train and "These give points once you've trained" or learn and "Until then: recipes you know that give points" or "Other recipes that give points")
       local SHOWN = 5
       for i = 1, (F.showAll and #others or math.min(SHOWN, #others)) do
@@ -279,8 +297,7 @@ function LS.OptionsUpdate()
 
     -- materials on your shopping list you can farm yourself: how, where, and what it saves; ones you can't yet say why
     local farm = adv.farm or {}
-    if #farm > 0 then
-      y = y + 4
+    if #farm > 0 and not complete then
       heading("Farm instead of buying  ·  to skill " .. (LS.NextBracket and LS.NextBracket(st and st.skill or 1) or LS.TOTAL))
       local shown, cant, order = 0, {}, {}
       -- materials you can farm in the same zone make one trip: one row for the trip
@@ -348,7 +365,6 @@ function LS.OptionsUpdate()
     end
 
     if #adv.sell > 0 then
-      y = y + 4
       heading("Sell instead")
       for _, s in ipairs(adv.sell) do
         row(T.ItemIcon(s.id), s.name .. T.Paint(C.faint, "  x" .. T.Commas(s.have)),
@@ -361,11 +377,10 @@ function LS.OptionsUpdate()
     -- Merchant's Favor: balance, where it buys recipes, and the Certification near 300
     local camp = LS.FavorCamp and LS.FavorCamp()
     if camp then
-      y = y + 4
-      heading("Merchant's favor")
+      heading("Merchant's Favor")
       local bal = adv.favor
-      row(134943, (bal and (T.Commas(bal) .. " Merchant's Favor") or "Merchant's Favor"),
-        "Recipe vendor for every profession at " .. camp.name .. ".", T.Paint(C.info, "go there"), nil, camp.name,
+      row(134943, camp.name .. (bal and T.Paint(C.faint, "   you have " .. T.Commas(bal) .. " Favor") or ""),
+        "Its vendors sell extra recipes for Merchant's Favor.", T.Paint(C.info, "go there"), nil, camp.name,
         "Fill Waylaid Crates and hand them in at " .. camp.name .. " (" .. camp.zone .. ") for Merchant's Favor. Its " .. (LS.PROFNAME or "")
           .. " vendor sells extra recipes: many for 30 to 45 Favor, others need Friendly or Honored. Click to go there.")
       local r = F.rows[ri]; if r then r.nav = camp end
@@ -376,22 +391,21 @@ function LS.OptionsUpdate()
       end
     end
     F.note:SetText(train and "Learn the rank first: crafting before it uses up materials for no points."
-      or "Do this next never picks green (a point now and then) or yellow you'd have to buy for. They're listed so you can choose them yourself.")
+      or complete and "" or "Do this next skips green recipes, and yellow ones you'd have to buy materials for. You can still pick them from the list.")
   end
 
   y = y + 6
+  local note = F.note:GetText() ~= ""
   F.rule2:ClearAllPoints(); F.rule2:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y); F.rule2:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -y)
   F.note:ClearAllPoints(); F.note:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(y + 10))
-  local by = y + 10 + (F.note:GetStringHeight() or 24) + 10
+  local by = y + 10 + (note and (F.note:GetStringHeight() or 24) + 8 or 0)
   local picked = LS.PDB().pick ~= nil
   F.guide:SetShown(picked)
-  F.auto:SetLabel("Let the craft card follow this advice: " .. (LS.SmartOn() and "on" or "off"))
-  F.auto:SetSelected(LS.SmartOn())
-  F.auto:ClearAllPoints(); F.auto:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -by)
-  by = by + 32
-  F.guide:ClearAllPoints(); F.guide:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -by)
-  F.done:ClearAllPoints(); F.done:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -by)
-  F:SetHeight(by + 24 + 16)
+  F.auto:SetShown(not complete); F.rule2:SetShown(not complete)
+  F.auto:SetChecked(LS.SmartOn())
+  F.auto:ClearAllPoints(); F.auto:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(by + 1))
+  F.guide:ClearAllPoints(); F.guide:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -by)
+  F:SetHeight(complete and y + 6 or by + 24 + 12)
 end
 
 function LS.ToggleOptions(open)

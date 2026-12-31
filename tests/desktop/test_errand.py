@@ -145,7 +145,7 @@ class Errand(unittest.TestCase):
             d.g.CLOCK = lambda: time.process_time() * 1000
             d.lua.execute("debugprofilestop = function() return CLOCK() end")
             d.LS.ErrandClick("LeftButton", id, 5)
-            self.assertIn("looking for the nearest place", " ".join(d.g.CHAT.values()))
+            self.assertIn("Looking for the nearest place", " ".join(d.g.CHAT.values()))
             frames = 0
             while not d.LS.navTarget and frames < 400:
                 d.wait(0.05)

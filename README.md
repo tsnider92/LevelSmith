@@ -22,16 +22,16 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 - **Alts.** Gear your characters can make for each other: what to craft here and which alt to send it to, and which alt can craft an upgrade for the character you are on. Each character is remembered as you last left it (log in once, and open its profession windows once).
 - **Gear.** What your professions can make for you and your alts, from the recipes your characters know: gear that beats what you wear from every profession you have (judged for your spec, armor included), enchants you know for pieces that have none, what to craft and send to an alt, and what an alt can craft for you. What you have the materials for comes first. "Learn and craft" adds recipes you don't know yet (tailoring, leatherworking, blacksmithing, engineering) for you and each alt, with where to get the recipe: trainer, vendor and price, auction house, quest or drop. A click leads there. LevelSmith reads the recipes when a profession's window is open, so open each one once.
 - **Looks.** Eight colors for the windows, one of them your class color (Settings).
-- **More.** Opens the menu on Next. **Next** gives plain answers, from your recipes, bags, gear and prices: the recipe for your next guaranteed point (your own materials first; never green, and yellow only when your materials cover it), every other recipe that still gives points with what it earns or costs per craft (Show all lists them all), materials worth selling because only green and grey recipes still use them, Craftsman's Writs you can fill, and your Merchant's Favor with where to spend it. Let the craft card follow it with one switch.
+- **Next.** A tab above the guide. It gives plain answers, from your recipes, bags, gear and prices: the recipe for your next guaranteed point (your own materials first; never green, and yellow only when your materials cover it), every other recipe that still gives points with what it earns or costs per craft (Show all lists them all), materials worth selling because only green and grey recipes still use them, Craftsman's Writs you can fill, and your Merchant's Favor with where to spend it. Let the craft card follow it with one switch.
 - **TRAINING card.** The next rank to train, whether you can train it yet (skill and level needed), and the trainer's name and location for your faction. Ranks that come from a book or a quest say so. At a skill cap (75, 150, 225) without the next rank, the craft card says TRAIN FIRST, because crafting gives no points until you learn it.
 - **Go there.** Plans the way to the trainer and draws it on the world map and minimap, with flights (the ones your character has discovered), boats, zeppelins, skyships and the tram when it's far. LevelSmith's own arrow leads from step to step, in one of four looks you pick by picture; Settings can use TomTom or a map pin instead. On foot the path goes around hills, walls and water and prefers roads. The walking maps come with LevelSmith and are made from the game's own terrain by `tools/walkmaps`.
 - **Disenchant advice.** Hover any green, blue or purple gear: what it likely disenchants into (with chances), what that's worth at Auctionator's prices next to its auction and vendor price, and whether to sell, disenchant or vendor it. Enchanters see when their Enchanting route still needs those materials. `/ls de off` turns it off.
-- **Farm instead of buying.** More › Next lists the materials your route needs up to your next training that you can farm yourself (by your level and your Skinning, Herbalism, Mining or Fishing skill): how, where, and what it saves at auction prices. The craft card's Farm line names the best one for the step, and the shopping list tags them "farm". What you can't farm yet says why.
+- **Farm instead of buying.** Next lists the materials your route needs up to your next training that you can farm yourself (by your level and your Skinning, Herbalism, Mining or Fishing skill): how, where, and what it saves at auction prices. The craft card's Farm line names the best one for the step, and the shopping list tags them "farm". What you can't farm yet says why.
 - **Where to farm.** Hover a material on the card or in the shopping list to see where to get it: the places you've actually looted it first (click to walk there), then the usual spots for your faction, labeled as classic-era spots that may differ on WoW Forever.
-- **Profession planner.** What leveling each profession to 300 would cost you at today's prices, cheapest first (Settings, or `/ls plan`).
+- **Profession planner.** What leveling each profession to 300 would cost you at today's prices, cheapest first (Professions › Costs, or `/ls plan`).
 - **Craft in one press.** With the materials in your bags, the first panel button becomes "Craft N" and crafts the step.
 - **Material tooltips anywhere.** Hover a material your professions use, in your bags, the auction house or a link, for how many you need, how to get it, the best place and what else to farm on the same trip. Hold Shift for every spot.
-- **Farm together.** Materials you can farm in the same zone are grouped into one trip on the craft card and in More › Next.
+- **Farm together.** Materials you can farm in the same zone are grouped into one trip on the craft card and on the Next page.
 - **Your whole route on one page.** Route in the menu lists every step to 75, 150, 225 or 300: the craft, its materials and what it still costs at your prices, less what you already have. It says the skill your gold reaches, marks where to train, and shows a cheaper recipe on the step where one would save you gold today.
 - **Net cost.** The Shopping tab and the planner show what selling the route's crafts brings back (vendor price, up to the auction price) and the net cost; the planner ranks professions by it.
 - **Cheaper alternatives.** Where a route step has an alternative recipe, LevelSmith prices both at your prices and the craft card says when the alternative is clearly cheaper.
@@ -67,7 +67,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | `/ls` | Choose a profession |
 | `/ls show`, `/ls hide` | Show or hide the panel |
 | `/ls settings` | Layout, navigation, size and opacity |
-| `/ls more` | The menu's Next and Shopping pages |
+| `/ls more` | What to do next: other recipes, farming, what to sell |
 | `/ls gear` | Gear and enchants your professions can make for you and your alts |
 | `/ls pair` | Two professions side by side: what to gather for the one you craft with |
 | `/ls best` | The best move now: craft, sell, train or switch character, from what you have |
@@ -77,7 +77,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | `/ls shop` | The Shopping tab (`/ls shop auc` sends it to Auctionator) |
 | `/ls open` | Show the craft-now recipe in your profession window |
 | `/ls help all` | Every command |
-| `/ls auto [on\|off]` | Let the craft card follow More › Next's advice |
+| `/ls auto [on\|off]` | Let the craft card follow the Next page's advice |
 | `/ls spec [name\|auto]` | The spec upgrades are judged for (default: the talent tree with the most points) |
 | `/ls plan [chat]` | Profession planner: each profession's cost to 300 at today's prices |
 | `/ls de [on\|off]` | Disenchant advice in item tooltips (and the bag summary at vendors) |
@@ -103,7 +103,7 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 
 - Built for the WoW Forever client (interface 16001). Other clients are not supported.
 - Auctionator, TomTom and Shortest Path Forever are optional. Without them LevelSmith still works: prices are left out, and directions use LevelSmith's own arrow. If you'd rather have Shortest Path Forever lead the way, tick it in Settings, under Arrow.
-- Languages: English, German, French, Spanish, Brazilian Portuguese, Russian, Korean, and Simplified and Traditional Chinese, following your game. Settings has a switch back to English. Other game languages show English text with your game's own recipe names. The translations are machine-made and not yet checked by native speakers: corrections are welcome, one line each in `Locales/`. In a game that isn't English, enchant advice in More › Gear leaves out the enchants in your own open Enchanting window, and `/ls` chat messages with lists stay partly English.
+- Languages: English, German, French, Spanish, Brazilian Portuguese, Russian, Korean, and Simplified and Traditional Chinese, following your game. Settings has a switch back to English. Other game languages show English text with your game's own recipe names. The translations are machine-made and not yet checked by native speakers: corrections are welcome, one line each in `Locales/`. In a game that isn't English, enchant advice on the Gear page leaves out the enchants in your own open Enchanting window, and `/ls` chat messages with lists stay partly English.
 
 ## Accuracy
 
@@ -130,7 +130,7 @@ LevelSmith comes in two editions, LevelSmith for desktop and DS LevelSmith for D
 | | LevelSmith (desktop) | DS LevelSmith (DS Forever, AYN Thor) |
 | --- | --- | --- |
 | Shows the guide | Panel and windows beside the profession window | The bottom screen's Professions room; on the top screen a LevelSmith button that opens the guide window (step, recipes, shopping list), the profession picker, a card for a profession just chosen and the arrow to a trainer |
-| Files of its own | `Main.lua`, `UI.lua`, `Settings.lua`, `Shop.lua`, `Options.lua`, `More.lua`, `Welcome.lua`, `RouteChoices.lua`, `EnchantRoute.lua`, `SmithRoute.lua` | `DSForever/`, and `LevelSmith_DSForever/`, which feeds the bottom screen |
+| Files of its own | `Main.lua`, `UI.lua`, `Settings.lua`, `Shop.lua`, `Options.lua`, `More.lua`, `Welcome.lua`, `Pages.lua`, `RouteChoices.lua`, `EnchantRoute.lua`, `SmithRoute.lua` | `DSForever/`, and `LevelSmith_DSForever/`, which feeds the bottom screen |
 | File list | `LevelSmith.toc` | `DSForever/LevelSmith.toc` |
 | Changelog | `CHANGELOG.md` | `CHANGELOG-DSForever.md` |
 | Comes from | CurseForge and GitHub releases | DS Forever's Settings > Add-ons, from the GitHub release |

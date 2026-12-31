@@ -56,6 +56,7 @@ class Study(unittest.TestCase):
         text = self.page({made: item("CHEST", 4, 1, STR=1, STA=9)}, alts=[("Bob", "Rogue", 19)])
         self.assertIn("Learn and craft for your alts", text)
         self.assertIn("For Bob (Rogue 19)", text)
+        self.assertRegex(text, r"For Bob \(Rogue 19\)\n.*Stamina.*\nLearn the recipe from a trainer")      # two lines a row
 
     def test_nothing_soulbound_for_an_alt(self):
         rid, made, *_ = pick("T")

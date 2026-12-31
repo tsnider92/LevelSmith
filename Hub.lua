@@ -216,11 +216,7 @@ for _, p in ipairs(PAGES) do
     local set = w.SetHeight
     function w:SetHeight(h) set(self, max(h, MINH)) end
     if w:GetHeight() > 0 then w:SetHeight(w:GetHeight()) end
-    -- the cross sits in the strip's corner, as on every window of the game
-    if w.close then
-      w.close:SetParent(w.grip); w.close:SetFrameLevel((w.grip:GetFrameLevel() or 1) + 3)
-      w.close:ClearAllPoints(); w.close:SetPoint("RIGHT", w.grip, "RIGHT", -5, 0)
-    end
+    if w.close then T.CloseOnStrip(w) end
   end
 end
 LS.RegisterCallback(LS.MenuUpdate)

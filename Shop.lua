@@ -70,7 +70,7 @@ F.side = T.Card(F); F.side:SetSize(RW, CARDH); F.side:SetPoint("TOPRIGHT", F, "T
 local function ShowTip(row)
   if row.recipe then
     local e = row.recipe
-    T.ShowTip(row, "ANCHOR_RIGHT", e.name, (e.now and "Your route needs it now. " or ("Your route needs it by skill " .. e.by .. ". ")) .. LS.LearnText(e)
+    T.ShowTip(row, "ANCHOR_RIGHT", e.name, (e.cost and ((e.auction and "About " or "A vendor asks ") .. T.Money(e.cost) .. (e.auction and " at auction. " or ". ")) or "") .. (e.now and "Your route needs it now. " or ("Your route needs it by skill " .. e.by .. ". ")) .. LS.LearnText(e)
       .. (e.trainer and " Click for the way there." or ""))
     return
   end
@@ -291,7 +291,7 @@ local function Paint()
       elseif e.recipe then
         r.icon:SetIcon((e.recipe.makes and T.ItemIcon(e.recipe.makes)) or LS.P.icon)
         r.name:SetText(e.recipe.name); r.qty:SetText("")
-        r.cost:SetText(T.Paint(C.gold, e.recipe.now and "now" or ("by skill " .. e.recipe.by)) .. T.Paint(C.faint, e.recipe.get and "  recipe item" or "  trainer"))
+        r.cost:SetText(T.Paint(C.gold, e.recipe.now and "now" or ("by skill " .. e.recipe.by)) .. (e.recipe.cost and "  " .. T.Money(e.recipe.cost) or T.Paint(C.faint, e.recipe.get and "  recipe item" or "  trainer")))
       else
         r.icon:SetIcon(T.ItemIcon(e.id))
         r.name:SetText(e.name)
@@ -323,6 +323,7 @@ function LS.ShopUpdate()
   for _, e in ipairs((past or LS.P.gather) and {} or LS.RouteRecipes(from, to)) do
     if not e.known and not sooner[e.key] then learn[#learn + 1] = e; e.now = e.by <= skill end
   end
+  LS.shopLearn = learn
   -- then what the auction house has, then what a vendor sells
   F.list = {}
   local function Add(header, rows, sum)
@@ -331,12 +332,13 @@ function LS.ShopUpdate()
     for _, e in ipairs(rows) do F.list[#F.list + 1] = e end
   end
   local recipes, ah, vendor, ahSum, vSum = {}, {}, {}, 0, 0
-  for _, e in ipairs(learn) do recipes[#recipes + 1] = { recipe = e } end
+  local rSum = 0
+  for _, e in ipairs(learn) do recipes[#recipes + 1] = { recipe = e }; rSum = rSum + (e.cost or 0) end
   for _, e in ipairs(list) do
     if e.src == "vendor" or e.vendor and e.src ~= "auction" and not e.price then vendor[#vendor + 1] = e; vSum = vSum + (e.cost or 0)
     else ah[#ah + 1] = e; ahSum = ahSum + (e.cost or 0) end
   end
-  Add("Recipes to learn", recipes); Add("Auction house", ah, ahSum); Add("Trade supply vendor", vendor, vSum)
+  Add("Recipes to learn", recipes, rSum); Add("Auction house", ah, ahSum); Add("Trade supply vendor", vendor, vSum)
   PaintSide(not past and from, to)
   F.sub:SetText((LS.PROFNAME or "") .. "   ·   skill " .. floor(from) .. " to " .. to .. "   ·   minus bags and bank")
   if LS.state and not LS.state.gather then F.road:Update(LS.state) end
@@ -352,21 +354,21 @@ function LS.ShopUpdate()
     if b.vendor > 0 then parts[#parts + 1] = LS.T.Money(b.vendor) .. T.Paint(C.faint, " at a vendor") end
     if b.auction > b.vendor then parts[#parts + 1] = T.Paint(C.faint, "up to ") .. LS.T.Money(b.auction) .. T.Paint(C.faint, " at auction") end
     F.back:SetText(table.concat(parts, T.Paint(C.faint, "  ·  ")))
-    F.net:SetText(LS.Net(totals.cost, b))
+    F.net:SetText(LS.Net(totals.cost + rSum, b))
   end
   if #list == 0 then
     F.total:SetText(""); F.totalLabel:SetText("All set")
     F.note:SetText("")
   elseif totals.source or totals.vendor then
     F.totalLabel:SetText(totals.unpriced > 0 and "Estimated cost (priced items)" or "Estimated cost")
-    F.total:SetText(totals.priced > 0 and T.Money(totals.cost) or T.Paint(C.faint, "no prices yet"))
+    F.total:SetText(totals.priced > 0 and T.Money(totals.cost + rSum) or T.Paint(C.faint, "no prices yet"))
     if totals.unpriced > 0 then
       F.note:SetText(totals.unpriced .. (totals.unpriced == 1 and " item has" or " items have") .. " no price yet and " .. (totals.unpriced == 1 and "is" or "are") .. " not in this total. "
         .. (totals.source and "Scan the auction house with Auctionator" or "Install Auctionator and scan the auction house") .. ", or visit a vendor that sells them.")
     else
       F.note:SetText("Prices: " .. (totals.source and (totals.source .. " (your latest scan)") or "")
         .. ((totals.source and totals.vendor) and ", and " or "")
-        .. (totals.vendor and "vendor prices" or "") .. ".")
+        .. (totals.vendor and "vendor prices" or "") .. "." .. (rSum > 0 and " The recipes to buy are included." or ""))
     end
   else
     F.totalLabel:SetText("Estimated cost")
@@ -397,6 +399,16 @@ function LS.SendToAuctionator()
         if ok and type(r) == "string" and r ~= "" then str = r end
       end
       terms[#terms + 1] = str or ('"' .. e.name .. '"')
+    end
+  end
+  for _, e in ipairs(LS.shopLearn or {}) do                    -- recipes that are for sale there, one each
+    if e.auction then
+      local name, str = LS.ItemName(e.sheet), nil
+      if api.ConvertToSearchString then
+        local ok, r = pcall(api.ConvertToSearchString, "LevelSmith", { searchString = name, isExact = true, quantity = 1 })
+        if ok and type(r) == "string" and r ~= "" then str = r end
+      end
+      terms[#terms + 1] = str or ('"' .. name .. '"')
     end
   end
   if #terms == 0 then

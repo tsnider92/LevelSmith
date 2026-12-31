@@ -173,6 +173,8 @@ local function Show(prof, rid, name)
   if rid then C_Timer.After(0.8, function() LS.Detect(); LS.OpenRecipe(rid, name) end) end
 end
 
+LS.ShowRecipe = Show
+
 -- The window -----------------------------------------------------------------------------------------------------------------------
 local SW, HEAD, ROWH = 640, 62, 38
 local SHOW = { gear = 4, enchants = 3, send = 3, ask = 2, learn = 4 }            -- at most: the page has to fit a small screen

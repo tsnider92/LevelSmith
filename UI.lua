@@ -557,8 +557,18 @@ local function LayoutCraft(st, y)
     Chip("Complete", C.good)
     HideMats(); HideOptions()
     local cy = Head(st.icon, C.good, "Done", "Route complete", (st.prof or "This profession") .. " is maxed at " .. st.total .. ".")
+    if LS.OpenPage and not st.gather then
+      if not card.earn then
+        card.earn = T.Button(card, 190, 26, "Earn gold with it", "primary")
+        T.OnClick(card.earn, function() LS.OpenPage("earn") end)
+        T.OnAccent(function() card.earn:Restyle() end)
+      end
+      card.earn:ClearAllPoints(); card.earn:SetPoint("TOPLEFT", card, "TOPLEFT", TX, -cy); card.earn:Show()
+      cy = cy + 34
+    end
     return Notes({ MoveNote(st) }, cy, true) + 10
   end
+  if card.earn then card.earn:Hide() end
 
   local s = st.step
   if st.capped then

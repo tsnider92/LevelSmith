@@ -3,7 +3,7 @@ import unittest
 
 from test_desktop import Desktop
 
-SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.45.0" } '
+SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.46.0" } '
 SPF = """ SPF = { calls = {}, accept = true }
 ShortestPathForever = { API = {
   Navigate = function(owner, map, x, y, title) SPF.calls[#SPF.calls + 1] = { owner, map, x, y, title }

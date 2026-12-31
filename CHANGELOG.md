@@ -2,6 +2,13 @@
 
 ## 1.46.0
 
+- New page, Earn gold: what your recipes would bring after their materials at your own auction prices, best first. It also shows what your alts could make, which recipes are worth learning and how soon they pay for themselves, and what you could gather. After 300 the guide card leads there.
+- New on the Route page: when other recipes would save you gold at today's prices, one click puts them in your route, and one click brings the guide's route back. LevelSmith says so in chat after you visit the auction house, once per finding. Quiet chat leaves it out.
+- Shopping now counts the recipes you have to buy: the price of each, and all of them in the total. Recipes from the auction house go into the Auctionator list too.
+- New page, Specialize: the paths of Blacksmithing, Leatherworking and Engineering, what each one makes, what to bring and how much of it you have, and the way to who starts it. The route to 300 doesn't need one.
+- Fixed: the recipes for Nature Protection Potion and Philosopher's Stone cost 20 and 80 silver, not gold.
+- Blacksmithing from 235 to 245 is now Big Black Mace, taught by Brikk Keencraft in Booty Bay. It came out 10 to 40 gold cheaper than the boots and belt before it in all 16 US and EU auction houses, because vendors pay well for the maces ([Data by Umbral Market](https://umbralmarket.com/forever)).
+- One quest less: you no longer need the Imperial Plate Belt plans.
 - Less stutter: opening a profession window, crafting and changing bags ask the game far fewer questions. Opening Tailoring used to take about 19,000 and now takes about 3,600.
 - Working out a long way in the background no longer causes a hitch the first time.
 - Fixed: tips about gear you can craft for yourself, scopes, and enchants for shields, off hands and two-handers never showed, because WoW Forever doesn't have the game function they asked.
@@ -10,11 +17,6 @@
 - Fixed: errors in the shopping list when you changed to a gathering profession while it was open.
 - Fixed: /ls advice chat offered recipes at a skill cap. It says to train first now.
 - Fixed: enchants and class items you can make yourself are recognized in every language, not only in English.
-
-## 1.45.1
-
-- Blacksmithing from 235 to 245 is now Big Black Mace, taught by Brikk Keencraft in Booty Bay. It came out 10 to 40 gold cheaper than the boots and belt before it in all 16 US and EU auction houses, because vendors pay well for the maces ([Data by Umbral Market](https://umbralmarket.com/forever)).
-- One quest less: you no longer need the Imperial Plate Belt plans.
 
 ## 1.45.0
 

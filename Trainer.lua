@@ -40,9 +40,9 @@ local SWAPS = {
   },
   alchemy = {
     { 195, 225, { 195, 205, 11, AGILITY },
-                { 205, 225, 22, MANA, alt = "Vendors in Gadgetzan and Booty Bay sell Nature Protection Potion (20 gold), which takes cheaper herbs. " .. MORE } },
+                { 205, 225, 22, MANA, alt = "Vendors in Gadgetzan and Booty Bay sell Nature Protection Potion (20 silver), which takes cheaper herbs. " .. MORE } },
     { 225, 235, { 225, 235, 14, MANA, train = true,
-                  note = "Philosopher's Stone (80 gold, Alchemist Pestlezugg in Gadgetzan) is only needed for transmutes, so there's no trip for it here." } },
+                  note = "Philosopher's Stone (80 silver, Alchemist Pestlezugg in Gadgetzan) is only needed for transmutes, so there's no trip for it here." } },
   },
 }
 -- No trainer recipe gets you through these: say so, so the trip makes sense

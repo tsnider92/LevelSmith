@@ -54,6 +54,7 @@ Shortest.lua
 ArrowLooks.lua
 Learn.lua
 Trainer.lua
+Cheaper.lua
 Open.lua
 Update.lua
 Road.lua
@@ -79,6 +80,9 @@ Alts.lua
 Patterns.lua
 Study.lua
 Gear.lua
+Wares.lua
+Earn.lua
+Specialize.lua
 Moves.lua
 More.lua
 Welcome.lua

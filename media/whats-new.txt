@@ -1,6 +1,7 @@
 # The "What's new" picture on the CurseForge page. One line per version players will notice, newest first:
 #   version | date | what a player can do now, in at most 60 characters
 # Then run: python tools/whats_new/draw.py   The page loads the picture from main, so nothing needs pasting.
+1.46.0 | Dec 30 | See what earns gold, and take the cheaper route
 1.45.0 | Dec 30 | Learn-and-craft gear for alts, and cheaper Enchanting
 1.43.0 | Dec 30 | A new look in four styles: pick yours in Settings
 1.42.0 | Dec 28 | Buy the materials you need at a vendor with one click

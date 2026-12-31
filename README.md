@@ -16,6 +16,9 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 - **One menu.** Every window has a menu at its left: Professions, Best move, Next, Route, Shopping, Pair, Alts, Gear, Costs and Settings. The next page opens where the last one was.
 - **Pair.** Two professions side by side (Mining with Blacksmithing or Engineering, Herbalism with Alchemy, Skinning with Leatherworking, Fishing with Cooking): what to gather for each skill range of the one you craft with, and whether your gathering skill is high enough yet.
 - **Best move.** What to do now, from what you have: craft from your materials, train, sell what nobody needs, sell and make something cheaper, send materials to an alt, switch to an alt, or buy for your cheapest profession, each with the points or gold it brings.
+- **Earn gold.** What to craft or gather and sell at your own auction prices, for you and your alts, and which recipes are worth learning.
+- **Cheaper route.** When other recipes would save you gold at today's prices, the Route page says so and switches with one click, and back.
+- **Specialize.** The paths of Blacksmithing, Leatherworking and Engineering: what each makes, what to bring and who to see.
 - **Alts.** Gear your characters can make for each other: what to craft here and which alt to send it to, and which alt can craft an upgrade for the character you are on. Each character is remembered as you last left it (log in once, and open its profession windows once).
 - **Gear.** What your professions can make for you and your alts, from the recipes your characters know: gear that beats what you wear from every profession you have (judged for your spec, armor included), enchants you know for pieces that have none, what to craft and send to an alt, and what an alt can craft for you. What you have the materials for comes first. "Learn and craft" adds recipes you don't know yet (tailoring, leatherworking, blacksmithing, engineering) for you and each alt, with where to get the recipe: trainer, vendor and price, auction house, quest or drop. A click leads there. LevelSmith reads the recipes when a profession's window is open, so open each one once.
 - **Looks.** Eight colors for the windows, one of them your class color (Settings).
@@ -68,6 +71,8 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 | `/ls gear` | Gear and enchants your professions can make for you and your alts |
 | `/ls pair` | Two professions side by side: what to gather for the one you craft with |
 | `/ls best` | The best move now: craft, sell, train or switch character, from what you have |
+| `/ls earn` | What to craft or gather and sell, by what it brings you |
+| `/ls specialize` | The paths of blacksmiths, leatherworkers and engineers |
 | `/ls alts` | Gear to make and send to your other characters, and what they can make for you |
 | `/ls shop` | The Shopping tab (`/ls shop auc` sends it to Auctionator) |
 | `/ls open` | Show the craft-now recipe in your profession window |

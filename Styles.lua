@@ -190,7 +190,10 @@ function T.Text(parent, size, color, ...)
     setColor(self, x, y, z, a or 1)
   end
   function fs:SetText(s)
-    s = SENTENCE[s] or s
+    if type(s) == "string" then
+      local caps = s:match("^%u+ %u+")
+      if caps and SENTENCE[caps] then s = SENTENCE[caps] .. s:sub(#caps + 1) end
+    end
     self.lsText = s
     if type(s) == "string" and s:find("|cff", 1, true) then
       local light = Light(self)
@@ -204,7 +207,7 @@ function T.Text(parent, size, color, ...)
     if self.lsText then fs.SetText0(self, self.lsText) end
     if self.SetShadowColor then
       local l = Light(self)
-      self:SetShadowColor(0, 0, 0, l and 0 or 0.9); self:SetShadowOffset(1, -1)
+      self:SetShadowColor(0, 0, 0, (l or self.lsFlat) and 0 or 0.9); self:SetShadowOffset(1, -1)
     end
   end
   fs.SetText0 = fs.SetText                                     -- Locale.lua puts its own over it: this one takes finished texts
@@ -294,6 +297,12 @@ local function Fit(w)
   if list and list.fit then list.fit(w.cover:GetWidth() or 300, w.cover:GetHeight() or 300) end
 end
 function T.FitAll() for _, w in ipairs(windows) do Fit(w) end end
+
+-- The cross sits in the strip's corner, as on every window of the game
+function T.CloseOnStrip(w)
+  w.close:SetParent(w.grip); w.close:SetFrameLevel((w.grip:GetFrameLevel() or 1) + 3)
+  w.close:ClearAllPoints(); w.close:SetPoint("RIGHT", w.grip, "RIGHT", -5, 0)
+end
 
 local function Cover(w)
   local ch = CreateFrame("Frame", nil, w, "BackdropTemplate")
@@ -389,7 +398,24 @@ end
 local HOT = { { 0.60, 0.17, 0.02 }, { 0.95, 0.52, 0.14 } }
 local STEEL = { { 0.17, 0.155, 0.145 }, { 0.36, 0.335, 0.315 } }
 local BLOOD = { { 0.26, 0.05, 0.03 }, { 0.52, 0.13, 0.09 } }
+-- One line that is too long for its place gets smaller letters before it loses its end
+local function Shrink(fs, from, to)
+  local w = fs:GetWidth() or 0
+  for size = from, to, -1 do
+    setFont(fs, size)
+    if (fs.GetUnboundedStringWidth and fs:GetUnboundedStringWidth() or fs:GetStringWidth() or 0) <= w then return true end
+  end
+  return false
+end
+T.Shrink = Shrink
+local function FitLabel(b)
+  local s, w = b.label:GetText() or "", b.label:GetWidth() or 0
+  if b.fitText == s and b.fitWidth == w then return end
+  b.fitText, b.fitWidth = s, w
+  Shrink(b.label, 12, 10)
+end
 local function Restyle(b)
+  FitLabel(b)
   local st, light = b.style, cur.light
   local bg, bd, tx, grad, red
   local a = T.accent
@@ -443,7 +469,7 @@ function T.Button(parent, w, h, label, style)
   b.label:SetWidth(w - 8); b.label:SetWordWrap(false)
   b.label:SetText(label or "")
   b.Restyle = Restyle
-  function b:SetLabel(t) self.label:SetText(t) end
+  function b:SetLabel(t) self.label:SetText(t); FitLabel(self) end
   function b:SetStyle(s) self.style = s; Restyle(self) end
   function b:SetOff(off) self.off = off and true or false; Restyle(self) end
   function b:SetSelected(v) self.selected = v and true or false; Restyle(self) end
@@ -552,6 +578,8 @@ function T.Check(parent, ...)
     self.mark:SetShown(self.checked and not p and true or false)
     if not p then self.tick:Hide() end
   end
+  b:HookScript("OnEnter", function(self) if self.tipTitle then T.ShowTip(self, "ANCHOR_RIGHT", self.tipTitle, self.tipText) end end)
+  b:HookScript("OnLeave", function(self) if self.tipTitle then T.HideTip() end end)
   b:Restyle()
   widgets[#widgets + 1] = b
   return b
@@ -565,6 +593,14 @@ function T.Round(tex, owner)
   m:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
   m:SetAllPoints(tex)
   tex:AddMaskTexture(m)
+end
+
+-- Chat: every line starts with a capital, except a version number
+local say = LS.Say
+function LS.Say(msg)
+  msg = tostring(msg)
+  if not msg:find("^v%d") then msg = msg:gsub("^%l", string.upper) end
+  say(msg)
 end
 
 -- Choosing one ------------------------------------------------------------------------------------------------------------------------

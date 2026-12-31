@@ -157,12 +157,12 @@ local HELP = {
   "|cff9fb4ffLevelSmith|r: type /ls and click a profession. Everything else is on the panel.",
   "  /ls                  choose a profession",
   "  /ls show, /ls hide   show or hide the panel",
-  "  /ls settings         layout, size, navigation, and the profession planner",
+  "  /ls settings         style, size, arrow and layout",
   "  /ls help all         every command (for macros and controllers)",
 }
 local HELP_ALL = {
   "|cff9fb4ffLevelSmith|r commands:",
-  "  /ls more             the More window (Next, Shopping)",
+  "  /ls more             what to do next: other recipes, farming, what to sell",
   "  /ls route            every step to 300, what it costs and the skill your gold reaches",
   "  /ls pair             two professions side by side: what to gather for the one you craft with",
   "  /ls best             the best move now: craft, sell, train or switch character, from what you have",

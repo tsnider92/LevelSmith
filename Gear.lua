@@ -230,7 +230,6 @@ for i = 1, SHOW.gear + SHOW.enchants + SHOW.send + SHOW.ask do
   r.right = T.Text(r, 11, C.text); r.right:SetWordWrap(false); r.right:SetJustifyH("RIGHT"); r.right:SetPoint("TOPRIGHT", r, "TOPRIGHT", -8, -4); r.right:SetWidth(150)
   r.info = T.Text(r, 10, C.dim); r.info:SetWordWrap(false); r.info:SetPoint("TOPLEFT", r, "TOPLEFT", 42, -21); r.info:SetWidth(SW - 170)
   r.state = T.Text(r, 10, C.dim); r.state:SetWordWrap(false); r.state:SetJustifyH("RIGHT"); r.state:SetPoint("TOPRIGHT", r, "TOPRIGHT", -8, -21); r.state:SetWidth(130)
-  r.how = T.Text(r, 10, C.info); r.how:SetWordWrap(false); r.how:SetPoint("TOPLEFT", r, "TOPLEFT", 42, -35); r.how:SetWidth(SW - 74)
   r:SetScript("OnEnter", function(self) self.hl:Show(); T.ShowTip(self, "ANCHOR_RIGHT", self.tipTitle or "", self.tip, self.tip2) end)
   r:SetScript("OnLeave", function(self) self.hl:Hide(); T.HideTip() end)
   r:SetScript("OnClick", function(self) if self.study then T.Click(); LS.GoStudy(self.study) elseif self.rid then T.Click(); Show(self.prof, self.rid, self.tipTitle) end end)
@@ -305,10 +304,9 @@ function LS.GearUpdate()
     r:ClearAllPoints(); r:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y); r:Show()
     r.icon:SetIcon(u.icon); r.name:SetText(u.name); r.right:SetText(right); r.info:SetText(info); r.state:SetText(state)
     r.prof, r.rid, r.tipTitle, r.tip, r.tip2, r.study = u.prof, u.rid, u.name, tip, tip2, u.kind and u or nil
-    local h = u.kind and ROWH + 12 or ROWH
-    r:SetHeight(h); r.how:SetText(u.kind and LS.StudyText(u) or "")
-    r.icon:ClearAllPoints(); r.icon:SetPoint("LEFT", r, "LEFT", 8, 0)
-    y = y + h
+    -- a recipe to learn: what it adds on the right, where to get it below its name
+    r.name:SetWidth(u.kind and 340 or SW - 210); r.right:SetWidth(u.kind and 224 or 150); r.info:SetWidth(u.kind and SW - 74 or SW - 170)
+    y = y + ROWH
     return r
   end
   local function gain(u) return (u.big and T.Paint(C.good, "Big upgrade") or "Upgrade") .. " · " .. u.slotName .. (u.diff ~= "" and (" · " .. u.diff) or "") end
@@ -316,10 +314,12 @@ function LS.GearUpdate()
   local function prof(u) return T.Paint(C.faint, LS.PROFS[u.prof].name) end
 
   if learn then
-    local function add(u, right)
+    local function add(u, whose)
       u.short = select(2, LS.MaterialsFor(u.rid))
-      row(u, right, gain(u), u.at and T.Paint(C.faint, "at skill " .. u.at) or T.Paint(C.good, "your skill is enough"),
-        LS.StudyText(u, true), u.short ~= "" and u.short and ("To craft it you still need: " .. u.short) or nil)
+      local r = row(u, T.Paint(u.big and C.good or C.text, u.slotName .. (u.diff ~= "" and " · " .. u.diff or "")),
+        (u.at and T.Paint(C.warn, "At skill " .. u.at) .. " · " or "") .. T.Paint(C.info, LS.StudyText(u)), "",
+        gain(u) .. "\n" .. LS.StudyText(u, true), u.short ~= "" and u.short and ("To craft it you still need: " .. u.short) or nil)
+      r.name:SetText(u.name .. "   " .. whose)
     end
     local function pages(i, list, most)
       local at = F.at[i] < #list and F.at[i] or 0
@@ -342,7 +342,7 @@ function LS.GearUpdate()
     end
     y = y + 10
     F.note:SetText((#unread > 0 and "Not read yet: " .. table.concat(unread, ", ") .. ". Click it above once. " or "")
-      .. "Click a row to go and get the recipe. Easy ones to get come first.")
+      .. (#study.mine + #study.alts > 0 and "Click a row to go and get the recipe. Easy ones to get come first." or ""))
     y = y + T.Place(F.note, F, 16, y, SW - 32)
     F:SetHeight(y + 12)
     return

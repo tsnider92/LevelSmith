@@ -84,6 +84,7 @@ Welcome.lua
 Core.lua
 Commands.lua
 Main.lua
+Pages.lua
 Hub.lua
 Quiet.lua
 Report.lua

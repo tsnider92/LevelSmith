@@ -495,7 +495,7 @@ B.gain = T.Text(B, 12, C.gold); B.gain:SetJustifyH("RIGHT"); B.gain:SetPoint("TO
 B.icon = T.Icon(B, 34); B.icon:SetPoint("TOPLEFT", B, "TOPLEFT", 14, -30)
 B.name = T.Text(B, 14, C.text); B.why = T.Text(B, 11, C.dim)
 B.use = T.Button(B, 150, 22, "", "primary")
-T.OnClick(B.use, function() if B.move then Do(B.move) end end)
+T.OnClick(B.use, function() if B.move then Do(B.move) elseif B.page then LS.OpenPage(B.page) end end)
 T.OnAccent(function() B.use:Restyle() end)
 
 F.label = T.Text(F, 12, C.head)
@@ -520,6 +520,18 @@ for i = 1, ROWS do
 end
 F.note = T.Text(F, 10, C.faint)
 
+-- Nothing stands out: what to do instead, by where this character is. Icon, heading, title, why, button, the page it opens
+local function Quiet()
+  local st = LS.state
+  if st and st.unlearned and not LS.CharDB().active then st = nil end   -- shown by default, not chosen on this character
+  if not st then
+    return nil, "Nothing to go on yet", "Choose a profession to start", "Learn one, or gather some materials, and the best thing to do shows here.", "Choose a profession", "picker"
+  elseif st.complete then
+    return st.icon, "Done", LS.PROFNAME .. " is at " .. LS.TOTAL, "Choose the next profession to level, or make gear with this one.", "Choose a profession", "picker"
+  end
+  return st.icon, "On track", "Follow your guide", "Nothing in your bags or on your other characters beats it right now.", "Open the guide", "guide"
+end
+
 function LS.MovesUpdate()
   if not F:IsShown() then return end
   local list = LS.Moves(true)
@@ -528,14 +540,18 @@ function LS.MovesUpdate()
   B.move = m
   local col = m and Tint(m) or C.faint
   B.bar:SetColorTexture(col[1], col[2], col[3], 1)
-  B.head:SetText(m and WORD[m.kind] or "Nothing to go on yet")
+  local qIcon, qHead, qTitle, qWhy, qAct, qPage
+  if not m then qIcon, qHead, qTitle, qWhy, qAct, qPage = Quiet() end
+  B.page = qPage
+  B.head:SetText(m and WORD[m.kind] or qHead)
   B.gain:SetText(m and Gain(m) or "")
-  B.icon:SetIcon(m and Icon(m) or nil)
-  B.name:SetText(m and m.title or "Choose a profession to start")
-  B.why:SetText(m and m.why or "Learn one, or gather some materials, and the best thing to do shows here.")
+  B.icon:SetIcon(m and Icon(m) or qIcon or "Interface\\Icons\\INV_Misc_Book_09")
+  B.name:SetText(m and m.title or qTitle)
+  B.why:SetText(m and m.why or qWhy)
   local h = 30 + T.Place(B.name, B, 58, 30, SW - 100)
   h = h + 4 + T.Place(B.why, B, 58, h + 4, SW - 100)
-  local act = m and Action(m)
+  local act = qAct
+  if m then act = Action(m) end
   B.use:SetShown(act ~= nil)
   if act then
     B.use:SetLabel(act)
@@ -558,7 +574,7 @@ function LS.MovesUpdate()
   end
   y = y + 10
   F.note:SetText((LS.PriceSource() and "" or "Install Auctionator and scan the auction house, and it can also compare buying and selling. ")
-    .. "Your other characters count as you last left them.")
+    .. (#LS.Alts() > 0 and "Your other characters count as you last left them." or ""))
   y = y + T.Place(F.note, F, 16, y, SW - 32)
   F:SetHeight(y + 16)
 end

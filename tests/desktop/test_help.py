@@ -69,7 +69,7 @@ class Help(unittest.TestCase):
             self.assertEqual("9.9.9 is out" in self.chat(), not quiet)
             self.assertEqual(" loaded" in self.chat(), not quiet)
             d.type("/ls quiet")
-            self.assertIn("quiet chat is " + ("off" if quiet else "on"), self.chat())
+            self.assertIn("Quiet chat is " + ("off" if quiet else "on"), self.chat())
 
     def test_tsm_prices(self):
         d = self.start()

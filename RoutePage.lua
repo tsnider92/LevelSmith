@@ -163,7 +163,7 @@ for i = 1, VIS do
   r:SetSize(SW - 24, ROWH)
   r:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -(HEAD + (i - 1) * ROWH))
   r.bg = r:CreateTexture(nil, "BACKGROUND"); r.bg:SetAllPoints(); r.bg:SetColorTexture(1, 1, 1, 0)
-  r.icon = T.Icon(r, 22); r.icon:SetPoint("LEFT", r, "LEFT", 66, 0)
+  r.icon = T.Icon(r, 24); r.icon:SetPoint("LEFT", r, "LEFT", 65, 0)
   r.range = T.Text(r, 11, C.dim); r.range:SetWordWrap(false); r.range:SetWidth(56); r.range:SetPoint("TOPLEFT", r, "TOPLEFT", 6, -6)
   r.tag = T.Text(r, 9, C.gold); r.tag:SetWordWrap(false); r.tag:SetWidth(58); r.tag:SetPoint("TOPLEFT", r, "TOPLEFT", 6, -21)
   r.name = T.Text(r, 12, C.text); r.name:SetWordWrap(false); r.name:SetWidth(390); r.name:SetPoint("TOPLEFT", r, "TOPLEFT", 96, -5)
@@ -278,7 +278,7 @@ function LS.RouteUpdate()
     F.reach:SetText((R.unpriced > 0 and T.Paint(C.faint, "at most ") or "") .. T.Paint(all and C.good or C.warn, "skill " .. (R.reach or R.skill)) .. T.Paint(C.faint, "  with ") .. T.Money(R.gold))
   end
   local b = R.back
-  F.net:SetText(can and b and (b.vendor > 0 or b.auction > 0) and (T.Paint(C.faint, "After selling what you make: ") .. LS.Net(R.cost, b)) or "")
+  F.net:SetText(can and b and (b.vendor > 0 or b.auction > 0) and (T.Paint(C.faint, "If you sell what you make: ") .. LS.Net(R.cost, b)) or "")
   local shown = Paint()
   local y = HEAD + shown * ROWH + 8
   F.rule2:ClearAllPoints(); F.rule2:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y); F.rule2:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -y)

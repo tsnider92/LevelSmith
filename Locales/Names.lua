@@ -88,7 +88,6 @@ Blacksmithing|Schmiedekunst|Forge|Herrería|Ferraria|Кузнечное дело
 Blackthorn Ridge|Schwarzdorngrat|Crête de Noirépine|Loma Espina Negra|Serra de Abrunhal|Хребет Черных Шипов|검은가시 마루|黑棘山|黑棘山
 Blasted Lands|Verwüstete Lande|Terres foudroyées|Las Tierras Devastadas|Barreira do Inferno|Выжженные земли|저주받은 땅|诅咒之地|詛咒之地
 Blindweed|Blindkraut|Aveuglette|Carolina|Ervacega|Пастушья сумка|실명초|盲目草|盲目草
-Blizzard|||Ventisca|Nevasca|Снежная буря|눈보라|暴风雪|暴風雪
 Bloodfen Burrow|Blutsumpfbau|Terrier des Rougefanges|Madriguera de los Cienorrojo|Antro do Dinossangue|Логово Кровавой Топи|붉은늪지 동굴|鲜血沼泽墓穴|鮮血沼澤墓穴
 Bloodhoof Village|Dorf der Bluthufe|Sabot-de-Sang|Poblado Pezuña de Sangre|Aldeia Casco Sangrento|Деревня Кровавого Копыта|블러드후프 마을|血蹄村|血蹄村
 Bloodsail Compound|Truppenlager der Blutsegelbukaniere|Base de la Voile sanglante|Dominios Vela de Sangre|Complexo da Vela Sangrenta|Лагерь Кровавого Паруса|붉은해적단 주둔지|血帆营地|血帆營地

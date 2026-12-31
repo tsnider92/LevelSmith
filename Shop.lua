@@ -131,7 +131,7 @@ F.track = F.card:CreateTexture(nil, "ARTWORK"); F.track:SetWidth(4)
 F.thumb = F.card:CreateTexture(nil, "OVERLAY"); F.thumb:SetWidth(4)
 
 -- empty state
-F.empty = T.Text(F.card, 13, C.dim); F.empty:SetJustifyH("CENTER"); F.empty:SetWidth(LW - 60); F.empty:SetPoint("TOP", F.card, "TOP", 0, -50)
+F.empty = T.Text(F.card, 13, C.dim); F.empty:SetJustifyH("CENTER"); F.empty:SetWidth(LW - 60); F.empty:SetPoint("TOP", F.card, "TOP", 0, -TOPY)
 
 -- the right card: what you don't have to buy
 local SIDE = 9
@@ -186,7 +186,7 @@ local function PaintSide(from, to)
       used = used + 1
       local r, e = F.others[used], list[i]
       r.itemID = e.id
-      r.icon:SetIcon(T.ItemIcon(e.id)); r.name:SetText(LS.ItemName(e.id)); r.qty:SetText(T.Commas(e.n))
+      r.icon:SetIcon(T.ItemIcon(e.id)); r.name:SetText(LS.ItemName(e.id)); r.qty:SetText("x" .. T.Commas(e.n))
       r:ClearAllPoints(); r:SetPoint("TOPLEFT", F.side, "TOPLEFT", 16, -y); r:Show()
       y = y + ROWH - 1
     end
@@ -338,6 +338,7 @@ function LS.ShopUpdate()
   end
   Add("Recipes to learn", recipes); Add("Auction house", ah, ahSum); Add("Trade supply vendor", vendor, vSum)
   PaintSide(not past and from, to)
+  if past then F.sideNone:Hide() end
   F.sub:SetText((LS.PROFNAME or "") .. "   ·   skill " .. floor(from) .. " to " .. to .. "   ·   minus bags and bank")
   if LS.state and not LS.state.gather then F.road:Update(LS.state) end
   F.scope:Select(Range())
@@ -355,7 +356,7 @@ function LS.ShopUpdate()
     F.net:SetText(LS.Net(totals.cost, b))
   end
   if #list == 0 then
-    F.total:SetText(""); F.totalLabel:SetText("All set")
+    F.total:SetText(""); F.totalLabel:SetText(past and "" or "All set")
     F.note:SetText("")
   elseif totals.source or totals.vendor then
     F.totalLabel:SetText(totals.unpriced > 0 and "Estimated cost (priced items)" or "Estimated cost")

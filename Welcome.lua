@@ -24,6 +24,7 @@ W.title:SetPoint("TOPLEFT", W, "TOPLEFT", 42, -14)
 W.close = T.IconButton(W, 20, "close", "Close")
 W.close:SetPoint("TOPRIGHT", W, "TOPRIGHT", -10, -11)
 T.OnClick(W.close, function() W:Hide() end)
+T.CloseOnStrip(W)
 W.sub = T.Text(W, 11, C.dim); W.sub:SetWidth(WW - 32)
 W.sub:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -36)
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
@@ -48,7 +49,7 @@ local function SetLines(lines)
   end
   for i = #lines + 1, #W.rows do W.rows[i]:SetText(""); W.rows[i]:Hide() end
 end
-W.ok = T.Button(W, 96, 24, "Got it", "primary")
+W.ok = T.Button(W, 112, 26, "Got it", "primary")
 T.OnClick(W.ok, function() W:Hide() end)
 W.go = T.Button(W, 150, 26, "Choose a profession", "primary")
 T.OnAccent(function() W.ok:Restyle(); W.go:Restyle() end)
@@ -60,7 +61,7 @@ local function Layout()
     fs:ClearAllPoints(); fs:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -y)
     y = y + (fs:GetStringHeight() or 14) + 8
   end
-  W.ok:ClearAllPoints(); W.ok:SetPoint("TOPRIGHT", W, "TOPRIGHT", -16, -(y + 4))
+  W.ok:ClearAllPoints(); W.ok:SetPoint("TOPRIGHT", W, "TOPRIGHT", -16, -(y + 3))
   W.go:ClearAllPoints(); W.go:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -(y + 3))
   W:SetHeight(y + 4 + 24 + 14)
 end
@@ -194,7 +195,7 @@ local TIPS = {
   mats   = "Click a material and the arrow leads you to someone who sells it. Farm leads you to places to gather it.",
   craft  = "You have what you need. Open the window and press Craft.",
   gather = "Gather what the card lists. The places below it fit your skill.",
-  more   = "First step done. More has your shopping list, gear you can make and other ways to earn points.",
+  more   = "First step done. The tabs on the right have your shopping list, gear you can make and more ways to earn points.",
 }
 local B = T.Box(LS.frame, "LevelSmithTip")
 LS.tipFrame = B

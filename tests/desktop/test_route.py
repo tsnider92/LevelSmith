@@ -88,7 +88,7 @@ class Route(unittest.TestCase):
         self.assertTrue(x >= 0 and x + w <= 1366 and y >= 0 and y + h <= 769)
         d.tap("Compare professions")
         self.assertIsNone(d.see(PAGE))
-        self.assertIn("Profession planner", d.see("LevelSmithPlannerFrame"))
+        self.assertIn("What each profession costs", d.see("LevelSmithPlannerFrame"))
 
     def test_without_prices(self):
         d = self.at("tailoring", 30, 75, price=None)

@@ -45,7 +45,7 @@ for i, l in ipairs(LS.STYLES) do
   else b.plain = art end
   b.name = T.Text(b, 13, l.key == "book" and { 0.18, 0.08, 0.01, 1 } or l.key == "classic" and { 1, 0.82, 0, 1 } or C.text)
   b.name:SetPoint("CENTER", b, "CENTER", 0, 0); b.name:SetWidth(136); b.name:SetJustifyH("CENTER"); b.name:SetWordWrap(false); b.name:SetText(l.name)
-  if l.key == "book" and b.name.SetShadowColor then b.name:SetShadowColor(0, 0, 0, 0) end
+  if l.key == "book" then b.name.lsFlat = true; b.name:Redo() end   -- dark ink on parchment takes no shadow, in every style
   if l.key == "forge" then
     local heat = b:CreateTexture(nil, "ARTWORK", nil, 1); heat:SetPoint("TOPLEFT", art, "LEFT", 0, 0); heat:SetPoint("BOTTOMRIGHT", art, "BOTTOMRIGHT", 0, 0)
     T.Shade(heat, "VERTICAL", 1, 0.42, 0.08, 0.45, 1, 0.42, 0.08, 0)
@@ -147,7 +147,7 @@ y = y + 22 + 4
 y = y + 8
 
 Heading("Size")
-S.scale = T.Stepper(S, CW, 24, function(d)
+S.scale = T.Stepper(S, 160, 24, function(d)
   local db = LS.DB()
   local v = floor(((db.scale or 1) + d * 0.05) * 100 + 0.5) / 100
   db.scale = math.max(0.7, math.min(1.5, v))
@@ -157,7 +157,7 @@ S.scale:SetPoint("TOPLEFT", S, "TOPLEFT", X, -y)
 y = y + 24 + 8
 
 Heading("Background opacity")
-S.alpha = T.Stepper(S, CW, 24, function(d)
+S.alpha = T.Stepper(S, 160, 24, function(d)
   local db = LS.DB()
   local v = floor(((db.alpha or 1) + d * 0.05) * 100 + 0.5) / 100
   db.alpha = math.max(0.4, math.min(1, v))
@@ -221,7 +221,7 @@ end)
 S.mode:SetPoint("TOPLEFT", S, "TOPLEFT", X, -y)
 y = y + 24 + 8
 
-S.lock = T.Check(S, CW, "Lock position (floating layout)", function(v)
+S.lock = T.Check(S, CW, "Lock position when floating", function(v)
   LS.DB().locked = v
 end)
 S.lock:SetPoint("TOPLEFT", S, "TOPLEFT", X, -y)
@@ -299,13 +299,10 @@ function LS.RefreshSettings()
   S.vendors:SetChecked(db.vendorRecipes and true or false)
   S.path:SetChecked(db.path ~= false)
   S.shortest:SetChecked(db.shortest and true or false)
-  local have = {}
   local prov = LS.NavProviders and LS.NavProviders() or "arrow"
-  if prov:find("TomTom") then have[#have + 1] = "TomTom" end
-  if prov:find("Blizzard") then have[#have + 1] = "map waypoint" end
-  have[#have + 1] = "built-in arrow"
   if idx == 1 and db.shortest and LS.HasShortest() then S.navHint:SetText("Shortest Path Forever leads with its own arrow.")
-  else S.navHint:SetText("Available here: " .. table.concat(have, ", ") .. ".") end
+  elseif idx == 2 and not prov:find("TomTom") then S.navHint:SetText("TomTom isn't installed. LevelSmith leads you another way.")
+  else S.navHint:SetText(idx == 1 and "An arrow on your screen leads you from step to step." or idx == 2 and "TomTom's arrow leads you." or "The game's own map pin marks the place.") end
   S.scale:SetValue(Pct(db.scale or 1))
   S.alpha:SetValue(Pct(db.alpha or 1))
 end

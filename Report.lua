@@ -63,6 +63,7 @@ if UISpecialFrames then table.insert(UISpecialFrames, "LevelSmithReport") end
 F.title = T.Text(F, 15, C.text); F.title:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -13); F.title:SetText("Something wrong?")
 F.close = T.IconButton(F, 20, "close", "Close"); F.close:SetPoint("TOPRIGHT", F, "TOPRIGHT", -10, -11)
 T.OnClick(F.close, function() F:Hide() end)
+T.CloseOnStrip(F)
 
 -- A box whose text can be selected and copied, but not changed
 local function CopyBox(height, multi)

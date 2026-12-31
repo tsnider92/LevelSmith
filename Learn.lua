@@ -146,6 +146,7 @@ function LS.GetState()
   LS.SmartOn = smart
   if not ok then error(st, 0) end
   if not crafting or st.complete or st.unlearned or not st.step then return st end
+  if st.step.hold then learn = nil end                         -- still making parts: the next recipe is only coming up
 
   -- until its window was open once, nothing says which recipes this character knows: that comes first
   st.peek = LS.Knows(st.step) == nil and not LS.PDB().looked and not ((LS.OpenWindowFrame and LS.OpenWindowFrame()) or LS.windowOpen) or nil
@@ -238,7 +239,8 @@ function LS.ShopRange(i, key, set)
     if n > 0 then
       local left = b and 0 or e.have                          -- an earlier range uses up what you have of it
       out[#out + 1] = { id = e.id, name = e.name, missing = n, need = n + left, have = left, vendor = e.vendor, price = e.price, src = e.src,
-                        cost = e.price and e.price * n or nil }
+                        cost = e.price and e.price * n or nil, goes = {} }
+      for _, g in ipairs(e.goes or {}) do if g.to > lo then table.insert(out[#out].goes, g) end end
       if e.price then sum.cost, sum.priced = sum.cost + e.price * n, sum.priced + 1 else sum.unpriced = sum.unpriced + 1 end
       if e.src == "vendor" then sum.vendor = (sum.vendor or 0) + 1 end
     end

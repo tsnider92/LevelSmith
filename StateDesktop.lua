@@ -78,9 +78,10 @@ LS.VENDOR_LIST = {
   [4470] = 38, [11291] = 4500, [17034] = 200, [17035] = 400,
 }
 local function VendorPrice(id)
-  local v = LS.DB().vendor
-  v = v and v[id]
-  if type(v) == "number" and v > 0 then return v end
+  local db = LS.DB()
+  local v = db.vendor and db.vendor[id]
+  -- a few pieces in stock (blasting powder, tubes) are no source for a whole step: only goods seen without a limit count
+  if type(v) == "number" and v > 0 and (LS.VENDOR_LIST[id] or (db.always or {})[id]) then return v end
   return LS.VENDOR_LIST[id]
 end
 function LS.PriceInfo(id)
@@ -112,6 +113,7 @@ function LS.LearnMerchant()
   if type(n) ~= "number" or n <= 0 then return 0 end
   local db = LS.DB()
   db.vendor = db.vendor or {}
+  db.always = db.always or {}                                 -- goods a vendor never runs out of
   local changed = 0
   for i = 1, math.min(n, 200) do
     local id = GetMerchantItemID and Safe(GetMerchantItemID, i)
@@ -119,16 +121,16 @@ function LS.LearnMerchant()
       local link = Safe(GetMerchantItemLink, i)
       id = type(link) == "string" and tonumber(link:match("item:(%d+)")) or nil
     end
-    local price, qty, extended
+    local price, qty, extended, left
     if C_MerchantFrame and C_MerchantFrame.GetItemInfo then
       local info = Safe(C_MerchantFrame.GetItemInfo, i)
-      if type(info) == "table" then price, qty, extended = info.price, info.stackCount, info.hasExtendedCost end
+      if type(info) == "table" then price, qty, extended, left = info.price, info.stackCount, info.hasExtendedCost, info.numAvailable end
     end
     if price == nil and GetMerchantItemInfo then
       local t = { pcall(GetMerchantItemInfo, i) }
-      if t[1] then price, qty, extended = t[4], t[5], t[9] end     -- name, texture, price, stackCount, numAvailable, ..., extendedCost
+      if t[1] then price, qty, left, extended = t[4], t[5], t[6], t[9] end     -- name, texture, price, stackCount, numAvailable, ..., extendedCost
     end
-    if type(id) == "number" and type(price) == "number" and price > 0 and not extended then
+    if type(id) == "number" and type(price) == "number" and price > 0 and not extended and (type(left) ~= "number" or left < 0) then
       local mat = LS.VENDOR_ITEMS[id]
       if not mat then
         local cls
@@ -138,6 +140,7 @@ function LS.LearnMerchant()
       end
       if mat then
         local each = price / math.max(1, tonumber(qty) or 1)
+        if not db.always[id] then db.always[id] = true; changed = changed + 1 end
         if db.vendor[id] ~= each then db.vendor[id] = each; changed = changed + 1 end
       end
     end
@@ -295,9 +298,22 @@ local function Mats(s, crafts)
   return out
 end
 
+-- The share of a step's crafts that lies between two skills. A recipe gives a sure point until it turns yellow, then fewer and
+-- fewer until grey, so the last points of a step take most of its crafts.
+function LS.Share(s, from, to)
+  from, to = math.max(from, s[1]), math.min(to or s[2], s[2])
+  local c = s.name and LS.STEPCOLORS and LS.STEPCOLORS[s.name:lower()]
+  if not c then return math.max(0, (to - from) / (s[2] - s[1])) end
+  local part, all = 0, 0
+  for k = s[1], s[2] - 1 do
+    local w = k < c[1] and 1 or 1 / math.max(0.1, (c[2] - k) / (c[2] - c[1]))
+    all = all + w
+    if k >= from and k < to then part = part + w end
+  end
+  return part / all
+end
 local function CraftsLeft(s, skill)
-  local frac = (s[2] - math.max(skill, s[1])) / (s[2] - s[1])
-  return math.max(1, math.ceil(s[4] * frac))
+  return math.max(1, math.ceil(s[4] * LS.Share(s, skill)))
 end
 
 -- Items one craft produces. Most recipes make one; a few make two (Fire Oil, Stonescale Oil): makesN.
@@ -309,6 +325,76 @@ local function Yield(s) return s.makesN or 1 end
 local function AlsoCrafts(parent, a, skill)
   local frac = (parent[2] - math.max(skill, parent[1])) / (parent[2] - parent[1])
   return math.max(1, math.ceil((a.crafts or 1) * frac))
+end
+
+-- How much of an item the route from a skill on uses up (its own steps' crafts only)
+local function Uses(id, skill, route)
+  local n = 0
+  for _, t in ipairs(route or LS.route) do
+    if skill < t[2] then
+      for _, m in ipairs(t.m or {}) do if m[1] == id then n = n + CraftsLeft(t, skill) * m[2] end end
+      for _, a in ipairs(t.also or {}) do for _, m in ipairs(a.m or {}) do if m[1] == id then n = n + AlsoCrafts(t, a, skill) * m[2] end end end
+    end
+  end
+  return n
+end
+-- Is a step's product a part the step is meant to make all of (powder, bolts, tubes)? Not leather: later steps use far more of that
+-- than the scraps step makes, so the rest is bought. craftExtra = made as needed, however many (cloth bolts).
+function LS.MakesAll(s, route)
+  if not s.makes then return false end
+  return s.craftExtra or Uses(s.makes, 0, route) <= (s[4] or s.crafts or 0) * Yield(s)
+end
+-- Crafts of a parts step that later steps still wait for, whatever your skill says
+local function Owed(s, skill)
+  if not s.makes or s.craftExtra or not LS.MakesAll(s) then return 0 end
+  return math.max(0, math.ceil((Uses(s.makes, skill) - Have(s.makes)) / Yield(s)))
+end
+-- The step before stays the craft to do while its parts are short and it can still give points: { index, crafts, what they are for }
+local making                                                  -- the part being made for the step you're on, until there is enough
+local function Short(idx, skill)
+  local s = LS.route[idx]
+  for _, m in ipairs(s.m or {}) do
+    local id, have = m[1], Have(m[1])
+    local need = CraftsLeft(s, skill) * m[2]
+    if have < m[2] or making == id and have < need then
+      for i = idx - 1, 1, -1 do
+        local t = LS.route[i]
+        if t.makes == id and LS.MakesAll(t) then
+          local sid = LS.ResolveSpell(t)
+          local ri = sid and TS and Safe(TS.GetRecipeInfo, sid)
+          if type(ri) ~= "table" or ri.learned == false then break end
+          making = id
+          return i, math.ceil((need - have) / Yield(t)), s.name
+        end
+      end
+    end
+  end
+  making = nil
+end
+local function Tool(s)                                         -- the one spanner or rod a step makes: never put off for parts
+  local o = s and LS.OUTPUT and LS.OUTPUT[LS.ResolveSpell(s) or 0]
+  return o and LS.KEEP_ITEMS[o[1]] or false
+end
+local function Held(idx, skill)
+  if Tool(LS.route[idx]) then return end
+  local at = Tool(LS.route[idx - 1]) and idx - 2 or idx - 1
+  local s = LS.route[at]
+  local training = LS.TrainingStatus(skill)
+  if training and training.atCap then return end
+  local part, n, use = Short(idx, skill)
+  if part then return part, n, use end
+  if not s then return end
+  local c = s.name and LS.STEPCOLORS and LS.STEPCOLORS[s.name:lower()]
+  local n = c and skill < c[2] and Owed(s, skill) or 0
+  if n == 0 then return end
+  local sid = LS.ResolveSpell(s)
+  local ri = sid and TS and Safe(TS.GetRecipeInfo, sid)
+  if type(ri) ~= "table" or ri.learned == false then return end
+  local D = Enum and Enum.TradeskillRelativeDifficulty
+  if D and ri.relativeDifficulty == D.Trivial then return end
+  for i = idx, #LS.route do
+    for _, m in ipairs(LS.route[i].m or {}) do if m[1] == s.makes then return at, n, LS.route[i].name end end
+  end
 end
 
 local function DiffKey(rinfo, frac)
@@ -503,13 +589,15 @@ function LS.GetState()
   local idx
   for i, s in ipairs(LS.route) do if skill < s[2] then idx = i break end end
   if not idx then st.complete = true st.stepNo = st.stepTotal return st end
+  local held, owed, heldFor = Held(idx, skill)
+  idx = held or idx
   st.stepNo = idx
 
   local s = LS.route[idx]
   local sid = LS.ResolveSpell(s)
   local rinfo = sid and TS and Safe(TS.GetRecipeInfo, sid)
   local frac = math.max(0, math.min(1, (skill - s[1]) / (s[2] - s[1])))
-  local crafts = CraftsLeft(s, skill)
+  local crafts = held and owed or math.max(CraftsLeft(s, skill), Owed(s, skill))
   local diff, estimated = DiffKey(rinfo, frac)
 
   local pd = LS.PDB()
@@ -522,7 +610,8 @@ function LS.GetState()
     craftsLeft = crafts, difficulty = diff, estimated = estimated,
     learned = not (rinfo and rinfo.learned == false),
     icon = rinfo and rinfo.icon or nil, makes = s.makes,
-    train = s.train, note = s.note, alt = s.alt and s.alt[2],
+    train = not held and s.train or nil, note = s.note, alt = s.alt and s.alt[2],
+    hold = held and owed or nil, holdFor = heldFor,          -- past the step's skills, but later crafts still need its parts
     formula = s.formulaName or (s.formula and (LS.ITEM[s.formula] or ItemName(s.formula))),
   }
   -- Another recipe for this step: the player's own pick from Options (LS.PickOption), or with "cheapest at your skill" on, the
@@ -550,7 +639,7 @@ function LS.GetState()
     else
       pd.pick = nil
     end
-  elseif LS.SmartOn() and LS.SmartPick then
+  elseif LS.SmartOn() and LS.SmartPick and not held then
     -- the advice must never stop the card: on a failure the card keeps the guide's recipe and the error is kept for /ls debug
     local ok, rid, why = pcall(LS.SmartPick, idx, sid, guideName, skill)
     if not ok then LS.lastError = rid; rid = nil end
@@ -566,7 +655,7 @@ function LS.GetState()
   end
   -- THE GAME HAS THE LAST WORD: the route says what usually works, the open window says what this recipe gives you now. A step
   -- whose recipe the game already shows grey gives no more points, so the card says so and names the best recipe you have instead.
-  if diff == "trivial" and not estimated and st.step.learned then
+  if diff == "trivial" and not estimated and st.step.learned and not held then
     st.step.grey = true
     local best = LS.LiveAlternative(sid)
     st.step.alt = best and ("Grey now (no more points). Try " .. best.name .. " (" .. best.word .. (best.can and best.can > 0
@@ -713,13 +802,23 @@ function LS.ShopList(forKey, forSkill, upTo)
   if LS.P.gather then return {}, skill, { cost = 0, priced = 0, unpriced = 0, untilSkill = LS.TOTAL } end   -- nothing to buy
   local untilS = upTo or ((not forKey and LS.ShopScope() == "rank") and LS.NextBracket(skill) or nil)
   if untilS and untilS >= LS.TOTAL then untilS = nil end
-  local tot, gross, made, madeByName, maker = {}, {}, {}, {}, {}
+  local tot, gross, made, madeByName, maker, order, byWord = {}, {}, {}, {}, {}, {}, {}
   for _, s in ipairs(LS.route) do
-    if s.makes and s.craftExtra then maker[s.makes] = s end   -- looked up over the whole route, even past steps
+    -- what you make yourself, looked up over the whole route, even past steps
+    if s.makes then maker[s.makes] = s; order[#order + 1] = s.makes end
+    if s.makesName then byWord[s.makesName:lower()] = s end
+    for _, a in ipairs(s.also or {}) do if a.makes then maker[a.makes] = a; order[#order + 1] = a.makes end end
   end
   -- what a recipe needs, and what it makes (so a stack you craft yourself is not bought as well)
-  local function Tally(step, crafts)
+  local goes = {}                                            -- what each material goes into: { [id] = { { name, n, to = the step's last skill } } }
+  local function Goes(id, name, n, to)
+    goes[id] = goes[id] or {}
+    for _, g in ipairs(goes[id]) do if g.name == name then g.n = g.n + n; g.to = math.max(g.to, to) return end end
+    table.insert(goes[id], { name = name, n = n, to = to })
+  end
+  local function Tally(step, crafts, to)
     for _, m in ipairs(Mats(step, crafts)) do
+      Goes(m.id, step.makes and ItemName(step.makes) or (StepName(step)) or "", m.need, to)
       tot[m.id] = (tot[m.id] or 0) + m.need
       gross[m.id] = (gross[m.id] or 0) + m.need
     end
@@ -742,19 +841,30 @@ function LS.ShopList(forKey, forSkill, upTo)
       -- a step that runs past the bracket only counts its share up to it
       local lo = math.max(skill, s[1])
       local part = (untilS and s[2] > untilS) and ((untilS - lo) / (s[2] - lo)) or 1
-      Tally(s, math.max(1, math.ceil(CraftsLeft(s, skill) * part)))
-      for _, a in ipairs(s.also or {}) do Tally(a, math.max(1, math.ceil(AlsoCrafts(s, a, skill) * part))) end
+      Tally(s, math.max(1, math.ceil(s[4] * LS.Share(s, lo, untilS))), s[2])
+      for _, a in ipairs(s.also or {}) do Tally(a, math.max(1, math.ceil(AlsoCrafts(s, a, skill) * part)), s[2]) end
     end
   end
   for id in pairs(tot) do
     local byName = madeByName[ItemName(id):lower()]
     if byName then tot[id] = tot[id] - byName; made[id] = (made[id] or 0) + byName end
+    local s = byWord[ItemName(id):lower()]
+    if s and not maker[id] then maker[id] = s; order[#order + 1] = id end
   end
   -- shortfall of a craftable intermediate -> raw materials (minus the ones already in your bags)
   local extras, uses = {}, {}
-  for id, step in pairs(maker) do
+  for i = #order, 1, -1 do                                   -- the last maker first: a tube goes into a gizmo, not the other way round
+    local id, step = order[i], maker[order[i]]
     local short = tot[id]
-    if short and short > 0 then
+    if short and short > 0 and not (step.makes and LS.MakesAll(step)) then
+      -- more of it than you were ever meant to make (leather), or a tool: only what your own spare materials still give
+      local n = math.ceil(math.max(0, short - Have(id)) / Yield(step))
+      for _, m in ipairs(Mats(step, 1)) do n = math.min(n, math.floor(math.max(0, Have(m.id) - math.max(0, tot[m.id] or 0)) / m.per)) end
+      if n > 0 then
+        tot[id] = short - n * Yield(step)
+        for _, m in ipairs(Mats(step, 1)) do tot[m.id] = (tot[m.id] or 0) + n * m.per end
+      end
+    elseif short and short > 0 then
       tot[id] = nil
       local extra = short - Have(id)
       if short > extra then uses[id] = math.min(short, Have(id)) end
@@ -762,6 +872,7 @@ function LS.ShopList(forKey, forSkill, upTo)
         local n = math.ceil(extra / Yield(step))          -- crafts needed to make that many
         for _, m in ipairs(Mats(step, 1)) do
           tot[m.id] = (tot[m.id] or 0) + n * m.per
+          Goes(m.id, ItemName(id), n * m.per, untilS or LS.TOTAL)
           local list = extras[m.id] or {}
           extras[m.id] = list
           list[#list + 1] = { id = id, name = ItemName(id), count = extra, raw = n * m.per }
@@ -777,7 +888,7 @@ function LS.ShopList(forKey, forSkill, upTo)
     local miss = need - have
     if need > 0 and miss > 0 then
       local e = { id = id, name = ItemName(id), need = need, have = have, missing = miss,
-                  gross = gross[id], made = made[id], extras = extras[id] }
+                  gross = gross[id], made = made[id], extras = extras[id], goes = goes[id] }
       if e.extras then table.sort(e.extras, function(a, b) return a.name < b.name end) end
       local p, src = LS.PriceInfo(id)
       e.vendor = LS.IsVendorItem(id) or nil
@@ -814,8 +925,7 @@ function LS.SellBack(skill, upTo)
   for _, s in ipairs(LS.route or {}) do
     if skill < s[2] and (not upTo or s[1] < upTo) and not s.makes and not s.makesName then
       local lo = math.max(skill, s[1])
-      local part = (upTo and s[2] > upTo) and ((upTo - lo) / (s[2] - lo)) or 1
-      local crafts = math.max(1, math.ceil(CraftsLeft(s, skill) * part))
+      local crafts = math.max(1, math.ceil(s[4] * LS.Share(s, lo, upTo)))
       local sid = LS.ResolveSpell(s)
       local o = sid and LS.OUTPUT and LS.OUTPUT[sid]
       if not o and s.name then                                   -- the game-data recipe, if the window gave another ID

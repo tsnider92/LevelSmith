@@ -2219,4 +2219,10 @@ LS.LOCALES.ruRU = {
 ["On: it may switch to the recipe in Do this next, but only with materials your route doesn't need."] = "Вкл.: может перейти на рекомендуемый рецепт, но только из материалов, не нужных маршруту.",
 ["The guide holds"] = "Маршрут не меняется",
 ["to the plan you shopped for, and tells you why each craft is on it."] = "вы закупились под план, и он объясняет каждый шаг.",
+["for {1}"] = "для: {1}",
+["for {1} and {2}"] = "для: {1} и {2}",
+["for {1}, {2} and more"] = "для: {1}, {2} и др.",
+["{1} more than before: auction prices changed."] = "На {1} больше, чем раньше: изменились цены на аукционе.",
+["{1} more than before: some crafts gave no skill point, or materials left your bags, so you need a few more."] = "На {1} больше: часть изделий не дала очков или материалы ушли из сумок. Нужно ещё немного.",
+["for {1} +{#2}"] = "для: {1} +{2}",
 }

@@ -86,7 +86,7 @@ class Learning(unittest.TestCase):
         self.assertIn("skill 75 to 150", shop)
         self.assertIn("x60\nBriarthorn", shop)
         self.assertIn("Elixir of Wisdom\nby skill 90", shop)
-        self.assertNotIn("Elixir of Minor Fortitude", shop)      # already listed under 1-75
+        self.assertNotIn("Elixir of Minor Fortitude", [e.name for e in d.LS.shopLearn.values()])      # already listed under 1-75
         d.tap("All")
         self.assertIn("skill 15 to 300", d.see("LevelSmithShopFrame"))
 

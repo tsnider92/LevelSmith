@@ -2219,4 +2219,10 @@ LS.LOCALES.koKR = {
 ["On: it may switch to the recipe in Do this next, but only with materials your route doesn't need."] = "켬: 추천 제조법으로 바뀔 수 있지만 경로에 필요 없는 재료만 사용합니다.",
 ["The guide holds"] = "가이드 유지",
 ["to the plan you shopped for, and tells you why each craft is on it."] = "구매한 계획을 따르고 각 단계의 이유를 알려줍니다.",
+["for {1}"] = "{1}용",
+["for {1} and {2}"] = "{1}, {2}용",
+["for {1}, {2} and more"] = "{1}, {2} 등",
+["{1} more than before: auction prices changed."] = "이전보다 {1} 증가: 경매 시세가 바뀌었습니다.",
+["{1} more than before: some crafts gave no skill point, or materials left your bags, so you need a few more."] = "이전보다 {1} 증가: 숙련도가 오르지 않은 제작이 있었거나 재료가 가방에서 빠졌습니다. 조금 더 필요합니다.",
+["for {1} +{#2}"] = "{1} 외 {2}",
 }

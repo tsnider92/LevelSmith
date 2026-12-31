@@ -2219,4 +2219,10 @@ LS.LOCALES.frFR = {
 ["On: it may switch to the recipe in Do this next, but only with materials your route doesn't need."] = "Activé : elle peut passer à la recette conseillée, mais seulement avec des matériaux inutiles à votre parcours.",
 ["The guide holds"] = "Le guide tient bon",
 ["to the plan you shopped for, and tells you why each craft is on it."] = "au plan pour lequel vous avez acheté, et dit pourquoi chaque étape y est.",
+["for {1}"] = "pour {1}",
+["for {1} and {2}"] = "pour {1} et {2}",
+["for {1}, {2} and more"] = "pour {1}, {2} et plus",
+["{1} more than before: auction prices changed."] = "{1} de plus qu'avant : les prix aux enchères ont changé.",
+["{1} more than before: some crafts gave no skill point, or materials left your bags, so you need a few more."] = "{1} de plus qu'avant : des fabrications n'ont donné aucun point, ou des matériaux ont quitté vos sacs. Il en faut un peu plus.",
+["for {1} +{#2}"] = "pour {1} +{2}",
 }

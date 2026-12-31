@@ -1,101 +1,21 @@
-## You're at 128 Tailoring. What do you craft next?
+![LevelSmith at 128 Tailoring: craft Small Silk Pack, get 12 Heavy Leather, then follow the line to the trainer](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/00-what-now.gif)
 
-LevelSmith tells you, on one card: which recipe, how many to make, and what you still have to buy. For gathering, it's what to pick, mine, skin or fish at your skill, and where. It covers all 12 professions from 1 to 300 and counts what's already in your bags and bank.
+## Stop alt-tabbing to a profession guide.
 
-When you need a trainer, a vendor or a place to farm, press a button and follow the arrow.
+LevelSmith puts your next step on one card: what to craft, what you're missing and where to train. **All 12 professions, 1 to 300. Free.**
 
-![The craft card: the recipe, how many are left and what's missing](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/01-craft-next.png)
+- **It walks you there.** Not just a pin: a path around the cliffs and walls, in through the gates, right to the trainer.
+- **It gathers too.** Mining, Herbalism, Skinning and Fishing are in. Press **Farm** and follow a round for ore, herbs or cloth.
+- **It watches your gold.** See what your route costs at your own prices, how far your gold gets you, and when another recipe is cheaper.
 
-**[See it in 20 seconds](https://www.youtube.com/shorts/GEyrv9IZt6s)** (YouTube Short)
+1. Click the anvil on your minimap.
+2. Pick a profession.
+3. Do what the card says.
 
 ![The latest versions and what each one added](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/whats-new.png)
 
-[Everything that changed, version by version](https://github.com/tsnider92/LevelSmith/blob/main/CHANGELOG.md)
+**[Full guide and questions](https://github.com/tsnider92/LevelSmith/blob/main/media/guide.md)**
 
-## Where's the trainer?
+**Stuck, or missing something? Tell us in the comments.** Your profession and skill are all we need.
 
-Press **Go there**. LevelSmith draws the way on your world map and minimap, and an arrow points to the next turn. The path goes around cliffs, walls and water, over the bridges and in through the city gates. If it's far, it tells you which flight, boat, zeppelin or tram to take.
-
-You don't need TomTom. OpenMap works too.
-
-![A path from Goldshire to a trainer in Stormwind](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/15-walking-paths.png)
-
-## What will this cost me?
-
-The shopping list adds up what you need to reach 75, 150, 225 or 300. It leaves out what you own and what you'll craft on the way. Then it takes off what your crafts sell for, so you see what leveling really costs.
-
-- **Route** shows every step with its price, and the skill your gold will get you to.
-- If another recipe is clearly cheaper at your prices, the craft card says so and by how much.
-- At the auction house, one click sends the part you're looking at to Auctionator.
-- At a vendor, one click buys what your route needs from them. You see the total first.
-- **Costs** compares every crafting profession from your skill to 300, handy before you pick one.
-
-Prices come from your own Auctionator scans, or TradeSkillMaster where Auctionator has none, and the vendors you visit. Trainer fees aren't counted.
-
-![The shopping list with its total and the net cost](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/03-shopping-list.png)
-
-## I'd rather farm it
-
-Press **Farm** next to an herb, ore or cloth. LevelSmith leads you to a round that suits your level, faction and gathering skill, then keeps you moving around it. There are 128 rounds in 38 zones.
-
-They pass through the areas a material is known for, not exact nodes, so keep an eye out as you go.
-
-![A farming round drawn on the map](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/18-farm-now.png)
-
-## Should I sell this or disenchant it?
-
-Hover any green, blue or purple. LevelSmith shows what it's worth as dust and whether to sell, disenchant or vendor it. At a vendor, one line does the same for all the gear in your bags.
-
-![A tooltip that says whether to sell or disenchant](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/05-sell-or-disenchant.png)
-
-## Got alts?
-
-LevelSmith lists the upgrades you can craft for your other characters, and what they can craft for you. **Best move** also tells you when your materials would do more good on another character. Log in on each one once and open its profession windows so LevelSmith knows them. They have to be on the same realm and faction, because mail goes no further.
-
-## Pick your style
-
-Forge is what you see first. Recipe Book, Classic with the game's own bronze frame, and Plain with eight colors are one click away in Settings. You can also change the window's size and choose from four arrows.
-
-![The guide window in Forge, Recipe Book, Classic and Plain](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/10-looks.png)
-
-## What can I make for myself?
-
-**Gear** lists upgrades and enchants from the recipes you know, picked for your talents, with the ones you have the materials for first. **Pair** shows how a gathering profession feeds a craft, like Herbalism with Alchemy, and which of the two to level first.
-
-## Start here
-
-1. Install LevelSmith. Add Auctionator if you want auction prices.
-2. Click the LevelSmith icon on your minimap and pick a profession. New to this? It marks two that suit your class.
-3. Do what the card says. When a step is done, it moves on to the next.
-
-**Crafting:** Alchemy, Blacksmithing, Cooking, Enchanting, Engineering, First Aid, Leatherworking, Tailoring
-
-**Gathering:** Mining, Herbalism, Skinning, Fishing
-
-**Languages:** English, Deutsch, Français, Español, Português (Brasil), Русский, 한국어, 简体中文, 繁體中文
-
-**What should we add or fix next?** Tell us in the comments. Your profession, your skill and what got in your way is all we need.
-
-## Questions
-
-**Do I need Auctionator?** No. It gives you auction prices, and TradeSkillMaster works too. Without either you still get the full route, the materials and the trainers, but only vendor items have prices.
-
-**Does it know my class?** Yes. Gear and enchant advice reads your talents, so a Mage won't be told to put healing on a weapon.
-
-**A step doesn't match my game.** WoW Forever changes some recipes, and LevelSmith goes by what your game says. Type `/ls check` and post what it prints in the comments, so we can fix the route for everyone.
-
-**I play on a handheld.** There's a one-line compact view, and key bindings that work with a controller. It was tuned on the AYN Thor.
-
-**The arrow goes straight through a hill.** In Valanaar the walking parts are still straight lines. If it happens anywhere else, please tell us where.
-
-**A translation reads wrong.** They're machine-made, so that can happen. Tell us and we'll fix it. Some trainer names are still in English.
-
-**Something's broken.** Post in the comments or on [GitHub](https://github.com/tsnider92/LevelSmith/issues) with the text from **Something wrong?** in Settings, or type `/ls report`. It doesn't include your character or realm name.
-
-## Good to know
-
-Type `/ls` to pick a profession, `/ls settings` for the window size, the arrow and everything else, or `/ls help all` for every command.
-
-**Sources:** vendor and [farming area](https://metabot.gg/en/wow-forever/map/farming) facts from [MetaBot.GG](https://metabot.gg/en/wow-forever/vendors/trade-goods), with the areas counted in Classic's world data. Trainer recipes from [Talents Forever](https://talentsforever.com/professions), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-*LevelSmith is fan-made and isn't affiliated with or endorsed by Blizzard Entertainment. The pictures are drawn from LevelSmith's own windows, not taken in the game, and the prices and item stats in them are examples.*
+*Auction prices need Auctionator or TradeSkillMaster. In English, Deutsch, Français, Español, Português, Русский, 한국어, 简体中文 and 繁體中文. Vendor and farming facts: [MetaBot.GG](https://metabot.gg/en/wow-forever/vendors/trade-goods) ([areas](https://metabot.gg/en/wow-forever/map/farming)). Trainer recipes: [Talents Forever](https://talentsforever.com/professions), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Fan-made, not affiliated with Blizzard Entertainment. Pictures are drawn from LevelSmith's windows and maps, with example prices.*

@@ -24,6 +24,17 @@ local PLACE = {
 }
 for _, v in ipairs(LS.VENDORS) do PLACE[v.name] = PLACE[v.name] or { v.map, v.x, v.y } end
 
+-- "sellers/price/reputation" of a vendor's recipe, also for Wares.lua's
+function LS.RecipeSellers(r, all)
+  local who, cost, rep = r.from:match("^([^/]*)/([^/]*)/(.*)$")
+  r.sellers = {}
+  for i in who:gmatch("%d+") do r.sellers[#r.sellers + 1] = all[tonumber(i)] end
+  r.favor, r.coin = tonumber(cost:match("^(%d+)F$")), tonumber(cost)
+  r.token = not r.favor and not r.coin and cost ~= "" and cost or nil
+  r.stand, r.with = tonumber(rep:match("^%d")), rep:sub(2)
+  if r.with == "" then r.with = nil end
+end
+
 local data                                                    -- [profession] = { { rid, item, skill, level, sheet, kind, bound, ... } }, made when first needed
 local function Data()
   if data then return data end
@@ -36,15 +47,7 @@ local function Data()
       local r = { rid = tonumber(rid), item = tonumber(item), skill = tonumber(skill), level = tonumber(level), sheet = tonumber(sheet), kind = kind,
                   bound = bound == "b", from = rest }
       if r.sheet == 0 then r.sheet = nil end
-      if kind == "V" then
-        local who, cost, rep = rest:match("^([^/]*)/([^/]*)/(.*)$")
-        r.sellers = {}
-        for i in who:gmatch("%d+") do r.sellers[#r.sellers + 1] = LS.PATTERN_SELLERS[tonumber(i)] end
-        r.favor, r.coin = tonumber(cost:match("^(%d+)F$")), tonumber(cost)
-        r.token = not r.favor and not r.coin and cost ~= "" and cost or nil
-        r.stand, r.with = tonumber(rep:match("^%d")), rep:sub(2)
-        if r.with == "" then r.with = nil end
-      end
+      if kind == "V" then LS.RecipeSellers(r, LS.PATTERN_SELLERS) end
       list[#list + 1] = r
     end
     data[prof] = list
@@ -52,6 +55,8 @@ local function Data()
   LS.PATTERNS = nil
   return data
 end
+
+LS.StudyData = Data
 
 local function Side() return UnitFactionGroup and UnitFactionGroup("player") == "Horde" and "H" or "A" end
 -- The seller to name: of your side, in the zone you are in when there is one, else one we can lead to
@@ -86,6 +91,8 @@ local function Reach(r)
   if not ease and not r.bound and r.sheet then ease = 0.35 end       -- the other side's vendor sells it, or only players do
   return ease, seller, price
 end
+
+LS.StudyReach = Reach
 
 local function Better(a, b)
   if a.worth ~= b.worth then return a.worth > b.worth end

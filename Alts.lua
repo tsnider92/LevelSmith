@@ -204,9 +204,10 @@ function LS.SaveMakes()
     local ri = Safe(TS.GetRecipeInfo, rid)
     if type(ri) == "table" then infos[rid] = ri; says = says or ri.learned ~= nil end
   end
-  local list, enchants = {}, {}
+  local list, enchants, all = {}, {}, {}
   for rid, ri in pairs(infos) do
     local learned = ri.learned or not says
+    if learned then all[#all + 1] = rid end
     local sch = learned and Safe(TS.GetRecipeSchematic, rid, false)
     local out = type(sch) == "table" and sch.outputItemID
     if out and MakesGear(out) then list[rid] = out end
@@ -215,6 +216,8 @@ function LS.SaveMakes()
   local c = LS.CharDB()
   c.makes = c.makes or {}
   c.makes[key] = list
+  c.recipes = c.recipes or {}
+  c.recipes[key] = all                                              -- everything it can craft, to sell (Earn.lua)
   if key == "enchanting" then c.enchants = enchants end
   -- a profession given up: a character has two of these at most, so a third one saved means one is gone
   local MAIN = { "alchemy", "blacksmithing", "enchanting", "engineering", "leatherworking", "tailoring" }
@@ -223,7 +226,7 @@ function LS.SaveMakes()
   if n > 2 then
     for _, k in ipairs(MAIN) do
       local p = c.makes[k] and k ~= key and Safe(TS.GetProfessionInfoBySkillLineID, LS.PROFS[k].skillLine)
-      if type(p) == "table" and (p.skillLevel or 0) == 0 then c.makes[k] = nil end
+      if type(p) == "table" and (p.skillLevel or 0) == 0 then c.makes[k] = nil; c.recipes[k] = nil end
     end
   end
 end

@@ -78,6 +78,8 @@ Alts.lua
 Patterns.lua
 Study.lua
 Gear.lua
+Wares.lua
+Earn.lua
 Moves.lua
 More.lua
 Welcome.lua

@@ -177,6 +177,8 @@ local HELP_ALL = {
   "  /ls de [on|off]      disenchant line in item tooltips, and the bag summary at vendors",
   "  /ls bags             the gear in your bags: sell, disenchant or vendor",
   "  /ls mat [on|off]     farming help in material tooltips",
+  "  /ls quiet [on|off]   only answers to what you do, and errors, in chat",
+  "  /ls report           something wrong? the details to copy, and where to send them",
   "  /ls plan, /ls shop, /ls advice, /ls new, /ls welcome, /ls status",
   "  /ls prof <name>      switch profession: alchemy, blacksmithing, cooking, enchanting,",
   "                       engineering, first aid, leatherworking, tailoring",

@@ -24,6 +24,7 @@ FirstAid.lua
 GatherRoutes.lua
 Apprentice.lua
 Data.lua
+EnchantRoute.lua
 State.lua
 Prices.lua
 RouteChoices.lua

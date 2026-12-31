@@ -8,6 +8,7 @@ local _, LS = ...
 
 --   from, to      the skills it is worth comparing over (yellow, grey: where it changes colour)
 --   out, sell     what one craft makes and what a vendor pays for it, until the game itself has told us
+--   no out        an enchant: nothing to sell. trainer = your trainer teaches it, so there is no recipe to buy
 --   plan          the item that teaches it; price = what a vendor (npc) wants for it, otherwise it's an auction house buy
 LS.CHOICES = {
   blacksmithing = {
@@ -17,6 +18,20 @@ LS.CHOICES = {
       price = 22000, npc = "Quartermaster Miranda Breechlock, Eastern Plaguelands", m = { {6037,6}, {12359,8}, {12811,1} } },
     { from = 275, to = 300, spell = 16662, name = "Thorium Leggings", yellow = 295, grey = 315, out = 12414, sell = 17376, plan = 12704,
       m = { {11186,4}, {12359,26} } },
+  },
+  -- the route's Enchanting steps are EnchantRoute.lua's
+  enchanting = {
+    { from = 21, to = 75, spell = 7420, name = "Enchant Chest - Inferior Stamina", yellow = 70, grey = 110, trainer = true, m = { {10940,1} } },
+    { from = 75, to = 109, spell = 7426, name = "Enchant Chest - Minor Absorption", yellow = 90, grey = 130, trainer = true, m = { {10938,1} } },
+    { from = 78, to = 130, spell = 7457, name = "Enchant Bracer - Minor Stamina", yellow = 100, grey = 140, trainer = true, m = { {10940,2} } },
+    { from = 250, to = 273, spell = 13945, name = "Enchant Bracer - Greater Stamina", yellow = 265, grey = 305, plan = 11225, m = { {11176,3} } },
+    { from = 250, to = 273, spell = 13939, name = "Enchant Bracer - Greater Strength", yellow = 260, grey = 300, trainer = true,
+      m = { {11174,2}, {11176,1} } },
+    { from = 275, to = 295, spell = 25128, name = "Wizard Oil", yellow = 285, grey = 305, out = 20750, sell = 1000, plan = 20755,
+      m = { {16204,3}, {4625,2}, {8925,1} } },
+    { from = 270, to = 300, spell = 13948, name = "Enchant Gloves - Minor Haste", yellow = 270, grey = 310, trainer = true, m = { {8153,1}, {11178,1} } },
+    { from = 285, to = 300, spell = 20017, name = "Enchant Shield - Greater Stamina", yellow = 285, grey = 325, price = 12000,
+      npc = "Mythrin'dir in Darnassus, Daniel Bartlett in Undercity", m = { {11176,6} } },
   },
   engineering = {
     { from = 286, to = 300, spell = 19800, name = "Thorium Shells", yellow = 305, grey = 325, out = 15997, makes = 200, sell = 10, plan = 16051,
@@ -97,7 +112,8 @@ function LS.CheaperRecipes(skill)
   if not (step and choices) or skill < step[1] then return list end
   local made = LS.OUTPUT[LS.ResolveSpell(step) or 0]
   if not made and step.name then made = LS.OUTPUT[(LS.RECIPEID[LS.prof] or {})[step.name:lower()] or 0] end
-  local back = made and LS.SellPrice(made[1])
+  made = made or step.enchant and { 0, 0 }                     -- an enchant leaves nothing to sell
+  local back = made and (made[1] == 0 and 0 or LS.SellPrice(made[1]))
   if not back then return list end
   local side = UnitFactionGroup and UnitFactionGroup("player")
   for _, c in ipairs(choices) do
@@ -105,12 +121,12 @@ function LS.CheaperRecipes(skill)
       local to = math.min(c.to, step[2])
       local n, crafts = math.ceil(step[4] * (to - skill) / (step[2] - step[1])), Crafts(c, skill, to)
       local guide, cost, known = Buy(step.m, n), Buy(c.m, crafts), Known(c)
-      local recipe = known and 0 or c.price or LS.AuctionPrice(c.plan)
+      local recipe = (known or c.trainer) and 0 or c.price or LS.AuctionPrice(c.plan)
       if guide and cost and recipe then
         guide = guide - back * made[2] * n
-        cost = cost + recipe - (LS.SellPrice(c.out) or c.sell) * (c.makes or 1) * crafts
+        cost = cost + recipe - (c.out and (LS.SellPrice(c.out) or c.sell) or 0) * (c.makes or 1) * crafts
         list[#list + 1] = { name = c.name, spell = c.spell, crafts = crafts, to = to, cost = cost, guide = guide, saves = guide - cost,
-                            known = known, npc = c.npc, recipe = recipe }
+                            known = known, npc = c.npc, trainer = c.trainer, recipe = recipe }
       end
     end
   end
@@ -135,7 +151,7 @@ function LS.GetState()
     local M = LS.T.Money
     s.cheaper = c.name .. ": about " .. M(math.max(0, c.cost)) .. " for " .. c.crafts .. " crafts instead of " .. M(math.max(0, c.guide))
       .. ", counting its recipe and what vendors pay."
-      .. (c.known and " You know it: pick it in More." or c.npc and (" Recipe: " .. c.npc .. ".") or " Buy its recipe on the auction house.")
+      .. (c.known and " You know it: pick it in More." or c.trainer and " Your trainer teaches it." or c.npc and (" Recipe: " .. c.npc .. ".") or " Buy its recipe on the auction house.")
     s.cheaperSave, s.cheaperName, s.cheaperKnown = c.saves, c.name, c.known
   end
   return st

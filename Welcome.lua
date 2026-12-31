@@ -30,12 +30,11 @@ W.sub:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -36)
 local NEWS = {
   version = "1.45.0",
   title = "What's new in LevelSmith",
-  sub = "A new look, and you choose the style:",
+  sub = "More from your professions, for less gold:",
   lines = {
     { "Gear", "with recipes you don't know yet, for you and your alts, and where to get each one." },
-    { "Your route", "is a road of icons: what's done, what to craft now and where to train." },
-    { "Beside it", "a map shows the way to your next trainer." },
-    { "Tabs", "on the right edge open shopping, gear and settings." },
+    { "Enchanting", "now takes about a third of the gold, and fewer materials." },
+    { "Late formulas", "come from the auction house, with no trip to Silithus." },
     { "Four styles", "are in Settings: Forge, Recipe Book, Classic and Plain." },
   },
 }

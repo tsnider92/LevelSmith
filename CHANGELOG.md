@@ -7,6 +7,11 @@
 - Click a row to go and get the recipe. When the trip is long, or the auction house has it as well, LevelSmith asks first.
 - When a profession gets to 75, 150 or 225, the guide asks once how the route worked for you, with the address of our comments. Close it and it won't ask again. Quiet chat leaves it out.
 - Fixed in Korean: the stats an upgrade gives were mixed up on the Gear and Alts pages.
+- A cheaper Enchanting route from 1 to 300: about a third of the gold the old one took, and about 14% fewer materials for the same number of crafts. It was cheaper in all 16 US and EU auction houses over 22 days of prices ([Data by Umbral Market](https://umbralmarket.com/forever)).
+- From 21 to 130 you craft magic wands, which a vendor buys back. From 130 most enchants take a single dust each.
+- From 250 the formulas come from the auction house, so there's no trip to Silithus. Bracer - Greater Stamina takes half the Dream Dust of the shield enchant.
+- The last point no longer asks for a Runed Arcanite Rod, whose materials cost around 100 gold.
+- The craft card and the Route page now compare Enchanting recipes at your own prices too, such as Wizard Oil when Illusion Dust is cheap.
 
 ## 1.43.0
 

@@ -1,5 +1,6 @@
 """RouteChoices.lua: the cheaper recipes the desktop craft card names. Start with: python -m unittest discover -s tests"""
 import json
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -41,10 +42,37 @@ class Choices(RouteTest):
                 with self.subTest(c.name):
                     self.assertEqual((r["prof"], r["name"], r["yellow"], r["grey"]), (prof, c.name, c.yellow, c.grey))
                     self.assertEqual({int(i): n for i, n in r["m"].items()}, lsdata.reagents(lsdata.plain(c.m)))
-                    self.assertEqual(r["makes"], [c.out, c.makes or 1])
+                    self.assertEqual(r.get("makes"), [c.out, c.makes or 1] if c.out else None)
                     self.assertLess(c["from"], c.to)
                     self.assertLessEqual(c.to, c.grey)
                     self.assertEqual(c.price is None, c.npc is None)
+                    self.assertEqual(sum(map(bool, (c.trainer, c.npc, c.plan))) - bool(c.npc and c.plan), 1)
+
+    def test_enchanting_route_matches_the_game(self):
+        recipes = json.loads(lsdata.SNAPSHOT.read_text(encoding="utf-8"))["recipes"]
+        for s in self.ls.PROFS.enchanting.route.values():
+            r = recipes[str(s[3])]
+            with self.subTest(s.name or r["name"]):
+                self.assertIn(s.name, (None, r["name"]))
+                self.assertEqual({int(i): n for i, n in r["m"].items()}, lsdata.reagents(lsdata.plain(s.m)))
+                self.assertEqual(bool(s.enchant), "makes" not in r) if s[1] >= 21 else None
+                n = sum(1 if k < r["yellow"] else (r["grey"] - r["yellow"]) / (r["grey"] - k) for k in range(s[1], s[2]))
+                self.assertLessEqual(abs(s[4] - (n if n == s[2] - s[1] else math.ceil(n * 1.05))), 2)
+                if "makes" in r:
+                    self.assertEqual(lsdata.plain(self.ls.OUTPUT[s[3]]), r["makes"]) if self.ls.OUTPUT[s[3]] else None
+
+    def test_enchants_are_compared_though_they_leave_nothing(self):
+        DREAM, ILLUSION = 11176, 16204
+        self.g.AH[DREAM], self.g.AH[ILLUSION], self.g.AH[4625], self.g.AH[20755] = 3000, 1000, 100, 20000
+        step = self.at("enchanting", 275).step
+        self.assertEqual((step.name, step.cheaperName), ("Enchant Bracer - Greater Stamina", "Wizard Oil"))
+        self.g.AH[ILLUSION] = 6000
+        self.assertIsNone(self.at("enchanting", 275).step.cheaper)
+        self.g.SELL[11287] = 110
+        self.g.AH[10938], self.g.AH[10940] = 1000, 100                    # Lesser Magic Essence dear, Strange Dust cheap
+        step = self.at("enchanting", 30).step
+        self.assertEqual((step.name, step.cheaperName), ("Lesser Magic Wand", "Enchant Chest - Inferior Stamina"))
+        self.assertIn("Your trainer teaches it.", step.cheaper)
 
     def test_counts_what_vendors_pay(self):
         c = self.ls.CheaperRecipes

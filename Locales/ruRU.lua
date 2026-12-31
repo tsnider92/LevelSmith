@@ -1761,6 +1761,7 @@ LS.LOCALES.ruRU = {
 ["Illusion Dust cheaper than Dream Dust?"] = "[Illusion Dust] дешевле, чем [Dream Dust]?",
 ["Your trainer teaches it."] = "Этому обучает ваш учитель.",
 ["Craft them all in one go, and sell them to a vendor when your bags are full."] = "Создайте всё сразу и продайте торговцу, когда сумки заполнятся.",
+["Make the 18 Solid Grinding Stones first, and sell the maces to a vendor: they pay well."] = "Сначала сделайте 18 [Solid Grinding Stone], а булавы продайте торговцу: он хорошо платит.",
 ["Chest - Inferior Stamina uses {1}."] = "[Enchant Chest - Inferior Stamina]: нужно {1}.",
 ["Chest - Minor Absorption uses {1}."] = "[Enchant Chest - Minor Absorption]: нужно {1}.",
 ["No Purple Lotus or no formula for sale?"] = "Нет [Purple Lotus] или формулы в продаже?",

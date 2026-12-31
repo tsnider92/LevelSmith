@@ -1761,6 +1761,7 @@ LS.LOCALES.koKR = {
 ["Illusion Dust cheaper than Dream Dust?"] = "[Illusion Dust]가 [Dream Dust]보다 싼가요?",
 ["Your trainer teaches it."] = "상급자가 가르칩니다.",
 ["Craft them all in one go, and sell them to a vendor when your bags are full."] = "한 번에 모두 만들고 가방이 차면 상인에게 파세요.",
+["Make the 18 Solid Grinding Stones first, and sell the maces to a vendor: they pay well."] = "먼저 [Solid Grinding Stone] 18개를 만들고, 둔기는 상인에게 파세요. 값을 잘 쳐줍니다.",
 ["Chest - Inferior Stamina uses {1}."] = "[Enchant Chest - Inferior Stamina] 재료: {1}.",
 ["Chest - Minor Absorption uses {1}."] = "[Enchant Chest - Minor Absorption] 재료: {1}.",
 ["No Purple Lotus or no formula for sale?"] = "[Purple Lotus]이나 주문식 매물이 없나요?",

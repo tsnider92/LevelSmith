@@ -131,7 +131,7 @@ for i = 1, VIS do
   r.cost = T.Text(r, 11, C.dim); r.cost:SetWordWrap(false); r.cost:SetPoint("TOPLEFT", r, "TOPLEFT", 40, -18); r.cost:SetWidth(210)
   -- on the list of all your characters: whose it is, and the price at the right
   r.whoIcon = T.Icon(r, 14); r.whoIcon:SetPoint("TOPLEFT", r, "TOPLEFT", 40, -17); r.whoIcon:Hide()
-  r.whoText = T.Text(r, 10, C.dim); r.whoText:SetWordWrap(false); r.whoText:SetPoint("TOPLEFT", r, "TOPLEFT", 58, -19); r.whoText:SetWidth(212)
+  r.whoText = T.Text(r, 10, C.dim); r.whoText:SetWordWrap(false); r.whoText:SetPoint("TOPLEFT", r, "TOPLEFT", 58, -19); r.whoText:SetWidth(192)
   r.whoCost = T.Text(r, 10, C.dim); r.whoCost:SetWordWrap(false); r.whoCost:SetJustifyH("RIGHT"); r.whoCost:SetPoint("TOPRIGHT", r, "TOPRIGHT", -2, -19); r.whoCost:SetWidth(58)
   r.farm = LS.FarmButton(r); r.farm:SetPoint("TOPRIGHT", r.qty, "TOPLEFT", -2, 1)
   r:SetScript("OnEnter", function(self) if self.header then return end; self.hl:Show(); ShowTip(self) end)

@@ -21,6 +21,22 @@ LS.Safe = Safe
 -- character): name, realm and class, the profession it follows (active), and p[profession] = { skill, maxSkill, ... } (LS.PDB).
 function LS.DB() LevelSmithDB = LevelSmithDB or {}; return LevelSmithDB end
 
+-- WoW Forever characters have two names, and only both together are one character: UnitName gives the last name second, where
+-- other versions of the game give the realm. Kept as one name, written the way the game writes it.
+function LS.NameJoin()
+  local k = Constants and Constants.CharacterNameSeparatorConsts
+  local j = k and k.CHARACTERNAME_SURNAME_SEPARATOR
+  return type(j) == "string" and j ~= "" and j or " ", j ~= nil or RegionalUniqueNamesEnabled and Safe(RegionalUniqueNamesEnabled) == true
+end
+local function ReadName(c)
+  if not UnitName then return end
+  local ok, first, last = pcall(UnitName, "player")
+  if not ok or type(first) ~= "string" or first == "" or first == UNKNOWNOBJECT then return end
+  local join, two = LS.NameJoin()
+  if type(last) == "string" and last ~= "" then c.name, c.whole = first .. join .. last, true
+  elseif first:find(join, 1, true) or not two then c.name, c.whole = first, true
+  elseif not c.whole then c.name = first end
+end
 local nobody = {}                                                   -- never saved: only used until the game says who is playing
 function LS.CharDB()
   local db = LS.DB()
@@ -30,9 +46,11 @@ function LS.CharDB()
   if type(db.chars) ~= "table" then db.chars = {} end
   local c = db.chars[id]
   if type(c) ~= "table" then c = {}; db.chars[id] = c end
+  if not c.whole then ReadName(c) end
   if LS.char ~= c then
     LS.char = c
-    c.name, c.realm = Safe(UnitName, "player"), Safe(GetRealmName)
+    ReadName(c)
+    c.realm = Safe(GetRealmName)
     if UnitClass then c.class = select(2, UnitClass("player")) end
   end
   return c
@@ -332,8 +350,13 @@ local function Uses(id, skill, route)
   local n = 0
   for _, t in ipairs(route or LS.route) do
     if skill < t[2] then
-      for _, m in ipairs(t.m or {}) do if m[1] == id then n = n + CraftsLeft(t, skill) * m[2] end end
-      for _, a in ipairs(t.also or {}) do for _, m in ipairs(a.m or {}) do if m[1] == id then n = n + AlsoCrafts(t, a, skill) * m[2] end end end
+      local use = 0                                              -- less what the step's own side recipes make of it (the maces' stones)
+      for _, m in ipairs(t.m or {}) do if m[1] == id then use = use + CraftsLeft(t, skill) * m[2] end end
+      for _, a in ipairs(t.also or {}) do
+        for _, m in ipairs(a.m or {}) do if m[1] == id then use = use + AlsoCrafts(t, a, skill) * m[2] end end
+        if a.makes == id then use = use - AlsoCrafts(t, a, skill) * Yield(a) end
+      end
+      n = n + math.max(0, use)
     end
   end
   return n

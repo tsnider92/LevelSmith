@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.48.3
+
+- Fixed: the mailbox card wrote only a character's first name. It now writes the first and last name, and every page shows both. If LevelSmith doesn't know a character's last name yet, it asks you to log in with that character once instead of guessing.
+- One click on a character at the mailbox now also adds the items to the letter, in the amounts shown, splitting a stack when needed. You check the letter and press Send yourself.
+- Shopping list for all characters: long names no longer run into the prices.
+- Fixed: Blacksmithing 175 to 215 told you to buy Solid Grinding Stones you make yourself.
+
 ## 1.48.2
 
 - Fixed: the shopping list told you to buy parts your route has you make yourself, such as blasting powder and bolts, and its cost went up as you crafted. It now lists the stone and bars for them instead.

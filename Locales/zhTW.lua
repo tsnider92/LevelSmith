@@ -1775,6 +1775,7 @@ LS.LOCALES.zhTW = {
 ["Illusion Dust cheaper than Dream Dust?"] = "[Illusion Dust]比[Dream Dust]便宜？",
 ["Your trainer teaches it."] = "你的訓練師會教。",
 ["Craft them all in one go, and sell them to a vendor when your bags are full."] = "一次全部做完，背包滿了就賣給商人。",
+["Make the 18 Solid Grinding Stones first, and sell the maces to a vendor: they pay well."] = "先做好 18 個[Solid Grinding Stone]，做出的錘子賣給商人：價錢不錯。",
 ["Chest - Inferior Stamina uses {1}."] = "[Enchant Chest - Inferior Stamina]使用{1}。",
 ["Chest - Minor Absorption uses {1}."] = "[Enchant Chest - Minor Absorption]使用{1}。",
 ["No Purple Lotus or no formula for sale?"] = "沒有[Purple Lotus]或買不到公式？",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.45.1
+
+- Blacksmithing from 235 to 245 is now Big Black Mace, taught by Brikk Keencraft in Booty Bay. It came out 10 to 40 gold cheaper than the boots and belt before it in all 16 US and EU auction houses, because vendors pay well for the maces ([Data by Umbral Market](https://umbralmarket.com/forever)).
+- One quest less: you no longer need the Imperial Plate Belt plans.
+
 ## 1.45.0
 
 - New on the Gear page: "Learn and craft". It shows gear from recipes you don't know yet that would beat what you wear, or what one of your alts wears, by name: "For Ember (Mage 23)". Each says how to get the recipe: from a trainer, from a vendor and for how much, on the auction house, from a quest or as a drop.

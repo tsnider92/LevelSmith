@@ -61,6 +61,20 @@ class Choices(RouteTest):
                 if "makes" in r:
                     self.assertEqual(lsdata.plain(self.ls.OUTPUT[s[3]]), r["makes"]) if self.ls.OUTPUT[s[3]] else None
 
+    def test_mace_replaces_the_boots_and_the_belt(self):
+        recipes = json.loads(lsdata.SNAPSHOT.read_text(encoding="utf-8"))["recipes"]
+        route = list(self.ls.PROFS.blacksmithing.route.values())
+        self.assertEqual([s[1] for s in route[1:]], [s[2] for s in route[:-1]])               # no gap where the belt was
+        s = next(s for s in route if s[1] == 235)
+        r = recipes[str(s[3])]
+        self.assertEqual((s.name, s[2]), (r["name"], 245))
+        self.assertEqual({int(i): n for i, n in r["m"].items()}, lsdata.reagents(lsdata.plain(s.m)))
+        self.assertEqual(lsdata.plain(self.ls.OUTPUT[s[3]]), r["makes"])
+        self.assertEqual(s.also[1].crafts, s[4])
+        n = sum((r["grey"] - r["yellow"]) / (r["grey"] - k) for k in range(235, 245))
+        self.assertEqual(s[4], math.ceil(n * 1.05))
+        self.assertEqual(self.at("blacksmithing", 235).step.name, "Big Black Mace")
+
     def test_enchants_are_compared_though_they_leave_nothing(self):
         DREAM, ILLUSION = 11176, 16204
         self.g.AH[DREAM], self.g.AH[ILLUSION], self.g.AH[4625], self.g.AH[20755] = 3000, 1000, 100, 20000

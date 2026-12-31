@@ -1,0 +1,18 @@
+# Run by hand, once: hides DS LevelSmith on the GitHub releases while it is on hold. What it does is in tools/hide_dsforever.py.
+name: Hide DS LevelSmith
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hide:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/hide_dsforever.py --apply
+        env:
+          GH_TOKEN: ${{ github.token }}

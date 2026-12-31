@@ -13,8 +13,10 @@ local function Has(name)
 end
 -- Take the names of the player's character, realm and guild out of a text (an error can quote one)
 local function Clean(s)
-  local names = { UnitName and UnitName("player"), GetRealmName and GetRealmName(), GetGuildInfo and (GetGuildInfo("player")) }
-  for i = 1, 3 do
+  local first, last
+  if UnitName then first, last = UnitName("player") end
+  local names = { first, GetRealmName and GetRealmName(), GetGuildInfo and (GetGuildInfo("player")), last }
+  for i = 1, 4 do
     local n = names[i]
     if type(n) == "string" and #n > 2 then s = s:gsub(n:gsub("%p", "%%%0"), "[name]") end
   end

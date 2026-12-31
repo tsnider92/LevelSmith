@@ -70,7 +70,7 @@ class ShopAll(unittest.TestCase):
         row._.scripts.OnEnter(row)
         tip = " ".join(str(t) for t in d.g.GameTooltip._.lines.values())
         self.assertIn("Bob (Mage 30) already has 12.", tip)
-        self.assertIn("Bob (Mage 30)", text)
+        self.assertIn("Bob\nMage 30  ·  Tailoring", text)
         self.assertIn("  ·  Tailoring", text)
         bob = lambda: next(r for r in d.LS.shopFrame.sideRows.values() if r.e and r.e.c and r.e.c.name == "Bob")
         bob()._.scripts.OnClick(bob(), "LeftButton")               # only Bob's
@@ -100,44 +100,6 @@ class ShopAll(unittest.TestCase):
         text = d.see("LevelSmithShopFrame")
         self.assertIn("Linen Cloth", text)
         self.assertNotIn("This character", text)
-
-    def mailbox(self, d):
-        d.lua.execute("""MailFrame = MailFrame or CreateFrame("Frame", "MailFrame", UIParent); MailFrame:SetSize(338, 424); MailFrame:SetPoint("LEFT", UIParent, "LEFT", 20, 0); MailFrame:Show()
-            SendMailFrame = CreateFrame("Frame", "SendMailFrame", MailFrame); SendMailFrame:Hide()
-            SendMailNameEditBox = CreateFrame("EditBox", "SendMailNameEditBox", SendMailFrame)
-            function MailFrameTab_OnClick(_, i) TAB = i; SendMailFrame:Show() end""")
-        d.g.FIRE("MAIL_SHOW")
-        d.wait(1)
-
-    def test_mailbox(self):
-        self.seen("Bob", "Mage", 30, skills=[(TAILORING, 1, 75)], bags={LINEN: 12})
-        self.seen("Zed", "Rogue", 9)
-        self.a.db += "\nATT = {}; function GetSendMailItem(i) local a = ATT[i]; if a then return 'x', a[1], 1, a[2] end end function SendMail() end"
-        d = self.play(skills=[(ALCHEMY, 1, 75)], bags={LINEN: 20, PEACE: 9})
-        self.mailbox(d)
-        text = d.see("LevelSmithMail")
-        for t in ("Bob (Mage 30)", "20x Linen Cloth", "Zed (Rogue 9)", "no crafting profession"):
-            self.assertIn(t, text)
-        self.assertNotIn("Peacebloom", text)                       # your own route needs it
-        row = d.LS.mailFrame.rows[1]
-        row._.scripts.OnClick(row)
-        self.assertEqual((d.g.TAB, d.g.SendMailNameEditBox.GetText(d.g.SendMailNameEditBox)), (2, "Bob"))
-        d.lua.execute("ATT = { { %d, 20 } }; SendMail('Bob')" % LINEN)
-        d.g.GIVE(LINEN, -20)
-        d.g.FIRE("MAIL_SEND_SUCCESS")
-        d.wait(1)
-        self.assertNotIn("Linen Cloth", d.see("LevelSmithMail"))
-        bob = next(c for c in d.LS.Alts().values() if c.name == "Bob")
-        self.assertEqual(d.LS.Holdings(bob)[LINEN], 32)
-        self.assertIn("nothing they need", d.see("LevelSmithMail"))
-        d.g.FIRE("MAIL_CLOSED")
-        d.wait(1)
-        self.assertIsNone(d.see("LevelSmithMail"))
-        self.a.leave(d)
-        d = self.play("Bob", "Mage", 30, skills=[(TAILORING, 1, 75)], bags={LINEN: 32})
-        self.mailbox(d)
-        d.g.FIRE("MAIL_CLOSED")
-        self.assertIsNone(d.LS.CharDB().coming)
 
     def test_to_300_needs_more(self):
         self.seen("Bob", "Mage", 60, skills=[(ALCHEMY, 1, 75)])

@@ -187,8 +187,8 @@ local function PaintSide()
       elseif e.c then
         local names = {}
         for k, p in ipairs(e.profs) do names[k] = LS.PROFS[p.key].name end
-        r.icon:SetIcon(LS.ClassIcon(e.c)); r.name:SetText(T.Paint(LS.ClassColor(e.c), LS.AltName(e.c)))
-        r.info:SetText(e.off and T.Paint(C.faint, "left out") or table.concat(names, ", ")); r.n:SetText("")
+        r.icon:SetIcon(LS.ClassIcon(e.c)); r.name:SetText(T.Paint(LS.ClassColor(e.c), e.c.name))
+        r.info:SetText(e.off and T.Paint(C.faint, "left out") or (LS.CLASSWORD[e.c.class] or "") .. " " .. (e.c.level or "?") .. "  ·  " .. table.concat(names, ", ")); r.n:SetText("")
       else
         local names = {}
         for k, h in ipairs(e.held) do names[k] = T.Paint(LS.ClassColor(h.c), h.c.name) end
@@ -202,7 +202,7 @@ local function PaintSide()
 end
 side:SetScript("OnMouseWheel", function(_, d) side.at = side.at - d; PaintSide() end)
 
--- Under a material: who it is for. One character by name, class, level and profession; several with how many each needs.
+-- Under a material: who it is for. One character by name and profession (the icon is its class); several with how many each needs.
 local function For(who)
   local by, order = {}, {}
   for _, w in ipairs(who) do
@@ -210,7 +210,7 @@ local function For(who)
     local b = by[w.c]
     b.n = b.n + w.n; b.profs[#b.profs + 1] = LS.PROFS[w.prof].name
   end
-  if #order == 1 then return T.Paint(LS.ClassColor(order[1].c), LS.AltName(order[1].c)) .. "  ·  " .. table.concat(order[1].profs, ", "), order[1].c end
+  if #order == 1 then return T.Paint(LS.ClassColor(order[1].c), order[1].c.name) .. "  ·  " .. table.concat(order[1].profs, ", "), order[1].c end
   table.sort(order, function(a, b) return a.n > b.n end)
   local names = {}
   for i, b in ipairs(order) do names[i] = T.Paint(LS.ClassColor(b.c), b.c.name) .. " " .. T.Commas(b.n) end

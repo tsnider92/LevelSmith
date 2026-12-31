@@ -1,5 +1,6 @@
 -- At the mailbox (desktop only): your other characters, by class, level and profession, with what you carry that their professions need.
--- A click writes the name in the letter; you attach the items and press Send yourself. What was sent counts as theirs from then on.
+-- A click writes the full name in the letter and adds the items, in the amounts shown; you check it and press Send yourself. What was
+-- sent counts as theirs from then on.
 --   LS.SendPlan()  { { c, items = { { id, name, n, prof } } } }, who gets something first
 local _, LS = ...
 local T = LS.T
@@ -54,17 +55,149 @@ T.Skin(F, C.bg, C.border, true)
 F:Hide()
 F.title = T.Text(F, 13, C.text); F.title:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -11); F.title:SetText("Your characters")
 F.sub = T.Text(F, 10, C.dim); F.sub:SetWordWrap(false); F.sub:SetWidth(W - 24); F.sub:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -30)
-F.sub:SetText("Click one to write its name in the letter.")
+F.sub:SetText("Click one to fill in the letter.")
 F.close = T.IconButton(F, 18, "close", "Close", "It comes back when you carry something another character needs.")
 T.CloseOnStrip(F)
 F.note = T.Text(F, 10, C.dim); F.note:SetWidth(W - 24)
 F.offset = 0
 
-function LS.WriteTo(c)
+-- Characters saved by an older version have their first name only. The game's own name completion knows your account's characters: take
+-- the last name from there when just one fits. Never guess: a first name alone can be a stranger's.
+function LS.WholeName(c)
+  if c.whole then return true end
+  local AC, flag = C_AutoComplete, Enum and Enum.AutoCompleteEntryFlag and Enum.AutoCompleteEntryFlag.AccountCharacter
+  if not (c.name and AC and AC.GetAutoCompleteResults and flag) then return false end
+  local ok, list = pcall(AC.GetAutoCompleteResults, c.name, 20, #c.name, true, flag, 0)
+  if not ok or type(list) ~= "table" then return false end
+  local join, taken, found, n = LS.NameJoin(), {}, nil, 0
+  for _, o in pairs(LS.DB().chars or {}) do if type(o) == "table" and o.whole and o.name then taken[o.name:lower()] = true end end
+  for _, r in ipairs(list) do
+    local name = type(r) == "table" and r.name
+    if type(name) == "string" then
+      if join ~= "-" then name = name:match("^[^-]+") or name end                 -- without a realm
+      local key = name:lower()
+      if key:sub(1, #c.name + #join) == (c.name .. join):lower() and not taken[key] then taken[key] = true; found, n = name, n + 1 end
+    end
+  end
+  if n ~= 1 then return false end
+  c.name, c.whole = found, true
+  return true
+end
+local function WholeNames() for _, c in ipairs(LS.Alts()) do LS.WholeName(c) end end
+C_Timer.After(6, function() pcall(WholeNames) end)
+
+-- Filling the letter --------------------------------------------------------------------------------------------------------
+-- Whole stacks first. When the last one is too big, the right number goes into an empty bag slot and is added from there, so a letter
+-- never holds more than the card says. The game needs a moment after each step, so this runs as a routine that waits for it.
+local SLOTS = ATTACHMENTS_MAX_SEND or 12
+local ours, job = {}, nil                                          -- letter slot > item id we put there
+local function Letter(id)                                          -- how many of it are in the letter, and how many slots are free
+  local n, free = 0, 0
+  for i = 1, SLOTS do
+    local _, item, _, count = GetSendMailItem(i)
+    if not item then free = free + 1 elseif item == id then n = n + (tonumber(count) or 0) end
+  end
+  return n, free
+end
+local function FreeSlot() for i = 1, SLOTS do local _, item = GetSendMailItem(i); if not item then return i end end end
+local function Stacks(id)                                          -- loose stacks in the bags, biggest first; and an empty slot of a normal bag
+  local CC, out, eb, es = C_Container, {}, nil, nil
+  for bag = 0, NUM_BAG_SLOTS or 4 do
+    local _, family = CC.GetContainerNumFreeSlots(bag)
+    for slot = 1, CC.GetContainerNumSlots(bag) or 0 do
+      local i = CC.GetContainerItemInfo(bag, slot)
+      if not i then if not eb and (family or 0) == 0 then eb, es = bag, slot end
+      elseif i.itemID == id and not i.isLocked and not i.isBound then out[#out + 1] = { bag = bag, slot = slot, n = i.stackCount or 1 } end
+    end
+  end
+  table.sort(out, function(a, b) return a.n > b.n end)
+  return out, eb, es
+end
+local function Wait(test)                                          -- inside the routine: until it's so, at most 3 seconds
+  for _ = 1, 30 do
+    if test() then return true end
+    coroutine.yield()
+  end
+  return false
+end
+local function Attach(id, bag, slot, n)
+  local at, before = FreeSlot(), Letter(id)
+  if not at then return false end
+  C_Container.PickupContainerItem(bag, slot)
+  ours[at] = id                                                   -- noted before the wait: another click may end this routine
+  ClickSendMailItemButton(at)
+  local ok = Wait(function() return Letter(id) >= before + n end)
+  if not ok then ours[at] = nil; ClearCursor() end
+  return ok
+end
+local function Fill(b)
+  ClearCursor()
+  for i, id in pairs(ours) do                                       -- what the last click put in, for someone else: also what is still on its way
+    for _ = 1, 10 do if select(2, GetSendMailItem(i)) then break end coroutine.yield() end
+    local _, item = GetSendMailItem(i)
+    if item == id then ClickSendMailItemButton(i, true); Wait(function() return not select(2, GetSendMailItem(i)) end) end
+  end
+  ours = {}
+  coroutine.yield()
+  local why
+  for _, it in ipairs(b.items) do
+    while true do
+      local inside, free = Letter(it.id)
+      local need = it.n - inside
+      if need <= 0 then break end
+      if free == 0 then return "full" end
+      local stacks, eb, es = Stacks(it.id)
+      local pick
+      for _, s in ipairs(stacks) do if s.n <= need then pick = s break end end
+      if pick then
+        if not Attach(it.id, pick.bag, pick.slot, pick.n) then why = "part" break end
+      else
+        local big = stacks[#stacks]
+        if not big then why = "part" break end
+        if not eb then why = why or "bags" break end
+        C_Container.SplitContainerItem(big.bag, big.slot, need)
+        C_Container.PickupContainerItem(eb, es)
+        local ok = Wait(function() local i = C_Container.GetContainerItemInfo(eb, es); return i and i.itemID == it.id and i.stackCount == need and not i.isLocked end)
+        if not ok then ClearCursor() end
+        if not (ok and Attach(it.id, eb, es, need)) then why = "part" break end
+      end
+    end
+  end
+  return why or "done"
+end
+local SAY = {
+  busy = "Adding the items...",
+  done = "Items added. Check the name and the items, then press Send.",
+  full = "The letter is full. Press Send, then click again for the rest.",
+  bags = "Some items need a free bag slot to split a stack. Make room, then click again.",
+  part = "Some items couldn't be added. Check the letter before you press Send.",
+  name = "Log in once with this character, so LevelSmith learns its last name.",
+}
+local function Stop() job = nil; if F.state == "busy" then F.state = nil end end
+local function Step(run)
+  if job ~= run then return end
+  if not (MailFrame:IsShown() and SendMailNameEditBox:GetText() == F.to.name) then ClearCursor(); Stop(); LS.MailUpdate() return end
+  local ok, state = coroutine.resume(run)
+  if coroutine.status(run) ~= "dead" then C_Timer.After(0.1, function() Step(run) end) return end
+  job = nil
+  if not ok then ClearCursor(); F.state = "part"; if geterrorhandler then geterrorhandler()(state) end else F.state = state end
+  LS.MailUpdate()
+end
+
+function LS.WriteTo(b)
+  local c = b.c
   if not (MailFrame and MailFrame:IsShown() and SendMailNameEditBox) then return end
+  Stop()
+  F.to, F.state = c, nil
+  if not LS.WholeName(c) then F.state = "name"; LS.MailUpdate() return end
   if not (SendMailFrame and SendMailFrame:IsShown()) and MailFrameTab_OnClick then MailFrameTab_OnClick(nil, 2) end
   SendMailNameEditBox:SetText(c.name)
-  F.to = c
+  if (#b.items > 0 or next(ours)) and C_Container and ClickSendMailItemButton and GetSendMailItem then
+    F.state = #b.items > 0 and "busy" or nil
+    local empty = #b.items == 0
+    job = coroutine.create(function() local s = Fill(b); return not empty and s or nil end)
+    Step(job)
+  end
   LS.MailUpdate()
 end
 
@@ -87,11 +220,12 @@ for i = 1, VIS do
     if #b.items == 0 then
       for _, p in ipairs(b.profs) do LS.Tip():AddDoubleLine(LS.PROFS[p.key].name, tostring(floor(p.skill)), 0.8, 0.82, 0.9, 1, 1, 1) end
     end
-    LS.Tip():AddLine("Click to write its name in the letter. You attach the items and press Send.", 0.6, 0.62, 0.7, true)
+    LS.Tip():AddLine(not b.c.whole and SAY.name or #b.items > 0 and "Click to put its name and these items in the letter. You press Send."
+      or "Click to write its name in the letter.", 0.6, 0.62, 0.7, true)
     GameTooltip:Show()
   end)
   r:SetScript("OnLeave", function(self) self.bg:Hide(); T.HideTip() end)
-  r:SetScript("OnClick", function(self) T.Click(); LS.WriteTo(self.b.c) end)
+  r:SetScript("OnClick", function(self) T.Click(); LS.WriteTo(self.b) end)
   r:Hide(); F.rows[i] = r
 end
 F:EnableMouseWheel(true)
@@ -117,7 +251,7 @@ function LS.MailUpdate()
   end
   local y = HEAD + shown * ROWH + 6
   local note = (#plan[1].items > 0 and "What you carry and your own route doesn't need." or "You carry nothing they need right now.") .. (#plan > shown and " Scroll for more." or "")
-  F.note:SetText(note)
+  F.note:SetText(F.state and T.Paint(F.state == "done" and C.good or F.state == "busy" and C.dim or C.warn, SAY[F.state]) or note)
   F.note:ClearAllPoints(); F.note:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y)
   F:SetHeight(y + (F.note:GetStringHeight() or 12) + 12)
   if not F:IsShown() then
@@ -155,7 +289,8 @@ local hooked, visited
 local ev = CreateFrame("Frame")
 for _, e in ipairs({ "MAIL_SHOW", "MAIL_CLOSED", "MAIL_SEND_SUCCESS", "MAIL_FAILED", "BAG_UPDATE_DELAYED" }) do pcall(ev.RegisterEvent, ev, e) end
 local function Open()
-  F.closed, F.to, F.offset, visited = nil, nil, 0, true
+  F.closed, F.to, F.state, F.offset, visited = nil, nil, nil, 0, true
+  ours = {}; Stop(); pcall(WholeNames)
   Soon()
 end
 ev:SetScript("OnEvent", function(_, e)
@@ -163,7 +298,7 @@ ev:SetScript("OnEvent", function(_, e)
     if MailFrame and not hooked then hooked = true; MailFrame:HookScript("OnHide", function() F:Hide() end) end
     Open()
   elseif e == "MAIL_CLOSED" then
-    F:Hide()
+    F:Hide(); Stop()
     if visited then visited = nil; LS.CharDB().coming = nil end           -- it has had the chance to take its mail out
   elseif e == "MAIL_SEND_SUCCESS" then
     if sending then
@@ -172,8 +307,8 @@ ev:SetScript("OnEvent", function(_, e)
       for id, n in pairs(sending.items) do c.coming[id] = (c.coming[id] or 0) + n end
       sending = nil
     end
-    F.to = nil
-    Soon()
+    F.to, F.state, ours = nil, nil, {}
+    Stop(); Soon()
   elseif e == "MAIL_FAILED" then sending = nil
   elseif MailFrame and MailFrame:IsShown() then Soon() end
 end)

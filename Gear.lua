@@ -318,7 +318,7 @@ function LS.GearUpdate()
   if learn then
     local function add(u, right)
       u.short = select(2, LS.MaterialsFor(u.rid))
-      row(u, right, gain(u), u.at and T.Paint(C.faint, "at skill " .. u.at) or T.Paint(C.good, "you can learn it now"),
+      row(u, right, gain(u), u.at and T.Paint(C.faint, "at skill " .. u.at) or T.Paint(C.good, "your skill is enough"),
         LS.StudyText(u, true), u.short ~= "" and u.short and ("To craft it you still need: " .. u.short) or nil)
     end
     local function pages(i, list, most)

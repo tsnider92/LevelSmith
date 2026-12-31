@@ -18,7 +18,7 @@ if UISpecialFrames then table.insert(UISpecialFrames, "LevelSmithWelcome") end
 
 W.logo = W:CreateTexture(nil, "ARTWORK")
 W.logo:SetSize(20, 20); W.logo:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -11)
-W.logo:SetTexture("Interface\\AddOns\\LevelSmith\\Art\\LevelSmith")
+W.logo:SetTexture("Interface\\AddOns\\LevelSmith\\Icon\\LevelSmith")
 W.title = T.Text(W, 14, C.text); W.title:SetText("Welcome to LevelSmith")
 W.title:SetPoint("TOPLEFT", W, "TOPLEFT", 42, -14)
 W.close = T.IconButton(W, 20, "close", "Close")

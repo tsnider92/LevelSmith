@@ -7,7 +7,7 @@
 ## Author: Pythagorean
 ## Version: @project-version@
 ## Category: Professions
-## IconTexture: Interface\AddOns\LevelSmith\Art\LevelSmith
+## IconTexture: Interface\AddOns\LevelSmith\Icon\LevelSmith
 ## SavedVariables: LevelSmithDB
 ## OptionalDeps: Auctionator, TradeSkillMaster, TomTom, ShortestPathForever
 ## X-License: All Rights Reserved

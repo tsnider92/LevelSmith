@@ -2211,4 +2211,12 @@ LS.LOCALES.esES = {
 ["You carry nothing they need right now."] = "Ahora no llevas nada que necesiten.",
 ["At the mailbox"] = "En el buzón",
 ["see what to send to whom, and fill in the name with one click."] = "mira qué enviar a quién y pon el nombre con un clic.",
+["On plan"] = "En el plan",
+["Later crafts on your route use what this makes, so your list counts on it."] = "Los siguientes pasos de tu ruta usan lo que haces aquí: tu lista cuenta con ello.",
+["Your shopping list is made for this craft."] = "Tu lista de la compra está hecha para esta receta.",
+["No recipe you know gets you to {#1} for less right now."] = "Ninguna receta que conoces te lleva a {1} por menos ahora.",
+["Off: the craft card keeps to the route your shopping list is made for."] = "Desactivado: la tarjeta sigue la ruta de tu lista de la compra.",
+["On: it may switch to the recipe in Do this next, but only with materials your route doesn't need."] = "Activado: puede cambiar a la receta recomendada, pero solo con materiales que tu ruta no necesita.",
+["The guide holds"] = "La guía se mantiene",
+["to the plan you shopped for, and tells you why each craft is on it."] = "al plan para el que compraste y te dice por qué está cada paso.",
 }

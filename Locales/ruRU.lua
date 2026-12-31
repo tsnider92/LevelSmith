@@ -2211,4 +2211,12 @@ LS.LOCALES.ruRU = {
 ["You carry nothing they need right now."] = "Сейчас у вас нет ничего нужного им.",
 ["At the mailbox"] = "У почтового ящика",
 ["see what to send to whom, and fill in the name with one click."] = "видно, что кому отправить, и имя вписывается одним щелчком.",
+["On plan"] = "По плану",
+["Later crafts on your route use what this makes, so your list counts on it."] = "Следующие шаги маршрута используют результат, список это учитывает.",
+["Your shopping list is made for this craft."] = "Ваш список покупок составлен под этот рецепт.",
+["No recipe you know gets you to {#1} for less right now."] = "Ни один известный вам рецепт сейчас не доведёт до {1} дешевле.",
+["Off: the craft card keeps to the route your shopping list is made for."] = "Выкл.: карточка держится маршрута, под который составлен список.",
+["On: it may switch to the recipe in Do this next, but only with materials your route doesn't need."] = "Вкл.: может перейти на рекомендуемый рецепт, но только из материалов, не нужных маршруту.",
+["The guide holds"] = "Маршрут не меняется",
+["to the plan you shopped for, and tells you why each craft is on it."] = "вы закупились под план, и он объясняет каждый шаг.",
 }

@@ -500,6 +500,7 @@ local function BuildNotes(st, s)
   end
   local move = LS.MoveNote(st)
   if move then out[#out + 1] = Paint(C.gold, "Better now") .. "   " .. Paint(C.text, move) end
+  if s.plan and not move then out[#out + 1] = Paint(C.good, "On plan") .. "   " .. s.plan end
   local alt = LS.AltNote(s.spell)
   if alt then out[#out + 1] = Paint(C.good, "Send") .. "   " .. alt end
   -- one extra hint at most, the most useful one (the rest are in More)

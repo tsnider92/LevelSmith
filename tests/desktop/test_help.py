@@ -3,7 +3,7 @@ import unittest
 
 from desktop import Desktop
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.45.0" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.46.0" }'
 TSM = """ASKED = 0
 TSM_API = { GetCustomPriceValue = function(src, item)
   ASKED = ASKED + 1

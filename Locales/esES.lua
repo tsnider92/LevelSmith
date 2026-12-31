@@ -2115,4 +2115,9 @@ LS.LOCALES.esES = {
 ["you have it all"] = "lo tienes todo",
 ["Materials {1}, sells for about {2}"] = "Materiales {1}, se vende por unos {2}",
 ["Materials {1}, a vendor pays {2}"] = "Materiales {1}, un vendedor paga {2}",
+["Your professions can pay for themselves:"] = "Tus profesiones pueden pagarse solas:",
+["shows what to craft or gather and sell, for you and your alts."] = "muestra qué fabricar o recolectar para vender, para ti y tus otros personajes.",
+["tells you when other recipes are cheaper, and switches with one click."] = "te avisa cuando otras recetas son más baratas y cambia con un clic.",
+["now counts the price of the recipes you have to buy."] = "ahora cuenta el precio de las recetas que debes comprar.",
+["shows what each path makes, what to bring and who to see."] = "muestra qué fabrica cada camino, qué llevar y a quién ver.",
 }

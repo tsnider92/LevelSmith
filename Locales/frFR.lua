@@ -2115,4 +2115,9 @@ LS.LOCALES.frFR = {
 ["you have it all"] = "tout est là",
 ["Materials {1}, sells for about {2}"] = "Matériaux {1}, se vend environ {2}",
 ["Materials {1}, a vendor pays {2}"] = "Matériaux {1}, un marchand paie {2}",
+["Your professions can pay for themselves:"] = "Vos métiers peuvent se payer tout seuls :",
+["shows what to craft or gather and sell, for you and your alts."] = "montre quoi fabriquer ou récolter pour le vendre, pour vous et vos autres personnages.",
+["tells you when other recipes are cheaper, and switches with one click."] = "vous dit quand d'autres recettes sont moins chères et change en un clic.",
+["now counts the price of the recipes you have to buy."] = "compte désormais le prix des recettes à acheter.",
+["shows what each path makes, what to bring and who to see."] = "montre ce que fabrique chaque voie, quoi apporter et qui voir.",
 }

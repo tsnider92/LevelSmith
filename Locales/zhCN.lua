@@ -2115,4 +2115,9 @@ LS.LOCALES.zhCN = {
 ["you have it all"] = "已齐全",
 ["Materials {1}, sells for about {2}"] = "材料{1}，售价约{2}",
 ["Materials {1}, a vendor pays {2}"] = "材料{1}，商人收购价{2}",
+["Your professions can pay for themselves:"] = "让你的专业自己赚回成本：",
+["shows what to craft or gather and sell, for you and your alts."] = "告诉你和小号该制作或采集什么来卖。",
+["tells you when other recipes are cheaper, and switches with one click."] = "会在其他配方更便宜时提醒你，一键切换。",
+["now counts the price of the recipes you have to buy."] = "现在会计入你要买的配方的价格。",
+["shows what each path makes, what to bring and who to see."] = "显示各专精能制作什么、要带什么、该找谁。",
 }

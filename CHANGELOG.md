@@ -1,7 +1,12 @@
 # Changelog
 
-## 1.45.1
+## 1.46.0
 
+- New page, Earn gold: what your recipes would bring after their materials at your own auction prices, best first. It also shows what your alts could make, which recipes are worth learning and how soon they pay for themselves, and what you could gather. After 300 the guide card leads there.
+- New on the Route page: when other recipes would save you gold at today's prices, one click puts them in your route, and one click brings the guide's route back. LevelSmith says so in chat after you visit the auction house, once per finding. Quiet chat leaves it out.
+- Shopping now counts the recipes you have to buy: the price of each, and all of them in the total. Recipes from the auction house go into the Auctionator list too.
+- New page, Specialize: the paths of Blacksmithing, Leatherworking and Engineering, what each one makes, what to bring and how much of it you have, and the way to who starts it. The route to 300 doesn't need one.
+- Fixed: the recipes for Nature Protection Potion and Philosopher's Stone cost 20 and 80 silver, not gold.
 - Blacksmithing from 235 to 245 is now Big Black Mace, taught by Brikk Keencraft in Booty Bay. It came out 10 to 40 gold cheaper than the boots and belt before it in all 16 US and EU auction houses, because vendors pay well for the maces ([Data by Umbral Market](https://umbralmarket.com/forever)).
 - One quest less: you no longer need the Imperial Plate Belt plans.
 

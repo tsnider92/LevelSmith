@@ -370,7 +370,7 @@ function LS.OptionsUpdate()
         row(T.ItemIcon(s.id), s.name .. T.Paint(C.faint, "  x" .. T.Commas(s.have)),
           "Only your green and grey recipes use it, and your routes don't need it.",
           s.value and T.Money(s.value) or T.Paint(C.faint, "no price"), nil, s.name,
-          s.each and ((s.src == "auction" and "About " or "A vendor pays ") .. T.Money(s.each) .. " each.") or "No price yet: scan the auction house with Auctionator.")
+          s.each and ((s.src == "auction" and "About " or "A vendor pays ") .. T.Money(s.each) .. " each.") or "No price yet: check prices at an auction house.")
       end
     end
 

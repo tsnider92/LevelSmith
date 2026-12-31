@@ -194,6 +194,7 @@ function Cmd.alts() LS.ToggleAlts() end
 function Cmd.route() LS.ToggleRoute() end
 function Cmd.earn() LS.ToggleEarn() end
 function Cmd.specialize() LS.TogglePaths() end
+function Cmd.poisons() LS.TogglePoisons() end
 function Cmd.gear() LS.ToggleGear() end
 function Cmd.best() LS.ToggleMoves() end
 function Cmd.more() if LS.ShowMore then LS.ShowMore() end end

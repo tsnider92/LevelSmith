@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.47.0
+
+- LevelSmith now checks auction prices itself. Open the auction house and click Check prices: it looks up just the items professions use, in a few seconds, and never buys or bids. Every page uses the prices: Route, Shopping, Costs, Best move, Earn gold and Next. If you have Auctionator or TradeSkillMaster, their prices come first and the button stays away.
+- Prices are for the amount you need: for the materials of your route, LevelSmith adds up the offers you would really buy, not just the cheapest one.
+- Cheaper than usual: when a material your route still needs costs at least a quarter less than on your earlier visits, a card at the auction house says so, with how many you need. It takes prices from three earlier days, from any of these price sources.
+- New page for rogues, Poisons: which poisons to brew up to your cap, what they take, and the way to the vendor. Before level 20 it shows who starts the quest. Poison vendors in eight places are on the map.
+
 ## 1.46.0
 
 - New page, Earn gold: what your recipes would bring after their materials at your own auction prices, best first. It also shows what your alts could make, which recipes are worth learning and how soon they pay for themselves, and what you could gather. After 300 the guide card leads there.

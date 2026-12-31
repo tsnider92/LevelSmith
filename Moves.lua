@@ -573,7 +573,7 @@ function LS.MovesUpdate()
     end
   end
   y = y + 10
-  F.note:SetText((LS.PriceSource() and "" or "Install Auctionator and scan the auction house, and it can also compare buying and selling. ")
+  F.note:SetText((LS.PriceSource() and "" or "Check prices at an auction house, and it can also compare buying and selling. ")
     .. (#LS.Alts() > 0 and "Your other characters count as you last left them." or ""))
   y = y + T.Place(F.note, F, 16, y, SW - 32)
   F:SetHeight(y + 16)

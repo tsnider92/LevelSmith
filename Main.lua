@@ -110,7 +110,7 @@ end
 
 -- The windows in the middle of the screen share one layer, and two of them at once draw through each other: opening one puts the
 -- others away.
-local MIDDLE = { LS.pickerFrame, LS.movesFrame, LS.pairFrame, LS.altsFrame, LS.gearFrame, LS.plannerFrame, LS.optionsFrame, LS.shopFrame, LS.routeFrame }
+local MIDDLE = { LS.pickerFrame, LS.movesFrame, LS.pairFrame, LS.altsFrame, LS.gearFrame, LS.plannerFrame, LS.optionsFrame, LS.shopFrame, LS.routeFrame, LS.earnFrame, LS.pathsFrame }
 function LS.CloseWindows(except)
   for _, w in ipairs(MIDDLE) do if w ~= except and w:IsShown() then w:Hide() end end
   if except ~= LS.settings and LS.settings:IsShown() then LS.settings:Hide() end
@@ -192,6 +192,8 @@ function Cmd.picker() LS.TogglePicker() end
 function Cmd.pair() LS.TogglePair() end
 function Cmd.alts() LS.ToggleAlts() end
 function Cmd.route() LS.ToggleRoute() end
+function Cmd.earn() LS.ToggleEarn() end
+function Cmd.specialize() LS.TogglePaths() end
 function Cmd.gear() LS.ToggleGear() end
 function Cmd.best() LS.ToggleMoves() end
 function Cmd.more() if LS.ShowMore then LS.ShowMore() end end

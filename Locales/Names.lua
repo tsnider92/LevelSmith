@@ -514,6 +514,7 @@ Giant Egg|Riesenei|Oeuf géant|Huevo gigante|Ovo Gigantesco|Гигантское
 Girdle of the Dawn|Gurt der Dämmerung|Ceinturon de l'Aube|Faja del Alba|Cinturão da Aurora|Ремень Рассвета|여명의 벨트|黎明束带|黎明束腰
 Glowing Shard|Leuchtender Splitter|Eclat luminescent|Fragmento resplandeciente|Estilhaço Chamejante|Светящийся осколок|빛나는 조각|发光的碎片|發光的碎片
 Gnarlpine Hold|Höhle der Knarzklauen|Camp des Pins-tordus|Tierras de los Tuercepinos|Acampamento Masca-pinho|Лагерь у Кривой Сосны|나무옹이 요새|脊骨堡|脊骨堡
+Gnomish|Gnomisch|Gnome|Gnomótico|Gnomês|Гномский|노움어|侏儒语|地精語
 Goblin Deviled Clams|Scharfe Muscheln nach Goblin-Art|Palourdes gobelines|Almejas picantes a la goblin|Marisco à la Goblin|Мидии по-гоблински|고블린식 매운 조개 요리|地精芥末蘸蚌肉|哥布林芥末蘸蚌肉
 Goblin Engineer|Goblin-Ingenieur|Ingénieur gobelin|Ingeniero goblin|Engenheiro Goblin|Гоблинский механик|고블린 기계공학|地精工程师|哥布林工程師
 Goblin Engineering|Goblin-Ingenieurskunst|Ingénierie gobeline|Ingeniería goblin|Engenharia Goblínica|Гоблинское инженерное дело|고블린 기계공학|地精工程学|哥布林工程學
@@ -1234,6 +1235,7 @@ Wool Bandage|Wollverband|Bandage en laine|Venda de lana|Bandagem de Lã|Шерс
 Wool Cloth|Wollstoff|Etoffe de laine|Paño de lana|Lã|Шерсть|양모 옷감|毛料|毛料
 Woolen Cape|Wollcape|Cape en laine|Manteo de lana|Capa de Lã|Шерстяная накидка|양모 단망토|毛纺斗篷|毛紡斗篷
 Working Overtime|Überstunden machen|Heures supplémentaires|Horas extra|Hora Extra|Сверхурочные|초과 근무|加班加点|加班
+World Enlarger|Weltvergrößerer|Agrandisseur de monde|Amplificador de mundo|Aumentador de Mundo|Увеличитель мира|아제로스 확대기|世界放大器|世界放大器
 Wrath|Zorn|Colère|Cólera|Ira|Гнев|천벌|愤怒|憤怒
 Wyrmbog|Der Drachensumpf|Tourbière du Ver|Ciénaga de Fuego|Pântano da Serpe|Драконьи топи|용의 둥지|巨龙沼泽|巨龍沼澤
 Xavian|||||Ксавиан|사비안|萨维亚|薩維亞

@@ -10,22 +10,6 @@ local SW, HEAD, ROWH, VIS = 640, 144, 38, 9
 local ENDS = { 75, 150, 225, 300 }
 
 -- The numbers ---------------------------------------------------------------------------------------------------------
--- What a recipe costs when its source names a price ("Recipe: ..., 20 gold (vendor)")
-local function RecipePrice(e) local g = e.get and e.get:match("(%d+) gold") return g and tonumber(g) * 10000 or nil end
-
--- The best choice of RouteChoices.lua inside a step, at your prices
-local function Cheaper(s, skill)
-  local best
-  local function Try(at)
-    local c = LS.CheaperRecipes(at)[1]
-    if c and c.guide > 0 and c.saves >= max(500, c.guide * 0.1) and (not best or c.saves > best.saves) then best = c; c.at = at end
-  end
-  local lo = max(skill, s[1])
-  Try(lo)
-  for _, c in ipairs(LS.CHOICES[LS.prof] or {}) do if c.from > lo and c.from < s[2] then Try(c.from) end end
-  return best
-end
-
 -- { skill, to, steps = { ... }, cost, unpriced, recipes, back, gold, reach } for the profession on screen. A step is { from, to, name, crafts,
 -- mats, cost, unpriced, total, learn, recipe, cheaper }, a training stop { train = rank, ... }.
 function LS.RouteTo(target)
@@ -60,11 +44,11 @@ function LS.RouteTo(target)
       row.cost, row.unpriced = max(0, sum.cost - before), max(0, sum.unpriced - missing)
       before, missing = max(before, sum.cost), max(missing, sum.unpriced)
       row.learn, learn[key] = learn[key], nil
-      row.recipe = row.learn and RecipePrice(row.learn)
+      row.recipe = row.learn and row.learn.cost
       if row.recipe then R.recipes = R.recipes + row.recipe end
       total = total + row.cost + (row.recipe or 0)
       row.total = total
-      row.cheaper = Cheaper(s, skill)
+      row.cheaper = LS.StepCheaper(s, skill)
       R.steps[#R.steps + 1] = row
       R.back = sum.back
     end
@@ -186,6 +170,10 @@ F.thumb = F:CreateTexture(nil, "OVERLAY"); F.thumb:SetWidth(3)
 F.empty = T.Text(F, 12, C.dim); F.empty:SetJustifyH("CENTER"); F.empty:SetWidth(SW - 60); F.empty:SetPoint("TOP", F, "TOP", 0, -(HEAD + 40))
 F.rule2 = T.Hairline(F)
 F.note = T.Text(F, 10, C.faint); F.note:SetWidth(SW - 32)
+-- other recipes that are cheaper at your prices, and the way back to the guide's own
+F.save = T.Text(F, 12, C.good); F.save:SetWordWrap(false)
+F.swap = T.Button(F, 200, 24, "", "primary")
+T.OnClick(F.swap, function(self) LS.UseCheaper(self.use); LS.RouteUpdate() end)
 F.shop = T.Button(F, 150, 24, "Shopping list", "primary")
 T.OnClick(F.shop, function()
   local i = F.target or LS.RangeOf(LS.ReadSkill() or 1)
@@ -194,7 +182,7 @@ T.OnClick(F.shop, function()
 end)
 F.compare = T.Button(F, 150, 24, "Compare professions")
 T.OnClick(F.compare, function() LS.OpenPage("planner") end)
-T.OnAccent(function() F.shop:Restyle(); F.pick:Restyle() end)
+T.OnAccent(function() F.shop:Restyle(); F.swap:Restyle(); F.pick:Restyle() end)
 
 -- The first of these texts that has room; the last one when none has. The tooltip always says it all.
 local function Fit(fs, texts)
@@ -281,6 +269,19 @@ function LS.RouteUpdate()
   F.net:SetText(can and b and (b.vendor > 0 or b.auction > 0) and (T.Paint(C.faint, "If you sell what you make: ") .. LS.Net(R.cost, b)) or "")
   local shown = Paint()
   local y = HEAD + shown * ROWH + 8
+  local better, mine = LS.CheaperRoute(), LS.SwapWorth()
+  local swapped = LS.PDB().swaps ~= nil
+  F.save:SetShown(better or swapped and true or false); F.swap:SetShown(better or swapped and true or false)
+  if better or swapped then
+    F.save:SetText(better and "Other recipes would save about " .. T.Money(better.saves) .. " on the way to 300."
+      or mine and mine < 0 and T.Paint(C.warn, "Prices changed: the guide's own route is cheaper again.")
+      or mine and mine > 0 and "Your cheaper recipes save about " .. T.Money(mine) .. "." or "You're on your cheaper recipes.")
+    F.swap.use = better and true or false
+    F.swap:SetLabel(better and "Use the cheaper recipes" or "Back to the guide's route")
+    F.save:ClearAllPoints(); F.save:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -(y + 5)); F.save:SetWidth(SW - 250)
+    F.swap:ClearAllPoints(); F.swap:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -y)
+    y = y + 32
+  end
   F.rule2:ClearAllPoints(); F.rule2:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y); F.rule2:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -y)
   local note
   if not prices then note = "Install Auctionator and scan the auction house to see real prices here. LevelSmith never guesses prices."

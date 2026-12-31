@@ -300,9 +300,11 @@ card.chip:EnableMouse(true)
 -- Route complete: where to go from here
 card.again = T.Button(card, 190, 28, "Choose a profession", "primary")
 T.OnClick(card.again, function() LS.OpenPage("picker") end)
-card.gear = T.Button(card, 150, 28, "Gear")
+card.gear = T.Button(card, 110, 28, "Gear")
 card.gear.tipTitle, card.gear.tipText = "Gear", "Gear and enchants your professions can make for you and your alts."
 T.OnClick(card.gear, function() LS.OpenPage("gear") end)
+card.earn = T.Button(card, 170, 28, "Earn gold with it")
+T.OnClick(card.earn, function() LS.OpenPage("earn") end)
 T.OnAccent(function() card.again:Restyle() end)
 
 local function RightClickCompact(_, btn) if btn == "RightButton" then ToggleCompact() end end
@@ -565,7 +567,7 @@ local function LayoutCraft(st, y)
   card:ClearAllPoints(); card:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -y)
   card:SetWidth(st.complete and W - PAD * 2 or LW)
   local done = f.doneUntil and GetTime() < f.doneUntil
-  card.again:SetShown(st.complete and true or false); card.gear:SetShown(st.complete and not st.gather and true or false)
+  card.again:SetShown(st.complete and true or false); card.gear:SetShown(st.complete and not st.gather and true or false); card.earn:SetShown(st.complete and not st.gather and true or false)
 
   if st.complete then
     Chip("Complete", C.good)
@@ -573,7 +575,8 @@ local function LayoutCraft(st, y)
     local cy = Head(st.icon, C.good, "Done", "Route complete", (st.prof or "This profession") .. " is maxed at " .. st.total .. ".")
     cy = Notes({ MoveNote(st) }, cy, true) + 4
     card.again:ClearAllPoints(); card.again:SetPoint("TOPLEFT", card, "TOPLEFT", HX, -cy)
-    card.gear:ClearAllPoints(); card.gear:SetPoint("LEFT", card.again, "RIGHT", 8, 0)
+    card.earn:ClearAllPoints(); card.earn:SetPoint("LEFT", card.again, "RIGHT", 8, 0)
+    card.gear:ClearAllPoints(); card.gear:SetPoint("LEFT", card.earn, "RIGHT", 8, 0)
     return cy + 28 + 18
   end
 

@@ -5,7 +5,7 @@ import unittest
 from desktop import Desktop
 
 SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.45.0", style = "%s" }'
-PAGES = {"guide": "LevelSmithFrame", "moves": "LevelSmithMovesFrame", "next": "LevelSmithOptionsFrame", "route": "LevelSmithRouteFrame",
+PAGES = {"earn": "LevelSmithEarnFrame", "paths": "LevelSmithPathsFrame", "guide": "LevelSmithFrame", "moves": "LevelSmithMovesFrame", "next": "LevelSmithOptionsFrame", "route": "LevelSmithRouteFrame",
          "picker": "LevelSmithPickerFrame", "pair": "LevelSmithPairFrame", "planner": "LevelSmithPlannerFrame", "shop": "LevelSmithShopFrame",
          "gear": "LevelSmithGearFrame", "alts": "LevelSmithAltsFrame", "settings": "LevelSmithSettings"}
 

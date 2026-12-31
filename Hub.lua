@@ -16,7 +16,9 @@ local PAGES = {
   { key = "picker",   label = "Professions", frame = LS.pickerFrame,  tip = "Choose the profession you want to level." },
   { key = "pair",     label = "Pair",        frame = LS.pairFrame,    tip = "Two professions side by side: what to gather for the one you craft with." },
   { key = "planner",  label = "Costs",       frame = LS.plannerFrame, tip = "What leveling each profession to 300 would cost you at today's prices." },
+  { key = "paths",    label = "Specialize",  frame = LS.pathsFrame,   tip = "The paths of blacksmiths, leatherworkers and engineers: what each makes and what it asks for." },
   { key = "shop",     label = "Shopping",    frame = LS.shopFrame,    recipes = true, tip = "The recipes to learn and the materials to buy, by skill range." },
+  { key = "earn",     label = "Earn gold",   frame = LS.earnFrame,    tip = "What to make or gather and sell, by what it brings you at today's prices." },
   { key = "gear",     label = "Gear",        frame = LS.gearFrame,    tip = "Gear and enchants your professions can make for you and your alts." },
   { key = "alts",     label = "Alts",        frame = LS.altsFrame,    tip = "Gear to make here and send to your other characters, and what they can make for this one." },
   { key = "settings", label = "Settings",    frame = LS.settings,     tip = "Style, layout, size and navigation." },
@@ -25,8 +27,8 @@ local PAGE = {}
 for _, p in ipairs(PAGES) do PAGE[p.key] = p end
 local TABS = {
   { icon = "INV_Hammer_20",      "guide", "moves", "next", "route" },
-  { icon = "INV_Misc_Book_09",   "picker", "pair", "planner" },
-  { icon = "INV_Misc_Bag_08",    "shop" },
+  { icon = "INV_Misc_Book_09",   "picker", "pair", "planner", "paths" },
+  { icon = "INV_Misc_Bag_08",    "shop", "earn" },
   { icon = "INV_Chest_Chain_05", "gear", "alts" },
   { icon = "INV_Misc_Gear_01",   "settings" },
 }
@@ -173,6 +175,8 @@ function LS.OpenPage(key)
   elseif key == "pair" then LS.TogglePair(true)
   elseif key == "moves" then LS.ToggleMoves(true)
   elseif key == "gear" then LS.ToggleGear(true)
+  elseif key == "paths" then LS.TogglePaths(true)
+  elseif key == "earn" then LS.ToggleEarn(true)
   elseif key == "alts" then LS.ToggleAlts(true)
   elseif key == "settings" then LS.ToggleSettings(true)
   else LS.ShowMore(key) end

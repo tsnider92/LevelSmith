@@ -44,6 +44,7 @@ local function Map(c)
   local s, at, x, y, l, to, cost = W.regions, 1, {}, {}, {}, {}, {}
   local i, len = 0, #s
   while at <= len do
+    Breathe()                                                 -- a tenth of a second for a continent: not in one frame
     i = i + 1
     x[i], y[i] = Two(s, at), Two(s, at + 2)
     local k = DIGIT[byte(s, at + 4)]
@@ -60,7 +61,7 @@ local function Map(c)
     end
   end
   m.x, m.y, m.l, m.to, m.cost, m.centre = x, y, l, to, cost, {}
-  for r = 1, i do m.centre[l[r] * LAYER + y[r] * ROW + x[r]] = r end
+  for r = 1, i do Breathe(); m.centre[l[r] * LAYER + y[r] * ROW + x[r]] = r end
   maps[c] = m
   return m
 end

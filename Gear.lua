@@ -9,7 +9,7 @@ local _, LS = ...
 local T = LS.T
 local C = T.C
 local Safe = LS.Safe
-local TS = C_TradeSkillUI
+local TS = LS.TS or C_TradeSkillUI
 local min, floor = math.min, math.floor
 
 -- Which gear each enchanting recipe is for, and its English name, by recipe: the advisor (LS.EnchantUpgrades) values enchants by these,

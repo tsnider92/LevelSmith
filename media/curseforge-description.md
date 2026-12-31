@@ -30,7 +30,7 @@ The shopping list adds up what you need to reach 75, 150, 225 or 300. It leaves 
 - At a vendor, one click buys what your route needs from them. You see the total first.
 - **Costs** compares every crafting profession from your skill to 300, handy before you pick one.
 
-Prices come from your own Auctionator scans and the vendors you visit. Trainer fees aren't counted.
+Prices come from your own Auctionator scans, or TradeSkillMaster where Auctionator has none, and the vendors you visit. Trainer fees aren't counted.
 
 ![The shopping list with its total and the net cost](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/03-shopping-list.png)
 
@@ -52,6 +52,12 @@ Hover any green, blue or purple. LevelSmith shows what it's worth as dust and wh
 
 LevelSmith lists the upgrades you can craft for your other characters, and what they can craft for you. **Best move** also tells you when your materials would do more good on another character. Log in on each one once and open its profession windows so LevelSmith knows them. They have to be on the same realm and faction, because mail goes no further.
 
+## Pick your style
+
+Forge is what you see first. Recipe Book, Classic with the game's own bronze frame, and Plain with eight colors are one click away in Settings. You can also change the window's size and choose from four arrows.
+
+![The guide window in Forge, Recipe Book, Classic and Plain](https://raw.githubusercontent.com/tsnider92/LevelSmith/main/media/10-looks.png)
+
 ## What can I make for myself?
 
 **Gear** lists upgrades and enchants from the recipes you know, picked for your talents, with the ones you have the materials for first. **Pair** shows how a gathering profession feeds a craft, like Herbalism with Alchemy, and which of the two to level first.
@@ -72,7 +78,7 @@ LevelSmith lists the upgrades you can craft for your other characters, and what 
 
 ## Questions
 
-**Do I need Auctionator?** No. Without it you still get the full route, the materials and the trainers, but only vendor items have prices.
+**Do I need Auctionator?** No. It gives you auction prices, and TradeSkillMaster works too. Without either you still get the full route, the materials and the trainers, but only vendor items have prices.
 
 **Does it know my class?** Yes. Gear and enchant advice reads your talents, so a Mage won't be told to put healing on a weapon.
 
@@ -84,7 +90,7 @@ LevelSmith lists the upgrades you can craft for your other characters, and what 
 
 **A translation reads wrong.** They're machine-made, so that can happen. Tell us and we'll fix it. Some trainer names are still in English.
 
-**Something's broken.** Post in the comments or on [GitHub](https://github.com/tsnider92/LevelSmith/issues) with what `/ls debug` prints.
+**Something's broken.** Post in the comments or on [GitHub](https://github.com/tsnider92/LevelSmith/issues) with the text from **Something wrong?** in Settings, or type `/ls report`. It doesn't include your character or realm name.
 
 ## Good to know
 
@@ -92,4 +98,4 @@ Type `/ls` to pick a profession, `/ls settings` for the window size, the arrow a
 
 **Sources:** vendor and [farming area](https://metabot.gg/en/wow-forever/map/farming) facts from [MetaBot.GG](https://metabot.gg/en/wow-forever/vendors/trade-goods), with the areas counted in Classic's world data. Trainer recipes from [Talents Forever](https://talentsforever.com/professions), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-*LevelSmith is fan-made and isn't affiliated with or endorsed by Blizzard Entertainment. The pictures are drawn from LevelSmith's own windows with stand-in icons, and the prices and item stats in them are examples.*
+*LevelSmith is fan-made and isn't affiliated with or endorsed by Blizzard Entertainment. The pictures are drawn from LevelSmith's own windows, not taken in the game, and the prices and item stats in them are examples.*

@@ -63,7 +63,7 @@ class Account:
     """Characters that share one LevelSmithDB."""
 
     def __init__(self, items=ITEMS):
-        self.db, self.items = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.43.0" }', items
+        self.db, self.items = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.44.0" }', items
 
     def play(self, who, cls, level, prof=None, knows=(), wears=None, locale=None, **me):
         setup = WORLD + "GEAR = %s; WORN = %s; WHO = %s\n" % (lua(self.items), lua(wears or {}), lua("Player-1-" + who))
@@ -141,7 +141,7 @@ class Alts(unittest.TestCase):
 
     def test_the_first_character_and_one_from_before(self):
         self.assertIn("only seen this character", self.page(self.a.play("Cara", "Priest", 10)))
-        self.a.db = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.43.0", chars = { ["Player-1-Old"] = { name = "Old", realm = "R", class = "MAGE" } } }'
+        self.a.db = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.44.0", chars = { ["Player-1-Old"] = { name = "Old", realm = "R", class = "MAGE" } } }'
         self.assertIn("Old: log in once", self.page(self.a.play("Cara", "Priest", 10, realm="R")))
 
     def test_one_already_made_comes_first(self):

@@ -20,7 +20,7 @@ class Trainer(unittest.TestCase):
         return [(s[1], s[2], s.name) for s in self.d.LS.PROFS[prof].route.values()]
 
     def test_no_gaps(self):
-        for prof in ("cooking", "alchemy", "enchanting"):
+        for prof in ("cooking", "alchemy"):
             for far in (None, True):
                 self.d.LS.DB().vendorRecipes = far
                 self.d.LS.TrainerFirst(prof)

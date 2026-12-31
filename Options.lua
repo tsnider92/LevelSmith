@@ -106,8 +106,8 @@ F.rule2 = T.Hairline(F)
 F.note = T.Text(F, 10, C.faint); F.note:SetWidth(SW - 32)
 F.auto = T.Check(F, 390, "Let the craft card follow this advice", function(on) LS.SetSmart(on); LS.OptionsUpdate() end)
 F.auto.tipTitle = "Follow this advice"
-F.auto.tipText = "On: when the guide's recipe would cost you gold or isn't a sure point, the craft card switches to the recipe in Do this next. "
-  .. "It never picks green, and it uses your own materials first."
+F.auto.tipText = "Off: the craft card keeps to the route your shopping list is made for. "
+  .. "On: it may switch to the recipe in Do this next, but only with materials your route doesn't need."
 F.guide = T.Button(F, 200, 24, "Use the guide's recipe")
 F.guide.tipTitle = "Use the guide's recipe"
 F.guide.tipText = "Undo your pick for this step: the craft card goes back to the guide's recipe."

@@ -29,10 +29,13 @@ W.sub = T.Text(W, 11, C.dim); W.sub:SetWidth(WW - 32)
 W.sub:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -36)
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.47.0",
+  version = "1.48.0",
   title = "What's new in LevelSmith",
-  sub = "Real prices, with no other addon:",
+  sub = "New this week:",
   lines = {
+    { "The guide holds", "to the plan you shopped for, and tells you why each craft is on it." },
+    { "One shopping list", "for all your characters: who needs what, and who already has it." },
+    { "At the mailbox", "see what to send to whom, and fill in the name with one click." },
     { "Check prices", "at the auction house: one click, a few seconds, nothing bought." },
     { "Cheaper than usual", "tells you when a material your route needs is a bargain." },
     { "Poisons", "for rogues: what to brew, the cost and the way to the vendor." },

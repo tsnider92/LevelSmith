@@ -44,6 +44,8 @@ LevelSmith shows what to craft next, how many to make, what you still have to bu
 - **Farm now.** The Farm button beside a material, or a right-click on it, leads to a farming round and round it, stop by stop, with the whole round on both maps. Rounds go through the areas a material is known for (from [MetaBot.GG](https://metabot.gg/en/wow-forever/map/farming), counted in Classic's world data), or through your own spots once you have looted it in five places in a zone. Not every zone has one yet. `tools/loops/build_loops.py` makes them.
 - **Send to Auctionator.** One button turns the shopping list into an Auctionator shopping list with the amounts, ready to buy at the auction house.
 - **Learn this first.** When your route's next recipe isn't one you know, the card tells you to learn it before you craft, from whom, and shows the way. It also names the recipes the next steps need, with the skill you need them by.
+- **One list for all your characters.** On the Shopping page, All characters adds up what every crafting profession on your realm and side still needs, minus what any of them holds, with who each material is for: class, level and profession.
+- **Mail helper.** At the mailbox a card lists your characters with what you carry that each one needs. A click writes the name in the letter; you attach the items and press Send.
 - **Shopping list.** The recipes to learn and the materials to buy for 1-75, 75-150, 150-225 or 225-300, or for the whole route, minus what you already hold. Materials you will craft yourself along the way are counted as crafted, not as things to buy.
 - **Click a recipe to show it.** Click the recipe on the card, or any step in the route list, and your profession window switches to it.
 - **Minimap icon.** Click it to choose a profession, right-click it for settings, drag it around the minimap, or switch it off in Settings. LevelSmith is also in the game's add-on menu by the minimap's calendar button.
@@ -125,33 +127,9 @@ WoW Forever has its own recipes and changes, so LevelSmith never takes the guide
 
 If a step looks wrong, type `/ls check` (and `/ls debug` if a recipe click doesn't work) and send the lines on the project page. Routes are fixed from those reports.
 
-## Two editions, one guide
+## Translations
 
-LevelSmith comes in two editions, LevelSmith for desktop and DS LevelSmith for DS Forever, built from this repository with the same version number:
-
-| | LevelSmith (desktop) | DS LevelSmith (DS Forever, AYN Thor) |
-| --- | --- | --- |
-| Shows the guide | Panel and windows beside the profession window | The bottom screen's Professions room; on the top screen a LevelSmith button that opens the guide window (step, recipes, shopping list), the profession picker, a card for a profession just chosen and the arrow to a trainer |
-| Files of its own | `Main.lua`, `UI.lua`, `Settings.lua`, `Shop.lua`, `Options.lua`, `More.lua`, `Welcome.lua`, `Pages.lua`, `RouteChoices.lua`, `EnchantRoute.lua`, `SmithRoute.lua` | `DSForever/`, and `LevelSmith_DSForever/`, which feeds the bottom screen |
-| File list | `LevelSmith.toc` | `DSForever/LevelSmith.toc` |
-| Changelog | `CHANGELOG.md` | `CHANGELOG-DSForever.md` |
-| Comes from | CurseForge and GitHub releases | DS Forever's Settings > Add-ons, from the GitHub release |
-
-Everything else (recipes, routes, trainers, prices, advice, commands) is shared: change it once and both editions have it. A new shared file goes in both file lists; `tests/dsforever.lua` fails when one is missing. `tools/build_dsforever.sh <version>` builds the DS Forever package.
-
-DS LevelSmith's folders, saved data and zip keep the LevelSmith names, because DS Forever's installer looks for them; `tests/test_dsforever_package.py` checks the package against its rules.
-
-A release always has the desktop package. It has a DS Forever package when `CHANGELOG-DSForever.md` has a heading for that version.
-
-### The virtual Thor
-
-### Translations (desktop only)
-
-The code writes English. `Locale.lua` translates each text on its way to the screen from `Locales/<language>.lua`, so a new or changed English text only needs a line there; without one it stays English. `Locales/Names.lua` holds the game's own names for items, recipes and zones: run `python tools/build_names.py` after adding any. DS LevelSmith loads none of this. `tests/desktop/test_locales.py` checks the lines and plays the windows in each language.
-
-`tools/virtual_thor.sh` tests DS LevelSmith without a Thor. It fetches DS Forever, loads its game add-ons and DS LevelSmith together in a stand-in for the game, plays a level 7 character through Alchemy (choose, learn, craft to 75, train, on to 90), then draws the same run on DS Forever's own Professions room. It leaves a picture of both screens for every step. `--top` skips the bottom screen, which needs Java and the Android SDK. It runs on every pull request.
-
-It isn't the real game: the client, its protected actions, the server, touch input and the Thor's speed can only be tested on a Thor.
+The code writes English. `Locale.lua` translates each text on its way to the screen from `Locales/<language>.lua`, so a new or changed English text only needs a line there; without one it stays English. `Locales/Names.lua` holds the game's own names for items, recipes and zones: run `python tools/build_names.py` after adding any. `tests/desktop/test_locales.py` checks the lines and plays the windows in each language.
 
 ## Checking the recipe data
 

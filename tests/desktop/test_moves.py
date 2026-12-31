@@ -144,13 +144,23 @@ class Moves(unittest.TestCase):
         d.wait(1)
         return list(d.LS.CraftOptions().values())
 
-    def test_the_card_uses_what_you_have(self):
-        step, other = self.card()
-        self.assertNotEqual(step.spell, step.guideSpell)
-        self.assertTrue(step.smart)
+    def test_the_card_keeps_to_the_plan(self):
+        step, _ = self.card()                                       # the default: buying materials never changes the recipe
+        self.assertEqual(step.spell, step.guideSpell)
+        self.assertFalse(step.smart)
+        self.assertIn("On plan", self.d.see("LevelSmithFrame"))
+
+    def test_following_advice_leaves_the_route_its_materials(self):
+        step, other = self.card(smart=True)
+        need = self.d.LS.NeedsOf(self.d.LS.CharDB(), "tailoring")
+        if step.smart:
+            pick = next(o for o in self.options(self.d) if o.id == step.spell)
+            for m in pick.mats.values():
+                if not self.d.LS.IsVendorItem(m.id):
+                    self.assertGreaterEqual(self.d.LS.Have(m.id) - (need[m.id] or 0), m.per)
 
     def test_the_card_keeps_the_guide_when_yours_sell_for_more(self):
-        step, _ = self.card(linen=90000)
+        step, _ = self.card(linen=90000, smart=True)
         self.assertEqual(step.spell, step.guideSpell)
 
     def test_the_card_stays_off_when_turned_off(self):

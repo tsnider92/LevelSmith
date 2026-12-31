@@ -63,7 +63,7 @@ function LS.DoRefresh()
     return
   end
   -- gathering has nothing to buy or craft: the More windows belong to the profession you left
-  if st.gather then for _, w in ipairs({ LS.shopFrame, LS.optionsFrame }) do if w:IsShown() then w:Hide() end end end
+  if st.gather then for _, w in ipairs({ LS.shopFrame, LS.optionsFrame }) do if w:IsShown() and not (w == LS.shopFrame and LS.ShopForAll()) then w:Hide() end end end
   LS.ApplyPosition()
   -- draw only when something the panel shows changed (most refreshes change nothing on screen)
   local sig = LS.RenderSig(st)

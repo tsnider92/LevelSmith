@@ -3,7 +3,7 @@ import unittest
 
 from desktop import Desktop
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.47.0" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.48.0" }'
 # An auction house: OFFERS[item] = { { amount, price each }, ... }, cheapest first. Answers come 0.2 seconds later; MUTE = no answers at all.
 HOUSE = """
 OFFERS, ASKS, DEEP, MUTE, MOST = {}, 0, 0, false, 0

@@ -4,7 +4,7 @@ import unittest
 
 from desktop import Desktop
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.47.0", style = "%s" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.48.0", style = "%s" }'
 PAGES = {"earn": "LevelSmithEarnFrame", "paths": "LevelSmithPathsFrame", "guide": "LevelSmithFrame", "moves": "LevelSmithMovesFrame", "next": "LevelSmithOptionsFrame", "route": "LevelSmithRouteFrame",
          "picker": "LevelSmithPickerFrame", "pair": "LevelSmithPairFrame", "planner": "LevelSmithPlannerFrame", "shop": "LevelSmithShopFrame",
          "gear": "LevelSmithGearFrame", "alts": "LevelSmithAltsFrame", "settings": "LevelSmithSettings"}
@@ -47,7 +47,7 @@ class Pages(unittest.TestCase):
         self.assertIn("Open Tailoring", text)
 
     def test_a_new_player_is_not_told_to_follow_a_guide(self):
-        d = self.d = Desktop(saved='LevelSmithDB = { newsSeen = "1.47.0" }', level=5)
+        d = self.d = Desktop(saved='LevelSmithDB = { newsSeen = "1.48.0" }', level=5)
         d.LS.OpenPage("moves")
         d.wait(1)
         self.assertIn("Choose a profession to start", d.see(PAGES["moves"]))
@@ -70,7 +70,7 @@ class Pages(unittest.TestCase):
         box._.scripts.OnEnter(box)
         for hook in box._.hooks.OnEnter.values():
             hook(box)
-        self.assertIn("never picks green", " ".join(str(t) for t in d.g.GameTooltip._.lines.values()))
+        self.assertIn("keeps to the route", " ".join(str(t) for t in d.g.GameTooltip._.lines.values()))
 
     def test_nothing_is_cut_in_english(self):
         for prof, line, skill, cap in (("tailoring", 197, 128, 150), ("engineering", 202, 60, 75), ("enchanting", 333, 230, 300)):

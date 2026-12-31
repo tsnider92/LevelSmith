@@ -13,6 +13,7 @@ local floor, ceil, max, min = math.floor, math.ceil, math.max, math.min
 
 local CUT = 0.95                    -- what the auction house leaves you
 local WORTH = 1.2                   -- selling and buying something else has to be this much better before we say so
+local CLEAR = 500                   -- copper a point: less isn't worth leaving the plan you shopped for
 local FEW = 5                       -- points below which sending things or switching characters isn't worth the walk
 local MAIN = { alchemy = true, blacksmithing = true, enchanting = true, engineering = true, leatherworking = true, tailoring = true,
                mining = true, herbalism = true, skinning = true }
@@ -138,10 +139,10 @@ function LS.Reach(c, key, pile, from)
 end
 
 -- What the rest of a character's routes will use: { [item] = n }
-local function Needs(c, need)
+local function Needs(c, need, only)
   for key, skill in pairs(Profs(c)) do
     local P = LS.PROFS[key]
-    if not P.gather and skill < P.total then
+    if not P.gather and (not only or key == only) and skill < P.total then
       local mine = {}
       for _, s in ipairs(P.route) do
         if skill < s[2] then
@@ -203,7 +204,7 @@ local function SellInstead()
       end
     end
   end
-  if free and other and other.o.id ~= free.o.id and #free.ids > 0 and free.per > max(other.per, 0) * WORTH and free.per - other.per >= 50 then return free, other end
+  if free and other and other.o.id ~= free.o.id and #free.ids > 0 and free.per > max(other.per, 0) * WORTH and free.per - other.per >= CLEAR then return free, other end
 end
 
 local function Stuck(c, key, skill)                                  -- at a cap its level doesn't let it pass, or finished
@@ -211,6 +212,8 @@ local function Stuck(c, key, skill)                                  -- at a cap
   local limit, _, t = Limit(c, key, skill)
   return skill >= limit, t
 end
+
+LS.CharProfs, LS.CharStuck = Profs, Stuck
 
 local function Work()
   LS.SaveBags()
@@ -411,15 +414,17 @@ function LS.MoveNote(st)
   return m.title .. ". " .. m.why
 end
 
--- The craft card follows the advice by itself now (Settings and Next still turn it off): it leaves the guide's recipe only for a sure
--- point from materials you already have, and not when those would sell for more than the guide's recipe costs.
-local SmartOn, SmartPick = LS.SmartOn, LS.SmartPick
-function LS.SmartOn() if LS.DB().smart == nil then return true end return SmartOn() end
+-- The craft card keeps to the plan you shop for. Only when you turn "Let the craft card follow this advice" on does it leave the guide's
+-- recipe by itself, and then only for a sure point from materials your route has no use for (Plan.lua), not when those would sell for
+-- more than the guide's recipe costs.
+local SmartPick = LS.SmartPick
+function LS.NeedsOf(c, only) return Needs(c, {}, only) end
 function LS.SmartPick(idx, guide, name, skill)
   local rid, why = SmartPick(idx, guide, name, skill)
   if rid and LS.OpenWindowFrame() then
     local mine, theirs
     for _, o in ipairs(LS.CraftOptions() or {}) do if o.id == rid then mine = o elseif o.id == guide then theirs = o end end
+    if mine and not LS.Spare(mine) then return nil end
     if mine and theirs and mine.cost and theirs.cost then              -- after what a vendor pays for the result
       local function back(o) return o.out and LS.SellPrice(o.out) or 0 end
       if (mine.cost * CUT - back(mine)) / mine.gain > max((theirs.cost - back(theirs)) / theirs.gain, 0) * WORTH then return nil end

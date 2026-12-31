@@ -5,7 +5,7 @@
 --   LS.ShopRange(i)      the shopping list of one skill range (1-75, 75-150, 150-225, 225-300)
 -- The game's own recipe list has the last word. It is only there while the window is open, so what it said is kept per character.
 local _, LS = ...
-local TS = C_TradeSkillUI
+local TS = LS.TS or C_TradeSkillUI
 
 local function Safe(fn, ...)
   if type(fn) ~= "function" then return nil end

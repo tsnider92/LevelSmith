@@ -9,6 +9,14 @@
 - Fixed: the recipes for Nature Protection Potion and Philosopher's Stone cost 20 and 80 silver, not gold.
 - Blacksmithing from 235 to 245 is now Big Black Mace, taught by Brikk Keencraft in Booty Bay. It came out 10 to 40 gold cheaper than the boots and belt before it in all 16 US and EU auction houses, because vendors pay well for the maces ([Data by Umbral Market](https://umbralmarket.com/forever)).
 - One quest less: you no longer need the Imperial Plate Belt plans.
+- Less stutter: opening a profession window, crafting and changing bags ask the game far fewer questions. Opening Tailoring used to take about 19,000 and now takes about 3,600.
+- Working out a long way in the background no longer causes a hitch the first time.
+- Fixed: tips about gear you can craft for yourself, scopes, and enchants for shields, off hands and two-handers never showed, because WoW Forever doesn't have the game function they asked.
+- Fixed: your talents are read again, so gear and enchant tips fit your own spec instead of your class's usual one. /ls spec still overrides it.
+- Fixed: "Grey now, try ..." could name an old recipe or an old number you can make.
+- Fixed: errors in the shopping list when you changed to a gathering profession while it was open.
+- Fixed: /ls advice chat offered recipes at a skill cap. It says to train first now.
+- Fixed: enchants and class items you can make yourself are recognized in every language, not only in English.
 
 ## 1.45.0
 

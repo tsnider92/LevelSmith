@@ -15,6 +15,14 @@ sys.path.insert(0, str(ROOT / "tests" / "thor"))
 from thor import Thor, measure  # noqa: E402
 
 
+# world.lua is shared with DS LevelSmith's tests and keeps old functions that WoW Forever's client doesn't have (its build 1.60.1.71619 has
+# no Blizzard_DeprecatedItemScript): here only C_Item's are left, as in the game
+REAL_CLIENT = """
+for _, k in ipairs({ "GetItemInfo", "GetItemInfoInstant", "GetItemCount", "GetItemIcon", "GetItemStats", "GetTalentTabInfo", "GetNumTalentTabs",
+                     "GetNumSkillLines", "GetSkillLineInfo", "GetContainerNumSlots", "GetContainerItemLink", "GetMerchantItemInfo" }) do _G[k] = nil end
+"""
+
+
 # the profession names a translated game gives: the stand-in only knows the English ones
 LOCAL_PROFESSIONS = """
 for _, fn in ipairs({ "GetBaseProfessionInfo", "GetChildProfessionInfo", "GetProfessionInfoBySkillLineID" }) do
@@ -198,7 +206,7 @@ class Desktop(Thor):
                         for k, r in data["recipes"].items() if r.get("yellow") is not None and r.get("grey") is not None})
         self.lua.execute((ROOT / "tests" / "thor" / "world.lua").read_text(encoding="utf-8"))
         g.WORLDMAPS = to({int(k): to(v) for k, v in json.loads((ROOT / "tests" / "desktop" / "maps.json").read_text(encoding="utf-8")).items()})
-        self.lua.execute(GATHERING + LOOKS + WORLD)
+        self.lua.execute(REAL_CLIENT + GATHERING + LOOKS + WORLD)
         self.lua.execute("""local make = CreateFrame
           function CreateFrame(kind, ...)      -- a text box: what's selected in it doesn't show here
             local f = make(kind, ...)

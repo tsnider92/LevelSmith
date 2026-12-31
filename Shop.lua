@@ -176,7 +176,7 @@ local function Others(from, to)
 end
 local function PaintSide(from, to)
   local make, have = {}, {}
-  if from then make, have = Others(from, to) end
+  if from and not LS.P.gather then make, have = Others(from, to) end       -- a gathering route makes nothing
   local y, used = TOPY, 0
   local function Block(head, list, most)
     head:SetShown(#list > 0)
@@ -319,8 +319,8 @@ function LS.ShopUpdate()
   -- the recipes to learn lead the list: without them the materials are no use
   local learn, sooner = {}, {}
   local skill = LS.ReadSkill() or 1
-  for _, e in ipairs(from > skill and LS.RouteRecipes(skill, from) or {}) do sooner[e.key] = true end      -- listed under an earlier range
-  for _, e in ipairs(past and {} or LS.RouteRecipes(from, to)) do
+  for _, e in ipairs(from > skill and not LS.P.gather and LS.RouteRecipes(skill, from) or {}) do sooner[e.key] = true end      -- listed under an earlier range
+  for _, e in ipairs((past or LS.P.gather) and {} or LS.RouteRecipes(from, to)) do
     if not e.known and not sooner[e.key] then learn[#learn + 1] = e; e.now = e.by <= skill end
   end
   LS.shopLearn = learn
@@ -344,7 +344,7 @@ function LS.ShopUpdate()
   F.sub:SetText((LS.PROFNAME or "") .. "   ·   skill " .. floor(from) .. " to " .. to .. "   ·   minus bags and bank")
   if LS.state and not LS.state.gather then F.road:Update(LS.state) end
   F.scope:Select(Range())
-  F.empty:SetText(past and "You're past this range already." or "Nothing to buy.\nYou already own every material for this range.")
+  F.empty:SetText(past and "You're past this range already." or LS.P.gather and "Nothing to buy." or "Nothing to buy.\nYou already own every material for this range.")
   local api = Auctionator and Auctionator.API and Auctionator.API.v1
   F.auc:SetOff(not (api and api.CreateShoppingList) or #list == 0)
   local b = totals.back

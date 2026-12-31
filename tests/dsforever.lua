@@ -213,15 +213,17 @@ Test("buttons: following LevelSmith's advice, on and off", function()
   S.Press("adv:0"); Eq(S.Last().p.adv, false)
 end)
 
+-- desktop's own versions of files the DS edition has too count as those files
+local OWN = { StateDesktop = "State", AdvisorDesktop = "Advisor" }
 local function Files(toc)
   local out = {}
-  for line in io.lines(toc) do local n = line:match("^([%w_]+)%.lua%s*$"); if n then out[n] = true; out[#out + 1] = n end end
+  for line in io.lines(toc) do local n = line:match("^([%w_]+)%.lua%s*$"); n = OWN[n] or n; if n then out[n] = true; out[#out + 1] = n end end
   return out
 end
 
 Test("the DS Forever edition has the guide's files and none of the desktop's screens", function()
   local desktop, ds = Files("LevelSmith.toc"), Files("DSForever/LevelSmith.toc")
-  local screens = { RouteChoices = true, RoutePage = true, Buy = true, Prices = true, Quiet = true, Report = true, UI = true, Settings = true, Pages = true, Shop = true, Options = true, More = true, Welcome = true, MapIcon = true, Main = true, Locale = true, Learn = true, Looks = true, Styles = true, Road = true, MapView = true, Hub = true, Pair = true, Alts = true, Moves = true, Way = true, Travel = true, Journey = true, Path = true, Shortest = true, ArrowLooks = true, Styles = true, Road = true, MapView = true, Walk = true, WalkMaps = true, EnchantRoute = true, SmithRoute = true, Gear = true, Patterns = true, Study = true, Wares = true, Cheaper = true, Earn = true, Specialize = true, Vendors = true, Errand = true, Trainer = true, FarmLoops = true, FarmRun = true }
+  local screens = { Client = true, Fixes = true, RouteChoices = true, RoutePage = true, Buy = true, Prices = true, Quiet = true, Report = true, UI = true, Settings = true, Pages = true, Shop = true, Options = true, More = true, Welcome = true, MapIcon = true, Main = true, Locale = true, Learn = true, Looks = true, Styles = true, Road = true, MapView = true, Hub = true, Pair = true, Alts = true, Moves = true, Way = true, Travel = true, Journey = true, Path = true, Shortest = true, ArrowLooks = true, Walk = true, WalkMaps = true, EnchantRoute = true, SmithRoute = true, Gear = true, Patterns = true, Study = true, Vendors = true, Errand = true, Trainer = true, FarmLoops = true, FarmRun = true, Wares = true, Cheaper = true, Earn = true, Specialize = true }
   for _, n in ipairs(desktop) do Eq(ds[n] or false, not screens[n], n .. ".lua in the DS Forever edition") end
   for _, n in ipairs(ds) do assert(desktop[n] or n == "DSForever" or n == "StartCard" or n == "Guide", n .. ".lua is in the DS Forever edition only") end
 end)

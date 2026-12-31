@@ -26,7 +26,8 @@ Apprentice.lua
 Data.lua
 EnchantRoute.lua
 SmithRoute.lua
-State.lua
+Client.lua
+StateDesktop.lua
 Prices.lua
 RouteChoices.lua
 Gather.lua
@@ -65,7 +66,7 @@ Shop.lua
 Buy.lua
 RoutePage.lua
 Vendors.lua
-Advisor.lua
+AdvisorDesktop.lua
 Options.lua
 Farm.lua
 Errand.lua
@@ -88,6 +89,7 @@ More.lua
 Welcome.lua
 Core.lua
 Commands.lua
+Fixes.lua
 Main.lua
 Pages.lua
 Hub.lua

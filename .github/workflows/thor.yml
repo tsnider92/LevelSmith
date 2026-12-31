@@ -2,12 +2,9 @@
 # own bottom screen. The pictures of both screens are kept with the run, under Artifacts. DS Forever's code is fetched for the run only.
 name: Virtual Thor
 
+# DS LevelSmith is on hold since 2026-12-31, so this runs only when started by hand. To bring it back, add "pull_request:" and a push on
+# main for this file, tools/virtual_thor.sh and tests/thor/mirror.init.gradle (main's run keeps the downloads for every pull request).
 on:
-  pull_request:
-  # on main only when the tooling changes: a pull request can use the downloads main keeps, but not another pull request's
-  push:
-    branches: [main]
-    paths: [.github/workflows/thor.yml, tools/virtual_thor.sh, tests/thor/mirror.init.gradle]
   workflow_dispatch:
 
 permissions:

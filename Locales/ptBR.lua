@@ -2097,4 +2097,9 @@ LS.LOCALES.ptBR = {
 ["you have it all"] = "você tem tudo",
 ["Materials {1}, sells for about {2}"] = "Materiais {1}, vende por cerca de {2}",
 ["Materials {1}, a vendor pays {2}"] = "Materiais {1}, um comerciante paga {2}",
+["Your professions can pay for themselves:"] = "Suas profissões podem se pagar sozinhas:",
+["shows what to craft or gather and sell, for you and your alts."] = "mostra o que criar ou coletar para vender, para você e seus outros personagens.",
+["tells you when other recipes are cheaper, and switches with one click."] = "avisa quando outras receitas são mais baratas e troca com um clique.",
+["now counts the price of the recipes you have to buy."] = "agora conta o preço das receitas que você precisa comprar.",
+["shows what each path makes, what to bring and who to see."] = "mostra o que cada caminho cria, o que levar e com quem falar.",
 }

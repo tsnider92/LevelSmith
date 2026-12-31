@@ -2097,4 +2097,9 @@ LS.LOCALES.koKR = {
 ["you have it all"] = "모두 있음",
 ["Materials {1}, sells for about {2}"] = "재료 {1}, 판매가 약 {2}",
 ["Materials {1}, a vendor pays {2}"] = "재료 {1}, 상인 판매가 {2}",
+["Your professions can pay for themselves:"] = "전문 기술로 본전을 뽑으세요:",
+["shows what to craft or gather and sell, for you and your alts."] = "나와 부캐가 만들거나 채집해서 팔 것을 보여줍니다.",
+["tells you when other recipes are cheaper, and switches with one click."] = "다른 제조법이 더 쌀 때 알려주고 클릭 한 번으로 바꿉니다.",
+["now counts the price of the recipes you have to buy."] = "이제 사야 할 제조법 값도 계산합니다.",
+["shows what each path makes, what to bring and who to see."] = "각 길에서 만드는 것, 가져갈 것, 찾아갈 사람을 보여줍니다.",
 }

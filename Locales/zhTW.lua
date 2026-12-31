@@ -2097,4 +2097,9 @@ LS.LOCALES.zhTW = {
 ["you have it all"] = "已齊全",
 ["Materials {1}, sells for about {2}"] = "材料{1}，售價約{2}",
 ["Materials {1}, a vendor pays {2}"] = "材料{1}，商人收購價{2}",
+["Your professions can pay for themselves:"] = "讓你的專業自己賺回成本：",
+["shows what to craft or gather and sell, for you and your alts."] = "告訴你和小號該製作或採集什麼來賣。",
+["tells you when other recipes are cheaper, and switches with one click."] = "會在其他配方更便宜時提醒你，一鍵切換。",
+["now counts the price of the recipes you have to buy."] = "現在會計入你要買的配方的價格。",
+["shows what each path makes, what to bring and who to see."] = "顯示各專精能製作什麼、要帶什麼、該找誰。",
 }

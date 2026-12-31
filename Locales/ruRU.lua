@@ -2097,4 +2097,9 @@ LS.LOCALES.ruRU = {
 ["you have it all"] = "всё есть",
 ["Materials {1}, sells for about {2}"] = "Материалы {1}, продаётся за {2}",
 ["Materials {1}, a vendor pays {2}"] = "Материалы {1}, торговец платит {2}",
+["Your professions can pay for themselves:"] = "Ваши профессии могут окупаться:",
+["shows what to craft or gather and sell, for you and your alts."] = "показывает, что создавать или собирать на продажу вам и вашим альтам.",
+["tells you when other recipes are cheaper, and switches with one click."] = "сообщает, когда другие рецепты дешевле, и меняет их одним щелчком.",
+["now counts the price of the recipes you have to buy."] = "теперь учитывает цену рецептов, которые нужно купить.",
+["shows what each path makes, what to bring and who to see."] = "показывает, что даёт каждый путь, что взять и к кому идти.",
 }

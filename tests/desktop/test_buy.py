@@ -3,7 +3,7 @@ import unittest
 
 from desktop import Desktop
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.45.0" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.46.0" }'
 VIAL, SILVERLEAF, SPRING = 3371, 765, 159
 # A vendor: each slot is { item, price of a lot, lot, stock (-1 = no limit), wants more than gold, stack }. Goods arrive half a second later.
 VENDOR = """

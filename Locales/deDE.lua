@@ -2097,4 +2097,9 @@ LS.LOCALES.deDE = {
 ["you have it all"] = "du hast alles",
 ["Materials {1}, sells for about {2}"] = "Material {1}, Verkauf etwa {2}",
 ["Materials {1}, a vendor pays {2}"] = "Material {1}, ein Händler zahlt {2}",
+["Your professions can pay for themselves:"] = "Deine Berufe können sich selbst bezahlen:",
+["shows what to craft or gather and sell, for you and your alts."] = "zeigt, was du und deine Twinks herstellen, sammeln und verkaufen können.",
+["tells you when other recipes are cheaper, and switches with one click."] = "sagt dir, wenn andere Rezepte günstiger sind, und wechselt mit einem Klick.",
+["now counts the price of the recipes you have to buy."] = "rechnet jetzt die Rezepte ein, die du kaufen musst.",
+["shows what each path makes, what to bring and who to see."] = "zeigt, was jeder Weg herstellt, was du mitbringst und zu wem du musst.",
 }

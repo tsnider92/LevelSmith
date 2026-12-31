@@ -2,8 +2,9 @@
 --   For you         - gear any of your professions can craft that beats what you wear, and enchants you know for gear that has none.
 --   For your alts   - gear you can craft and mail to them (Alts.lua has the full list).
 --   From your alts  - gear they can craft for you.
+--   Learn a recipe  - the same for recipes you don't know yet, with where each one comes from (Study.lua).
 -- Recipes are remembered when a profession's window is open (LS.SaveMakes, Alts.lua): gear in CharDB().makes, enchants in
--- CharDB().enchants[recipe] = name. Nothing you haven't learned is shown.
+-- CharDB().enchants[recipe] = name.
 local _, LS = ...
 local T = LS.T
 local C = T.C
@@ -174,7 +175,7 @@ end
 
 -- The window -----------------------------------------------------------------------------------------------------------------------
 local SW, HEAD, ROWH = 640, 62, 38
-local SHOW = { gear = 4, enchants = 3, send = 3, ask = 2 }            -- at most: the page has to fit a small screen
+local SHOW = { gear = 4, enchants = 3, send = 3, ask = 2, learn = 4 }            -- at most: the page has to fit a small screen
 local F = T.Box(UIParent, "LevelSmithGearFrame")
 LS.gearFrame = F
 F:SetWidth(SW)
@@ -208,6 +209,16 @@ for i = 1, 6 do
 end
 T.OnAccent(function() for _, b in ipairs(F.crafts) do b:Restyle() end end)
 
+-- What you can make now, or what a recipe you don't know yet would add
+F.tabs = {}
+local TW = floor((SW - 32 - 6) / 2)
+for i, label in ipairs({ "Recipes you know", "Learn and craft" }) do
+  local b = T.Button(F, TW, 24, label, "seg")
+  T.OnClick(b, function() F.learn = i == 2; F.at = { 0, 0 }; F.chosen = true; LS.GearUpdate() end)
+  F.tabs[i] = b
+end
+T.OnAccent(function() for _, b in ipairs(F.tabs) do b:Restyle() end end)
+
 F.heads, F.empty, F.rows = {}, {}, {}
 for i = 1, 4 do F.heads[i] = T.Text(F, 12, C.head); F.empty[i] = T.Text(F, 11, C.dim) end
 for i = 1, SHOW.gear + SHOW.enchants + SHOW.send + SHOW.ask do
@@ -218,13 +229,21 @@ for i = 1, SHOW.gear + SHOW.enchants + SHOW.send + SHOW.ask do
   r.name = T.Text(r, 12, C.text); r.name:SetWordWrap(false); r.name:SetPoint("TOPLEFT", r, "TOPLEFT", 42, -4); r.name:SetWidth(SW - 210)
   r.right = T.Text(r, 11, C.text); r.right:SetWordWrap(false); r.right:SetJustifyH("RIGHT"); r.right:SetPoint("TOPRIGHT", r, "TOPRIGHT", -8, -4); r.right:SetWidth(150)
   r.info = T.Text(r, 10, C.dim); r.info:SetWordWrap(false); r.info:SetPoint("TOPLEFT", r, "TOPLEFT", 42, -21); r.info:SetWidth(SW - 170)
-  r.state = T.Text(r, 10, C.dim); r.state:SetWordWrap(false); r.state:SetJustifyH("RIGHT"); r.state:SetPoint("TOPRIGHT", r, "TOPRIGHT", -8, -21); r.state:SetWidth(100)
+  r.state = T.Text(r, 10, C.dim); r.state:SetWordWrap(false); r.state:SetJustifyH("RIGHT"); r.state:SetPoint("TOPRIGHT", r, "TOPRIGHT", -8, -21); r.state:SetWidth(130)
+  r.how = T.Text(r, 10, C.info); r.how:SetWordWrap(false); r.how:SetPoint("TOPLEFT", r, "TOPLEFT", 42, -35); r.how:SetWidth(SW - 74)
   r:SetScript("OnEnter", function(self) self.hl:Show(); T.ShowTip(self, "ANCHOR_RIGHT", self.tipTitle or "", self.tip, self.tip2) end)
   r:SetScript("OnLeave", function(self) self.hl:Hide(); T.HideTip() end)
-  r:SetScript("OnClick", function(self) if self.rid then T.Click(); Show(self.prof, self.rid, self.tipTitle) end end)
+  r:SetScript("OnClick", function(self) if self.study then T.Click(); LS.GoStudy(self.study) elseif self.rid then T.Click(); Show(self.prof, self.rid, self.tipTitle) end end)
   r:Hide()
   F.rows[i] = r
 end
+F.more = {}                                                    -- the second page's lists are longer than their place: a click turns them
+for i = 1, 2 do
+  local b = T.Button(F, 110, 20, "", "ghost")
+  T.OnClick(b, function(self) F.at[i] = self.next; LS.GearUpdate() end)
+  F.more[i] = b
+end
+F.at = { 0, 0 }
 F.note = T.Text(F, 10, C.faint)
 
 local function ClassColor(c)
@@ -241,9 +260,10 @@ function LS.GearUpdate()
   if not F:IsShown() then return end
   local plan = LS.GearPlan()
   local me = LS.CharDB()
-  local y, n = HEAD + 12, 0
+  local y, n = HEAD + 8, 0
   for _, r in ipairs(F.rows) do r:Hide() end
   for i = 1, 4 do F.heads[i]:Hide(); F.empty[i]:Hide() end
+  F.more[1]:Hide(); F.more[2]:Hide()
 
   local unread, read, enchanter = {}, 0, false
   for i, b in ipairs(F.crafts) do
@@ -258,7 +278,18 @@ function LS.GearUpdate()
       if c.read then read = read + 1; enchanter = enchanter or c.key == "enchanting" else unread[#unread + 1] = c.name end
     end
   end
-  if #plan.crafts > 0 then y = y + math.ceil(min(6, #plan.crafts) / 3) * 30 + 8 end
+  if #plan.crafts > 0 then y = y + math.ceil(min(6, #plan.crafts) / 3) * 30 + 4 end
+
+  -- the second page: only when a profession that makes gear has been read
+  local study = LS.StudyPlan(plan)
+  if not F.chosen then F.learn = #plan.gear + #plan.send == 0 and #study.mine + #study.alts > 0 end
+  local learn = study.crafts > 0 and F.learn
+  for i, b in ipairs(F.tabs) do
+    b:SetShown(study.crafts > 0)
+    b:ClearAllPoints(); b:SetPoint("TOPLEFT", F, "TOPLEFT", 16 + (i - 1) * (TW + 6), -y)
+    b:SetSelected((i == 2) == (learn or false))
+  end
+  if study.crafts > 0 then y = y + 24 + 8 else y = y + 4 end
 
   local function section(i, head, empty)
     F.heads[i]:SetText(head); F.heads[i]:Show()
@@ -273,13 +304,49 @@ function LS.GearUpdate()
     local r = F.rows[n]
     r:ClearAllPoints(); r:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y); r:Show()
     r.icon:SetIcon(u.icon); r.name:SetText(u.name); r.right:SetText(right); r.info:SetText(info); r.state:SetText(state)
-    r.prof, r.rid, r.tipTitle, r.tip, r.tip2 = u.prof, u.rid, u.name, tip, tip2
-    y = y + ROWH
+    r.prof, r.rid, r.tipTitle, r.tip, r.tip2, r.study = u.prof, u.rid, u.name, tip, tip2, u.kind and u or nil
+    local h = u.kind and ROWH + 12 or ROWH
+    r:SetHeight(h); r.how:SetText(u.kind and LS.StudyText(u) or "")
+    r.icon:ClearAllPoints(); r.icon:SetPoint("LEFT", r, "LEFT", 8, 0)
+    y = y + h
     return r
   end
   local function gain(u) return (u.big and T.Paint(C.good, "Big upgrade") or "Upgrade") .. " · " .. u.slotName .. (u.diff ~= "" and (" · " .. u.diff) or "") end
   local function missing(u) return u.short and u.short ~= "" and not u.have and ("You still need: " .. u.short) or nil end
   local function prof(u) return T.Paint(C.faint, LS.PROFS[u.prof].name) end
+
+  if learn then
+    local function add(u, right)
+      u.short = select(2, LS.MaterialsFor(u.rid))
+      row(u, right, gain(u), u.at and T.Paint(C.faint, "at skill " .. u.at) or T.Paint(C.good, "you can learn it now"),
+        LS.StudyText(u, true), u.short ~= "" and u.short and ("To craft it you still need: " .. u.short) or nil)
+    end
+    local function pages(i, list, most)
+      local at = F.at[i] < #list and F.at[i] or 0
+      local last, b = min(#list, at + most), F.more[i]
+      b:SetShown(#list > most)
+      b:ClearAllPoints(); b:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -(y - 3))
+      b:SetLabel(("%d to %d of %d"):format(at + 1, last, #list)); b.next = last < #list and last or 0
+      b.tipTitle, b.tipText = "Show more", "Click for the next ones."
+      return at + 1, last
+    end
+    local most = #study.alts > 0 and SHOW.learn or SHOW.learn + 3
+    local from, to = pages(1, study.mine, most)
+    section(1, "Learn and craft for yourself", #study.mine == 0 and "No recipe you could learn now beats what you wear or can already make." or nil)
+    for i = from, to do add(study.mine[i], prof(study.mine[i])) end
+    if #study.alts > 0 then
+      y = y + 8
+      from, to = pages(2, study.alts, SHOW.learn)
+      section(3, "Learn and craft for your alts")
+      for i = from, to do local u = study.alts[i]; add(u, T.Paint(ClassColor(u.wearer), "For " .. LS.AltName(u.wearer))) end
+    end
+    y = y + 10
+    F.note:SetText((#unread > 0 and "Not read yet: " .. table.concat(unread, ", ") .. ". Click it above once. " or "")
+      .. "Click a row to go and get the recipe. Easy ones to get come first.")
+    y = y + T.Place(F.note, F, 16, y, SW - 32)
+    F:SetHeight(y + 12)
+    return
+  end
 
   section(1, "Craft for yourself", #plan.crafts == 0 and "This character has no crafting profession yet."
     or read == 0 and "Click your professions above once each, so LevelSmith can read the recipes you know."
@@ -319,7 +386,7 @@ function LS.GearUpdate()
     .. (#plan.alts > 0 and "Only recipes your characters know. More for your other characters on the Alts page."
       or "Only recipes you know. Log in on your other characters once each, and what you can make for each other shows here too."))
   y = y + T.Place(F.note, F, 16, y, SW - 32)
-  F:SetHeight(y + 16)
+  F:SetHeight(y + 12)
 end
 
 function LS.ToggleGear(open)

@@ -244,6 +244,7 @@ function LS.Alts()
   return out
 end
 local function Mailable(id) local it = known[id]; return it and it.bind ~= SOULBOUND and it.bind ~= QUESTBOUND end
+LS.CanMail = Mailable
 
 -- The best thing per slot that maker can craft for wearer: { [slot] = fit }, each with rid and prof.
 local function BestFor(wearer, maker, mailed, best)

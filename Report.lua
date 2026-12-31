@@ -86,7 +86,6 @@ F.one = T.Text(F, 11, C.dim); F.one:SetWidth(W - 32)
 F.one:SetText("Copy this with Ctrl+C. It has no character or realm name.")
 F.text = CopyBox(BOXH, true)
 F.two = T.Text(F, 11, C.dim); F.two:SetWidth(W - 32)
-F.two:SetText("Paste it in a comment on our CurseForge page, and say what you did and what went wrong.")
 F.url = CopyBox(26)
 F.pickText = T.Button(F, 150, 24, "Select the details", "primary")
 T.OnClick(F.pickText, function() F.text:Pick() end)
@@ -94,17 +93,25 @@ F.pickUrl = T.Button(F, 150, 24, "Select the address")
 T.OnClick(F.pickUrl, function() F.url:Pick() end)
 T.OnAccent(function() F.pickText:Restyle() end)
 
-function LS.ShowReport()
+-- ask = just the address, for a player who was asked how the route worked
+function LS.ShowReport(ask)
+  ask = ask == true
   if F:IsShown() then F:Hide() return end
-  F.text:Fill(LS.ReportText()); F.url:Fill(URL)
+  if not ask then F.text:Fill(LS.ReportText()) end
+  F.url:Fill(URL)
+  F.title:SetText(ask and "How was the route?" or "Something wrong?")
+  F.two:SetText(ask and "Copy this address with Ctrl+C, open it in your browser and leave a comment: what worked, and what didn't?"
+    or "Paste it in a comment on our CurseForge page, and say what you did and what went wrong.")
+  for _, w in ipairs({ F.one, F.text, F.pickText }) do w:SetShown(not ask) end
   local y = 42
   local function put(w, h) w:ClearAllPoints(); w:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -y); y = y + h end
-  put(F.one, (F.one:GetStringHeight() or 12) + 6); put(F.text, BOXH + 12)
+  if not ask then put(F.one, (F.one:GetStringHeight() or 12) + 6); put(F.text, BOXH + 12) end
   put(F.two, (F.two:GetStringHeight() or 12) + 6); put(F.url, 26 + 12)
   F.pickText:ClearAllPoints(); F.pickText:SetPoint("TOPLEFT", F, "TOPLEFT", 16, -y)
   F.pickUrl:ClearAllPoints(); F.pickUrl:SetPoint("TOPRIGHT", F, "TOPRIGHT", -16, -y)
   F:SetHeight(y + 24 + 16)
-  F:Show(); F.text:Pick()
+  F:Show()
+  if ask then F.url:Pick() else F.text:Pick() end
 end
 LS.Cmd.report = function() LS.ShowReport() end
 

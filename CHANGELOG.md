@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.45.0
+
+- New on the Gear page: "Learn and craft". It shows gear from recipes you don't know yet that would beat what you wear, or what one of your alts wears, by name: "For Ember (Mage 23)". Each says how to get the recipe: from a trainer, from a vendor and for how much, on the auction house, from a quest or as a drop.
+- It covers Tailoring, Leatherworking, Blacksmithing and Engineering, about 900 recipes, up to 15 skill points above yours. Recipes that are easy to get come first, and a clearly better one that's harder to get is shown too.
+- Click a row to go and get the recipe. When the trip is long, or the auction house has it as well, LevelSmith asks first.
+- When a profession gets to 75, 150 or 225, the guide asks once how the route worked for you, with the address of our comments. Close it and it won't ask again. Quiet chat leaves it out.
+- Fixed in Korean: the stats an upgrade gives were mixed up on the Gear and Alts pages.
+
 ## 1.43.0
 
 - A new look, in four styles you choose in Settings: Forge (what you see first), Recipe Book, Classic with the game's own bronze frame, and Plain, which has the eight colors from before.

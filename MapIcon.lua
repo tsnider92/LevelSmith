@@ -6,6 +6,7 @@ local T = LS.T
 local DEFAULT = 200                                          -- degrees, counterclockwise from the right: left, a little below the middle
 local SIZE = 36                                              -- a little bigger than the usual 31, to be found at a glance
 local ART = "Interface\\AddOns\\LevelSmith\\Art\\"
+local ICON = "Interface\\AddOns\\LevelSmith\\Icon\\LevelSmith"   -- not in Art, which the DS Forever package copies whole
 local OUT = 5                                                -- how far past the map's edge the icon's middle sits
 local TIP = { "Click: choose a profession", "Right-click: settings", "Drag: move this icon" }
 
@@ -62,9 +63,9 @@ b:SetFrameStrata("MEDIUM"); b:SetFrameLevel(8)
 b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 b:RegisterForDrag("LeftButton")
 b.icon = b:CreateTexture(nil, "ARTWORK"); b.icon:SetAllPoints(b)
-b.icon:SetTexture(ART .. "LevelSmith")
+b.icon:SetTexture(ICON)
 local hover = b:CreateTexture(nil, "HIGHLIGHT"); hover:SetAllPoints(b)   -- brighter under the mouse
-hover:SetTexture(ART .. "LevelSmith"); hover:SetBlendMode("ADD"); hover:SetAlpha(0.35)
+hover:SetTexture(ICON); hover:SetBlendMode("ADD"); hover:SetAlpha(0.35)
 
 -- a gold glow behind it, breathing until the icon has been clicked for the first time
 b.glow = b:CreateTexture(nil, "BACKGROUND"); b.glow:SetSize(SIZE * 1.8, SIZE * 1.8); b.glow:SetPoint("CENTER", b, "CENTER", 0, 0)

@@ -8,7 +8,7 @@ LevelSmith puts your next step on one card: what to craft, what you're missing a
 - **It gathers too.** Mining, Herbalism, Skinning and Fishing are in. Press **Farm** and follow a round for ore, herbs or cloth.
 - **It watches your gold.** See what your route costs, how far your gold gets you, and when another recipe is cheaper. Check auction prices with one click, no other addon needed.
 
-1. Click the anvil on your minimap.
+1. Click the LevelSmith icon on your minimap.
 2. Pick a profession.
 3. Do what the card says.
 

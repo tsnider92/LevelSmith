@@ -23,6 +23,7 @@ You don't need TomTom. OpenMap works too.
 The shopping list adds up what you need to reach 75, 150, 225 or 300. It leaves out what you own and what you'll craft on the way. Then it takes off what your crafts sell for, so you see what leveling really costs.
 
 - **Route** shows every step with its price, and the skill your gold will get you to.
+- The guide keeps to the route you shopped for. It never switches recipes on you after you've bought the materials.
 - If other recipes would save you gold at your prices, one click on **Route** puts them in your route, and one click brings the old route back.
 - Recipes you have to buy are in the total too.
 - At the auction house, one click sends the part you're looking at to Auctionator, if you have it.
@@ -54,6 +55,9 @@ Hover any green, blue or purple. LevelSmith shows what it's worth as dust and wh
 ## Got alts?
 
 LevelSmith lists the upgrades you can craft for your other characters, and what they can craft for you. **Best move** also tells you when your materials would do more good on another character. Log in on each one once and open its profession windows so LevelSmith knows them. They have to be on the same realm and faction, because mail goes no further.
+
+- **One shopping list for everyone.** Click **All characters** on the Shopping page. Each material shows who it's for, with class, level and profession, and what any of your characters already has comes off.
+- **The mailbox tells you who gets what.** A card lists what you carry that each character needs. One click writes the name in the letter. You attach the items and press Send.
 
 ## Pick your style
 

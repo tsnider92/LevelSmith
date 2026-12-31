@@ -30,6 +30,7 @@ RouteChoices.lua
 Gather.lua
 Theme.lua
 Looks.lua
+Styles.lua
 Locales/Names.lua
 Locales/deDE.lua
 Locales/frFR.lua
@@ -53,6 +54,8 @@ Learn.lua
 Trainer.lua
 Open.lua
 Update.lua
+Road.lua
+MapView.lua
 UI.lua
 Settings.lua
 Shop.lua

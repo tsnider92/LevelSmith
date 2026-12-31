@@ -10,7 +10,7 @@ local T = LS.T
 local C = T.C
 local floor = math.floor
 
-local SW, HEAD, ROWH = 440, 62, 40
+local SW, HEAD, ROWH = 640, 62, 40
 local NROWS = 30
 
 local F = T.Box(UIParent, "LevelSmithOptionsFrame")
@@ -45,7 +45,7 @@ F.best = B
 B:SetWidth(SW - 24)
 B.bg = B:CreateTexture(nil, "BACKGROUND"); B.bg:SetAllPoints(); B.bg:SetColorTexture(1, 1, 1, 0.05)
 B.bar = B:CreateTexture(nil, "ARTWORK"); B.bar:SetPoint("TOPLEFT"); B.bar:SetPoint("BOTTOMLEFT"); B.bar:SetWidth(3)
-B.head = T.Text(B, 10, C.faint); B.head:SetPoint("TOPLEFT", B, "TOPLEFT", 14, -10); B.head:SetText("DO THIS NEXT")
+B.head = T.Text(B, 12, C.head); B.head:SetPoint("TOPLEFT", B, "TOPLEFT", 14, -10); B.head:SetText("Do this next")
 B.icon = T.Icon(B, 34); B.icon:SetPoint("TOPLEFT", B, "TOPLEFT", 14, -28)
 B.name = T.Text(B, 14, C.text); B.name:SetWordWrap(false); B.name:SetWidth(SW - 90)
 B.name:SetPoint("TOPLEFT", B, "TOPLEFT", 58, -28)
@@ -63,7 +63,7 @@ T.OnAccent(function() B.use:Restyle() end)
 -- Section headings and rows, laid out each update
 local heads = {}
 local function Head(i)
-  if not heads[i] then heads[i] = T.Text(F, 10, C.faint) end
+  if not heads[i] then heads[i] = T.Text(F, 12, C.head) end
   return heads[i]
 end
 F.heads = heads
@@ -125,7 +125,7 @@ end
 local function TrainBox(st)
   local t = st.training
   local tr, late = t.trainer, t.status == "level"
-  B.head:SetText("TRAIN FIRST")
+  B.head:SetText("Train first")
   B.icon:SetIcon(st.icon)
   B.name:SetText(t.rank .. " " .. (st.prof or ""))
   B.why:SetText((st.unlearned and "Crafting starts once you've learned it" or ("No recipe gives you points at " .. t.capSkill .. " until you learn it")) .. ". "
@@ -143,7 +143,7 @@ end
 -- The route's recipe for now isn't learned: go and get it, rather than spend materials on something you already know.
 local function LearnBox(st)
   local e = st.learn
-  B.head:SetText("LEARN THIS FIRST")
+  B.head:SetText("Learn this first")
   B.icon:SetIcon(st.step.icon or st.icon)
   B.name:SetText(e.name)
   B.why:SetText("The best recipe from here to skill " .. st.step.to .. ", and you don't know it yet. "
@@ -200,7 +200,7 @@ function LS.OptionsUpdate()
       or "Open your profession window to see which recipes give you points after that.")
   elseif not adv then
     B:Hide()
-    heading("OPEN YOUR " .. string.upper(LS.PROFNAME or "PROFESSION") .. " WINDOW")
+    heading("Open your " .. string.upper(LS.PROFNAME or "PROFESSION") .. " WINDOW")
     F.note:SetText("What next reads your recipes, bags and gear from the open profession window.")
   else
     local np = adv.next
@@ -208,7 +208,7 @@ function LS.OptionsUpdate()
     if not (train or learn) then
     B:ClearAllPoints(); B:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y)
     local onCard
-    B.head:SetText("DO THIS NEXT")
+    B.head:SetText("Do this next")
     B.use:SetLabel("Put it on the craft card"); B.use:SetStyle("primary")
     B.use.tipTitle = "Put it on the craft card"
     B.use.tipText = "The craft card shows this recipe for the current step, with its materials. Use the guide's recipe goes back."
@@ -236,7 +236,7 @@ function LS.OptionsUpdate()
     end
 
     if #(adv.writs or {}) > 0 then
-      heading("WRITS AND ORDERS")
+      heading("Writs and orders")
       for i = 1, math.min(3, #adv.writs) do
         local w = adv.writs[i]
         local info = w.rid and ((w.can or 0) > 0 and ("You know it and can make " .. w.can .. " now.") or "You know it; you're short of materials.")
@@ -252,7 +252,7 @@ function LS.OptionsUpdate()
     local others = np.others
     if (train or learn) and best then others = { best }; for _, c in ipairs(np.others) do others[#others + 1] = c end end
     if #others > 0 then
-      heading(train and "THESE GIVE POINTS ONCE YOU'VE TRAINED" or learn and "UNTIL THEN: RECIPES YOU KNOW THAT GIVE POINTS" or "OTHER RECIPES THAT GIVE POINTS")
+      heading(train and "These give points once you've trained" or learn and "Until then: recipes you know that give points" or "Other recipes that give points")
       local SHOWN = 5
       for i = 1, (F.showAll and #others or math.min(SHOWN, #others)) do
         local c = others[i]
@@ -281,7 +281,7 @@ function LS.OptionsUpdate()
     local farm = adv.farm or {}
     if #farm > 0 then
       y = y + 4
-      heading("FARM INSTEAD OF BUYING  ·  TO SKILL " .. (LS.NextBracket and LS.NextBracket(st and st.skill or 1) or LS.TOTAL))
+      heading("Farm instead of buying  ·  to skill " .. (LS.NextBracket and LS.NextBracket(st and st.skill or 1) or LS.TOTAL))
       local shown, cant, order = 0, {}, {}
       -- materials you can farm in the same zone make one trip: one row for the trip
       local byId, done = {}, {}
@@ -349,7 +349,7 @@ function LS.OptionsUpdate()
 
     if #adv.sell > 0 then
       y = y + 4
-      heading("SELL INSTEAD")
+      heading("Sell instead")
       for _, s in ipairs(adv.sell) do
         row(T.ItemIcon(s.id), s.name .. T.Paint(C.faint, "  x" .. T.Commas(s.have)),
           "Only your green and grey recipes use it, and your routes don't need it.",
@@ -362,7 +362,7 @@ function LS.OptionsUpdate()
     local camp = LS.FavorCamp and LS.FavorCamp()
     if camp then
       y = y + 4
-      heading("MERCHANT'S FAVOR")
+      heading("Merchant's favor")
       local bal = adv.favor
       row(134943, (bal and (T.Commas(bal) .. " Merchant's Favor") or "Merchant's Favor"),
         "Recipe vendor for every profession at " .. camp.name .. ".", T.Paint(C.info, "go there"), nil, camp.name,

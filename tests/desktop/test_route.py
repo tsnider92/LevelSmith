@@ -4,7 +4,7 @@ import unittest
 from desktop import Desktop
 from test_desktop import LINES
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.42.0" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.43.0" }'
 PAGE = "LevelSmithRouteFrame"
 
 
@@ -77,15 +77,15 @@ class Route(unittest.TestCase):
         d.wait(1)
         text = d.see(PAGE)
         self.assertIn("40-56\n16x Elixir of Minor Defense", text)
-        self.assertIn("YOUR GOLD REACHES", text)
+        self.assertIn("Your gold reaches", text)
         d.tap("To 300")
-        self.assertIn("by 75\nTRAIN\nJourneyman Alchemy", d.see(PAGE))
+        self.assertIn("by 75\nTrain\nJourneyman Alchemy", d.see(PAGE))
         for r in d.LS.routeFrame.rows.values():
             if r.IsShown(r):
                 r._.scripts.OnEnter(r)
                 r._.scripts.OnLeave(r)
         x, y, w, h = d.rect(PAGE)
-        self.assertTrue(x >= 78 and y >= 0 and y + h <= 769)
+        self.assertTrue(x >= 0 and x + w <= 1366 and y >= 0 and y + h <= 769)
         d.tap("Compare professions")
         self.assertIsNone(d.see(PAGE))
         self.assertIn("Profession planner", d.see("LevelSmithPlannerFrame"))

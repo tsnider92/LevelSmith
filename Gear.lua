@@ -173,7 +173,7 @@ local function Show(prof, rid, name)
 end
 
 -- The window -----------------------------------------------------------------------------------------------------------------------
-local SW, HEAD, ROWH = 440, 62, 38
+local SW, HEAD, ROWH = 640, 62, 38
 local SHOW = { gear = 4, enchants = 3, send = 3, ask = 2 }            -- at most: the page has to fit a small screen
 local F = T.Box(UIParent, "LevelSmithGearFrame")
 LS.gearFrame = F
@@ -209,7 +209,7 @@ end
 T.OnAccent(function() for _, b in ipairs(F.crafts) do b:Restyle() end end)
 
 F.heads, F.empty, F.rows = {}, {}, {}
-for i = 1, 4 do F.heads[i] = T.Text(F, 10, C.faint); F.empty[i] = T.Text(F, 11, C.dim) end
+for i = 1, 4 do F.heads[i] = T.Text(F, 12, C.head); F.empty[i] = T.Text(F, 11, C.dim) end
 for i = 1, SHOW.gear + SHOW.enchants + SHOW.send + SHOW.ask do
   local r = CreateFrame("Button", nil, F)
   r:SetSize(SW - 24, ROWH)
@@ -281,7 +281,7 @@ function LS.GearUpdate()
   local function missing(u) return u.short and u.short ~= "" and not u.have and ("You still need: " .. u.short) or nil end
   local function prof(u) return T.Paint(C.faint, LS.PROFS[u.prof].name) end
 
-  section(1, "CRAFT FOR YOURSELF", #plan.crafts == 0 and "This character has no crafting profession yet."
+  section(1, "Craft for yourself", #plan.crafts == 0 and "This character has no crafting profession yet."
     or read == 0 and "Click your professions above once each, so LevelSmith can read the recipes you know."
     or #plan.gear == 0 and "None of the gear you know how to make beats what you wear." or nil)
   for i = 1, min(SHOW.gear, #plan.gear) do
@@ -290,7 +290,7 @@ function LS.GearUpdate()
   end
   if enchanter or #plan.enchants > 0 then
     y = y + 8
-    section(2, "ENCHANT YOUR GEAR", #plan.enchants == 0 and "No enchant you know suits a piece you wear without one." or nil)
+    section(2, "Enchant your gear", #plan.enchants == 0 and "No enchant you know suits a piece you wear without one." or nil)
     for i = 1, min(SHOW.enchants, #plan.enchants) do
       local u = plan.enchants[i]
       row(u, prof(u), u.slotName .. " · " .. (u.scope and "no scope yet" or "no enchant yet"), State(u), u.text, missing(u) or "Click to show the recipe.")
@@ -298,7 +298,7 @@ function LS.GearUpdate()
   end
   if #plan.send > 0 then
     y = y + 8
-    section(3, "MAKE FOR YOUR ALTS")
+    section(3, "Make for your alts")
     for i = 1, min(SHOW.send, #plan.send) do
       local u = plan.send[i]
       row(u, T.Paint(ClassColor(u.wearer), "Send to " .. LS.AltName(u.wearer)), gain(u), State(u), "Mail it to " .. u.wearer.name .. ".", missing(u) or "Click to show the recipe.")
@@ -306,7 +306,7 @@ function LS.GearUpdate()
   end
   if #plan.ask > 0 then
     y = y + 8
-    section(4, "YOUR ALTS CAN MAKE FOR YOU")
+    section(4, "Your alts can make for you")
     for i = 1, min(SHOW.ask, #plan.ask) do
       local u = plan.ask[i]
       local r = row(u, T.Paint(ClassColor(u.maker), "Craft on " .. u.maker.name), gain(u), prof(u),

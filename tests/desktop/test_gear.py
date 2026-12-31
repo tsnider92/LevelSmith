@@ -47,8 +47,8 @@ class Gear(unittest.TestCase):
         text = self.page()
         for name in ("Linen Belt", "Lesser Magic Wand", "Enchant Bracer - Minor Stamina"):
             self.assertIn(name, text)
-        self.assertIn("CRAFT FOR YOURSELF", text)
-        self.assertIn("ENCHANT YOUR GEAR", text)
+        self.assertIn("Craft for yourself", text)
+        self.assertIn("Enchant your gear", text)
 
     def test_only_enchants_you_know(self):
         self.play("Cara", "Mage", 40, prof="enchanting", knows=[STAMINA], wears={9: BRACER, 5: ROBE})

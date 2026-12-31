@@ -119,7 +119,7 @@ class Moves(unittest.TestCase):
         d.wait(2)
         self.assertIn("Better now   Switch to Bob (Mage 30)", d.see("LevelSmithFrame"))
         d.type("/ls best")
-        self.assertIn("SWITCH CHARACTER", d.see("LevelSmithMovesFrame"))
+        self.assertIn("Switch character", d.see("LevelSmithMovesFrame"))
 
     def card(self, linen=20, smart=None):
         """Tailoring 1 with the route's bolts to buy for, and the materials for another orange recipe in the bags."""

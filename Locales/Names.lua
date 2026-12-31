@@ -70,6 +70,7 @@ Basic Campfire Kit|Einfaches Lagerfeuerset|Kit de feu de camp basique|Equipo de 
 Bear's Head|Bärenkopf|Tête d'ours|Cabeza de Oso|Campo dos Ursos|Медвежий угол|곰마루|熊头|熊頭
 Beast Mastery|Tierherrschaft|Maîtrise des bêtes|Maestría en bestias|Domínio das Feras|Повелитель зверей|야수 숙련|野兽控制|野獸控制
 Beezil's Wreck|Beezils Wrack|Epave de Beezil|Siniestro de Beezil|Destroços de Beezil|Место крушения Бизиля|비질의 추락지|比吉尔的飞艇残骸|比吉爾的飛艇殘骸
+Big Black Mace|Großer schwarzer Streitkolben|Grande masse noire|Maza negra grande|Grande Maça Preta|Большая черная палица|검은 대형 철퇴|巨型黑色锤|巨型黑色錘
 Big-mouth Clam|Großmaulmuschel|Palourde à large bouche|Almeja de boca grande|Marisco Boca-grande|Моллюск-болтун|큰입조개|巨型蚌壳|巨型蚌殼
 Bitter Reaches|Bittere Landzunge|Confins amers|Costa Amarga|Confins Amargos|Горькие плесы|시련의 산마루|痛苦海岸|痛苦海岸
 Black Channel Marsh|Schwarzkanalmarschen|Marais des eaux-noires|Pantano del Canal Negro|Pântano do Canal Negro|Черная трясина|검은바닥 습지대|黑水沼泽|黑水沼澤

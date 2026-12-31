@@ -1775,6 +1775,7 @@ LS.LOCALES.deDE = {
 ["Illusion Dust cheaper than Dream Dust?"] = "[Illusion Dust] billiger als [Dream Dust]?",
 ["Your trainer teaches it."] = "Dein Lehrer bringt es dir bei.",
 ["Craft them all in one go, and sell them to a vendor when your bags are full."] = "Stelle alle auf einmal her und verkaufe sie einem Händler, wenn deine Taschen voll sind.",
+["Make the 18 Solid Grinding Stones first, and sell the maces to a vendor: they pay well."] = "Stelle zuerst 18 [Solid Grinding Stone] her und verkaufe die Streitkolben einem Händler: Er zahlt gut dafür.",
 ["Chest - Inferior Stamina uses {1}."] = "[Enchant Chest - Inferior Stamina] braucht {1}.",
 ["Chest - Minor Absorption uses {1}."] = "[Enchant Chest - Minor Absorption] braucht {1}.",
 ["No Purple Lotus or no formula for sale?"] = "Kein [Purple Lotus] oder keine Formel im Angebot?",

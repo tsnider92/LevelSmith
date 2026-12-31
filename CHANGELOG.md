@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.48.1
+
+- New LevelSmith icon: a crafter's bag, clearer on the minimap and in the add-on list.
+
 ## 1.48.0
 
 - Fixed: the craft card could switch to another recipe right after you bought your materials, and use up some you needed later. It now keeps to the route your shopping list is made for. "Let the craft card follow this advice" on the Next page is off unless you turned it on yourself, and even then it only uses materials your route doesn't need.

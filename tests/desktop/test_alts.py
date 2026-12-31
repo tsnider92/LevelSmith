@@ -13,7 +13,7 @@ WHO = "Player-1-A"
 function UnitGUID(u) if u == nil or u == "player" then return WHO end end
 ITEM_SOULBOUND = "Soulbound"
 do
-  local info, instant = GetItemInfo, C_Item.GetItemInfoInstant
+  local info, instant = C_Item.GetItemInfo, C_Item.GetItemInfoInstant
   local function Id(x) return tonumber(x) or tonumber(tostring(x):match("item:(%d+)")) end
   local function Info(x)
     local id = Id(x)
@@ -22,7 +22,7 @@ do
     local name = ITEMS[id] or ("Item " .. id)
     return name, "|cffffffff|Hitem:" .. id .. "|h[" .. name .. "]|h|r", 2, g.level, g.level, "", "", 1, g.loc, 134400, 5, g.class, g.sub, g.bind or 2
   end
-  GetItemInfo, C_Item.GetItemInfo = Info, Info
+  C_Item.GetItemInfo = Info
   C_Item.GetItemInfoInstant = function(x) local g = GEAR[Id(x)]; if g then return Id(x), "", "", g.loc, 134400, g.class, g.sub end return instant(x) end
   C_Item.GetItemStats = function(x) local g = GEAR[Id(x)]; return g and g.stats or {} end
   GetInventoryItemLink = function(_, slot) local id = WORN[slot]; if id then return (select(2, Info(id))) end end

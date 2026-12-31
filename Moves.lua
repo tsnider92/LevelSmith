@@ -8,7 +8,7 @@ local _, LS = ...
 local T = LS.T
 local C = T.C
 local Safe = LS.Safe
-local TS = C_TradeSkillUI
+local TS = LS.TS or C_TradeSkillUI
 local floor, ceil, max, min = math.floor, math.ceil, math.max, math.min
 
 local CUT = 0.95                    -- what the auction house leaves you

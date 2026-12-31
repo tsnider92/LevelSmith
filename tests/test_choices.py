@@ -94,6 +94,7 @@ class Choices(RouteTest):
         row = c(245)[1]
         self.assertEqual((row.name, row.to, row.recipe), ("Dazzling Mithril Rapier", 260, 5000))
         self.assertEqual(row.cost, row.crafts * (14 * 6000 + 2 * 1000 * 3 + 2 * 1000 - 14671) + 5000)
+        self.ls.sells = self.lua.table()                                  # a vendor's price never changes in the game, so it's kept
         self.g.SELL[RAPIER_MADE] = 1                                      # the same materials, but worthless to a vendor
         self.assertGreater(c(245)[1].cost, row.cost)
 
@@ -124,6 +125,7 @@ class Choices(RouteTest):
     def test_one_side_only(self):
         for item in (4234, 4461, 4236, 2321):
             self.g.AH[item] = 100
+        self.ls.sells = self.lua.table()                                  # a vendor's price never changes in the game, so it's kept
         self.g.SELL[self.made("leatherworking", "barbaric shoulders")] = 1
         for side, count in (("Horde", 1), ("Alliance", 0)):
             self.g.FACTION = side

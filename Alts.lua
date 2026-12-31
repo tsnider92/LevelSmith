@@ -7,7 +7,7 @@ local _, LS = ...
 local T = LS.T
 local C = T.C
 local Safe = LS.Safe
-local TS = C_TradeSkillUI
+local TS = LS.TS or C_TradeSkillUI
 local max = math.max
 
 -- What an item is worth to somebody else -------------------------------------------------------------------------------------------
@@ -503,7 +503,7 @@ do
     elseif tries < 5 then tries = tries + 1; Later("gear", 2, Gear) end
   end
   local ev = CreateFrame("Frame")
-  for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_EQUIPMENT_CHANGED", "PLAYER_LEVEL_UP", "CHARACTER_POINTS_CHANGED", "PLAYER_TALENT_UPDATE",
+  for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_EQUIPMENT_CHANGED", "PLAYER_LEVEL_UP", "CHARACTER_POINTS_CHANGED", "PLAYER_TALENT_UPDATE", "TRAIT_CONFIG_UPDATED",
                        "TRADE_SKILL_SHOW", "TRADE_SKILL_LIST_UPDATE", "PLAYER_LOGOUT" }) do pcall(ev.RegisterEvent, ev, e) end
   ev:SetScript("OnEvent", function(_, e)
     if e == "PLAYER_LOGOUT" then pcall(LS.SaveGear)

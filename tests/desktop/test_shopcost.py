@@ -51,6 +51,11 @@ class Cost(unittest.TestCase):
         self.assertIn(STONE, rows)
         self.assertEqual([g.name for g in rows[COPPER].goes.values()], ["Rough Copper Bomb", "Handful of Copper Bolts"])
 
+    def test_stones_a_later_step_makes_itself_do_not_turn_the_rest_into_shopping(self):
+        d = start("blacksmithing", 205, 225)
+        rows = {e.id: e.missing for e in d.LS.ShopRange(3)[0].values()}
+        self.assertNotIn(7966, rows); self.assertIn(7912, rows)
+
     def test_leather_beyond_the_scraps_step_is_bought(self):
         d = start("leatherworking", 60, 75)
         rows = {e.id: e.missing for e in d.LS.ShopRange(1)[0].values()}

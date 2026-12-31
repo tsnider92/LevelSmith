@@ -332,8 +332,13 @@ local function Uses(id, skill, route)
   local n = 0
   for _, t in ipairs(route or LS.route) do
     if skill < t[2] then
-      for _, m in ipairs(t.m or {}) do if m[1] == id then n = n + CraftsLeft(t, skill) * m[2] end end
-      for _, a in ipairs(t.also or {}) do for _, m in ipairs(a.m or {}) do if m[1] == id then n = n + AlsoCrafts(t, a, skill) * m[2] end end end
+      local use = 0                                              -- less what the step's own side recipes make of it (the maces' stones)
+      for _, m in ipairs(t.m or {}) do if m[1] == id then use = use + CraftsLeft(t, skill) * m[2] end end
+      for _, a in ipairs(t.also or {}) do
+        for _, m in ipairs(a.m or {}) do if m[1] == id then use = use + AlsoCrafts(t, a, skill) * m[2] end end
+        if a.makes == id then use = use - AlsoCrafts(t, a, skill) * Yield(a) end
+      end
+      n = n + math.max(0, use)
     end
   end
   return n

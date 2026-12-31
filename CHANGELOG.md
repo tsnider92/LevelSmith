@@ -1,7 +1,17 @@
 # Changelog
 
-## 1.44.0
+## 1.45.1
 
+- Blacksmithing from 235 to 245 is now Big Black Mace, taught by Brikk Keencraft in Booty Bay. It came out 10 to 40 gold cheaper than the boots and belt before it in all 16 US and EU auction houses, because vendors pay well for the maces ([Data by Umbral Market](https://umbralmarket.com/forever)).
+- One quest less: you no longer need the Imperial Plate Belt plans.
+
+## 1.45.0
+
+- New on the Gear page: "Learn and craft". It shows gear from recipes you don't know yet that would beat what you wear, or what one of your alts wears, by name: "For Ember (Mage 23)". Each says how to get the recipe: from a trainer, from a vendor and for how much, on the auction house, from a quest or as a drop.
+- It covers Tailoring, Leatherworking, Blacksmithing and Engineering, about 900 recipes, up to 15 skill points above yours. Recipes that are easy to get come first, and a clearly better one that's harder to get is shown too.
+- Click a row to go and get the recipe. When the trip is long, or the auction house has it as well, LevelSmith asks first.
+- When a profession gets to 75, 150 or 225, the guide asks once how the route worked for you, with the address of our comments. Close it and it won't ask again. Quiet chat leaves it out.
+- Fixed in Korean: the stats an upgrade gives were mixed up on the Gear and Alts pages.
 - A cheaper Enchanting route from 1 to 300: about a third of the gold the old one took, and about 14% fewer materials for the same number of crafts. It was cheaper in all 16 US and EU auction houses over 22 days of prices ([Data by Umbral Market](https://umbralmarket.com/forever)).
 - From 21 to 130 you craft magic wands, which a vendor buys back. From 130 most enchants take a single dust each.
 - From 250 the formulas come from the auction house, so there's no trip to Silithus. Bracer - Greater Stamina takes half the Dream Dust of the shield enchant.

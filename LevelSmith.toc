@@ -76,6 +76,8 @@ Pair.lua
 MapIcon.lua
 Disenchant.lua
 Alts.lua
+Patterns.lua
+Study.lua
 Gear.lua
 Moves.lua
 More.lua

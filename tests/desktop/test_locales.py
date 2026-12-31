@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 from desktop import ROOT, Desktop, game_names
 
 LANGS = ["deDE", "frFR", "esES", "ptBR", "ruRU", "koKR", "zhCN", "zhTW"]
-SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.44.0" }'
+SEEN = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.45.0" }'
 LINE = re.compile(r'^\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",$')
 CRAFTS = {"alchemy": 171, "blacksmithing": 164, "cooking": 185, "enchanting": 333, "engineering": 202, "firstaid": 129,
           "leatherworking": 165, "tailoring": 197}
@@ -90,6 +90,7 @@ class Locales(unittest.TestCase):
         say = d.LS.L10N.Tr
         self.assertIn("150을 넘겨", say("Learn it before crafting past 150."))
         self.assertIn("225를 넘겨", say("Learn it before crafting past 225."))
+        self.assertEqual(say("+6 Stamina, +7 Intellect, +52 Armor"), ", ".join(say(x) for x in ("+6 Stamina", "+7 Intellect", "+52 Armor")))
         for prof, skill, cap in (("cooking", 150, 150), ("tailoring", 40, 75)):
             d = Desktop(saved=SEEN, locale="koKR", level=30)
             d.know(prof, skill)

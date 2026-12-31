@@ -153,7 +153,8 @@ function Tr(s, part)
     tail, body = x .. tail, body:sub(1, #body - #x)
   end
   if not body:find("%a%a") then return s end
-  local out = Whole(body)
+  local out = body:find("^%+[%d%.]+ [^,]+, %+%d") and Split(body, ", ", true)      -- "+6 Stamina, +7 Intellect": each on its own
+    or Whole(body)
     or Split(body, "\n", true) or Split(body, "   +", true) or Split(body, " +· +", true)
     or Sentences(body)
   if not out and L.units then L.units[body] = (L.units[body] or 0) + 1 end   -- for tools/check: what a translator would need

@@ -1204,7 +1204,6 @@ Verdantis River|Verdantis|La Verdantis|Río Verdantis|Rio Verdantis|Река В�
 Vision Dust|Visionenstaub|Poussière de vision|Polvo de visión|Pó Visionário|Пыль провидения|환상 가루|幻象之尘|幻象之塵
 Vul'Gol Ogre Mound|Ogerhort Vul'Gol|Tertre des ogres Vul'Gol|Túmulo de Vul'Gol|Gruta de Vul'Gol|Лощина Вул'Гол|벌골 오우거 소굴|沃古尔食人魔山|沃古爾巨魔山
 Wailing Caverns|Die Höhlen des Wehklagens|Cavernes des lamentations|Cuevas de los Lamentos|Caverna Ululante|Пещеры Стенаний|통곡의 동굴|哀嚎洞穴|哀嚎洞穴
-Wands|Zauberstäbe|Baguettes|Peste vagante|Varinhas|Жезлы|마법봉|魔杖|魔杖
 Waterspring Field|Waterspring-Feld|Champ des puisatiers|Campo del Manantial|Campo das Minas d'Água|Родниковое поле|샘솟는 벌판|清泉平原|清泉平原
 Wavestrider Beach|Wellenschreiterstrand|Plage des Déferlantes|Playa Baile de las Olas|Praia das Sete Ondas|Берег Морского Бродяги|파도타기 해안|破浪海滩|破浪海灘
 Waylaid Crate|Abgefangene Kiste|Caisse détournée|Cajón saqueado|Caixote Extraviado|Перехваченный ящик|잘못 놓인 보급품|遭劫的板条箱|遭攔截的木箱

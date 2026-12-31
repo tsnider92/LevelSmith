@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: LevelSmith: Get Ready
+## Notes: For recording LevelSmith clips. Type /ls getready.
+## Author: Pythagorean
+## Version: 1
+## Dependencies: LevelSmith
+## SavedVariables: LevelSmithGetReadyDB
+## X-License: All Rights Reserved
+
+GetReady.lua

@@ -23,7 +23,8 @@ You don't need TomTom. OpenMap works too.
 The shopping list adds up what you need to reach 75, 150, 225 or 300. It leaves out what you own and what you'll craft on the way. Then it takes off what your crafts sell for, so you see what leveling really costs.
 
 - **Route** shows every step with its price, and the skill your gold will get you to.
-- If another recipe is clearly cheaper at your prices, the craft card says so and by how much.
+- If other recipes would save you gold at your prices, one click on **Route** puts them in your route, and one click brings the old route back.
+- Recipes you have to buy are in the total too.
 - At the auction house, one click sends the part you're looking at to Auctionator.
 - At a vendor, one click buys what your route needs from them. You see the total first.
 - **Costs** compares every crafting profession from your skill to 300, handy before you pick one.
@@ -58,7 +59,19 @@ Forge is what you see first. Recipe Book, Classic with the game's own bronze fra
 
 ## What can I make for myself?
 
-**Gear** lists upgrades and enchants from the recipes you know, picked for your talents, with the ones you have the materials for first. **Pair** shows how a gathering profession feeds a craft, like Herbalism with Alchemy, and which of the two to level first.
+**Gear** lists upgrades and enchants from the recipes you know, picked for your talents, with the ones you have the materials for first. **Learn and craft** goes further: gear from recipes you don't know yet, for you or an alt by name, and whether the recipe comes from a trainer, a vendor, the auction house, a quest or a drop.
+
+**Pair** shows how a gathering profession feeds a craft, like Herbalism with Alchemy, and which of the two to level first.
+
+## What sells?
+
+**Earn gold** shows what your recipes would bring after their materials, at your own auction prices, best first. It also covers what your alts can make, which recipes are worth learning and what you could gather. Prices move and deposits aren't counted, so make a few first.
+
+![The Earn gold page, with example prices](20-earn-gold.png)
+
+## Should I specialize?
+
+**Specialize** shows the paths of Blacksmithing, Leatherworking and Engineering: what each one makes, what to bring and who starts it. You don't need one to reach 300.
 
 ## Start here
 

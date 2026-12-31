@@ -27,6 +27,7 @@ Data.lua
 EnchantRoute.lua
 SmithRoute.lua
 Client.lua
+StepColors.lua
 StateDesktop.lua
 Prices.lua
 RouteChoices.lua

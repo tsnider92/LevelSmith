@@ -83,6 +83,7 @@ local function ShowTip(row)
   if not ok then pcall(GameTooltip.SetHyperlink, GameTooltip, "item:" .. row.itemID) end
   LS.suppressMatTip = nil
   LS.Tip():AddLine(" ")
+  for _, g in ipairs(row.goes or {}) do if g.name ~= "" then LS.Tip():AddDoubleLine("For " .. g.name, T.Commas(g.n), 0.8, 0.82, 0.9, 1, 1, 1) end end
   if row.made and row.made > 0 and row.gross then
     LS.Tip():AddLine("The steps use " .. T.Commas(row.gross) .. ". Your route crafts " .. T.Commas(row.made) .. " of them itself.", 0.8, 0.82, 0.9, true)
   end
@@ -104,6 +105,17 @@ local function ShowTip(row)
   GameTooltip:Show()
 end
 
+-- What a material is for, under its name: as much as fits, the rest is in the tooltip
+local function For(fs, e, width)
+  local g = e.goes or {}
+  local a, b = g[1] and g[1].name or "", g[2] and g[2].name
+  fs:SetWidth(0)
+  for _, s in ipairs(a == "" and {} or { "for " .. a .. (#g == 2 and " and " .. b or #g > 2 and ", " .. b .. " and more" or ""), "for " .. a .. (#g > 1 and " +" .. (#g - 1) or "") }) do
+    fs:SetText(s)
+    if fs:GetStringWidth() <= width then fs:SetWidth(width) return end
+  end
+  fs:SetText(""); fs:SetWidth(width)
+end
 F.rows = {}
 for i = 1, VIS do
   local r = CreateFrame("Frame", nil, F.card)
@@ -120,8 +132,8 @@ for i = 1, VIS do
   -- on the list of all your characters: whose it is, and the price at the right
   r.whoIcon = T.Icon(r, 14); r.whoIcon:SetPoint("TOPLEFT", r, "TOPLEFT", 40, -17); r.whoIcon:Hide()
   r.whoText = T.Text(r, 10, C.dim); r.whoText:SetWordWrap(false); r.whoText:SetPoint("TOPLEFT", r, "TOPLEFT", 58, -19); r.whoText:SetWidth(212)
-  r.whoCost = T.Text(r, 10, C.dim); r.whoCost:SetWordWrap(false); r.whoCost:SetJustifyH("RIGHT"); r.whoCost:SetPoint("TOPRIGHT", r, "TOPRIGHT", -2, -19); r.whoCost:SetWidth(54)
-  r.farm = LS.FarmButton(r); r.farm:SetPoint("RIGHT", r.qty, "LEFT", -2, 0)
+  r.whoCost = T.Text(r, 10, C.dim); r.whoCost:SetWordWrap(false); r.whoCost:SetJustifyH("RIGHT"); r.whoCost:SetPoint("TOPRIGHT", r, "TOPRIGHT", -2, -19); r.whoCost:SetWidth(58)
+  r.farm = LS.FarmButton(r); r.farm:SetPoint("TOPRIGHT", r.qty, "TOPLEFT", -2, 1)
   r:SetScript("OnEnter", function(self) if self.header then return end; self.hl:Show(); ShowTip(self) end)
   r:SetScript("OnMouseUp", function(self, button)
     if self.recipe then if button == "LeftButton" and self.recipe.trainer then LS.GoLearn(self.recipe) end return end
@@ -168,8 +180,7 @@ local function Others(from, to)
   end
   for _, st in ipairs(LS.route) do
     if from < st[2] and st[1] < to then
-      local part = (min(to, st[2]) - max(from, st[1])) / (st[2] - st[1])
-      Mats(st, max(1, math.ceil(st[4] * part)))
+      Mats(st, max(1, math.ceil(st[4] * LS.Share(st, from, to))))
       for _, a in ipairs(st.also or {}) do Mats(a, 0) end
     end
   end
@@ -288,6 +299,7 @@ local function Paint()
     if e then
       r.itemID, r.need, r.have, r.price, r.src, r.vendor = e.id, e.need, e.have, e.price, e.src, e.vendor
       r.gross, r.made, r.extras, r.recipe, r.header = e.gross, e.made, e.extras, e.recipe, e.header
+      r.goes = e.goes
       r.who, r.held = e.who, e.held
       r.head:SetText(e.header or ""); r.icon:SetShown(not e.header)
       local farm = r.farm.Show_(not e.header and not e.recipe and not e.vendor and not e.who)
@@ -296,7 +308,7 @@ local function Paint()
       local who = e.who ~= nil
       r.whoIcon:SetShown(who); r.whoText:SetShown(who); r.whoCost:SetShown(who)
       r.qty:ClearAllPoints()
-      if who then r.qty:SetPoint("TOPRIGHT", r, "TOPRIGHT", -2, -2) else r.qty:SetPoint("RIGHT", r, "RIGHT", -2, 0) end
+      r.qty:SetPoint("TOPRIGHT", r, "TOPRIGHT", -2, -2)
       if e.header then
         r.name:SetText(""); r.qty:SetText(""); r.cost:SetText("")
       elseif e.recipe then
@@ -308,8 +320,10 @@ local function Paint()
         r.name:SetText(e.name)
         r.qty:SetText("x" .. T.Commas(e.missing))
         local cost = e.cost and T.Money(e.cost) or T.Paint(C.faint, "no price")
-        r.cost:SetText(e.who and "" or cost)
-        if e.who then r.whoIcon:SetIcon(LS.ClassIcon(e.forChar)); r.whoText:SetText(e.forText); r.whoCost:SetText(cost) end
+        r.cost:SetText("")
+        if not e.who then For(r.cost, e, 210) end
+        r.whoCost:SetShown(true); r.whoCost:SetText(cost)
+        if e.who then r.whoIcon:SetIcon(LS.ClassIcon(e.forChar)); r.whoText:SetText(e.forText) end
       end
       r:Show()
     else
@@ -335,6 +349,28 @@ function F.HideSide(h)
   for _, r in ipairs(F.others) do r:Hide() end
   F.makeHead:Hide(); F.haveHead:Hide(); F.sideNone:Hide()
   F.sideH = h
+end
+
+-- Why the list costs more than it did a moment ago, or nil. Compared with the least it has cost since you logged in, same range only.
+local least = {}
+local function WhyMore(list, to, totals)
+  local key = tostring(LS.prof) .. to
+  local was = least[key]
+  if not was or totals.cost <= was.cost then
+    was = { cost = totals.cost, miss = {}, price = {} }
+    for _, e in ipairs(list) do was.miss[e.id], was.price[e.id] = e.missing, e.price end
+    least[key] = was
+    return
+  end
+  local more, prices = 0, 0
+  for _, e in ipairs(list) do
+    if e.price then
+      local p = was.price[e.id] or e.price
+      more = more + p * (e.missing - (was.miss[e.id] or 0)); prices = prices + (e.price - p) * e.missing
+    end
+  end
+  return T.Money(totals.cost - was.cost) .. " more than before: " .. (prices > more and "auction prices changed."
+    or "some crafts gave no skill point, or materials left your bags, so you need a few more.")
 end
 
 -- Recompute from bags and the current route position.
@@ -399,6 +435,8 @@ function LS.ShopUpdate()
         .. ((totals.source and totals.vendor) and ", and " or "")
         .. (totals.vendor and "vendor prices" or "") .. "." .. (rSum > 0 and " The recipes to buy are included." or ""))
     end
+    local why = WhyMore(list, to, totals)
+    if why then F.note:SetText(why) end
   else
     F.totalLabel:SetText("Estimated cost")
     F.total:SetText(T.Paint(C.faint, "unknown"))

@@ -2219,4 +2219,10 @@ LS.LOCALES.zhTW = {
 ["On: it may switch to the recipe in Do this next, but only with materials your route doesn't need."] = "開啟：可能切換到推薦配方，但只使用路線不需要的材料。",
 ["The guide holds"] = "路線保持不變",
 ["to the plan you shopped for, and tells you why each craft is on it."] = "按你採購時的計畫進行，並說明每一步的原因。",
+["for {1}"] = "用於{1}",
+["for {1} and {2}"] = "用於{1}和{2}",
+["for {1}, {2} and more"] = "用於{1}、{2}等",
+["{1} more than before: auction prices changed."] = "比之前多{1}：拍賣價格有變動。",
+["{1} more than before: some crafts gave no skill point, or materials left your bags, so you need a few more."] = "比之前多{1}：有些製作沒有漲點，或材料離開了背包，所以還需要一些。",
+["for {1} +{#2}"] = "用於{1} +{2}",
 }

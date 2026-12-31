@@ -18,7 +18,7 @@ local FEW = 5                       -- points below which sending things or swit
 local MAIN = { alchemy = true, blacksmithing = true, enchanting = true, engineering = true, leatherworking = true, tailoring = true,
                mining = true, herbalism = true, skinning = true }
 
--- every material the routes use, and per profession which step crafts one (bolts of cloth)
+-- every material the routes use, and per profession which step crafts one (bolts of cloth, blasting powder)
 local MATS, MAKERS, TOOLS = {}, {}, {}                             -- TOOLS: the one hammer a step asks for, never used up or sold
 for key, P in pairs(LS.PROFS) do
   if not P.gather then
@@ -27,7 +27,7 @@ for key, P in pairs(LS.PROFS) do
       for _, m in ipairs(s.m or {}) do MATS[m[1]] = true end
       for _, a in ipairs(s.also or {}) do for _, m in ipairs(a.m or {}) do MATS[m[1]] = true end end
       for _, o in ipairs(s.once or {}) do if o[2] == 1 then TOOLS[o[1]] = true else MATS[o[1]] = true end end
-      if s.makes and s.craftExtra then MAKERS[key][s.makes] = s end
+      if LS.MakesAll(s, P.route) then MAKERS[key][s.makes] = s end
     end
   end
 end
@@ -147,7 +147,7 @@ local function Needs(c, need, only)
       for _, s in ipairs(P.route) do
         if skill < s[2] then
           local part = (s[2] - max(skill, s[1])) / (s[2] - s[1])
-          local n = ceil(s[4] * part)
+          local n = ceil(s[4] * LS.Share(s, skill))
           for _, m in ipairs(s.m or {}) do mine[m[1]] = (mine[m[1]] or 0) + n * m[2] end
           for _, a in ipairs(s.also or {}) do for _, m in ipairs(a.m or {}) do mine[m[1]] = (mine[m[1]] or 0) + ceil((a.crafts or 1) * part) * m[2] end end
           for _, o in ipairs(s.once or {}) do mine[o[1]] = (mine[o[1]] or 0) + o[2] end
@@ -406,11 +406,12 @@ function LS.Moves(force)
 end
 
 -- One line on the craft card, when the best thing to do isn't the card's own profession.
+-- Selling what the shopping list just had you buy ("swap") stays on the Best move page: on the card it reads as a mistake.
 function LS.MoveNote(st)
   local ok, list = pcall(LS.Moves)
   if not ok then LS.lastError = list return nil end
   local m = list[1]
-  if not m or m.kind == "level" or m.kind == "buy" or (m.prof == st.key and m.kind ~= "send" and m.kind ~= "switch" and m.kind ~= "swap") then return nil end
+  if not m or m.kind == "level" or m.kind == "buy" or m.kind == "swap" or (m.prof == st.key and m.kind ~= "send" and m.kind ~= "switch") then return nil end
   return m.title .. ". " .. m.why
 end
 

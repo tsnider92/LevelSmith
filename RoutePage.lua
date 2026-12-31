@@ -39,7 +39,7 @@ function LS.RouteTo(target)
       local _, _, sum = LS.ShopList(LS.prof, skill, to)
       local key = LS.StepKey(s)
       local row = { from = lo, to = to, name = (names[key] or {}).name or s.name, makes = s.makes, step = s,
-                    spell = (names[key] or {}).spell, crafts = max(1, math.ceil(s[4] * (to - lo) / (s[2] - s[1]))), mats = {} }
+                    spell = (names[key] or {}).spell, crafts = max(1, math.ceil(s[4] * LS.Share(s, lo, to))), mats = {} }
       for _, m in ipairs(s.m) do row.mats[#row.mats + 1] = { id = m[1], name = LS.ItemName(m[1]), need = m[2] * row.crafts } end
       row.cost, row.unpriced = max(0, sum.cost - before), max(0, sum.unpriced - missing)
       before, missing = max(before, sum.cost), max(missing, sum.unpriced)

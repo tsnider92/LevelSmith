@@ -597,7 +597,7 @@ local function LayoutCraft(st, y)
   if st.learn then Chip("Not learned", C.gold) else Chip(D.name, D, D) end
   local cy = Head(s.icon or (s.makes and T.ItemIcon(s.makes)) or st.icon, D, label, s.name,
     st.learn and (Paint(C.text, "Then craft " .. s.craftsLeft) .. Paint(C.dim, "   ·   until skill " .. s.to))
-      or Paint(C.text, s.craftsLeft .. (s.craftsLeft == 1 and " craft" or " crafts") .. " left") .. Paint(C.dim, "   ·   until skill " .. s.to))
+      or Paint(C.text, s.craftsLeft .. (s.craftsLeft == 1 and " craft" or " crafts") .. " left") .. Paint(C.dim, "   ·   " .. (s.hold and "for " .. s.holdFor or "until skill " .. s.to)))
   -- the icon and name together are one click target: it shows this recipe in the profession window
   card.hit:ClearAllPoints()
   card.hit:SetPoint("TOPLEFT", card, "TOPLEFT", TX - 4, -10)
@@ -868,7 +868,7 @@ local function LayoutCompact(st)
   else
     icon, color = s.icon or (s.makes and T.ItemIcon(s.makes)) or icon, T.DIFF[s.difficulty] or T.DIFF.medium
     label, name = st.learn and "Learn this first" or "Craft now", s.name
-    left = Paint(C.text, s.craftsLeft .. " left") .. "   ·   until skill " .. s.to
+    left = Paint(C.text, s.craftsLeft .. " left") .. "   ·   " .. (s.hold and "for " .. s.holdFor or "until skill " .. s.to)
     note = st.learn and Paint(C.gold, LS.LearnFrom(st.learn)) or nil
     mats = s.mats
   end

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.48.2
+
+- Fixed: the shopping list told you to buy parts your route has you make yourself, such as blasting powder and bolts, and its cost went up as you crafted. It now lists the stone and bars for them instead.
+- Fixed: vendors who only have a few pieces of something, such as Rough Blasting Powder, no longer count as a place to buy it.
+- The craft card stays on a part until you have made enough of it for the crafts that use it.
+- The shopping list shows what each material is for. If the cost has to go up, it says why.
+- "Better now" on the craft card no longer suggests selling materials you just bought for your route. That advice stays on the Best move page.
+
 ## 1.48.1
 
 - New LevelSmith icon: a crafter's bag, clearer on the minimap and in the add-on list.

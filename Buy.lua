@@ -73,7 +73,7 @@ function LS.BuyPlan(scope, skip)
     if o then
       local each = o.price / o.lot
       local row = { id = e.id, name = e.name, need = e.missing, each = each, offer = o, buy = 0, cost = 0 }
-      if e.price and e.price < each * 0.9 then row.auction = e.price end
+      if e.price and e.src == "auction" and e.price < each * 0.9 then row.auction = e.price end
       row.off = skip[e.id]
       if row.off == nil then row.off = row.auction ~= nil end
       if not row.off then

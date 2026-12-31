@@ -56,6 +56,7 @@ local function ItemName(id)
   return "item:" .. id
 end
 local function Have(id)
+  if LS.pool then return math.max(0, LS.pool[id] or 0) end                     -- what all your characters hold together (ShopAll.lua)
   if C_Item and C_Item.GetItemCount then return C_Item.GetItemCount(id, true) or 0 end
   return (GetItemCount and GetItemCount(id, true)) or 0
 end
@@ -750,12 +751,13 @@ function LS.ShopList(forKey, forSkill, upTo)
     if byName then tot[id] = tot[id] - byName; made[id] = (made[id] or 0) + byName end
   end
   -- shortfall of a craftable intermediate -> raw materials (minus the ones already in your bags)
-  local extras = {}
+  local extras, uses = {}, {}
   for id, step in pairs(maker) do
     local short = tot[id]
     if short and short > 0 then
       tot[id] = nil
       local extra = short - Have(id)
+      if short > extra then uses[id] = math.min(short, Have(id)) end
       if extra > 0 then
         local n = math.ceil(extra / Yield(step))          -- crafts needed to make that many
         for _, m in ipairs(Mats(step, 1)) do
@@ -768,9 +770,10 @@ function LS.ShopList(forKey, forSkill, upTo)
     end
   end
   local out = {}
-  local totals = { cost = 0, priced = 0, unpriced = 0, source = LS.PriceSource() }
+  local totals = { cost = 0, priced = 0, unpriced = 0, source = LS.PriceSource(), uses = uses }      -- uses: what comes out of your bags
   for id, need in pairs(tot) do
     local have = Have(id)
+    if need > 0 and have > 0 then uses[id] = (uses[id] or 0) + math.min(need, have) end
     local miss = need - have
     if need > 0 and miss > 0 then
       local e = { id = id, name = ItemName(id), need = need, have = have, missing = miss,

@@ -309,6 +309,7 @@ local function ClassColor(c)
   local k = RAID_CLASS_COLORS and RAID_CLASS_COLORS[c.class]
   return k and { k.r, k.g, k.b } or C.text
 end
+LS.ClassColor = ClassColor
 
 -- The alts an item is an upgrade for, best first: for the craft card and item tooltips.
 function LS.AltsFor(id)

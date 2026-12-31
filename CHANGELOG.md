@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.48.0
+
+- One shopping list for all your characters: on the Shopping page, click All characters. It adds up what every crafting profession on this realm and side still needs, and takes off what any of them has in bags or bank.
+- No names to remember: each material shows who it is for with class picture and color, level and profession. Click a character at the right to see only its list, right-click to leave it out.
+- At the mailbox a card lists your characters the same way, with what you carry that each one needs and your own route doesn't. One click writes the name in the letter; you attach the items and press Send. What you sent counts as theirs from then on.
+- Choose between the materials to each profession's next training and everything to 300. Send to Auctionator sends the list you are looking at.
+- It also opens on a character who only gathers, such as the one you keep at the auction house.
+- Characters count once you have logged in to them with LevelSmith, as you last left them.
+
 ## 1.47.0
 
 - LevelSmith now checks auction prices itself. Open the auction house and click Check prices: it looks up just the items professions use, in a few seconds, and never buys or bids. Every page uses the prices: Route, Shopping, Costs, Best move, Earn gold and Next. If you have Auctionator or TradeSkillMaster, their prices come first and the button stays away.

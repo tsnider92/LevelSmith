@@ -45,7 +45,7 @@ R.items, R.tabs = {}, {}
 local function Active()
   for _, p in ipairs(PAGES) do if p.frame == R.on then return p.key end end
 end
-local function Off(key) return PAGE[key].recipes and LS.IsGather() or false end
+local function Off(key) return PAGE[key].recipes and LS.IsGather() and not (key == "shop" and LS.ShopForAll()) or false end
 local GATHER = "Gathering has nothing to craft or buy. Choose a crafting profession for this page."
 
 -- the words on the window's top strip

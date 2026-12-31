@@ -6,7 +6,7 @@ import unittest
 from desktop import ROOT, Desktop
 from test_alts import Account
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.47.0" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.48.0" }'
 PAGE = "LevelSmithEarnFrame"
 DATA = json.loads((ROOT / "tools" / "gamedata.json").read_text(encoding="utf-8"))["recipes"]
 TRANSMUTE, BAR = 17187, 12360                                  # Arcanite: once every 47 hours

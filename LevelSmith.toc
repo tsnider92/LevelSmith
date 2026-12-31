@@ -87,6 +87,8 @@ Specialize.lua
 Poisons.lua
 Scan.lua
 Moves.lua
+ShopAll.lua
+Mail.lua
 More.lua
 Welcome.lua
 Core.lua

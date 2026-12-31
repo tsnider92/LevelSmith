@@ -4,7 +4,8 @@
 #  - or push / create a version tag (git tag 0.9.5 && git push origin 0.9.5, or Releases > Draft a new release on the website)
 # Either way it builds:
 #  - LevelSmith-<version>.zip  -> CurseForge (needs the CF_API_KEY secret and ## X-Curse-Project-ID in LevelSmith.toc) and GitHub
-#  - LevelSmith-DSForever-<version>.zip (the DS Forever edition, tools/build_dsforever.sh) -> the same GitHub release, where DS Forever
+#  - on hold since 2026-12-31 (DS_FOREVER below is "off"):
+#    LevelSmith-DSForever-<version>.zip (the DS Forever edition, tools/build_dsforever.sh) -> the same GitHub release, where DS Forever
 #    finds it and offers players the update. Only when CHANGELOG-DSForever.md has a "## <version>" heading: a version with nothing new
 #    for DS Forever leaves its players on the one they have.
 # A version with "beta" or "alpha" in it goes out as a beta / alpha; a plain number is a release.
@@ -69,16 +70,19 @@ jobs:
       - name: Package LevelSmith (GitHub release)
         run: GITHUB_EVENT_NAME=workflow_dispatch bash .packager/release.sh
 
-      - name: Package for DS Forever
+      # DS LevelSmith is on hold: no DS Forever package is built, whatever CHANGELOG-DSForever.md says. "on" brings it back.
+      - name: Release notes, and the package for DS Forever
+        env:
+          DS_FOREVER: "off"
         run: |
           set -euo pipefail
           V="$VERSION"
           Z=$(ls .release/LevelSmith-*.zip | head -n 1)
           notes() { awk -v v="## $V" '$0 == v { on = 1; next } /^## / { on = 0 } on' "$1"; }
-          { echo "# Desktop"; notes CHANGELOG.md; } > notes.md
+          notes CHANGELOG.md > notes.md
           gh release view "$V" >/dev/null 2>&1 || gh release create "$V" "$Z" --title "LevelSmith $V" --notes-file notes.md
-          if ! grep -qxF "## $V" CHANGELOG-DSForever.md; then
-            echo "No '## $V' in CHANGELOG-DSForever.md: no DS Forever package this time."
+          if [ "$DS_FOREVER" != "on" ] || ! grep -qxF "## $V" CHANGELOG-DSForever.md; then
+            echo "DS Forever is off, or has no '## $V' in CHANGELOG-DSForever.md: no DS Forever package this time."
             gh release edit "$V" --notes-file notes.md
             exit 0
           fi

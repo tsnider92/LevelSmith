@@ -70,7 +70,7 @@ class Pages(unittest.TestCase):
         box._.scripts.OnEnter(box)
         for hook in box._.hooks.OnEnter.values():
             hook(box)
-        self.assertIn("never picks green", " ".join(str(t) for t in d.g.GameTooltip._.lines.values()))
+        self.assertIn("keeps to the route", " ".join(str(t) for t in d.g.GameTooltip._.lines.values()))
 
     def test_nothing_is_cut_in_english(self):
         for prof, line, skill, cap in (("tailoring", 197, 128, 150), ("engineering", 202, 60, 75), ("enchanting", 333, 230, 300)):

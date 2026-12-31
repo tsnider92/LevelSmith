@@ -2211,4 +2211,12 @@ LS.LOCALES.koKR = {
 ["You carry nothing they need right now."] = "지금은 필요한 것을 가지고 있지 않습니다.",
 ["At the mailbox"] = "우체통에서",
 ["see what to send to whom, and fill in the name with one click."] = "누구에게 무엇을 보낼지 보고 한 번의 클릭으로 이름을 적습니다.",
+["On plan"] = "계획대로",
+["Later crafts on your route use what this makes, so your list counts on it."] = "이후 단계에서 이 결과물을 사용하며, 목록에도 반영되어 있습니다.",
+["Your shopping list is made for this craft."] = "구매 목록은 이 제조법에 맞춰져 있습니다.",
+["No recipe you know gets you to {#1} for less right now."] = "아는 제조법 중 더 싸게 {1}까지 올릴 방법은 없습니다.",
+["Off: the craft card keeps to the route your shopping list is made for."] = "끔: 카드는 구매 목록의 경로를 따릅니다.",
+["On: it may switch to the recipe in Do this next, but only with materials your route doesn't need."] = "켬: 추천 제조법으로 바뀔 수 있지만 경로에 필요 없는 재료만 사용합니다.",
+["The guide holds"] = "가이드 유지",
+["to the plan you shopped for, and tells you why each craft is on it."] = "구매한 계획을 따르고 각 단계의 이유를 알려줍니다.",
 }

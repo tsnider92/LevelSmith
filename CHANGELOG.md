@@ -2,6 +2,8 @@
 
 ## 1.48.0
 
+- Fixed: the craft card could switch to another recipe right after you bought your materials, and use up some you needed later. It now keeps to the route your shopping list is made for. "Let the craft card follow this advice" on the Next page is off unless you turned it on yourself, and even then it only uses materials your route doesn't need.
+- The craft card says why the craft is the right one: later crafts use what it makes, or no recipe you know is cheaper right now. When another one would clearly save gold, it says how much, and nothing changes until you pick it.
 - One shopping list for all your characters: on the Shopping page, click All characters. It adds up what every crafting profession on this realm and side still needs, and takes off what any of them has in bags or bank.
 - No names to remember: each material shows who it is for with class picture and color, level and profession. Click a character at the right to see only its list, right-click to leave it out.
 - At the mailbox a card lists your characters the same way, with what you carry that each one needs and your own route doesn't. One click writes the name in the letter; you attach the items and press Send. What you sent counts as theirs from then on.

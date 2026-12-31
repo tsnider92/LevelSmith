@@ -2211,4 +2211,12 @@ LS.LOCALES.zhCN = {
 ["You carry nothing they need right now."] = "你目前没有携带他们需要的物品。",
 ["At the mailbox"] = "在邮箱旁",
 ["see what to send to whom, and fill in the name with one click."] = "查看该寄什么给谁，并一键填入名字。",
+["On plan"] = "按计划",
+["Later crafts on your route use what this makes, so your list counts on it."] = "路线后面的步骤会用到成品，清单已计算在内。",
+["Your shopping list is made for this craft."] = "你的购物清单就是为这个配方准备的。",
+["No recipe you know gets you to {#1} for less right now."] = "目前没有已学配方能更便宜地升到{1}。",
+["Off: the craft card keeps to the route your shopping list is made for."] = "关闭：卡片始终遵循购物清单对应的路线。",
+["On: it may switch to the recipe in Do this next, but only with materials your route doesn't need."] = "开启：可能切换到推荐配方，但只使用路线不需要的材料。",
+["The guide holds"] = "路线保持不变",
+["to the plan you shopped for, and tells you why each craft is on it."] = "按你采购时的计划进行，并说明每一步的原因。",
 }

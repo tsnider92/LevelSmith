@@ -6,7 +6,7 @@ LevelSmith puts your next step on one card: what to craft, what you're missing a
 
 - **It walks you there.** Not just a pin: a path around the cliffs and walls, in through the gates, right to the trainer.
 - **It gathers too.** Mining, Herbalism, Skinning and Fishing are in. Press **Farm** and follow a round for ore, herbs or cloth.
-- **It watches your gold.** See what your route costs at your own prices, how far your gold gets you, and when another recipe is cheaper.
+- **It watches your gold.** See what your route costs, how far your gold gets you, and when another recipe is cheaper. Check auction prices with one click, no other addon needed.
 
 1. Click the anvil on your minimap.
 2. Pick a profession.
@@ -18,4 +18,4 @@ LevelSmith puts your next step on one card: what to craft, what you're missing a
 
 **Stuck, or missing something? Tell us in the comments.** Your profession and skill are all we need.
 
-*Auction prices need Auctionator or TradeSkillMaster. In English, Deutsch, Français, Español, Português, Русский, 한국어, 简体中文 and 繁體中文. Vendor and farming facts: [MetaBot.GG](https://metabot.gg/en/wow-forever/vendors/trade-goods) ([areas](https://metabot.gg/en/wow-forever/map/farming)). Trainer recipes: [Talents Forever](https://talentsforever.com/professions), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Fan-made, not affiliated with Blizzard Entertainment. Pictures are drawn from LevelSmith's windows and maps, with example prices.*
+*In English, Deutsch, Français, Español, Português, Русский, 한국어, 简体中文 and 繁體中文. Vendor and farming facts: [MetaBot.GG](https://metabot.gg/en/wow-forever/vendors/trade-goods) ([areas](https://metabot.gg/en/wow-forever/map/farming)). Trainer recipes: [Talents Forever](https://talentsforever.com/professions), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Fan-made, not affiliated with Blizzard Entertainment. Pictures are drawn from LevelSmith's windows and maps, with example prices.*

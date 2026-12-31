@@ -25,11 +25,15 @@ The shopping list adds up what you need to reach 75, 150, 225 or 300. It leaves 
 - **Route** shows every step with its price, and the skill your gold will get you to.
 - If other recipes would save you gold at your prices, one click on **Route** puts them in your route, and one click brings the old route back.
 - Recipes you have to buy are in the total too.
-- At the auction house, one click sends the part you're looking at to Auctionator.
+- At the auction house, one click sends the part you're looking at to Auctionator, if you have it.
 - At a vendor, one click buys what your route needs from them. You see the total first.
 - **Costs** compares every crafting profession from your skill to 300, handy before you pick one.
 
-Prices come from your own Auctionator scans, or TradeSkillMaster where Auctionator has none, and the vendors you visit. Trainer fees aren't counted.
+Open the auction house and click **Check prices**, and LevelSmith looks up the items professions use. It never buys or bids. Already use Auctionator or TradeSkillMaster? It takes their prices instead. Vendor prices come from the vendors you visit. Trainer fees aren't counted.
+
+When something your route needs is at least a quarter cheaper than on your earlier visits, it tells you.
+
+![Materials that are cheaper than usual today, with example prices](21-check-prices.png)
 
 ![The shopping list with its total and the net cost](03-shopping-list.png)
 
@@ -73,9 +77,13 @@ Forge is what you see first. Recipe Book, Classic with the game's own bronze fra
 
 **Specialize** shows the paths of Blacksmithing, Leatherworking and Engineering: what each one makes, what to bring and who starts it. You don't need one to reach 300.
 
+## I'm a rogue
+
+**Poisons** shows which poisons to brew up to your cap, what they take and the way to the vendor. Before level 20 it shows who starts the quest.
+
 ## Start here
 
-1. Install LevelSmith. Add Auctionator if you want auction prices.
+1. Install LevelSmith. No other addon is needed.
 2. Click the LevelSmith icon on your minimap and pick a profession. New to this? It marks two that suit your class.
 3. Do what the card says. When a step is done, it moves on to the next.
 
@@ -89,7 +97,7 @@ Forge is what you see first. Recipe Book, Classic with the game's own bronze fra
 
 ## Questions
 
-**Do I need Auctionator?** No. It gives you auction prices, and TradeSkillMaster works too. Without either you still get the full route, the materials and the trainers, but only vendor items have prices.
+**Do I need Auctionator?** No. LevelSmith checks auction prices itself when you click **Check prices** at the auction house. If you have Auctionator or TradeSkillMaster, it uses their prices.
 
 **Does it know my class?** Yes. Gear and enchant advice reads your talents, so a Mage won't be told to put healing on a weapon.
 

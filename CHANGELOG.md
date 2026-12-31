@@ -17,6 +17,9 @@
 - Fixed: errors in the shopping list when you changed to a gathering profession while it was open.
 - Fixed: /ls advice chat offered recipes at a skill cap. It says to train first now.
 - Fixed: enchants and class items you can make yourself are recognized in every language, not only in English.
+- Polished every page: they are all the same width, long names are no longer cut off, and "Learn and craft" has two lines for each recipe.
+- At 300, or while the profession window is closed, the pages say what to do next and have the button for it.
+- "Let the craft card follow this advice" is a checkbox now, and checkboxes show their tooltips. "More" on the guide is called Shopping.
 
 ## 1.45.0
 

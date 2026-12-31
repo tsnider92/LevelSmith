@@ -212,6 +212,8 @@ local function Stuck(c, key, skill)                                  -- at a cap
   return skill >= limit, t
 end
 
+LS.CharProfs, LS.CharStuck = Profs, Stuck
+
 local function Work()
   LS.SaveBags()
   local me, out = LS.CharDB(), {}

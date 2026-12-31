@@ -52,6 +52,7 @@ F.scope:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -128)
 local function Range() return F.range or LS.RangeOf(LS.ReadSkill() or 1) end
 -- list, from, to, totals of the range shown; no list when your skill is past it
 local function RangeList()
+  if F.accountList then return F.accountList end                -- all your characters (ShopAll.lua)
   local i = Range()
   if i < ALL then return LS.ShopRange(i) end
   local list, skill, totals = LS.ShopList(nil, nil, LS.TOTAL)
@@ -93,6 +94,7 @@ local function ShowTip(row)
   if row.price then
     LS.Tip():AddLine((row.src == "vendor" and "Vendor price each: " or "Auction price each: ") .. T.Money(row.price), 0.8, 0.82, 0.9, true)
   end
+  if row.who then LS.ShopWhoTip(row) end
   LS.AddErrandTip(row)
   if LS.AddFarmTip and not row.vendor then LS.AddFarmTip(GameTooltip, row.itemID) end
   if row.vendor and row.src ~= "vendor" then
@@ -115,6 +117,10 @@ for i = 1, VIS do
   r.sum = T.Text(r, 12, C.dim); r.sum:SetJustifyH("RIGHT"); r.sum:SetPoint("RIGHT", r, "RIGHT", -2, 0); r.sum:SetWidth(96); r.sum:SetWordWrap(false)
   r.name = T.Text(r, 13, C.text); r.name:SetWordWrap(false); r.name:SetPoint("TOPLEFT", r, "TOPLEFT", 40, -2)
   r.cost = T.Text(r, 11, C.dim); r.cost:SetWordWrap(false); r.cost:SetPoint("TOPLEFT", r, "TOPLEFT", 40, -18); r.cost:SetWidth(210)
+  -- on the list of all your characters: whose it is, and the price at the right
+  r.whoIcon = T.Icon(r, 14); r.whoIcon:SetPoint("TOPLEFT", r, "TOPLEFT", 40, -17); r.whoIcon:Hide()
+  r.whoText = T.Text(r, 10, C.dim); r.whoText:SetWordWrap(false); r.whoText:SetPoint("TOPLEFT", r, "TOPLEFT", 58, -19); r.whoText:SetWidth(212)
+  r.whoCost = T.Text(r, 10, C.dim); r.whoCost:SetWordWrap(false); r.whoCost:SetJustifyH("RIGHT"); r.whoCost:SetPoint("TOPRIGHT", r, "TOPRIGHT", -2, -19); r.whoCost:SetWidth(54)
   r.farm = LS.FarmButton(r); r.farm:SetPoint("RIGHT", r.qty, "LEFT", -2, 0)
   r:SetScript("OnEnter", function(self) if self.header then return end; self.hl:Show(); ShowTip(self) end)
   r:SetScript("OnMouseUp", function(self, button)
@@ -282,10 +288,15 @@ local function Paint()
     if e then
       r.itemID, r.need, r.have, r.price, r.src, r.vendor = e.id, e.need, e.have, e.price, e.src, e.vendor
       r.gross, r.made, r.extras, r.recipe, r.header = e.gross, e.made, e.extras, e.recipe, e.header
+      r.who, r.held = e.who, e.held
       r.head:SetText(e.header or ""); r.icon:SetShown(not e.header)
-      local farm = r.farm.Show_(not e.header and not e.recipe and not e.vendor)
+      local farm = r.farm.Show_(not e.header and not e.recipe and not e.vendor and not e.who)
       r.qty:SetShown(not e.header and not e.recipe); r.sum:SetText(e.header and e.sum and e.sum > 0 and T.Money(e.sum) or "")
       r.name:SetWidth(e.recipe and LW - 76 or farm and 170 or 216)
+      local who = e.who ~= nil
+      r.whoIcon:SetShown(who); r.whoText:SetShown(who); r.whoCost:SetShown(who)
+      r.qty:ClearAllPoints()
+      if who then r.qty:SetPoint("TOPRIGHT", r, "TOPRIGHT", -2, -2) else r.qty:SetPoint("RIGHT", r, "RIGHT", -2, 0) end
       if e.header then
         r.name:SetText(""); r.qty:SetText(""); r.cost:SetText("")
       elseif e.recipe then
@@ -296,7 +307,9 @@ local function Paint()
         r.icon:SetIcon(T.ItemIcon(e.id))
         r.name:SetText(e.name)
         r.qty:SetText("x" .. T.Commas(e.missing))
-        r.cost:SetText(e.cost and T.Money(e.cost) or T.Paint(C.faint, "no price"))
+        local cost = e.cost and T.Money(e.cost) or T.Paint(C.faint, "no price")
+        r.cost:SetText(e.who and "" or cost)
+        if e.who then r.whoIcon:SetIcon(LS.ClassIcon(e.forChar)); r.whoText:SetText(e.forText); r.whoCost:SetText(cost) end
       end
       r:Show()
     else
@@ -308,6 +321,21 @@ local function Paint()
 end
 
 F:SetScript("OnMouseWheel", function(_, delta) F.offset = max(0, min(max(0, #F.list - VIS), F.offset - delta)); Paint() end)
+
+-- for the list of all your characters (ShopAll.lua)
+F.Paint = Paint
+function F.Rows() return floor((CARDH - 20) / 33) end
+function F.SetHead(h)
+  if h == HEAD then return end
+  HEAD = h
+  hdr:SetHeight(h)
+  F.card:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -h); F.side:SetPoint("TOPRIGHT", F, "TOPRIGHT", -PAD, -h)
+end
+function F.HideSide(h)
+  for _, r in ipairs(F.others) do r:Hide() end
+  F.makeHead:Hide(); F.haveHead:Hide(); F.sideNone:Hide()
+  F.sideH = h
+end
 
 -- Recompute from bags and the current route position.
 function LS.ShopUpdate()
@@ -384,7 +412,7 @@ end
 local function AucAPI() return Auctionator and Auctionator.API and Auctionator.API.v1 end
 function LS.AuctionatorListName() return "LevelSmith " .. tostring(LS.PROFNAME or "") end
 function LS.SendToAuctionator()
-  if LS.NoRecipes() then return false end
+  if not LS.ShopForAll() and LS.NoRecipes() then return false end
   local api = AucAPI()
   if not (api and api.CreateShoppingList) then
     LS.Say("install Auctionator to send this list to the auction house.") return false
@@ -428,7 +456,7 @@ function LS.SendToAuctionator()
 end
 
 function LS.ToggleShop()
-  if LS.NoRecipes() then return end
+  if not LS.ShopForAll() and LS.NoRecipes() then return end
   if F:IsShown() then F:Hide() else
     F.offset, F.range = 0, nil
     F:Show()

@@ -1,6 +1,7 @@
 # The "What's new" picture on the CurseForge page. One line per version players will notice, newest first:
 #   version | date | what a player can do now, in at most 60 characters
 # Then run: python tools/whats_new/draw.py   The page loads the picture from main, so nothing needs pasting.
+1.48.0 | Dec 31 | One shopping list and mail helper for all your characters
 1.47.0 | Dec 31 | Check auction prices in one click, no other addon
 1.46.0 | Dec 30 | See what earns gold, and take the cheaper route
 1.45.0 | Dec 30 | Learn-and-craft gear for alts, and cheaper Enchanting

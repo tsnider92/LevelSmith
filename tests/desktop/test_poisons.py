@@ -3,7 +3,7 @@ import unittest
 
 from desktop import Desktop
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.47.0" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.48.0" }'
 
 
 class Poisons(unittest.TestCase):

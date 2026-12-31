@@ -28,13 +28,14 @@ W.sub = T.Text(W, 11, C.dim); W.sub:SetWidth(WW - 32)
 W.sub:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -36)
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.44.0",
+  version = "1.45.0",
   title = "What's new in LevelSmith",
-  sub = "A cheaper way to level Enchanting:",
+  sub = "More from your professions, for less gold:",
   lines = {
+    { "Gear", "with recipes you don't know yet, for you and your alts, and where to get each one." },
     { "Enchanting", "now takes about a third of the gold, and fewer materials." },
-    { "Wands", "come first, then enchants that take one dust each." },
     { "Late formulas", "come from the auction house, with no trip to Silithus." },
+    { "Four styles", "are in Settings: Forge, Recipe Book, Classic and Plain." },
   },
 }
 LS.NEWS = NEWS
@@ -203,8 +204,25 @@ B:EnableMouse(true)
 B.text = T.Text(B, 11, C.text)
 B.close = T.IconButton(B, 16, "close", "Close", "No more tips.")
 B.close:SetPoint("TOPRIGHT", B, "TOPRIGHT", -6, -6)
-T.OnClick(B.close, function() LS.DB().tips = false; B:Hide() end)
+T.OnClick(B.close, function() if B.key == "ask" then LS.DB().ask = false else LS.DB().tips = false end B:Hide() end)
+B.tell = T.Button(B, 120, 22, "Tell us")
+T.OnClick(B.tell, function() LS.DB().ask = false; B:Hide(); LS.ShowReport(true) end)
+B.tell:Hide()
 B:Hide()
+
+-- Once per player, when a profession gets to 75, 150 or 225 while they play: how did the route work? Never with quiet chat.
+-- LevelSmithDB.ask: the skill reached while the question is open, false once it was answered or closed.
+local was = {}
+local function Asking(st)
+  local db, skill = LS.DB(), st.skill
+  if db.ask == false or db.quiet or not st.key or type(skill) ~= "number" then return nil end
+  local before = was[st.key]
+  was[st.key] = skill
+  if before and not db.ask then
+    for _, n in ipairs({ 75, 150, 225 }) do if before < n and skill >= n and skill < n + 5 then db.ask = n end end
+  end
+  return db.ask
+end
 
 local function Stage(st, tips)
   if st.complete then return end
@@ -223,12 +241,19 @@ end
 local function TipUpdate(st)
   local tips, f = LS.DB().tips, LS.frame
   local key = type(tips) == "table" and st and Stage(st, tips)
-  if not key or key == "more" and tips.over then B:Hide() return end
+  if key == "more" and tips.over then key = nil end
+  local reached = st and Asking(st)
+  if not key and reached then key = "ask" end
+  if not key then B:Hide() return end
   if B.key ~= key or not B:IsShown() then
     B.key = key
     B:SetWidth(f:GetWidth())
-    B.text:SetText(TIPS[key])
-    B:SetHeight(T.Place(B.text, B, 14, 10, f:GetWidth() - 14 - 28) + 20)
+    B.text:SetText(TIPS[key] or ("Skill %d reached. Did the route work for you?"):format(reached))
+    B.close.tipText = key == "ask" and "Don't ask again." or "No more tips."
+    local h = T.Place(B.text, B, 14, 10, f:GetWidth() - 14 - 28) + 20
+    B.tell:SetShown(key == "ask")
+    if key == "ask" then B.tell:ClearAllPoints(); B.tell:SetPoint("TOPLEFT", B, "TOPLEFT", 14, -(h - 4)); h = h + 26 end
+    B:SetHeight(h)
   end
   local top, side = T.STRIP + 4, T.OUT + 4                      -- the guide's edge, its strip and its tabs reach past it
   local h, w, s = B:GetHeight() + top + 4, B:GetWidth() + side + 46, f:GetScale() or 1
@@ -243,6 +268,7 @@ end
 LS.frame:HookScript("OnHide", function()
   local tips = LS.DB().tips
   if B.key == "more" and type(tips) == "table" then tips.over = true end
+  if B.key == "ask" and LS.DB().ask then LS.DB().ask = false end
 end)
 
 -- Called after the panel is shown: a new player's tips, or once per version its news.

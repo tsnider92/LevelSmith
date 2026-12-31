@@ -3,7 +3,7 @@ import unittest
 
 from desktop import Desktop
 
-OLD = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.44.0" }'
+OLD = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.45.0" }'
 CARD, PICKER, PANEL, TIP, MENU = "LevelSmithWelcome", "LevelSmithPickerFrame", "LevelSmithFrame", "LevelSmithTip", "LevelSmithMenu"
 
 

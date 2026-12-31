@@ -134,3 +134,38 @@ jobs:
           fi
           [ "$CODE" = 200 ] || { echo "CurseForge answered $CODE"; exit 1; }
           echo "Uploaded $Z to CurseForge project $PID."
+
+      # Wago Addons, a second addon site. Needs the repository secrets WAGO_API_TOKEN and WAGO_PROJECT_ID; without both it is skipped.
+      # It runs last and can't fail the release: GitHub and CurseForge are done by then.
+      - name: Upload to Wago Addons
+        continue-on-error: true
+        env:
+          WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+          WAGO_PROJECT_ID: ${{ secrets.WAGO_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${WAGO_API_TOKEN:-}" ] || [ -z "${WAGO_PROJECT_ID:-}" ]; then echo "No Wago secrets: skipping Wago Addons."; exit 0; fi
+          V="$VERSION"
+          ITEMS=$(awk -v v="## $V" '$0 == v { on = 1; next } /^## / { on = 0 } on && /^- /' CHANGELOG.md)
+          if [ -n "$ITEMS" ] && ! grep -qv '^- Nothing new on desktop' <<< "$ITEMS"; then
+            echo "Nothing new on desktop in $V: skipping Wago Addons."; exit 0
+          fi
+          Z=$(ls .release/LevelSmith-*.zip | head -n 1)
+          curl -sSf https://addons.wago.io/api/data/game -o wago-game.json
+          python3 - "$V" <<'PY' > wago.json
+          import json, os, re, sys
+          v, want = sys.argv[1], os.environ["CF_GAME_VERSION"]
+          known = json.load(open("wago-game.json")).get("patches", {}).get("forever") or []
+          if not known:
+              sys.exit("Wago Addons lists no WoW Forever patches.")
+          patch = want if want in known else max(known, key=lambda p: [int(n) for n in re.findall(r"\d+", p)])
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(r"^## " + re.escape(v) + r"\s*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+          kind = "alpha" if "alpha" in v else ("beta" if "beta" in v else "stable")
+          print(json.dumps({"label": "LevelSmith " + v, "supported_forever_patches": [patch], "stability": kind,
+                            "changelog": m.group(1).strip() if m else "LevelSmith " + v}))
+          PY
+          CODE=$(curl -sS -o wago-answer.json -w '%{http_code}' -H "Authorization: Bearer $WAGO_API_TOKEN" -H "Accept: application/json" \
+            -F "metadata=<wago.json" -F "file=@$Z" "https://addons.wago.io/api/projects/$WAGO_PROJECT_ID/version")
+          head -c 500 wago-answer.json; echo
+          case "$CODE" in 200|201) echo "Uploaded $Z to Wago Addons." ;; *) echo "Wago Addons answered $CODE"; exit 1 ;; esac

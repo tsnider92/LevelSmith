@@ -74,7 +74,8 @@ function LS.PoisonPlan(skill, cap, level)
         local chance = at < b[3] and 1 or (b[3] + 50 - at) / 50
         local cost = 0
         for _, m in ipairs(b[4]) do cost = cost + m[2] * (known and Price(m[1]) or WEIGHT[m[1]]) end
-        cost = cost / chance + (Knows(b[1]) == false and 1 or 0)
+        cost = (cost + 40) / chance +                       -- your time counts too: 40 copper a brew
+          (Knows(b[1]) == false and 1 or 0)
         if not best or cost < bestCost then best, bestCost, bestTries = b, cost, 1 / chance end
       end
     end
@@ -169,7 +170,9 @@ function LS.PoisonsUpdate()
       r:ClearAllPoints(); r:SetPoint("TOPLEFT", F, "TOPLEFT", 14, -(HEAD + (i - 1) * ROW))
       r.range:SetText(s.from .. "-" .. s.to)
       r.name:SetText(s.crafts .. "x " .. Name(b))
-      r.info:SetText(Knows(b[1]) == false and T.Paint(C.warn, "Learn it from a rogue trainer first") or "")
+      local learn = Knows(b[1]) == false
+      r.info:SetText(learn and T.Paint(C.warn, "Learn it from a rogue trainer first") or "")
+      r.range:SetPoint("TOPLEFT", r, "TOPLEFT", 12, learn and -10 or -20); r.name:SetPoint("TOPLEFT", r, "TOPLEFT", 90, learn and -9 or -19)
       for k, m in ipairs(r.mats) do
         local e = b[4][k]
         m:SetShown(e and true or false)

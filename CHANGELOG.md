@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.44.0
+
+- A cheaper Enchanting route from 1 to 300: about a third of the gold the old one took, and about 14% fewer materials for the same number of crafts. It was cheaper in all 16 US and EU auction houses over 22 days of prices ([Data by Umbral Market](https://umbralmarket.com/forever)).
+- From 21 to 130 you craft magic wands, which a vendor buys back. From 130 most enchants take a single dust each.
+- From 250 the formulas come from the auction house, so there's no trip to Silithus. Bracer - Greater Stamina takes half the Dream Dust of the shield enchant.
+- The last point no longer asks for a Runed Arcanite Rod, whose materials cost around 100 gold.
+- The craft card and the Route page now compare Enchanting recipes at your own prices too, such as Wizard Oil when Illusion Dust is cheap.
+
 ## 1.43.0
 
 - A new look, in four styles you choose in Settings: Forge (what you see first), Recipe Book, Classic with the game's own bronze frame, and Plain, which has the eight colors from before.

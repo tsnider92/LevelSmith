@@ -7,7 +7,7 @@
 local _, LS = ...
 
 for id, name in pairs({ [769] = "Chunk of Boar Meat", [2677] = "Boar Ribs", [5503] = "Clam Meat", [12205] = "White Spider Meat",
-                        [12208] = "Tender Wolf Meat", [3821] = "Goldthorn", [3358] = "Khadgar's Whisker", [11174] = "Lesser Nether Essence" }) do
+                        [12208] = "Tender Wolf Meat", [3821] = "Goldthorn", [3358] = "Khadgar's Whisker" }) do
   LS.ITEM[id] = LS.ITEM[id] or name
 end
 
@@ -19,8 +19,6 @@ local SPIDER = { 21175, name = "Spider Sausage", m = { {12205,2} }, out = 17222 
 local WOLF = { 22480, name = "Tender Wolf Steak", m = { {12208,1}, {3713,1} }, out = 18045 }
 local AGILITY = { 11449, name = "Elixir of Agility", m = { {3820,1}, {3821,1}, {3372,1} }, out = 8949 }
 local MANA = { 11448, name = "Greater Mana Potion", m = { {3821,1}, {3358,1}, {3372,1} }, out = 6149 }
-local STRENGTH = { 13939, name = "Enchant Bracer - Greater Strength", m = { {11176,1}, {11174,2} } }
-local STAMINA = { 20017, name = "Enchant Shield - Greater Stamina", m = { {11176,6} } }
 
 local MORE = "Vendor recipes in Settings brings it back."
 -- by profession: the part of the route it replaces, and the steps { from, to, crafts, recipe, more fields }; "train" and "once" come from the
@@ -45,13 +43,6 @@ local SWAPS = {
                 { 205, 225, 22, MANA, alt = "Vendors in Gadgetzan and Booty Bay sell Nature Protection Potion (20 gold), which takes cheaper herbs. " .. MORE } },
     { 225, 235, { 225, 235, 14, MANA, train = true,
                   note = "Philosopher's Stone (80 gold, Alchemist Pestlezugg in Gadgetzan) is only needed for transmutes, so there's no trip for it here." } },
-  },
-  enchanting = {
-    { 250, 275, { 250, 275, 30, STRENGTH, note = "Annora teaches it, so learn it when you train Artisan.",
-                  alt = "Cheaper with Lesser Mana Oil, but its recipe is a trip to Silithus. " .. MORE } },
-    { 275, 295, { 275, 295, 23, STAMINA, formulaName = "Formula: Enchant Shield - Greater Stamina (vendor in Undercity or Darnassus, bind on pickup)",
-                  note = "Needs a shield in your bags to enchant.",
-                  alt = "Illusion Dust cheaper than Dream Dust? Wizard Oil takes 3 each, but its recipe is a trip to Silithus. " .. MORE } },
   },
 }
 -- No trainer recipe gets you through these: say so, so the trip makes sense

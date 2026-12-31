@@ -28,14 +28,13 @@ W.sub = T.Text(W, 11, C.dim); W.sub:SetWidth(WW - 32)
 W.sub:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -36)
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.43.0",
+  version = "1.44.0",
   title = "What's new in LevelSmith",
-  sub = "A new look, and you choose the style:",
+  sub = "A cheaper way to level Enchanting:",
   lines = {
-    { "Your route", "is a road of icons: what's done, what to craft now and where to train." },
-    { "Beside it", "a map shows the way to your next trainer." },
-    { "Tabs", "on the right edge open shopping, gear and settings." },
-    { "Four styles", "are in Settings: Forge, Recipe Book, Classic and Plain." },
+    { "Enchanting", "now takes about a third of the gold, and fewer materials." },
+    { "Wands", "come first, then enchants that take one dust each." },
+    { "Late formulas", "come from the auction house, with no trip to Silithus." },
   },
 }
 LS.NEWS = NEWS

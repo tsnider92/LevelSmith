@@ -95,6 +95,8 @@ local function Crafts(c, from, to)
   return math.ceil(n * 1.05)
 end
 
+LS.ChoiceCrafts = Crafts
+
 local function Known(c)
   local TS = C_TradeSkillUI
   if not (TS and TS.GetRecipeInfo) then return false end

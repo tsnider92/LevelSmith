@@ -44,7 +44,7 @@ def play(job):
     d.learn(CRAFTS[prof], skill, cap)
     d.open(CRAFTS[prof])
     seen, long = [d.see("LevelSmithFrame")], cut(d, names)
-    for page, frame in (("next", "LevelSmithOptionsFrame"), ("shop", "LevelSmithShopFrame"), ("route", "LevelSmithRouteFrame"), ("gear", "LevelSmithGearFrame")):
+    for page, frame in (("next", "LevelSmithOptionsFrame"), ("shop", "LevelSmithShopFrame"), ("route", "LevelSmithRouteFrame"), ("earn", "LevelSmithEarnFrame"), ("paths", "LevelSmithPathsFrame"), ("gear", "LevelSmithGearFrame")):
         d.LS.OpenPage(page)
         d.wait(1)
         seen.append(d.see(frame))

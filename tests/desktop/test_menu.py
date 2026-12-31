@@ -4,7 +4,7 @@ import unittest
 from test_desktop import MIDDLE, Desktop, login
 
 PAGES = {"Professions": "LevelSmithPickerFrame", "Best move": "LevelSmithMovesFrame", "Next": "LevelSmithOptionsFrame", "Shopping": "LevelSmithShopFrame", "Route": "LevelSmithRouteFrame",
-         "Pair": "LevelSmithPairFrame", "Alts": "LevelSmithAltsFrame", "Gear": "LevelSmithGearFrame", "Costs": "LevelSmithPlannerFrame", "Settings": "LevelSmithSettings"}
+         "Pair": "LevelSmithPairFrame", "Alts": "LevelSmithAltsFrame", "Earn gold": "LevelSmithEarnFrame", "Specialize": "LevelSmithPathsFrame", "Gear": "LevelSmithGearFrame", "Costs": "LevelSmithPlannerFrame", "Settings": "LevelSmithSettings"}
 
 
 class Menu(unittest.TestCase):

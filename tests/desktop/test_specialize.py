@@ -7,7 +7,7 @@ W = "LevelSmithPathsFrame"
 
 
 def game(prof=164, skill=210, level=41, **k):
-    d = Desktop(saved='LevelSmithDB = { welcomed = "x", newsSeen = "1.46.0" }', level=level, **k)
+    d = Desktop(saved='LevelSmithDB = { welcomed = "x", newsSeen = "1.47.0" }', level=level, **k)
     d.learn(prof, skill, 300)
     d.open(prof)
     d.wait(2)

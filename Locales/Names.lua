@@ -825,6 +825,8 @@ Pestilent Scar|Pestilenznarbe|Balafre pestilentielle|Cicatriz Pestilente|Cicatri
 Philosopher's Stone|Stein der Weisen|Pierre philosophale|Piedra de filósofo|Pedra Filosofal|Философский камень|현자의 돌|点金石|點金石
 Plaguebloom|Pestblüte|Fleur de peste|Flor de peste|Pragônia|Чумоцвет|역병초|瘟疫花|瘟疫花
 Plaguewood|Der Pestwald|Pestebois|Bosque de la Peste|Bosque Pestilento|Проклятый лес|역병의 숲|病木林|病木林
+Poison|Gift||Veneno|Veneno|Яд|독|毒药|毒藥
+Poisons|Gifte||Venenos|Venenos|Яды|독 조제|毒药|毒藥
 Polished Driftwood Icon|Ikone aus poliertem Treibholz|Icône en bois flotté poli|Icono de madera a la deriva pulido|Ícone de Madeira Flutuante Polida|Полированная икона из сплавного леса|광택 나는 유목 문장|抛光的流木神像|拋光漂流木聖像
 Pools of Arlithrien|Teiche von Arlithrien|Bassins d'Arlithrien|Estanques de Arlithrien|Águas de Arlithrien|Пруды Арлитриэна|아리스리엔 연못|阿里斯瑞恩之池|亞里斯瑞恩之池
 Powderfuse Port|Hafen von Powderfuse|Port de Poudremèche|Puerto Polvofusil|Porto Detonapavio|Пороховой порт|화약심지 항구|爆破引线港|火線港

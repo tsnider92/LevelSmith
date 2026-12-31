@@ -29,14 +29,13 @@ W.sub = T.Text(W, 11, C.dim); W.sub:SetWidth(WW - 32)
 W.sub:SetPoint("TOPLEFT", W, "TOPLEFT", 16, -36)
 -- What's new in this version: shown once to players who already had LevelSmith (new players get the welcome instead).
 local NEWS = {
-  version = "1.46.0",
+  version = "1.47.0",
   title = "What's new in LevelSmith",
-  sub = "Your professions can pay for themselves:",
+  sub = "Real prices, with no other addon:",
   lines = {
-    { "Earn gold", "shows what to craft or gather and sell, for you and your alts." },
-    { "Route", "tells you when other recipes are cheaper, and switches with one click." },
-    { "Shopping", "now counts the price of the recipes you have to buy." },
-    { "Specialize", "shows what each path makes, what to bring and who to see." },
+    { "Check prices", "at the auction house: one click, a few seconds, nothing bought." },
+    { "Cheaper than usual", "tells you when a material your route needs is a bargain." },
+    { "Poisons", "for rogues: what to brew, the cost and the way to the vendor." },
   },
 }
 LS.NEWS = NEWS

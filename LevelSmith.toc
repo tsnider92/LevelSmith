@@ -84,6 +84,8 @@ Gear.lua
 Wares.lua
 Earn.lua
 Specialize.lua
+Poisons.lua
+Scan.lua
 Moves.lua
 More.lua
 Welcome.lua

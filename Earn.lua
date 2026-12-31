@@ -330,13 +330,13 @@ local function Unread()
   return names
 end
 local function Empty(unread)
-  if not LS.PriceSource() then return "Install Auctionator and scan the auction house to see real prices here. LevelSmith never guesses prices." end
+  if not LS.PriceSource() then return "No prices yet. Go to an auction house and click Check prices on LevelSmith's card. LevelSmith never guesses prices." end
   if F.tab == 1 then
     if #unread > 0 then return "Open your profession windows once, so LevelSmith knows what you can make." end
     return #LS.MyCrafts() == 0 and "This character has no crafting profession yet." or "Nothing you can make brings more than its materials at today's prices."
   elseif F.tab == 2 then return "Nothing to show yet. Log in to your other characters once and open their profession windows."
   elseif F.tab == 3 then return "No recipe you could buy or be taught now would bring you gold at today's prices." end
-  return "Nothing you can gather has a price yet. Scan the auction house with Auctionator."
+  return "Nothing you can gather has a price yet. Check prices at an auction house."
 end
 
 function LS.EarnUpdate()

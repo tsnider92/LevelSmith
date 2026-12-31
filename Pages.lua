@@ -84,7 +84,7 @@ function LS.PlannerUpdate()
       end
     end
   end
-  F.note:SetText(not LS.PriceSource() and "Install Auctionator and scan the auction house to compare costs: until then only vendor-sold materials have a price. LevelSmith never guesses prices."
-    or unpriced and "\"At least\": some materials have no price yet. Scan the auction house with Auctionator to fill them in." or "Click a profession to follow it and see its shopping list.")
+  F.note:SetText(not LS.PriceSource() and "Check prices at an auction house to compare costs: until then only vendor-sold materials have a price. LevelSmith never guesses prices."
+    or unpriced and "\"At least\": some materials have no price yet. Check prices at an auction house to fill them in." or "Click a profession to follow it and see its shopping list.")
   F:SetHeight(62 + n * 40 + 62 + 10 + (F.note:GetStringHeight() or 14) + 14)
 end

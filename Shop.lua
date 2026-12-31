@@ -365,16 +365,16 @@ function LS.ShopUpdate()
     F.total:SetText(totals.priced > 0 and T.Money(totals.cost + rSum) or T.Paint(C.faint, "no prices yet"))
     if totals.unpriced > 0 then
       F.note:SetText(totals.unpriced .. (totals.unpriced == 1 and " item has" or " items have") .. " no price yet and " .. (totals.unpriced == 1 and "is" or "are") .. " not in this total. "
-        .. (totals.source and "Scan the auction house with Auctionator" or "Install Auctionator and scan the auction house") .. ", or visit a vendor that sells them.")
+        .. "Check prices at an auction house, or visit a vendor that sells them.")
     else
-      F.note:SetText("Prices: " .. (totals.source and (totals.source .. " (your latest scan)") or "")
+      F.note:SetText("Prices: " .. (totals.source and (totals.source == "LevelSmith" and "your latest check at the auction house" or totals.source .. " (your latest scan)") or "")
         .. ((totals.source and totals.vendor) and ", and " or "")
         .. (totals.vendor and "vendor prices" or "") .. "." .. (rSum > 0 and " The recipes to buy are included." or ""))
     end
   else
     F.totalLabel:SetText("Estimated cost")
     F.total:SetText(T.Paint(C.faint, "unknown"))
-    F.note:SetText("Install Auctionator and scan the auction house to see real prices here. LevelSmith never guesses prices.")
+    F.note:SetText("No prices yet. Go to an auction house and click Check prices on LevelSmith's card. LevelSmith never guesses prices.")
   end
   Paint()
 end

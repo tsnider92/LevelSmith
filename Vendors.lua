@@ -11,7 +11,7 @@ local ID = {
   bleach = 2324, black = 2325, red = 2604, green = 2605, gray = 4340, yellow = 4341, purple = 4342, blue = 6260, orange = 6261, pink = 10290,
   salt = 4289, empty = 3371, leaded = 3372, crystal = 8925, imbued = 18256,
   weakflux = 2880, strongflux = 3466, coal = 3857, wooden = 4399, heavy = 4400, ink = 10647, parchment = 10648, hammer = 5956,
-  mild = 2678, hot = 2692, soothing = 3713, water = 159, simple = 4470, star = 11291, rod = 6217, mote = 247786, maple = 17034, strangle = 17035,
+  mild = 2678, hot = 2692, soothing = 3713, water = 159, simple = 4470, star = 11291, rod = 6217, mote = 247786, decay = 2928, pain = 2930, weed = 5173, agony = 8923, deter = 8924, maple = 17034, strangle = 17035,
 }
 -- goods several vendors have in common
 local COOK = "mild hot soothing water simple star"
@@ -23,6 +23,7 @@ local START = "rod weakflux blue red salt bleach empty coarse mild"
 local ROAD = "leaded rod fine weakflux salt hot bleach empty coarse mild"
 local TOWN = "heavy strongflux coal silken leaded wooden soothing fine weakflux salt hot bleach empty coarse mild"
 local CITY = TOWN .. " purple heavysilken black yellow gray green blue red"
+local BREW = "decay pain weed agony deter empty leaded crystal"
 local SEEDS = "maple strangle"
 
 local A, H, B = "alliance", "horde", "both"
@@ -33,6 +34,15 @@ LS.VENDORS = {
   { "Jessara Cordell", "Stormwind City", 1453, 52.8, 74.3, A, ENCHANT },
   { "Billibub Cogspinner", "Stormwind City", 1453, 62.4, 29.9, A, "ink heavy strongflux parchment wooden weakflux hammer" },
   { "Kyra Boucher", "Stormwind City", 1453, 63.1, 74.9, A, SEEDS },
+  -- poison vendors: foreverdb.net and endgametools.com, December 2026
+  { "Sloan McCoy", "Stormwind City", 1453, 78.8, 70.6, A, BREW },
+  { "Kyrai", "Darnassus", 1457, 32.9, 19.6, A, BREW },
+  { "Malissa", "Duskwood", 1431, 79.4, 44.5, A, BREW },
+  { "Jaysin Lanyda", "Hillsbrad Foothills", 1424, 50.9, 59.1, A, BREW },
+  { "Gerald Crawley", "Redridge Mountains", 1433, 19.9, 41.3, A, BREW },
+  { "Rekkul", "Orgrimmar", 1454, 42.2, 49.6, H, BREW },
+  { "Patrice Dwyer", "Silverpine Forest", 1421, 43.0, 41.8, H, BREW },
+  { "Ezekiel Graves", "Undercity", 1458, 75.5, 51.6, H, BREW },
   { "Burbik Gearspanner", "Ironforge", 1455, 46.4, 26.9, A, TOWN },
   { "Fillius Fizzlespinner", "Ironforge", 1455, 38.1, 73.7, A, TOWN .. " rod" },
   { "Emrul Riknussun", "Ironforge", 1455, 59.9, 37.4, A, COOK },

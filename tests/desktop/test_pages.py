@@ -4,7 +4,7 @@ import unittest
 
 from desktop import Desktop
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.46.0", style = "%s" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.47.0", style = "%s" }'
 PAGES = {"earn": "LevelSmithEarnFrame", "paths": "LevelSmithPathsFrame", "guide": "LevelSmithFrame", "moves": "LevelSmithMovesFrame", "next": "LevelSmithOptionsFrame", "route": "LevelSmithRouteFrame",
          "picker": "LevelSmithPickerFrame", "pair": "LevelSmithPairFrame", "planner": "LevelSmithPlannerFrame", "shop": "LevelSmithShopFrame",
          "gear": "LevelSmithGearFrame", "alts": "LevelSmithAltsFrame", "settings": "LevelSmithSettings"}
@@ -47,7 +47,7 @@ class Pages(unittest.TestCase):
         self.assertIn("Open Tailoring", text)
 
     def test_a_new_player_is_not_told_to_follow_a_guide(self):
-        d = self.d = Desktop(saved='LevelSmithDB = { newsSeen = "1.46.0" }', level=5)
+        d = self.d = Desktop(saved='LevelSmithDB = { newsSeen = "1.47.0" }', level=5)
         d.LS.OpenPage("moves")
         d.wait(1)
         self.assertIn("Choose a profession to start", d.see(PAGES["moves"]))

@@ -74,6 +74,7 @@ end
 -- Days since the prices of these steps were scanned (the oldest one), where Auctionator says
 local function PriceAge(R)
   local api = Auctionator and Auctionator.API and Auctionator.API.v1
+  if LS.PriceSource() == "LevelSmith" then return LS.OwnPriceDays() end
   if not (api and type(api.GetAuctionAgeByItemID) == "function") then return nil end
   local old
   for _, r in ipairs(R.steps) do
@@ -284,10 +285,10 @@ function LS.RouteUpdate()
   end
   F.rule2:ClearAllPoints(); F.rule2:SetPoint("TOPLEFT", F, "TOPLEFT", 12, -y); F.rule2:SetPoint("TOPRIGHT", F, "TOPRIGHT", -12, -y)
   local note
-  if not prices then note = "Install Auctionator and scan the auction house to see real prices here. LevelSmith never guesses prices."
+  if not prices then note = "No prices yet. Go to an auction house and click Check prices on LevelSmith's card. LevelSmith never guesses prices."
   else
     local days = PriceAge(R)
-    note = days and days >= 1 and T.Paint(C.warn, "Some prices are " .. days .. (days == 1 and " day old." or " days old.") .. " Scan the auction house again before you buy.") .. " " or ""
+    note = days and days >= 1 and T.Paint(C.warn, "Some prices are " .. days .. (days == 1 and " day old." or " days old.") .. " Check the auction house again before you buy.") .. " " or ""
     note = note .. "Trainer fees aren't counted." .. (R.unpriced > 0 and (" " .. R.unpriced .. (R.unpriced == 1 and " material has no price yet." or " materials have no price yet.")) or "")
   end
   F.note:SetText(note)

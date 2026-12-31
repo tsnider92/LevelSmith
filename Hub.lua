@@ -17,6 +17,7 @@ local PAGES = {
   { key = "pair",     label = "Pair",        frame = LS.pairFrame,    tip = "Two professions side by side: what to gather for the one you craft with." },
   { key = "planner",  label = "Costs",       frame = LS.plannerFrame, tip = "What leveling each profession to 300 would cost you at today's prices." },
   { key = "paths",    label = "Specialize",  frame = LS.pathsFrame,   tip = "The paths of blacksmiths, leatherworkers and engineers: what each makes and what it asks for." },
+  { key = "poisons",  label = "Poisons",     frame = LS.poisonsFrame, rogue = true, tip = "What to brew for your next points in Poisons, what it takes and who sells it." },
   { key = "shop",     label = "Shopping",    frame = LS.shopFrame,    recipes = true, tip = "The recipes to learn and the materials to buy, by skill range." },
   { key = "earn",     label = "Earn gold",   frame = LS.earnFrame,    tip = "What to make or gather and sell, by what it brings you at today's prices." },
   { key = "gear",     label = "Gear",        frame = LS.gearFrame,    tip = "Gear and enchants your professions can make for you and your alts." },
@@ -27,7 +28,7 @@ local PAGE = {}
 for _, p in ipairs(PAGES) do PAGE[p.key] = p end
 local TABS = {
   { icon = "INV_Hammer_20",      "guide", "moves", "next", "route" },
-  { icon = "INV_Misc_Book_09",   "picker", "pair", "planner", "paths" },
+  { icon = "INV_Misc_Book_09",   "picker", "pair", "planner", "paths", "poisons" },
   { icon = "INV_Misc_Bag_08",    "shop", "earn" },
   { icon = "INV_Chest_Chain_05", "gear", "alts" },
   { icon = "INV_Misc_Gear_01",   "settings" },
@@ -110,7 +111,7 @@ function LS.MenuUpdate()
   local x = 0
   for _, b in ipairs(R.items) do
     local mine = false
-    if group then for _, k in ipairs(group) do if k == b.key then mine = true end end end
+    if group then for _, k in ipairs(group) do if k == b.key and (not PAGE[k].rogue or LS.IsRogue()) then mine = true end end end
     b:SetShown(mine)
     if mine then
       local w = (b.label:GetStringWidth() or 40) + 20
@@ -176,6 +177,7 @@ function LS.OpenPage(key)
   elseif key == "moves" then LS.ToggleMoves(true)
   elseif key == "gear" then LS.ToggleGear(true)
   elseif key == "paths" then LS.TogglePaths(true)
+  elseif key == "poisons" then LS.TogglePoisons(true)
   elseif key == "earn" then LS.ToggleEarn(true)
   elseif key == "alts" then LS.ToggleAlts(true)
   elseif key == "settings" then LS.ToggleSettings(true)

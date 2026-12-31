@@ -108,7 +108,7 @@ S.detips = T.Check(S, CW, "Disenchant advice in item tooltips", function(v)
 end)
 S.detips:SetPoint("TOPLEFT", S, "TOPLEFT", X, -y)
 S.detips.tipTitle = "Disenchant advice"
-S.detips.tipText = "Item tooltips show what the item likely disenchants into, what that's worth at Auctionator's prices, and whether selling or disenchanting pays more."
+S.detips.tipText = "Item tooltips show what the item likely disenchants into, what that's worth at auction prices, and whether selling or disenchanting pays more."
 y = y + 22 + 4
 
 -- Farming help in material tooltips (Farm.lua): how to get it, where, and what else to farm on the same trip

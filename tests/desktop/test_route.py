@@ -4,7 +4,7 @@ import unittest
 from desktop import Desktop
 from test_desktop import LINES
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.46.0" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.47.0" }'
 PAGE = "LevelSmithRouteFrame"
 
 
@@ -93,7 +93,7 @@ class Route(unittest.TestCase):
     def test_without_prices(self):
         d = self.at("tailoring", 30, 75, price=None)
         d.type("/ls route")
-        self.assertIn("Install Auctionator", d.see(PAGE))
+        self.assertIn("click Check prices", d.see(PAGE))
 
     def test_old_prices(self):
         d = self.at("alchemy", 40, 75)

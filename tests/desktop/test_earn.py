@@ -6,7 +6,7 @@ import unittest
 from desktop import ROOT, Desktop
 from test_alts import Account
 
-SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.46.0" }'
+SAVED = 'LevelSmithDB = { welcomed = "x", newsSeen = "1.47.0" }'
 PAGE = "LevelSmithEarnFrame"
 DATA = json.loads((ROOT / "tools" / "gamedata.json").read_text(encoding="utf-8"))["recipes"]
 TRANSMUTE, BAR = 17187, 12360                                  # Arcanite: once every 47 hours
@@ -86,7 +86,7 @@ class Earn(unittest.TestCase):
 
     def test_no_prices(self):
         self.at(price=None)
-        self.assertIn("Install Auctionator", self.d.see(PAGE))
+        self.assertIn("click Check prices", self.d.see(PAGE))
 
     def test_gather(self):
         self.at()

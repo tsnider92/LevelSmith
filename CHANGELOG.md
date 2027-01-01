@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.48.4
+
+- New LevelSmith icon: an armored fist holding a glowing hammer.
+
 ## 1.48.3
 
 - Fixed: the mailbox card wrote only a character's first name. It now writes the first and last name, and every page shows both. If LevelSmith doesn't know a character's last name yet, it asks you to log in with that character once instead of guessing.
